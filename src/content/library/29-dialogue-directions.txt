@@ -1,0 +1,28 @@
+title: 请问，宾馆怎么走？ | Excuse me, how do I get to the hotel?
+style: dialogue
+topic: travel
+---
+我: 您好，请问长城宾馆怎么走？ | Hello, excuse me — how do I get to the Great Wall Hotel?
+阿姨: 长城宾馆？离这儿不远。你往前走，到了第二个路口向右走。 | The Great Wall Hotel? It's not far from here. Go straight, then turn right at the second intersection.
+我: 第二个路口向右……然后呢？ | Right at the second intersection… and then?
+阿姨: 然后一直走，大概走三百米，你会看到一个银行。 | Then keep going, about three hundred metres, and you'll see a bank.
+我: 宾馆在银行旁边吗？ | Is the hotel next to the bank?
+阿姨: 不是，在银行和一个公园中间。很大的楼，白色的，你一看就知道。 | No, it's between the bank and a park. A big white building — you'll know it when you see it.
+我: 走路要多长时间？ | How long does it take on foot?
+阿姨: 十五分钟吧。你拿着那么大的行李箱，可以坐公共汽车，两站就到。 | About fifteen minutes. With that big suitcase, you could take the bus — it's just two stops.
+我: 公共汽车站在哪儿？ | Where's the bus stop?
+阿姨: 就在你后面。 | Right behind you.
+我: 啊，我没看见 😅 | Oh, I didn't see it 😅
+阿姨: 不过现在下班时间，车上人多。还有一条近路，比大路短很多。 | But it's rush hour now, the buses are crowded. There's also a shortcut — much shorter than the main road.
+我: 近路怎么走？ | How do I take the shortcut?
+阿姨: 从这个商店旁边的小路进去，经过一个学校，出来就是宾馆。 | Go in by the little lane next to this shop, pass a school, and when you come out, that's the hotel.
+我: 太谢谢您了！ | Thank you so much!
+阿姨: 不客气。你是来旅游的吧？ | You're welcome. You're here on holiday, right?
+我: 是的，第一次来北京。 | Yes, it's my first time in Beijing.
+阿姨: 欢迎欢迎！晚上可以去附近的小吃街，东西又多又便宜。 | Welcome! In the evening you can go to the snack street nearby — lots of food, and cheap.
+---
+> 请问……怎么走？ | "Excuse me, how do I get to…?" — the standard way to ask directions.
+> 往前走 / 向右走 | "go straight ahead / turn right" — 往 and 向 both mean "towards".
+> 一看就知道 | 一 A 就 B = "as soon as you A, you B".
+> 两站就到 | "you're there in just two stops".
+> 近路 | jìnlù — "a shortcut" (literally "near road").

@@ -1,0 +1,32 @@
+title: 在饭馆点菜 | Ordering at a restaurant
+style: dialogue
+topic: food
+---
+服务员: 欢迎光临！几位？ | Welcome! How many of you?
+小美: 两位。 | Two.
+服务员: 这边请。这是菜单，你们先看看。 | This way, please. Here's the menu, take a look.
+小美: 你想吃什么？我请客。 | What do you want to eat? My treat.
+我: 都可以，我除了羊肉以外，什么都吃。 | Anything's fine. I eat everything except lamb.
+小美: 那我们要一个鱼，一个西红柿炒鸡蛋，再来一个青菜。 | Then we'll get a fish, a tomato-and-egg stir-fry, and a green vegetable.
+服务员: 好的。鱼要辣的还是不辣的？ | OK. Do you want the fish spicy or not spicy?
+我: 少放一点儿辣吧，我不太能吃辣。 | Just a little spice, please — I can't handle much heat.
+服务员: 没问题。米饭要几碗？ | No problem. How many bowls of rice?
+小美: 两碗。喝的有什么？ | Two. What do you have to drink?
+服务员: 有茶、果汁、啤酒，还有我们自己做的酸梅汤，比果汁更好喝。 | Tea, juice, beer, and our homemade sour plum drink — it's even better than juice.
+小美: 那来两杯酸梅汤。 | Then two sour plum drinks.
+服务员: 好的，菜大概二十分钟就好。 | Great, the food will be ready in about twenty minutes.
+（二十分钟以后） | (Twenty minutes later)
+我: 哇，这个鱼太好吃了！一点儿也不辣，刚刚好。 | Wow, this fish is amazing! Not spicy at all — just right.
+小美: 是吧？我经常来这儿。他们的菜又便宜又好吃。 | Right? I come here all the time. Their food's cheap and tasty.
+我: 服务员，买单！ | Excuse me, the bill please!
+服务员: 一共一百二十八元。 | That's one hundred twenty-eight yuan altogether.
+小美: 我说了我请客，你别跟我抢。 | I said it's my treat — don't fight me on it.
+我: 好吧，那下次我请你。 | OK, then next time's on me.
+---
+> 欢迎光临 | huānyíng guānglín — "Welcome!" — what staff call out when you walk in.
+> 几位？ | "How many (people)?" — 位 is the polite measure word for people.
+> 除了……以外，什么都…… | "apart from…, (I) … everything".
+> 少放一点儿辣 | "put in a little less spice".
+> 比果汁更好喝 | A 比 B 更 + adjective = "A is even more… than B".
+> 买单 | mǎidān — "the bill, please!"
+> 你别跟我抢 | "don't fight me (for the bill)" — a ritual in every Chinese restaurant.
