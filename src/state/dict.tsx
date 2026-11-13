@@ -11,6 +11,13 @@ interface DictState {
 
 const Ctx = createContext<DictState | null>(null);
 
+let current: Dictionary | null = null;
+/** The loaded dictionary, for code outside React (AI prompts). */
+export function getDict(): Dictionary {
+  if (!current) throw new Error('Dictionary not loaded yet');
+  return current;
+}
+
 export function DictionaryProvider({ children, fallback }: { children: ReactNode; fallback: (error?: string) => ReactNode }) {
   const [state, setState] = useState<DictState | null>(null);
   const [error, setError] = useState<string>();
@@ -20,6 +27,7 @@ export function DictionaryProvider({ children, fallback }: { children: ReactNode
     loadHsk()
       .then((dict) => {
         if (!alive) return;
+        current = dict;
         setState({ dict, version: 0, cedictReady: false });
         return loadCedict(dict).then(() => alive && setState({ dict, version: 1, cedictReady: true }));
       })
