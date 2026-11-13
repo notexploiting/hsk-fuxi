@@ -45,6 +45,11 @@ export const ZhText = memo(function ZhText({ text, context, highlight, noRuby, a
   const { open, active } = useWordSheet();
   // eslint-disable-next-line react-hooks/exhaustive-deps
   const tokens = useMemo(() => segment(text, dict), [text, dict, version]);
+  // the English belongs to the whole line, so only pass it on when the sentence is the whole line
+  const lookupContext = (i: number): LookupContext => {
+    const zh = sentenceAround(tokens, i);
+    return { ...context, zh, en: zh === text.trim() ? context?.en : undefined };
+  };
 
   return (
     <span className={`zh ${hl && !highlight ? 'hl' : ''} ${className}`}>
@@ -64,12 +69,12 @@ export const ZhText = memo(function ZhText({ text, context, highlight, noRuby, a
             className={`tok st-${status} ${isActive ? 'is-active' : ''} ${strong ? 'font-bold text-accent' : ''}`}
             onClick={(e) => {
               e.stopPropagation();
-              open(t.text, { ...context, zh: sentenceAround(tokens, i) });
+              open(t.text, lookupContext(i));
             }}
             onKeyDown={(e) => {
               if (e.key === 'Enter' || e.key === ' ') {
                 e.preventDefault();
-                open(t.text, { ...context, zh: sentenceAround(tokens, i) });
+                open(t.text, lookupContext(i));
               }
             }}
           >

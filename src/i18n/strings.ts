@@ -116,7 +116,7 @@ export const S = {
   timesSeen: s('见过 {n} 次', 'Met {n} times'),
 
   // dictionary page
-  searchPlaceholder: s('找词：汉字、拼音、English', 'Search: characters, pinyin or English', true),
+  searchPlaceholder: s('汉字、pinyin、English', 'Characters, pinyin or English'),
   wordList: s('HSK 词', 'HSK words'),
   filterAll: s('都要', 'All'),
   filterUnseen: s('没见过', 'Not met yet'),

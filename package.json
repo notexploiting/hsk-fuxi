@@ -6,10 +6,10 @@
   "description": "复习 Fùxí — a Mandarin reading & practice app for HSK learners",
   "scripts": {
     "dev": "vite",
-    "build": "tsc -b && vite build",
+    "build": "tsc --noEmit -p . && vite build",
     "preview": "vite preview",
     "test": "vitest run",
-    "typecheck": "tsc -b",
+    "typecheck": "tsc --noEmit -p .",
     "data": "node scripts/build-data.mjs",
     "check:library": "LIBRARY_REPORT=1 vitest run tests/library.test.ts --reporter=verbose"
   },
