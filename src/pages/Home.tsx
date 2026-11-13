@@ -10,7 +10,7 @@ import { LIBRARY } from '../content/library';
 import { isDue } from '../lib/srs';
 import { T, useT } from '../i18n/T';
 import { Card, ProgressBar } from '../components/ui';
-import { claimOrGenerate } from '../ai/run';
+import { claimOrGenerate } from '../ai';
 
 export function Home() {
   const t = useT();
@@ -48,8 +48,8 @@ export function Home() {
   const nextLibrary = LIBRARY.find((r) => !done[r.id]) ?? LIBRARY[0];
   const continueReading = last && !done[last.id] ? last : null;
 
-  const newStory = () => {
-    if (hasAi) navigate(`/read/${claimOrGenerate({})}`);
+  const newStory = async () => {
+    if (hasAi) navigate(`/read/${await claimOrGenerate({})}`);
     else navigate(`/read/${nextLibrary.id}`);
   };
 
@@ -86,7 +86,7 @@ export function Home() {
 
       <section className="grid grid-cols-2 gap-3">
         <button onClick={newStory} className="text-left">
-          <Card className="p-4 h-full bg-accent text-accent-ink border-accent hover:brightness-110 transition">
+          <Card accent className="p-4 h-full hover:brightness-110 transition">
             <Sparkles size={22} />
             <p className="mt-4 text-lg font-bold leading-tight">
               <T k={hasAi ? 'newStory' : 'nextInLibrary'} hint="sub" />

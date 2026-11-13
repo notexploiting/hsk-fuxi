@@ -4,7 +4,7 @@ import { RefreshCw, Sparkles } from 'lucide-react';
 import { useHasAi } from '../state/hooks';
 import { useDict } from '../state/dict';
 import { useSettings, MODELS } from '../state/settings';
-import { pickTargets, startGeneration } from '../ai/run';
+import { pickTargets, startGeneration } from '../ai';
 import type { Length } from '../ai/prompts';
 import type { ReadingStyle } from '../lib/reading';
 import { T, useT } from '../i18n/T';
@@ -40,9 +40,9 @@ export function Generate() {
 
   if (!hasAi) return <Navigate to="/me#ai" replace />;
 
-  const go = () => {
+  const go = async () => {
     const k = KINDS[kind];
-    const id = startGeneration({
+    const id = await startGeneration({
       style: k.style,
       topic: [k.topic, topic.trim()].filter(Boolean).join(' — ') || undefined,
       length,

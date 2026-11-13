@@ -7,14 +7,13 @@ import { betaZodOutputFormat } from '@anthropic-ai/sdk/helpers/beta/zod';
 import { z } from 'zod';
 import { parse as parsePartial, Allow } from 'partial-json';
 import { getClient, model, FALLBACK, friendlyError, checkStop } from './client';
-import { readingSystemPrompt, readingUserPrompt, chatSystemPrompt, PERSONAS, type Length } from './prompts';
+import { readingSystemPrompt, readingUserPrompt, chatSystemPrompt, type Length } from './prompts';
 import { getDict } from '../state/dict';
 import { useSettings } from '../state/settings';
-import { useProgress } from '../state/progress';
 import { useLibrary, uid, type ChatMessage, type ChatSession } from '../state/library';
 import { useGeneration } from '../state/generation';
-import { makeIsKnown } from '../lib/knowledge';
-import { shuffle } from '../lib/quiz';
+import { pickTargets, recentAi } from './targets';
+import { personaOf } from './prompts';
 import type { Line, Reading, ReadingStyle } from '../lib/reading';
 
 /* ------------------------------- schemas ------------------------------- */
@@ -89,31 +88,6 @@ function randomStyle(): ReadingStyle {
   let r = Math.random() * STYLE_WEIGHTS.reduce((a, [, w]) => a + w, 0);
   for (const [s, w] of STYLE_WEIGHTS) if ((r -= w) <= 0) return s;
   return 'chat';
-}
-
-function recentAi(n: number): Reading[] {
-  return Object.values(useLibrary.getState().readings)
-    .filter((r) => r.source === 'ai')
-    .sort((a, b) => b.createdAt - a.createdAt)
-    .slice(0, n);
-}
-
-/**
- * Words to weave into the next reading: words you haven't met in any reading
- * yet come first (so over time every word up to your level gets covered),
- * then words you've met least, skipping recent targets.
- */
-export function pickTargets(count = 8): string[] {
-  const dict = getDict();
-  const { level, knownUpTo } = useSettings.getState();
-  const { seen, known, unknown } = useProgress.getState();
-  const isKnown = makeIsKnown(dict, { knownUpTo, known, unknown });
-  const recent = new Set(recentAi(6).flatMap((r) => r.targets ?? []));
-  const pool = dict.wordsUpTo(level).filter((w) => !recent.has(w.simp));
-  const score = (w: (typeof pool)[number]) =>
-    (seen[w.simp] ?? 0) * 10 + (isKnown(w.simp) ? 3 : 0) + (w.level === level ? 0 : 1) + Math.random() * 2;
-  const ranked = shuffle(pool).sort((a, b) => score(a) - score(b));
-  return ranked.slice(0, count).map((w) => w.simp);
 }
 
 let prefetching = false;
@@ -276,23 +250,23 @@ function history(session: ChatSession): Anthropic.Beta.BetaMessageParam[] {
   return msgs;
 }
 
-export function personaOf(id: string) {
-  return PERSONAS.find((p) => p.id === id) ?? PERSONAS[0];
-}
-
-/** Get the persona's next turn (pass userText = null for the opening message). */
-export async function chatTurn(session: ChatSession, userText: string | null): Promise<ChatMessage> {
+/**
+ * Get the persona's next turn. The session must end with the learner's
+ * message (or be empty, for the persona's opening message).
+ */
+export async function chatTurn(session: ChatSession): Promise<ChatMessage> {
   const dict = getDict();
   const { level, chatFeedback } = useSettings.getState();
-  const msgs = history(session);
-  if (userText !== null) msgs.push({ role: 'user', content: userText });
+  const last = session.messages[session.messages.length - 1];
+  if (last?.role === 'assistant') throw new Error('Waiting for your message.');
+  const opening = !last;
   try {
-    const res = await structured(ChatOut, chatSystemPrompt(dict, level, personaOf(session.persona), session.scenario, chatFeedback), msgs);
+    const res = await structured(ChatOut, chatSystemPrompt(dict, level, personaOf(session.persona), session.scenario, chatFeedback), history(session));
     return {
       id: uid('m'),
       role: 'assistant',
       parts: res.reply.filter((p) => p.zh.trim()),
-      feedback: userText === null ? null : res.feedback,
+      feedback: opening ? null : res.feedback,
       suggestions: res.suggestions,
       at: Date.now(),
     };

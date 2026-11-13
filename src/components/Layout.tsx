@@ -19,7 +19,9 @@ export function Layout() {
   const level = useSettings((s) => s.level);
   const due = useProgress((s) => Object.values(s.cards).filter((c) => isDue(c)).length);
   const { pathname } = useLocation();
-  useEffect(() => window.scrollTo(0, 0), [pathname]);
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, [pathname]);
 
   return (
     <div className="min-h-dvh md:pl-56">

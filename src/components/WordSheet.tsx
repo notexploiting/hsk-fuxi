@@ -85,7 +85,9 @@ function WordSheet({
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
   }, [onClose]);
-  useEffect(() => setMore(false), [word]);
+  useEffect(() => {
+    setMore(false);
+  }, [word]);
 
   const simp = dict.toSimplified(word);
   const hsk = dict.hsk(simp);

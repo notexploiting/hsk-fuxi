@@ -12,7 +12,7 @@ import { T, useT } from '../i18n/T';
 import { Button, Card, LevelBadge, Pinyin, SpeakButton } from '../components/ui';
 import { ZhText } from '../components/ZhText';
 import { useWordSheet } from '../components/WordSheet';
-import { exampleSentences } from '../ai/run';
+import { exampleSentences } from '../ai';
 
 export function WordDetail() {
   const { word: raw = '' } = useParams();

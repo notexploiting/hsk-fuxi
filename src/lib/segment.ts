@@ -140,6 +140,7 @@ const TRANSPARENT = new Set(
 );
 
 const infoCache = new WeakMap<Dictionary, Map<string, WordInfo>>();
+const cacheState = new WeakMap<Dictionary, boolean>();
 
 function isReduplication(w: string, dict: Dictionary): boolean {
   const c = [...w];
@@ -152,8 +153,12 @@ function isReduplication(w: string, dict: Dictionary): boolean {
 }
 
 export function wordInfo(dict: Dictionary, word: string): WordInfo {
+  // results depend on whether CC-CEDICT has loaded (traditional forms, segmentation)
   let cache = infoCache.get(dict);
-  if (!cache) infoCache.set(dict, (cache = new Map()));
+  if (!cache || cacheState.get(dict) !== dict.cedictLoaded) {
+    infoCache.set(dict, (cache = new Map()));
+    cacheState.set(dict, dict.cedictLoaded);
+  }
   const hit = cache.get(word);
   if (hit) return hit;
   let info: WordInfo;

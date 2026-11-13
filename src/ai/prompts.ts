@@ -108,3 +108,7 @@ Output:
   }
 - "suggestions": 3 short, natural replies the learner could send next, in simple Chinese with English.`;
 }
+
+export function personaOf(id: string): Persona {
+  return PERSONAS.find((p) => p.id === id) ?? PERSONAS[0];
+}

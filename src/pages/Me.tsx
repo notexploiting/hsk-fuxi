@@ -8,7 +8,7 @@ import { useLibrary } from '../state/library';
 import { hskWordsIn } from '../lib/segment';
 import { zhVoices, onVoicesChanged, speak, ttsSupported } from '../lib/tts';
 import { downloadText } from '../lib/download';
-import { testKey } from '../ai/run';
+import { testKey } from '../ai';
 import { T, useT } from '../i18n/T';
 import { Button, Card, Chip, PageHeader, Segmented, Toggle } from '../components/ui';
 

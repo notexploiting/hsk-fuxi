@@ -52,7 +52,7 @@ export function Library() {
 
       <div className="grid grid-cols-2 gap-3 mb-6">
         <Link to={hasAi ? '/read/new' : '/me#ai'} className="group">
-          <Card className="p-4 h-full bg-accent text-accent-ink border-accent group-hover:brightness-110 transition">
+          <Card accent className="p-4 h-full group-hover:brightness-110 transition">
             <Sparkles size={22} />
             <p className="mt-3 font-bold text-lg leading-tight">
               <T k="writeNew" hint="sub" />

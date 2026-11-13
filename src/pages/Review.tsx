@@ -30,12 +30,16 @@ export function Review() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
     [ahead],
   );
-  useEffect(() => setQueue(dueWords.slice(0, 50)), [dueWords]);
+  useEffect(() => {
+    setQueue(dueWords.slice(0, 50));
+  }, [dueWords]);
 
   const word = queue[0];
   const card = word ? cards[word] : undefined;
 
-  useEffect(() => setRevealed(false), [word]);
+  useEffect(() => {
+    setRevealed(false);
+  }, [word]);
 
   const answer = (g: Grade) => {
     if (!card) return;

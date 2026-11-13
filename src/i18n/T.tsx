@@ -17,10 +17,12 @@ function fill(t: string, params?: Params) {
 function zhLevel(dict: Dictionary, zh: string): number {
   let m = levelCache.get(dict);
   if (!m) levelCache.set(dict, (m = new Map()));
-  let l = m.get(zh);
+  // segmentation changes once the full dictionary arrives, so cache per state
+  const key = `${dict.cedictLoaded ? 1 : 0}|${zh}`;
+  let l = m.get(key);
   if (l === undefined) {
     l = hasHan(zh) ? textLevel(zh.replace(/\{\w+\}/g, ''), dict) : 0;
-    m.set(zh, l);
+    m.set(key, l);
   }
   return l;
 }
@@ -28,13 +30,14 @@ function zhLevel(dict: Dictionary, zh: string): number {
 export function pinyinOfText(dict: Dictionary, zh: string): string {
   let m = pinyinCache.get(dict);
   if (!m) pinyinCache.set(dict, (m = new Map()));
-  let p = m.get(zh);
+  const key = `${dict.cedictLoaded ? 1 : 0}|${zh}`;
+  let p = m.get(key);
   if (p === undefined) {
     p = segment(zh, dict)
       .filter((t) => t.kind === 'word')
       .map((t) => dict.pinyin(t.text))
       .join(' ');
-    m.set(zh, p);
+    m.set(key, p);
   }
   return p;
 }
@@ -51,7 +54,7 @@ export interface Translated {
 }
 
 export function useT() {
-  const { dict } = useDict();
+  const { dict, version } = useDict();
   const level = useSettings((s) => s.level);
   return useCallback(
     (key: StringKey, params?: Params): Translated => {
@@ -62,7 +65,8 @@ export function useT() {
       const title = isZh ? `${pinyinOfText(dict, zh)} · ${en}` : hasHan(zh) ? zh : en;
       return { text: isZh ? zh : en, isZh, zh, en, title };
     },
-    [dict, level],
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [dict, version, level],
   );
 }
 

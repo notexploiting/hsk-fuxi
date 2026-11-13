@@ -3,7 +3,7 @@ import { Link, useParams } from 'react-router';
 import { ArrowLeft, Languages, Lightbulb, RotateCw, Send, Sparkles, Wand2 } from 'lucide-react';
 import { useLibrary, uid, type ChatMessage, type ChatSession } from '../state/library';
 import { useSettings } from '../state/settings';
-import { chatTurn, helpMeSay, personaOf } from '../ai/run';
+import { chatTurn, helpMeSay, personaOf } from '../ai';
 import { speak } from '../lib/tts';
 import { T, useT } from '../i18n/T';
 import { Button, SpeakButton } from '../components/ui';
@@ -34,15 +34,15 @@ function Room({ session }: { session: ChatSession }) {
   const latest = () => useLibrary.getState().chats[session.id] ?? session;
   const save = (messages: ChatMessage[]) => saveChat({ ...latest(), messages, updatedAt: Date.now() });
 
-  const reply = async (userText: string | null) => {
+  const reply = async () => {
     setBusy(true);
     setError('');
     try {
-      const msg = await chatTurn(latest(), userText);
+      const msg = await chatTurn(latest());
       const cur = latest();
       // attach feedback to the user's message it refers to
       const messages = [...cur.messages];
-      if (userText !== null && msg.feedback) {
+      if (msg.feedback) {
         const lastUser = messages.map((m) => m.role).lastIndexOf('user');
         if (lastUser >= 0) messages[lastUser] = { ...messages[lastUser], feedback: msg.feedback };
       }
@@ -58,7 +58,7 @@ function Room({ session }: { session: ChatSession }) {
   useEffect(() => {
     if (!started.current && session.messages.length === 0) {
       started.current = true;
-      void reply(null);
+      void reply();
     }
   }, []); // eslint-disable-line react-hooks/exhaustive-deps
 
@@ -72,7 +72,7 @@ function Room({ session }: { session: ChatSession }) {
     setInput('');
     setSayOptions(null);
     save([...latest().messages, { id: uid('m'), role: 'user', parts: [{ zh: v }], at: Date.now() }]);
-    void reply(v);
+    void reply();
   };
 
   const askHelp = async () => {
@@ -173,8 +173,8 @@ function Room({ session }: { session: ChatSession }) {
         {error && (
           <div className="rounded-xl bg-danger-soft px-4 py-3 text-sm text-danger">
             {error}
-            {!busy && (
-              <button className="ml-2 inline-flex items-center gap-1 font-semibold underline" onClick={() => void reply(lastIsAssistant ? null : (session.messages[session.messages.length - 1]?.parts[0].zh ?? null))}>
+            {!busy && !lastIsAssistant && (
+              <button className="ml-2 inline-flex items-center gap-1 font-semibold underline" onClick={() => void reply()}>
                 <RotateCw size={13} /> {t('tryAgain').text}
               </button>
             )}

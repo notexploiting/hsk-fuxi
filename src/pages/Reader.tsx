@@ -31,7 +31,7 @@ import { useWordSheet } from '../components/WordSheet';
 import { Button, Card, LevelBadge } from '../components/ui';
 import { T, useT } from '../i18n/T';
 import { STYLE_KEY } from './Library';
-import { claimOrGenerate, translateReading } from '../ai/run';
+import { claimOrGenerate, translateReading } from '../ai';
 
 export function Reader() {
   const { id } = useParams();
@@ -183,10 +183,10 @@ function ReaderView({ reading }: { reading: Reading }) {
     setJustDone(true);
   };
 
-  const next = () => {
+  const next = async () => {
     stopAll();
     if (reading.source === 'ai' && hasAi) {
-      navigate(`/read/${claimOrGenerate({ style: reading.style })}`);
+      navigate(`/read/${await claimOrGenerate({})}`);
       return;
     }
     const progress = useProgress.getState();

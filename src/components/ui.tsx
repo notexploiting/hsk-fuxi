@@ -27,8 +27,9 @@ export function Button({
   );
 }
 
-export function Card({ children, className = '' }: { children: ReactNode; className?: string }) {
-  return <div className={`bg-surface border border-line rounded-2xl ${className}`}>{children}</div>;
+export function Card({ children, className = '', accent = false }: { children: ReactNode; className?: string; accent?: boolean }) {
+  const tone = accent ? 'bg-accent text-accent-ink border-accent' : 'bg-surface border-line';
+  return <div className={`border rounded-2xl ${tone} ${className}`}>{children}</div>;
 }
 
 export function Chip({

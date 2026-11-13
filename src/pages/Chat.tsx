@@ -3,7 +3,7 @@ import { Link, Navigate, useNavigate } from 'react-router';
 import { MessageCircle, Trash2 } from 'lucide-react';
 import { useHasAi } from '../state/hooks';
 import { useLibrary, uid } from '../state/library';
-import { PERSONAS } from '../ai/prompts';
+import { PERSONAS } from '../ai';
 import { T, useT } from '../i18n/T';
 import { Button, Card, PageHeader } from '../components/ui';
 
