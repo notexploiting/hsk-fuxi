@@ -1,0 +1,84 @@
+import { useEffect } from 'react';
+import { HashRouter, Route, Routes } from 'react-router';
+import { DictionaryProvider } from './state/dict';
+import { useSettings } from './state/settings';
+import { WordSheetProvider } from './components/WordSheet';
+import { Layout } from './components/Layout';
+import { Home } from './pages/Home';
+import { Library } from './pages/Library';
+import { Reader } from './pages/Reader';
+import { Paste } from './pages/Paste';
+import { Generate } from './pages/Generate';
+import { Words } from './pages/Words';
+import { WordDetail } from './pages/WordDetail';
+import { Practice } from './pages/Practice';
+import { Review } from './pages/Review';
+import { Quiz } from './pages/Quiz';
+import { Chat } from './pages/Chat';
+import { ChatRoom } from './pages/ChatRoom';
+import { Me } from './pages/Me';
+
+function useTheme() {
+  const theme = useSettings((s) => s.theme);
+  const serif = useSettings((s) => s.serif);
+  useEffect(() => {
+    const mq = window.matchMedia('(prefers-color-scheme: dark)');
+    const apply = () => {
+      const dark = theme === 'dark' || (theme === 'auto' && mq.matches);
+      document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+    };
+    apply();
+    mq.addEventListener('change', apply);
+    return () => mq.removeEventListener('change', apply);
+  }, [theme]);
+  useEffect(() => {
+    document.documentElement.classList.toggle('zh-serif', serif);
+  }, [serif]);
+}
+
+function Splash({ error }: { error?: string }) {
+  return (
+    <div className="min-h-dvh grid place-items-center p-6 text-center">
+      <div>
+        <div className="zh mx-auto mb-4 grid h-16 w-16 place-items-center rounded-2xl bg-accent text-3xl font-bold text-accent-ink">复</div>
+        {error ? (
+          <p className="text-danger max-w-sm">{error}. Check your connection and reload.</p>
+        ) : (
+          <p className="text-ink-3">
+            <span className="zh">准备中</span> · Loading…
+          </p>
+        )}
+      </div>
+    </div>
+  );
+}
+
+export function App() {
+  useTheme();
+  return (
+    <DictionaryProvider fallback={(e) => <Splash error={e} />}>
+      <HashRouter>
+        <WordSheetProvider>
+          <Routes>
+            <Route element={<Layout />}>
+              <Route index element={<Home />} />
+              <Route path="read" element={<Library />} />
+              <Route path="read/new" element={<Generate />} />
+              <Route path="read/paste" element={<Paste />} />
+              <Route path="read/:id" element={<Reader />} />
+              <Route path="words" element={<Words />} />
+              <Route path="words/:word" element={<WordDetail />} />
+              <Route path="practice" element={<Practice />} />
+              <Route path="practice/review" element={<Review />} />
+              <Route path="practice/quiz" element={<Quiz />} />
+              <Route path="chat" element={<Chat />} />
+              <Route path="chat/:id" element={<ChatRoom />} />
+              <Route path="me" element={<Me />} />
+              <Route path="*" element={<Home />} />
+            </Route>
+          </Routes>
+        </WordSheetProvider>
+      </HashRouter>
+    </DictionaryProvider>
+  );
+}

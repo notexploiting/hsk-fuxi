@@ -1,0 +1,28 @@
+title: 今晚看什么电影？ | What movie tonight?
+style: chat
+topic: friends
+me: 我
+---
+小白: 今天晚上去看电影吗？ | Want to see a movie tonight?
+我: 好啊！看什么？ | Sure! What should we see?
+小白: 新出的那个，叫《月亮上的家》。网上评分九点一分！ | That new one, "A Home on the Moon". It's rated 9.1 online!
+我: 是讲什么的？ | What's it about?
+小白: 讲一个女孩和她爷爷的关系。听说很感人，好几万人说看哭了。 | It's about a girl's relationship with her grandpa. Apparently it's really moving — tens of thousands of people said they cried.
+我: 又要哭 😂 上次那部剧我哭了一个星期。 | Crying again 😂 That last drama had me crying for a week.
+小白: 哈哈，那我们看那个喜剧？不过那个比较短，只有一个半小时。 | Haha, then shall we see that comedy? It's shorter though, only an hour and a half.
+我: 短一点儿更好，看完还可以去吃东西。 | Shorter's even better — we can grab food afterwards.
+小白: 我刚上网看了，喜剧七点十分开始，月亮那个八点。 | I just checked online — the comedy starts at 7:10, the moon one at eight.
+我: 那就喜剧吧！我们几点见？ | Comedy it is! What time should we meet?
+小白: 六点半在电影院门口见。我先去买票。 | Six thirty at the cinema entrance. I'll go buy the tickets.
+我: 好。对了，你晚上不是有节目吗？你说要看什么比赛…… | OK. Oh, wait — didn't you have plans tonight? You said you wanted to watch some match…
+小白: 那个没关系，可以明天上网看。 | That doesn't matter, I can watch it online tomorrow.
+我: 那我带吃的，你想吃什么？ | Then I'll bring snacks. What do you want?
+小白: 电影院不让带外面的东西吧？ | Doesn't the cinema not let you bring outside food?
+我: ……好吧，那看完我们去吃火锅。 | …Fine, then after the movie we'll go for hotpot.
+小白: 好！一会儿见 👋 | Deal! See you in a bit 👋
+---
+> 评分 | píngfēn — rating; 九点一分 = 9.1 points.
+> 看哭了 | V + 哭了 = "V-ed until (I) cried" — 看哭了 = cried watching it.
+> 好几万人 | hǎo jǐ wàn rén — "tens of thousands of people".
+> 短一点儿更好 | "a bit shorter is even better".
+> 不让带…… | "(they) don't allow you to bring…".
