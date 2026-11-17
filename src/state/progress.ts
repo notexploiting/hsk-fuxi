@@ -1,6 +1,7 @@
 import { create } from 'zustand';
 import { persist } from 'zustand/middleware';
 import { gradeCard, newCard, type Card, type CardContext, type Grade } from '../lib/srs';
+import { profileStorageKey } from './profiles';
 
 export const today = (d = new Date()) =>
   `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
@@ -38,7 +39,7 @@ export interface Progress {
   reset: () => void;
 }
 
-const empty = {
+export const EMPTY_PROGRESS = {
   known: {},
   unknown: {},
   seen: {},
@@ -55,7 +56,7 @@ const bump = (activity: Record<string, number>, n = 1) => ({ ...activity, [today
 export const useProgress = create<Progress>()(
   persist(
     (set) => ({
-      ...empty,
+      ...EMPTY_PROGRESS,
       setKnown: (word, known) =>
         set((s) => {
           const k = { ...s.known };
@@ -107,9 +108,9 @@ export const useProgress = create<Progress>()(
         })),
       touch: () => set((s) => ({ activity: bump(s.activity) })),
       importAll: (data) => set((s) => ({ ...s, ...data })),
-      reset: () => set({ ...empty }),
+      reset: () => set({ ...EMPTY_PROGRESS }),
     }),
-    { name: 'fuxi-progress', version: 1 },
+    { name: profileStorageKey('fuxi-progress'), version: 1 },
   ),
 );
 

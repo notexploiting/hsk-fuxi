@@ -6,6 +6,7 @@ import { create } from 'zustand';
 import { persist, createJSONStorage, type StateStorage } from 'zustand/middleware';
 import { get, set, del } from 'idb-keyval';
 import type { Reading } from '../lib/reading';
+import { profileStorageKey } from './profiles';
 
 const idbStorage: StateStorage = {
   getItem: async (name) => (await get<string>(name)) ?? null,
@@ -68,7 +69,7 @@ export const useLibrary = create<LibraryState>()(
         set((s) => ({ readings: { ...s.readings, ...data.readings }, chats: { ...s.chats, ...data.chats } })),
     }),
     {
-      name: 'fuxi-library',
+      name: profileStorageKey('fuxi-library'),
       version: 1,
       storage: createJSONStorage(() => idbStorage),
       partialize: (s) => ({ readings: s.readings, chats: s.chats }),

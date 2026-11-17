@@ -1,6 +1,6 @@
 # 复习 Fùxí
 
-Mandarin reading, chat and review practice built around the HSK 2.0 word lists — made for a heritage learner who wants to chat with family, watch C-dramas with Chinese subtitles and sing Chinese songs, not to memorise textbook dialogues.
+Mandarin reading, chat and review practice built around the HSK 2.0 word lists, tailored to your level and learning goal: structured HSK study, talking to locals, family and culture, or a bit of everything.
 
 <p>
   <img src="docs/screenshots/reader-chat.png" width="24%" alt="A family WeChat chat reading with pinyin over unknown words" />
@@ -11,6 +11,7 @@ Mandarin reading, chat and review practice built around the HSK 2.0 word lists �
 
 ## What's in it
 
+- **First-time setup and learner profiles.** Create a named profile or import a Fùxí backup. Pick HSK 1–6 yourself or try an optional 18-question vocabulary diagnostic. Choose your learning goal, known vocabulary band, pinyin, translations, chat feedback, audio, and appearance. Each profile has separate settings, progress, readings, chats, and an optional API key.
 - **Endless readings at your level.** With a Claude API key, the app writes new colloquial readings on demand: family group chats, friends' chats, TV-drama scenes, original song lyrics, stories, 朋友圈 posts, diaries. Each one is built from the HSK words up to your level, and weaves in 5–12 words you haven't met yet, so every word gets practised over time. It streams in as it's written and the next one is pre-written in the background.
 - **A built-in library that covers every HSK 1–3 word.** 30 hand-written readings in the same styles, with an English line for every line and notes on spoken expressions. Together they use all 598 distinct HSK 1–3 words; a test checks this.
 - **Tap any word.** You get pinyin (tone-coloured), the HSK meaning, the full CC-CEDICT entries (120k words, so lyrics and subtitles work too), each character, the sentence it was in, and audio. You can mark it known or add it to review.
@@ -29,7 +30,17 @@ npm install
 npm run dev        # http://localhost:5173
 ```
 
-The first time you open the app, check the settings in **我的 (Me)**. The defaults match what you described: working towards **HSK 3**, and everything up to **HSK 2** already known. To mark the HSK 3 words you already know from Anki, paste your deck's word list into **Import known words**. The app marks every HSK word it finds in the text as known.
+The first time you open the app with no saved learner data, setup offers **Choose level / diagnostic** or **Import your profile**. There is no account service: returning on another device means importing an exported Fùxí JSON backup.
+
+Select the HSK level you want to work towards and the vocabulary band you already know, then choose your learning goal and preferences. New profiles start at **HSK 1 with no vocabulary assumed known**. The optional diagnostic samples three vocabulary questions at each level; it suggests a starting level and marks only correctly answered words as known. It is a rough vocabulary guide, not an official placement or speaking assessment. You can adjust its suggestion before saving.
+
+Your goal changes home suggestions, preferred reading styles, chat partners and scenarios, and AI instructions. HSK study uses standard, textbook-style Mandarin; conversation practice emphasizes practical spoken interactions; family and culture keeps the original chats, dramas, and songs. All modes retain access to the full library and practice tools.
+
+Use **Me → Learner profiles** to rename the current learner, switch learners, or add/import someone else. Use **Me → Your learning goal**, **My level**, and the display/voice settings to adjust the experience later. To bring in individual words you already know from Anki, paste your deck's word list into **Import known words**.
+
+Existing browser data is automatically retained as **My profile**, with its saved level, vocabulary, API key, readings, and chats. Older profiles without a goal keep the family and culture experience. Export backs up only the current profile and excludes its API key. Imports are validated and create a separate profile, preserving other learners’ data. Older version 1 backups are supported.
+
+**Me → My data → Reset profile & return to welcome** opens an in-page confirmation. Confirming clears the current learner’s vocabulary, review deck, quiz history, reading history, activity, saved readings, chats, settings, and API key, then opens the welcome screen with **Import your profile** and **Choose level / diagnostic**. The profile name and other learners are kept. Export a backup first if you want to retain the old data. Refreshing during setup returns to this welcome screen until setup is completed; either importing a backup or completing fresh setup updates the same learner without adding a duplicate profile.
 
 ### Turning on AI (optional, recommended)
 
@@ -62,7 +73,7 @@ The app uses hash routing (`/#/read/...`) and relative asset paths, so it works 
 | Piece | Choice |
 | --- | --- |
 | App | Vite + React 19 + TypeScript, Tailwind CSS v4, React Router (hash) |
-| State | Zustand. Settings and progress live in localStorage; your readings and chats live in IndexedDB |
+| State | Zustand. A localStorage registry selects the learner; settings/progress and IndexedDB readings/chats use separate keys per profile. Legacy data keeps its original keys. Switching profiles reloads the app so in-flight work cannot write into another learner’s state |
 | Dictionary | Official HSK 2.0 (2012) lists, levels 1–6, plus CC-CEDICT, loaded as static files and cached by the service worker |
 | Word segmentation | Most-probable-path search using corpus word counts (as jieba does), with a small preference for HSK words. Compounds made of HSK words (这个, 看不懂, 你们) count as known when their parts are |
 | AI | `@anthropic-ai/sdk` in the browser using your key. Requests use structured outputs (Zod schemas), streaming for readings, prompt caching for the system prompt and word list, and server-side refusal fallbacks. The AI code is lazy-loaded |
@@ -81,6 +92,7 @@ The test suite checks the following:
 - The built-in library uses every HSK 1–3 word, and every line has an English translation.
 - Every Chinese interface label is within HSK 1–3, except labels marked `beyond`.
 - Segmentation, pinyin conversion, search, the subtitle and lyrics parsers, quiz generation and spaced-repetition scheduling all work.
+- Setup defaults, legacy migration, profile isolation across reloads, backup round-trips and validation, API-key exclusion, goal-aware AI instructions, and diagnostic scoring work.
 
 ## Extending it
 

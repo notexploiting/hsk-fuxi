@@ -1,4 +1,4 @@
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import { HashRouter, Route, Routes } from 'react-router';
 import { DictionaryProvider } from './state/dict';
 import { useSettings } from './state/settings';
@@ -17,6 +17,9 @@ import { Quiz } from './pages/Quiz';
 import { Chat } from './pages/Chat';
 import { ChatRoom } from './pages/ChatRoom';
 import { Me } from './pages/Me';
+import { Setup } from './pages/Setup';
+import { adoptLegacyProfile, useProfiles } from './state/profiles';
+import { useLibrary } from './state/library';
 
 function useTheme() {
   const theme = useSettings((s) => s.theme);
@@ -55,12 +58,31 @@ function Splash({ error }: { error?: string }) {
 
 export function App() {
   useTheme();
+  const hydrated = useLibrary((s) => s.hydrated);
+  const activeId = useProfiles((s) => s.activeId);
+  const profiles = useProfiles((s) => s.profiles);
+  const loggedOut = useProfiles((s) => s.loggedOut);
+  const [initialized, setInitialized] = useState(false);
+  useEffect(() => {
+    if (!hydrated) return;
+    const { readings, chats } = useLibrary.getState();
+    const adopted = adoptLegacyProfile(Object.keys(readings).length > 0 || Object.keys(chats).length > 0);
+    // An older learner may have used only readings, without ever saving settings.
+    if (adopted && !localStorage.getItem('fuxi-settings')) {
+      useSettings.getState().set({ level: 3, knownUpTo: 2, learningGoal: 'heritage' });
+    }
+    setInitialized(true);
+  }, [hydrated]);
+  if (!initialized) return <Splash />;
+  const activeProfile = profiles.find((p) => p.id === activeId);
+  const hasProfile = activeProfile && !activeProfile.needsSetup && !loggedOut;
   return (
     <DictionaryProvider fallback={(e) => <Splash error={e} />}>
       <HashRouter>
         <WordSheetProvider>
           <Routes>
-            <Route element={<Layout />}>
+            <Route path="setup" element={<Setup key={activeId} />} />
+            {!hasProfile ? <Route path="*" element={<Setup key={activeId} />} /> : <Route element={<Layout />}>
               <Route index element={<Home />} />
               <Route path="read" element={<Library />} />
               <Route path="read/new" element={<Generate />} />
@@ -75,7 +97,7 @@ export function App() {
               <Route path="chat/:id" element={<ChatRoom />} />
               <Route path="me" element={<Me />} />
               <Route path="*" element={<Home />} />
-            </Route>
+            </Route>}
           </Routes>
         </WordSheetProvider>
       </HashRouter>
