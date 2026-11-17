@@ -13,6 +13,8 @@
  *   > 吃饭了吗 | literally "have you eaten?" — a everyday greeting   ← notes on expressions
  */
 
+import type { LearningGoal } from './preferences';
+
 export type ReadingStyle = 'story' | 'chat' | 'drama' | 'song' | 'diary' | 'post' | 'dialogue' | 'text' | 'subtitles';
 
 export const STYLES: ReadingStyle[] = ['story', 'chat', 'drama', 'song', 'diary', 'post', 'dialogue', 'text', 'subtitles'];
@@ -56,6 +58,7 @@ export interface Reading {
   targets?: string[];
   /** HSK level the reading was written for */
   level?: number;
+  learningGoal?: LearningGoal;
   /** generated ahead of time; hidden until you ask for a new reading */
   prefetched?: boolean;
 }

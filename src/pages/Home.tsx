@@ -11,12 +11,17 @@ import { isDue } from '../lib/srs';
 import { T, useT } from '../i18n/T';
 import { Card, ProgressBar } from '../components/ui';
 import { claimOrGenerate } from '../ai';
+import { LEARNING_GOALS } from '../lib/preferences';
+import { useProfiles } from '../state/profiles';
+import { analyzeReading } from '../lib/analysis';
 
 export function Home() {
   const t = useT();
   const navigate = useNavigate();
   const { dict } = useDict();
   const level = useSettings((s) => s.level);
+  const goal = useSettings((s) => s.learningGoal);
+  const profileName = useProfiles((s) => s.profiles.find((p) => p.id === s.activeId)?.name);
   const hasAi = useHasAi();
   const isKnown = useIsKnown();
   const seen = useProgress((s) => s.seen);
@@ -45,12 +50,22 @@ export function Home() {
   const total = levels.reduce((a, b) => a + b.total, 0);
   const met = levels.reduce((a, b) => a + b.met, 0);
 
-  const nextLibrary = LIBRARY.find((r) => !done[r.id]) ?? LIBRARY[0];
+  const nextLibrary = useMemo(() => {
+    const unread = LIBRARY.filter((r) => !done[r.id]);
+    return (unread.length ? unread : LIBRARY).map((reading) => ({ reading,
+      score: analyzeReading(dict, reading, isKnown, level).knownPct + (LEARNING_GOALS[goal].styles.includes(reading.style) ? 20 : 0),
+    })).sort((a, b) => b.score - a.score)[0].reading;
+  }, [dict, done, isKnown, level, goal]);
   const continueReading = last && !done[last.id] ? last : null;
 
   const newStory = async () => {
     if (hasAi) navigate(`/read/${await claimOrGenerate({})}`);
     else navigate(`/read/${nextLibrary.id}`);
+  };
+  const primaryAction = () => {
+    if (goal === 'exam') navigate(`/practice/quiz?level=${level}`);
+    else if (goal === 'conversation') navigate('/chat');
+    else void newStory();
   };
 
   return (
@@ -69,6 +84,13 @@ export function Home() {
         )}
       </section>
 
+      <Card className="p-4">
+        <p className="text-xs font-semibold uppercase tracking-wide text-accent">{profileName} · HSK {level}</p>
+        <h2 className="mt-1 text-lg font-bold">{LEARNING_GOALS[goal].label}</h2>
+        <p className="mt-1 text-sm text-ink-2">{LEARNING_GOALS[goal].home}</p>
+        <Link to="/me#learning-goal" className="mt-2 inline-block text-sm font-medium text-accent">Adjust your learning goal →</Link>
+      </Card>
+
       {continueReading && (
         <Link to={`/read/${continueReading.id}`} className="block">
           <Card className="p-4 flex items-center gap-4 hover:bg-surface-2 transition">
@@ -85,19 +107,19 @@ export function Home() {
       )}
 
       <section className="grid grid-cols-2 gap-3">
-        <button onClick={newStory} className="text-left">
+        <button onClick={primaryAction} className="text-left">
           <Card accent className="p-4 h-full hover:brightness-110 transition">
             <Sparkles size={22} />
             <p className="mt-4 text-lg font-bold leading-tight">
-              <T k={hasAi ? 'newStory' : 'nextInLibrary'} hint="sub" />
+              {goal === 'exam' ? `Practise HSK ${level} vocabulary` : goal === 'conversation' ? 'Start a conversation' : <T k={hasAi ? 'newStory' : 'nextInLibrary'} hint="sub" />}
             </p>
           </Card>
         </button>
-        <Link to="/chat">
+        <Link to={goal === 'exam' || goal === 'conversation' ? '/read' : '/chat'}>
           <Card className="p-4 h-full hover:bg-surface-2 transition">
             <MessageCircle size={22} className="text-accent" />
             <p className="mt-4 text-lg font-bold leading-tight">
-              <T k="chatWithFamily" hint="sub" />
+              {goal === 'exam' ? 'Read for comprehension' : goal === 'conversation' ? 'Read everyday dialogues' : goal === 'heritage' ? <T k="chatWithFamily" hint="sub" /> : 'Practise a conversation'}
             </p>
           </Card>
         </Link>

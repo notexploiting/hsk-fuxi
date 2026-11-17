@@ -6,17 +6,21 @@ import { useLibrary, uid } from '../state/library';
 import { PERSONAS } from '../ai';
 import { T, useT } from '../i18n/T';
 import { Button, Card, PageHeader } from '../components/ui';
+import { useSettings } from '../state/settings';
+import { LEARNING_GOALS } from '../lib/preferences';
 
 const SCENARIOS = ['', '你今天过得怎么样', '周末有什么打算', '过年回不回家', '最近在看什么电视剧', '想吃什么', '工作/学习累不累'];
 
 export function Chat() {
   const hasAi = useHasAi();
+  const goal = useSettings((s) => s.learningGoal);
   const t = useT();
   const navigate = useNavigate();
   const chats = useLibrary((s) => s.chats);
   const saveChat = useLibrary((s) => s.saveChat);
   const deleteChat = useLibrary((s) => s.deleteChat);
-  const [persona, setPersona] = useState('mom');
+  const recommended = goal === 'exam' ? 'tutor' : goal === 'conversation' ? 'local' : goal === 'heritage' ? 'mom' : 'friend';
+  const [persona, setPersona] = useState(recommended);
   const [scenario, setScenario] = useState('');
   const past = Object.values(chats).sort((a, b) => b.updatedAt - a.updatedAt);
 
@@ -50,9 +54,9 @@ export function Chat() {
 
   return (
     <div className="space-y-6">
-      <PageHeader title={<T k="chatTitle" hint="inline" />} />
+      <PageHeader title={<T k="chatTitle" hint="inline" />} sub={LEARNING_GOALS[goal].label} />
       <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
-        {PERSONAS.map((p) => (
+        {[...PERSONAS].sort((a, b) => Number(b.id === recommended) - Number(a.id === recommended)).map((p) => (
           <button
             key={p.id}
             onClick={() => setPersona(p.id)}
@@ -69,7 +73,7 @@ export function Chat() {
           <T k="scenario" hint="inline" />
         </p>
         <div className="flex flex-wrap gap-1.5">
-          {SCENARIOS.map((s) => (
+          {(goal === 'exam' ? ['', 'Practise vocabulary from my HSK level', 'Talk about daily routines', 'Ask me comprehension questions'] : goal === 'conversation' ? ['', 'Order a meal', 'Ask for directions', 'Meet a new neighbour', 'Ask about prices', 'Make small talk'] : SCENARIOS).map((s) => (
             <button
               key={s}
               onClick={() => setScenario(s)}

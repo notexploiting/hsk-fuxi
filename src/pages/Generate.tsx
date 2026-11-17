@@ -11,6 +11,7 @@ import { T, useT } from '../i18n/T';
 import type { StringKey } from '../i18n/strings';
 import { Button, Card, Chip, PageHeader } from '../components/ui';
 import { STYLE_ICON } from './Library';
+import { LEARNING_GOALS } from '../lib/preferences';
 
 const KINDS: { style: ReadingStyle | 'any'; k: StringKey; topic?: string }[] = [
   { style: 'any', k: 'genAnything' },
@@ -33,6 +34,7 @@ export function Generate() {
   const { dict } = useDict();
   const model = useSettings((s) => s.model);
   const level = useSettings((s) => s.level);
+  const goal = useSettings((s) => s.learningGoal);
   const [kind, setKind] = useState(0);
   const [topic, setTopic] = useState('');
   const [length, setLength] = useState<Length>('medium');
@@ -53,7 +55,7 @@ export function Generate() {
 
   return (
     <div>
-      <PageHeader title={<T k="genTitle" hint="inline" />} sub={`HSK ${level} · ${MODELS.find((m) => m.id === model)?.name ?? model}`} />
+      <PageHeader title={<T k="genTitle" hint="inline" />} sub={`HSK ${level} · ${LEARNING_GOALS[goal].label} · ${MODELS.find((m) => m.id === model)?.name ?? model}`} />
 
       <Card className="p-4 space-y-5">
         <div>
@@ -84,7 +86,7 @@ export function Generate() {
             className="zh w-full rounded-xl border border-line bg-bg px-3 py-2.5 text-[17px] outline-none focus:border-accent"
           />
           <div className="mt-2 flex flex-wrap gap-1.5">
-            {TOPIC_IDEAS.map((x) => (
+            {(goal === 'exam' ? ['Daily routines', 'School and work', 'Travel plans', 'Health', 'Comparing choices', 'Shopping'] : goal === 'conversation' ? ['Ordering food', 'Asking directions', 'Meeting someone', 'At the shops', 'Taking a taxi', 'Small talk at work'] : TOPIC_IDEAS).map((x) => (
               <button key={x} onClick={() => setTopic(x)} className="zh rounded-lg bg-surface-2 px-2.5 py-1 text-sm text-ink-2 hover:text-ink">
                 {x}
               </button>

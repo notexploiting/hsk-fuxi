@@ -6,6 +6,7 @@ import type { StringKey } from '../i18n/strings';
 import { useSettings } from '../state/settings';
 import { useProgress } from '../state/progress';
 import { isDue } from '../lib/srs';
+import { useProfiles } from '../state/profiles';
 
 const NAV: { to: string; k: StringKey; icon: typeof House; end?: boolean }[] = [
   { to: '/', k: 'navToday', icon: House, end: true },
@@ -17,6 +18,7 @@ const NAV: { to: string; k: StringKey; icon: typeof House; end?: boolean }[] = [
 
 export function Layout() {
   const level = useSettings((s) => s.level);
+  const profileName = useProfiles((s) => s.profiles.find((p) => p.id === s.activeId)?.name);
   const due = useProgress((s) => Object.values(s.cards).filter((c) => isDue(c)).length);
   const { pathname } = useLocation();
   useEffect(() => {
@@ -59,7 +61,7 @@ export function Layout() {
           }
         >
           <UserRound size={19} />
-          <T k="navMe" hint="inline" />
+          <span className="min-w-0"><T k="navMe" hint="inline" /><span className="block truncate text-xs text-ink-3">{profileName}</span></span>
         </NavLink>
       </aside>
 

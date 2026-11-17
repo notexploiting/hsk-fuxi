@@ -15,6 +15,7 @@ import { useGeneration } from '../state/generation';
 import { pickTargets, recentAi } from './targets';
 import { personaOf } from './prompts';
 import type { Line, Reading, ReadingStyle } from '../lib/reading';
+import { LEARNING_GOALS, type LearningGoal } from '../lib/preferences';
 
 /* ------------------------------- schemas ------------------------------- */
 
@@ -74,25 +75,14 @@ export interface GenOptions {
   targets?: string[];
 }
 
-const STYLE_WEIGHTS: [ReadingStyle, number][] = [
-  ['chat', 30],
-  ['drama', 25],
-  ['song', 15],
-  ['story', 14],
-  ['post', 6],
-  ['dialogue', 6],
-  ['diary', 4],
-];
-
-function randomStyle(): ReadingStyle {
-  let r = Math.random() * STYLE_WEIGHTS.reduce((a, [, w]) => a + w, 0);
-  for (const [s, w] of STYLE_WEIGHTS) if ((r -= w) <= 0) return s;
-  return 'chat';
+function randomStyle(goal: LearningGoal): ReadingStyle {
+  const styles = LEARNING_GOALS[goal].styles;
+  return styles[Math.floor(Math.random() * styles.length)];
 }
 
 let prefetching = false;
 
-function toReading(id: string, out: ReadingOut, style: ReadingStyle, targets: string[], level: number, prefetched: boolean): Reading {
+function toReading(id: string, out: ReadingOut, style: ReadingStyle, targets: string[], level: number, prefetched: boolean, learningGoal: LearningGoal): Reading {
   const lines: Line[] = out.lines.map((l) => {
     const zh = l.zh.trim();
     if (!zh) return { zh: '', kind: 'break' };
@@ -112,15 +102,16 @@ function toReading(id: string, out: ReadingOut, style: ReadingStyle, targets: st
     createdAt: Date.now(),
     targets,
     level,
+    learningGoal,
     prefetched: prefetched || undefined,
   };
 }
 
 async function generate(id: string, opts: GenOptions, prefetch: boolean) {
   const gen = useGeneration.getState();
-  const { level } = useSettings.getState();
+  const { level, learningGoal } = useSettings.getState();
   const dict = getDict();
-  const style = !opts.style || opts.style === 'any' ? randomStyle() : opts.style;
+  const style = !opts.style || opts.style === 'any' ? randomStyle(learningGoal) : opts.style;
   const length = opts.length ?? 'medium';
   const targets = opts.targets?.length ? opts.targets : pickTargets(length === 'short' ? 5 : length === 'long' ? 12 : 8);
   if (!prefetch) gen.update(id, { status: 'running', partial: { style }, error: undefined, retry: () => void generate(id, opts, false) });
@@ -131,7 +122,7 @@ async function generate(id: string, opts: GenOptions, prefetch: boolean) {
       max_tokens: 32000,
       output_config: { effort: 'medium', format: betaZodOutputFormat(ReadingOut) },
       // the system prompt (instructions + word list) is identical between requests, so cache it
-      system: [{ type: 'text', text: readingSystemPrompt(dict, level), cache_control: { type: 'ephemeral' } }],
+      system: [{ type: 'text', text: readingSystemPrompt(dict, level, learningGoal), cache_control: { type: 'ephemeral' } }],
       messages: [
         {
           role: 'user',
@@ -158,7 +149,7 @@ async function generate(id: string, opts: GenOptions, prefetch: boolean) {
     const msg = await stream.finalMessage();
     const out = parsed(msg, ReadingOut);
     if (!out.lines.some((l) => l.zh.trim())) throw new Error('The model returned an empty reading.');
-    useLibrary.getState().saveReading(toReading(id, out, style, targets, level, prefetch));
+    useLibrary.getState().saveReading(toReading(id, out, style, targets, level, prefetch, learningGoal));
     if (!prefetch) gen.remove(id);
   } catch (e) {
     if (!prefetch) gen.update(id, { status: 'error', error: friendlyError(e) });
@@ -178,9 +169,9 @@ export function startGeneration(opts: GenOptions): string {
 
 /** Keep one reading ready in the background so "next" is instant. */
 export function maybePrefetch() {
-  const { prefetch, apiKey } = useSettings.getState();
+  const { prefetch, apiKey, level, learningGoal } = useSettings.getState();
   if (!prefetch || !apiKey.trim() || prefetching) return;
-  if (Object.values(useLibrary.getState().readings).some((r) => r.prefetched)) return;
+  if (Object.values(useLibrary.getState().readings).some((r) => r.prefetched && r.level === level && r.learningGoal === learningGoal)) return;
   prefetching = true;
   void generate(uid('ai'), {}, true);
 }
@@ -188,8 +179,9 @@ export function maybePrefetch() {
 /** Use the prefetched reading if there is one (and no specific request), otherwise write a new one. */
 export function claimOrGenerate(opts: GenOptions): string {
   const lib = useLibrary.getState();
-  const specific = opts.topic || (opts.style && opts.style !== 'any') || opts.targets?.length;
-  const ready = Object.values(lib.readings).find((r) => r.prefetched);
+  const { level, learningGoal } = useSettings.getState();
+  const specific = opts.topic || opts.length || (opts.style && opts.style !== 'any') || opts.targets?.length;
+  const ready = Object.values(lib.readings).find((r) => r.prefetched && r.level === level && r.learningGoal === learningGoal);
   if (ready && !specific) {
     lib.saveReading({ ...ready, prefetched: undefined, createdAt: Date.now() });
     setTimeout(maybePrefetch, 500);
@@ -225,12 +217,12 @@ export async function translateReading(r: Reading): Promise<void> {
 
 export async function exampleSentences(word: string): Promise<{ zh: string; en: string }[]> {
   const dict = getDict();
-  const { level } = useSettings.getState();
+  const { level, learningGoal } = useSettings.getState();
   try {
     const res = await structured(
       ExamplesOut,
-      readingSystemPrompt(dict, level),
-      [{ role: 'user', content: `Write 3 short, natural, colloquial example sentences that use 「${word}」 the way people really say it (texting family, a TV drama line, everyday talk). Return them in "examples".` }],
+      readingSystemPrompt(dict, level, learningGoal),
+      [{ role: 'user', content: `Write 3 short, natural example sentences that use 「${word}」, suited to the learner’s goal. Return them in "examples".` }],
     );
     return res.examples;
   } catch (e) {
@@ -256,12 +248,12 @@ function history(session: ChatSession): Anthropic.Beta.BetaMessageParam[] {
  */
 export async function chatTurn(session: ChatSession): Promise<ChatMessage> {
   const dict = getDict();
-  const { level, chatFeedback } = useSettings.getState();
+  const { level, chatFeedback, learningGoal } = useSettings.getState();
   const last = session.messages[session.messages.length - 1];
   if (last?.role === 'assistant') throw new Error('Waiting for your message.');
   const opening = !last;
   try {
-    const res = await structured(ChatOut, chatSystemPrompt(dict, level, personaOf(session.persona), session.scenario, chatFeedback), history(session));
+    const res = await structured(ChatOut, chatSystemPrompt(dict, level, personaOf(session.persona), session.scenario, chatFeedback, learningGoal), history(session));
     return {
       id: uid('m'),
       role: 'assistant',
@@ -278,13 +270,13 @@ export async function chatTurn(session: ChatSession): Promise<ChatMessage> {
 /** "Help me say…": English (or mixed) → a couple of natural Chinese options at your level. */
 export async function helpMeSay(text: string, session?: ChatSession): Promise<{ zh: string; en: string }[]> {
   const dict = getDict();
-  const { level } = useSettings.getState();
+  const { level, learningGoal } = useSettings.getState();
   const persona = session ? personaOf(session.persona) : undefined;
   const last = session?.messages.filter((m) => m.role === 'assistant').slice(-1)[0]?.parts.map((p) => p.zh).join(' ');
   try {
     const res = await structured(
       SayOut,
-      readingSystemPrompt(dict, level),
+      readingSystemPrompt(dict, level, learningGoal),
       [
         {
           role: 'user',

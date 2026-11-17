@@ -1,5 +1,7 @@
 import { create } from 'zustand';
 import { persist } from 'zustand/middleware';
+import type { LearningGoal } from '../lib/preferences';
+import { profileStorageKey } from './profiles';
 
 export type PinyinMode = 'all' | 'unknown' | 'none';
 export type Theme = 'auto' | 'light' | 'dark';
@@ -11,6 +13,7 @@ export const MODELS = [
 ] as const;
 
 export interface Settings {
+  learningGoal: LearningGoal;
   /** the HSK level you're working towards — readings, chat and the interface adapt to it */
   level: number;
   /** every word at or below this level counts as known (unless you mark it otherwise) */
@@ -36,27 +39,39 @@ export interface Settings {
   set: (patch: Partial<Omit<Settings, 'set'>>) => void;
 }
 
+export type SettingsData = Omit<Settings, 'set'>;
+
+export const DEFAULT_SETTINGS: SettingsData = {
+  learningGoal: 'balanced',
+  level: 1,
+  knownUpTo: 0,
+  pinyinMode: 'unknown',
+  showTranslations: false,
+  highlight: true,
+  fontSize: 22,
+  serif: false,
+  uiHints: true,
+  ttsRate: 0.85,
+  ttsVoice: '',
+  theme: 'auto',
+  apiKey: '',
+  model: 'claude-opus-5-5',
+  prefetch: true,
+  chatFeedback: true,
+  autoSpeak: true,
+};
+
 export const useSettings = create<Settings>()(
   persist(
     (set) => ({
-      level: 3,
-      knownUpTo: 2,
-      pinyinMode: 'unknown',
-      showTranslations: false,
-      highlight: true,
-      fontSize: 22,
-      serif: false,
-      uiHints: true,
-      ttsRate: 0.85,
-      ttsVoice: '',
-      theme: 'auto',
-      apiKey: '',
-      model: 'claude-opus-5-5',
-      prefetch: true,
-      chatFeedback: true,
-      autoSpeak: true,
+      ...DEFAULT_SETTINGS,
       set: (patch) => set(patch),
     }),
-    { name: 'fuxi-settings', version: 1 },
+    {
+      name: profileStorageKey('fuxi-settings'), version: 1,
+      // Old installations were designed specifically for family/drama practice.
+      merge: (saved, current) => ({ ...current, ...(saved as Partial<SettingsData>),
+        learningGoal: (saved as Partial<SettingsData>)?.learningGoal ?? (saved ? 'heritage' : current.learningGoal) }),
+    },
   ),
 );

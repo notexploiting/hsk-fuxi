@@ -1,10 +1,14 @@
-import { useEffect, useRef, useState } from 'react';
-import { useLocation } from 'react-router';
-import { Download, Eye, EyeOff, KeyRound, Upload } from 'lucide-react';
+import { useEffect, useState } from 'react';
+import { Link, useLocation } from 'react-router';
+import { Download, Eye, EyeOff, KeyRound, LogOut, Upload } from 'lucide-react';
 import { useDict } from '../state/dict';
 import { useSettings, MODELS, type PinyinMode, type Theme } from '../state/settings';
 import { useProgress } from '../state/progress';
-import { useLibrary } from '../state/library';
+import { activateProfile, logOutProfile, selectableProfiles, useProfiles } from '../state/profiles';
+import { makeBackup } from '../lib/backup';
+import { RemoveProfile } from '../components/RemoveProfile';
+import { LearningPreferences } from '../components/LearningPreferences';
+import { resetCurrentProfile } from '../lib/profileReset';
 import { hskWordsIn } from '../lib/segment';
 import { zhVoices, onVoicesChanged, speak, ttsSupported } from '../lib/tts';
 import { downloadText } from '../lib/download';
@@ -26,9 +30,9 @@ export function Me() {
   const { dict } = useDict();
   const s = useSettings();
   const markKnownBulk = useProgress((p) => p.markKnownBulk);
-  const resetProgress = useProgress((p) => p.reset);
-  const importProgress = useProgress((p) => p.importAll);
-  const importLibrary = useLibrary((l) => l.importAll);
+  const { profiles, activeId, rename } = useProfiles();
+  const active = profiles.find((p) => p.id === activeId);
+  const [profileName, setProfileName] = useState(active?.name ?? '');
   const { hash } = useLocation();
   const [knownText, setKnownText] = useState('');
   const [knownMsg, setKnownMsg] = useState('');
@@ -36,7 +40,9 @@ export function Me() {
   const [keyMsg, setKeyMsg] = useState<{ ok: boolean; text: string } | null>(null);
   const [testing, setTesting] = useState(false);
   const [voices, setVoices] = useState(zhVoices());
-  const fileRef = useRef<HTMLInputElement>(null);
+  const [confirmReset, setConfirmReset] = useState(false);
+  const [resetting, setResetting] = useState(false);
+  const [resetError, setResetError] = useState('');
 
   useEffect(() => onVoicesChanged(() => setVoices(zhVoices())), []);
   useEffect(() => {
@@ -64,38 +70,53 @@ export function Me() {
   };
 
   const backup = () => {
-    const { apiKey: _omit, set: _set, ...settings } = useSettings.getState();
-    void _omit;
-    void _set;
-    const p = useProgress.getState();
-    const l = useLibrary.getState();
-    const data = {
-      app: 'fuxi',
-      version: 1,
-      exportedAt: new Date().toISOString(),
-      settings,
-      progress: { known: p.known, unknown: p.unknown, seen: p.seen, lookups: p.lookups, done: p.done, activity: p.activity, cards: p.cards, quizStats: p.quizStats },
-      library: { readings: l.readings, chats: l.chats },
-    };
+    const data = makeBackup();
     downloadText(`fuxi-backup-${new Date().toISOString().slice(0, 10)}.json`, JSON.stringify(data), 'application/json');
   };
 
-  const restore = async (f: File) => {
+  const reset = async () => {
+    setResetting(true);
+    setResetError('');
     try {
-      const data = JSON.parse(await f.text());
-      if (data.app !== 'fuxi') throw new Error('Not a Fùxí backup file');
-      if (data.settings) s.set(data.settings);
-      if (data.progress) importProgress(data.progress);
-      if (data.library) importLibrary(data.library);
-      alert('Backup restored.');
+      const id = await resetCurrentProfile();
+      activateProfile(id);
     } catch (e) {
-      alert(`Couldn't restore: ${(e as Error).message}`);
+      setResetError(`Couldn't finish resetting: ${(e as Error).message}`);
+      setResetting(false);
     }
   };
 
   return (
     <div className="space-y-6">
       <PageHeader title={<T k="navMe" hint="inline" />} />
+
+      <Section title="Learner profiles">
+        <label htmlFor="profile-name" className="block text-sm font-medium">Profile name</label>
+          <div className="mt-2 flex gap-2"><input id="profile-name" value={profileName} maxLength={60} onChange={(e) => setProfileName(e.target.value)} className="min-w-0 flex-1 rounded-xl border border-line bg-bg px-3 py-2 outline-none focus:border-accent" />
+            <Button disabled={!active || !profileName.trim() || profileName.trim() === active.name} onClick={() => active && rename(active.id, profileName)}>Save name</Button></div>
+        {selectableProfiles(profiles).length > 1 && <label className="mt-4 block text-sm font-medium">Switch learner
+          <select value={activeId ?? ''} onChange={(e) => activateProfile(e.target.value)} className="mt-2 w-full rounded-xl border border-line bg-bg px-3 py-2.5">
+            {selectableProfiles(profiles).map((p) => <option key={p.id} value={p.id}>{p.name}</option>)}
+          </select>
+        </label>}
+        <ul className="mt-4 space-y-2" aria-label="Profiles on this device">
+          {selectableProfiles(profiles).map((p) => <li key={p.id} className="flex flex-wrap items-center gap-2 rounded-xl border border-line px-3 py-2">
+            <span className="min-w-0 flex-1 break-words font-medium">{p.name}{p.id === activeId && <span className="ml-2 text-xs font-normal text-accent">current</span>}</span>
+            <RemoveProfile profile={p} />
+          </li>)}
+        </ul>
+        <p className="mt-3 text-sm text-ink-2">Each learner has separate progress, readings, chats, settings, and an optional API key.</p>
+        <div className="mt-3 flex flex-wrap gap-2">
+          <Link to="/setup" className="inline-flex items-center gap-2 rounded-xl border border-line px-3.5 py-2 text-[15px] font-medium hover:bg-surface-2">Add or import a profile</Link>
+          <Button onClick={logOutProfile}><LogOut size={16} /> Log out</Button>
+        </div>
+        <p className="mt-2 text-xs text-ink-3">Logging out returns to the welcome screen. Nothing is deleted, and you can sign back in to this profile from there.</p>
+      </Section>
+
+      <Section id="learning-goal" title="Your learning goal">
+        <p className="mb-3 text-sm text-ink-2">Your home suggestions, reading styles, and AI practice follow this goal. Your level and reading support stay as you set them.</p>
+        <LearningPreferences value={s.learningGoal} onChange={(learningGoal) => s.set({ learningGoal })} />
+      </Section>
 
       <Section title={<T k="myLevel" hint="inline" />}>
         <p className="text-sm text-ink-2">{t('myLevelSub').text}</p>
@@ -117,7 +138,7 @@ export function Me() {
             .filter((l) => l <= s.level)
             .map((l) => (
               <Chip key={l} active={s.knownUpTo === l} onClick={() => s.set({ knownUpTo: l })}>
-                HSK 1–{l}
+                {l === 1 ? 'HSK 1' : `HSK 1–${l}`}
               </Chip>
             ))}
         </div>
@@ -265,24 +286,30 @@ export function Me() {
       </Section>
 
       <Section title={<T k="data" hint="inline" />}>
-        <p className="text-sm text-ink-2">Everything (progress, saved words, your readings and chats) is stored in this browser. Back it up to move to another device.</p>
+        <p className="text-sm text-ink-2">This profile’s progress, saved words, readings, chats, and settings are stored in this browser. Export a backup to use it on another device. API keys are excluded. Imports create a separate profile.</p>
         <div className="mt-3 flex flex-wrap gap-2">
           <Button onClick={backup}>
             <Download size={16} /> {t('exportData').text}
           </Button>
-          <input ref={fileRef} type="file" accept="application/json,.json" className="hidden" onChange={(e) => e.target.files?.[0] && restore(e.target.files[0])} />
-          <Button onClick={() => fileRef.current?.click()}>
-            <Upload size={16} /> {t('importData').text}
-          </Button>
+          <Link to="/setup" className="inline-flex items-center justify-center gap-2 rounded-xl border border-line px-3.5 py-2 text-[15px] font-medium hover:bg-surface-2"><Upload size={16} /> Import profile</Link>
           <Button
             variant="danger"
-            onClick={() => {
-              if (confirm('Reset all progress (known words, saved words, finished readings)? Your own readings and chats are kept.')) resetProgress();
-            }}
+            onClick={() => { setConfirmReset(true); setResetError(''); }}
+            disabled={resetting}
           >
             {t('resetData').text}
           </Button>
         </div>
+        {confirmReset && <div role="region" aria-label="Confirm profile reset" className="mt-4 rounded-xl border border-danger/30 bg-danger-soft p-4">
+          <h3 className="font-semibold text-danger">Reset {active?.name} and start again?</h3>
+          <p className="mt-2 text-sm">This clears this learner’s known words, review deck, quiz history, activity, readings, chats, settings, and API key. Your profile name stays. Other learners are kept. Export a backup first if you want to keep this data.</p>
+          <p className="mt-2 text-sm">You’ll return to the welcome screen, where you can import a backup or choose your level / diagnostic, learning goal, and preferences again.</p>
+          <div className="mt-3 flex flex-wrap gap-2">
+            <Button variant="danger" disabled={resetting} onClick={() => void reset()}>{resetting ? 'Resetting…' : 'Reset everything & return to welcome'}</Button>
+            <Button disabled={resetting} onClick={() => setConfirmReset(false)}>Cancel</Button>
+          </div>
+        </div>}
+        {resetError && <p role="alert" className="mt-3 text-sm text-danger">{resetError}</p>}
       </Section>
 
       <Section title={t('about').text}>

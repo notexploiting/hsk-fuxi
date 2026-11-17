@@ -23,12 +23,13 @@ export function Practice() {
   const navigate = useNavigate();
   const { dict } = useDict();
   const level = useSettings((s) => s.level);
+  const goal = useSettings((s) => s.learningGoal);
   const cards = useProgress((s) => s.cards);
   const removeCard = useProgress((s) => s.removeCard);
   const stats = useProgress((s) => s.quizStats);
   const { open } = useWordSheet();
   const [quizLevel, setQuizLevel] = useState(level);
-  const [type, setType] = useState('mix');
+  const [type, setType] = useState(goal === 'conversation' ? 'listen' : 'mix');
   const all = Object.values(cards).sort((a, b) => b.added - a.added);
   const due = all.filter((c) => isDue(c)).length;
 

@@ -231,7 +231,7 @@ export const S = {
   data: s('我的东西', 'My data'),
   exportData: s('Back up (download)', 'Back up (download)', true),
   importData: s('Restore from backup', 'Restore from backup', true),
-  resetData: s('Reset progress', 'Reset progress', true),
+  resetData: s('Reset profile & return to welcome', 'Reset profile & return to welcome', true),
   about: s('About', 'About', true),
 } satisfies Record<string, UiString>;
 

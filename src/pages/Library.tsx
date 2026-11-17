@@ -12,6 +12,7 @@ import type { Reading, ReadingStyle } from '../lib/reading';
 import type { StringKey } from '../i18n/strings';
 import { T, useT } from '../i18n/T';
 import { Card, Chip, PageHeader } from '../components/ui';
+import { LEARNING_GOALS } from '../lib/preferences';
 
 export const STYLE_KEY: Record<ReadingStyle, StringKey> = {
   story: 'styleStory',
@@ -43,12 +44,14 @@ export function Library() {
   const t = useT();
   const mine = useMyReadings().filter((r) => !r.prefetched);
   const hasAi = useHasAi();
+  const goal = useSettings((s) => s.learningGoal);
   const [filter, setFilter] = useState<ReadingStyle | 'all'>('all');
   const match = (r: Reading) => filter === 'all' || r.style === filter || (filter === 'chat' && r.style === 'post');
 
   return (
     <div>
       <PageHeader title={<T k="navRead" hint="inline" />} />
+      <p className="mb-4 text-sm text-ink-2">Suggested styles for {LEARNING_GOALS[goal].label.toLowerCase()} appear first. Built-in readings cover HSK 1–3; AI readings follow your selected level.</p>
 
       <div className="grid grid-cols-2 gap-3 mb-6">
         <Link to={hasAi ? '/read/new' : '/me#ai'} className="group">
@@ -92,7 +95,7 @@ export function Library() {
         <h2 className="text-sm font-semibold uppercase tracking-wide text-ink-3 mb-3">
           <T k="libraryBuiltIn" hint="inline" /> · {LIBRARY.length}
         </h2>
-        <ReadingList readings={LIBRARY.filter(match)} />
+        <ReadingList readings={LIBRARY.filter(match).sort((a, b) => Number(LEARNING_GOALS[goal].styles.includes(b.style)) - Number(LEARNING_GOALS[goal].styles.includes(a.style)))} />
       </section>
     </div>
   );
