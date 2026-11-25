@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router';
 import {
   ArrowLeft,
@@ -19,12 +19,13 @@ import { useDict } from '../state/dict';
 import { useSettings, type PinyinMode } from '../state/settings';
 import { useProgress } from '../state/progress';
 import { useLibrary } from '../state/library';
-import { useGeneration } from '../state/generation';
+import { useGeneration, type GenJob } from '../state/generation';
 import { useHasAi, useIsKnown } from '../state/hooks';
 import { LIBRARY } from '../content/library';
 import { analyzeReading } from '../lib/analysis';
-import type { Line, Reading } from '../lib/reading';
-import { speak, stopSpeaking } from '../lib/tts';
+import type { Question, Reading } from '../lib/reading';
+import { startReadingPlayback } from '../lib/readingPlayback';
+import { ReadingBody } from '../components/ReadingBody';
 import { ZhText } from '../components/ZhText';
 import { useWordSheet } from '../components/WordSheet';
 import { Button, Card, LevelBadge } from '../components/ui';
@@ -36,39 +37,29 @@ export function Reader() {
   const { id } = useParams();
   const reading = useReading(id);
   const job = useGeneration((s) => (id ? s.jobs[id] : undefined));
-  const openReading = useProgress((s) => s.openReading);
   const hydrated = useLibrary((s) => s.hydrated);
 
-  useEffect(() => {
-    if (reading && id) openReading(id);
-    return () => stopSpeaking();
-  }, [id, !!reading]); // eslint-disable-line react-hooks/exhaustive-deps
-
-  if (!reading && job) return <Generating id={id!} />;
-  if (!reading) {
-    if (!hydrated) return null;
-    return (
-      <div className="py-20 text-center text-ink-2">
-        <T k="notFound" hint="sub" />
-        <div className="mt-4">
-          <Link to="/read" className="text-accent">
-            ← <T k="library" />
-          </Link>
-        </div>
+  if (reading) return <ReaderView key={reading.id} reading={reading} />;
+  if (job) return <Generating job={job} />;
+  if (!hydrated) return null;
+  return (
+    <div className="py-20 text-center text-ink-2">
+      <T k="notFound" hint="sub" />
+      <div className="mt-4">
+        <Link to="/read" className="text-accent">
+          ← <T k="library" />
+        </Link>
       </div>
-    );
-  }
-  return <ReaderView reading={reading} />;
+    </div>
+  );
 }
 
-function Generating({ id }: { id: string }) {
-  const job = useGeneration((s) => s.jobs[id]);
+function Generating({ job }: { job: GenJob }) {
   const t = useT();
-  if (!job) return null;
-  const p = job.partial;
+  const { title, lines } = job.partial;
   return (
     <div>
-      <ReaderTop title={p.title ?? ''} />
+      <ReaderTop title={title ?? ''} />
       {job.status === 'error' ? (
         <Card className="p-5 mt-6">
           <p className="text-danger">
@@ -84,12 +75,12 @@ function Generating({ id }: { id: string }) {
       ) : (
         <>
           <p role="status" className="mt-2 text-sm">{t('writing').text}</p>
-          {p.title && <h1 className="zh mt-4 text-3xl">{p.title}</h1>}
+          {title && <h1 className="zh mt-4 text-3xl">{title}</h1>}
           <div className="mt-5 space-y-3">
-            {(p.lines ?? []).map((l, i) => (
-              <p key={i} className="zh text-xl leading-relaxed text-ink-2">
-                {l.speaker && <span className="text-ink mr-1">{l.speaker}：</span>}
-                {l.zh}
+            {lines?.map((line, index) => (
+              <p key={index} className="zh text-xl leading-relaxed text-ink-2">
+                {line.speaker && <span className="text-ink mr-1">{line.speaker}：</span>}
+                {line.zh}
               </p>
             ))}
           </div>
@@ -122,71 +113,67 @@ function ReaderView({ reading }: { reading: Reading }) {
   const hasAi = useHasAi();
   const settings = useSettings();
   const { level, fontSize, showTranslations, pinyinMode, ttsRate, ttsVoice, set } = settings;
+  const openReading = useProgress((s) => s.openReading);
   const finishReading = useProgress((s) => s.finishReading);
   const doneAt = useProgress((s) => s.done[reading.id]);
   const addCard = useProgress((s) => s.addCard);
   const cards = useProgress((s) => s.cards);
   const deleteReading = useLibrary((s) => s.deleteReading);
   const { open } = useWordSheet();
-  const [speaking, setSpeaking] = useState<number | null>(null);
-  const [justDone, setJustDone] = useState(false);
+  const [playingLine, setPlayingLine] = useState<number | null>(null);
   const [translating, setTranslating] = useState(false);
   const [translateError, setTranslateError] = useState('');
-  const [answers, setAnswers] = useState<Record<number, number>>({});
-  const speakingRef = useRef<number | null>(null);
+  const cancelPlayback = useRef<(() => void) | undefined>(undefined);
 
   // eslint-disable-next-line react-hooks/exhaustive-deps
   const stats = useMemo(() => analyzeReading(dict, reading, isKnown, level), [dict, version, reading, isKnown, level]);
   const hasEnglish = reading.lines.some((l) => l.en);
 
   useEffect(() => {
-    setJustDone(false);
-    setAnswers({});
-  }, [reading.id]);
+    openReading(reading.id);
+  }, [openReading, reading.id]);
 
-  const speakFrom = (i: number) => {
-    const lines = reading.lines;
-    let j = i;
-    while (j < lines.length && (lines[j].kind === 'break' || !lines[j].zh)) j++;
-    if (j >= lines.length) {
-      setSpeaking(null);
-      speakingRef.current = null;
-      return;
-    }
-    setSpeaking(j);
-    speakingRef.current = j;
-    document.getElementById(`line-${j}`)?.scrollIntoView({ block: 'center', behavior: 'smooth' });
-    speak(lines[j].zh.replace(/^[（(]|[）)]$/g, ''), {
-      rate: ttsRate,
-      voice: ttsVoice,
-      onEnd: () => {
-        if (speakingRef.current === j) speakFrom(j + 1);
+  // The reading ID keys this view. Stop its audio as soon as React removes it.
+  useLayoutEffect(() => () => cancelPlayback.current?.(), []);
+
+  function playFromLine(startLine: number) {
+    cancelPlayback.current?.();
+    cancelPlayback.current = startReadingPlayback(
+      reading.lines,
+      startLine,
+      { rate: ttsRate, voice: ttsVoice },
+      (lineIndex) => {
+        setPlayingLine(lineIndex);
+        if (lineIndex !== null) {
+          document.getElementById(`line-${lineIndex}`)?.scrollIntoView({ block: 'center', behavior: 'smooth' });
+        }
       },
-    });
-  };
-  const stopAll = () => {
-    speakingRef.current = null;
-    setSpeaking(null);
-    stopSpeaking();
-  };
+    );
+  }
 
-  const done = () => {
+  function togglePlayback() {
+    if (playingLine === null) playFromLine(0);
+    else cancelPlayback.current?.();
+  }
+
+  function markReadingFinished() {
     finishReading(reading.id, stats.hskWords);
-    setJustDone(true);
-  };
+  }
 
-  const next = async () => {
-    stopAll();
+  async function openNextReading() {
+    cancelPlayback.current?.();
     if (reading.source === 'ai' && hasAi) {
       navigate(`/read/${await claimOrGenerate({})}`);
       return;
     }
     const progress = useProgress.getState();
-    const idx = LIBRARY.findIndex((r) => r.id === reading.id);
-    const ordered = idx >= 0 ? [...LIBRARY.slice(idx + 1), ...LIBRARY.slice(0, idx)] : LIBRARY;
-    const nextOne = ordered.find((r) => !progress.done[r.id]) ?? ordered[0];
-    navigate(`/read/${nextOne.id}`);
-  };
+    const currentIndex = LIBRARY.findIndex((entry) => entry.id === reading.id);
+    const candidates = currentIndex >= 0
+      ? [...LIBRARY.slice(currentIndex + 1), ...LIBRARY.slice(0, currentIndex)]
+      : LIBRARY;
+    const nextReading = candidates.find((entry) => !progress.done[entry.id]) ?? candidates[0];
+    navigate(`/read/${nextReading.id}`);
+  }
 
   const translate = async () => {
     setTranslating(true);
@@ -202,6 +189,20 @@ function ReaderView({ reading }: { reading: Reading }) {
   };
 
   const newWordsNotInDeck = stats.unknown.filter((w) => !cards[w.word]);
+
+  function addNewWordsToReview() {
+    for (const { word } of newWordsNotInDeck) {
+      const line = reading.lines.find((line) => line.zh.includes(word) || dict.toSimplified(line.zh).includes(word));
+      const context = line ? { zh: line.zh, en: line.en, readingId: reading.id } : undefined;
+      addCard(word, context);
+    }
+  }
+
+  function removeReading() {
+    if (!confirm('Delete this reading?')) return;
+    deleteReading(reading.id);
+    navigate('/read');
+  }
 
   return (
     <div>
@@ -221,8 +222,8 @@ function ReaderView({ reading }: { reading: Reading }) {
             <Languages size={18} />
           </ToolbarButton>
         )}
-        <ToolbarButton label={t(speaking !== null ? 'stop' : 'listen').text} onClick={() => (speaking !== null ? stopAll() : speakFrom(0))} active={speaking !== null}>
-          {speaking !== null ? <Pause size={18} /> : <Play size={18} />}
+        <ToolbarButton label={t(playingLine !== null ? 'stop' : 'listen').text} onClick={togglePlayback} active={playingLine !== null}>
+          {playingLine !== null ? <Pause size={18} /> : <Play size={18} />}
         </ToolbarButton>
         <div className="hidden sm:flex">
           <ToolbarButton label={t('smallerText').text} onClick={() => set({ fontSize: Math.max(16, fontSize - 2) })}>
@@ -255,7 +256,7 @@ function ReaderView({ reading }: { reading: Reading }) {
       </header>
 
       <article style={{ fontSize }} className="leading-[2.05]">
-        <Body reading={reading} showEn={showTranslations} speaking={speaking} onSpeakLine={(i) => speakFrom(i)} />
+        <ReadingBody reading={reading} showTranslations={showTranslations} playingLine={playingLine} playFromLine={playFromLine} />
       </article>
 
       {reading.notes && reading.notes.length > 0 && (
@@ -277,42 +278,9 @@ function ReaderView({ reading }: { reading: Reading }) {
       )}
 
       {reading.questions && reading.questions.length > 0 && (
-        <section className="mt-10">
-          <h2 className="text-lg mb-3">
-            <T k="questions" hint="inline" />
-          </h2>
-          <div className="space-y-3">
-            {reading.questions.map((q, qi) => (
-              <Card key={qi} className="p-4">
-                <p className="text-lg mb-1">
-                  <ZhText text={q.q} />
-                </p>
-                {q.qEn && showTranslations && <p className="text-sm text-ink-2 mb-2">{q.qEn}</p>}
-                <div className="grid gap-2 mt-2">
-                  {q.options.map((o, oi) => {
-                    const chosen = answers[qi];
-                    const state = chosen === undefined ? '' : oi === q.answer ? 'border-ok bg-ok-soft' : oi === chosen ? 'border-danger bg-danger-soft' : 'opacity-60';
-                    return (
-                      <button
-                        key={oi}
-                        disabled={chosen !== undefined}
-                        onClick={() => setAnswers({ ...answers, [qi]: oi })}
-                        className={`zh text-left border border-line px-3 py-2 text-[17px] enabled:hover:bg-surface-2 ${state}`}
-                      >
-                        {o}
-                        {chosen !== undefined && oi === q.answer && <span className="ml-2 text-sm text-ok">{t('right').text}</span>}
-                        {chosen === oi && oi !== q.answer && <span className="ml-2 text-sm text-danger">{t('wrong').text}</span>}
-                      </button>
-                    );
-                  })}
-                </div>
-              </Card>
-            ))}
-          </div>
-        </section>
+        <ReadingQuestions questions={reading.questions} showTranslations={showTranslations} />
       )}
 
-      {/* words + finish */}
       <section className="mt-10">
         <Card className="p-5">
           <h2 className="text-lg">
@@ -338,7 +306,7 @@ function ReaderView({ reading }: { reading: Reading }) {
                 <Button
                   size="sm"
                   className="mt-3"
-                  onClick={() => newWordsNotInDeck.forEach((w) => addCard(w.word, findContext(reading, w.word, dict.toSimplified.bind(dict))))}
+                  onClick={addNewWordsToReview}
                 >
                   <BookmarkPlus size={15} /> <T k="addAllToReview" />
                 </Button>
@@ -348,19 +316,19 @@ function ReaderView({ reading }: { reading: Reading }) {
         </Card>
 
         <div className="mt-4 flex flex-wrap gap-2">
-          {justDone || doneAt ? (
+          {doneAt ? (
             <span className="inline-flex items-center gap-2 bg-ok-soft text-ok px-4 py-3">
               <CheckCircle2 size={18} /> <T k="finished" hint="sub" />
             </span>
           ) : (
-            <Button variant="primary" size="lg" onClick={done}>
+            <Button variant="primary" size="lg" onClick={markReadingFinished}>
               <CheckCircle2 size={18} /> <T k="doneReading" hint="sub" />
             </Button>
           )}
           <Button size="lg" onClick={() => navigate(`/practice/quiz?reading=${encodeURIComponent(reading.id)}`)}>
             <Dumbbell size={18} /> <T k="practiceThis" hint="sub" />
           </Button>
-          <Button size="lg" onClick={next}>
+          <Button size="lg" onClick={openNextReading}>
             <T k="next" hint="sub" /> <ArrowRight size={18} />
           </Button>
           {reading.source !== 'library' && (
@@ -368,12 +336,7 @@ function ReaderView({ reading }: { reading: Reading }) {
               variant="ghost"
               size="lg"
               className="ml-auto"
-              onClick={() => {
-                if (confirm('Delete this reading?')) {
-                  deleteReading(reading.id);
-                  navigate('/read');
-                }
-              }}
+              onClick={removeReading}
             >
               <Trash2 size={17} /> <T k="deleteThis" />
             </Button>
@@ -384,9 +347,53 @@ function ReaderView({ reading }: { reading: Reading }) {
   );
 }
 
-function findContext(reading: Reading, word: string, toSimp: (w: string) => string) {
-  const line = reading.lines.find((l) => l.zh.includes(word) || toSimp(l.zh).includes(word));
-  return line ? { zh: line.zh, en: line.en, readingId: reading.id } : undefined;
+function ReadingQuestions({ questions, showTranslations }: { questions: Question[]; showTranslations: boolean }) {
+  const t = useT();
+  const [answers, setAnswers] = useState<Record<number, number>>({});
+
+  return (
+    <section className="mt-10">
+      <h2 className="text-lg mb-3">
+        <T k="questions" hint="inline" />
+      </h2>
+      <div className="space-y-3">
+        {questions.map((question, questionIndex) => (
+          <Card key={questionIndex} className="p-4">
+            <p className="text-lg mb-1">
+              <ZhText text={question.q} />
+            </p>
+            {question.qEn && showTranslations && <p className="text-sm text-ink-2 mb-2">{question.qEn}</p>}
+            <div className="grid gap-2 mt-2">
+              {question.options.map((option, optionIndex) => {
+                const chosen = answers[questionIndex];
+                const hasAnswer = chosen !== undefined;
+                const isCorrect = optionIndex === question.answer;
+                const isChosen = optionIndex === chosen;
+                let feedback = '';
+                if (hasAnswer) {
+                  if (isCorrect) feedback = 'border-ok bg-ok-soft';
+                  else if (isChosen) feedback = 'border-danger bg-danger-soft';
+                  else feedback = 'opacity-60';
+                }
+                return (
+                  <button
+                    key={optionIndex}
+                    disabled={hasAnswer}
+                    onClick={() => setAnswers((current) => ({ ...current, [questionIndex]: optionIndex }))}
+                    className={`zh text-left border border-line px-3 py-2 text-[17px] enabled:hover:bg-surface-2 ${feedback}`}
+                  >
+                    {option}
+                    {hasAnswer && isCorrect && <span className="ml-2 text-sm text-ok">{t('right').text}</span>}
+                    {isChosen && !isCorrect && <span className="ml-2 text-sm text-danger">{t('wrong').text}</span>}
+                  </button>
+                );
+              })}
+            </div>
+          </Card>
+        ))}
+      </div>
+    </section>
+  );
 }
 
 function ToolbarButton({ children, label, onClick, active }: { children: React.ReactNode; label: string; onClick: () => void; active?: boolean }) {
@@ -400,153 +407,5 @@ function ToolbarButton({ children, label, onClick, active }: { children: React.R
     >
       {children}
     </button>
-  );
-}
-
-/* ------------------------------ body layouts ------------------------------ */
-
-interface BodyProps {
-  reading: Reading;
-  showEn: boolean;
-  speaking: number | null;
-  onSpeakLine: (i: number) => void;
-}
-
-function Body(props: BodyProps) {
-  const { reading } = props;
-  switch (reading.style) {
-    case 'post':
-      return <PostBody {...props} />;
-    case 'song':
-      return <SongBody {...props} />;
-    case 'drama':
-    case 'dialogue':
-    case 'chat':
-      return <ScriptBody {...props} />;
-    default:
-      return <ProseBody {...props} />;
-  }
-}
-
-function En({ line, show }: { line: Line; show: boolean }) {
-  if (!show || !line.en) return null;
-  return <p className="font-sans text-[0.68em] leading-snug text-ink-2 mt-1 mb-1">{line.en}</p>;
-}
-
-function LineTools({ line, i, onSpeakLine }: { line: Line; i: number; onSpeakLine: (i: number) => void }) {
-  const [showEn, setShowEn] = useState(false);
-  const global = useSettings((s) => s.showTranslations);
-  return (
-    <>
-      <span className="inline-flex align-middle ml-1">
-        <button onClick={() => onSpeakLine(i)} className="p-1 text-ink-3 hover:text-accent" aria-label="Listen to this line">
-          <Play size={13} />
-        </button>
-        {line.en && !global && (
-          <button onClick={() => setShowEn(!showEn)} className="p-1 text-ink-3 hover:text-accent font-sans text-[11px]" aria-label="Show meaning">
-            EN
-          </button>
-        )}
-      </span>
-      {showEn && !global && <En line={line} show />}
-    </>
-  );
-}
-
-function PostBody({ reading, showEn, speaking, onSpeakLine }: BodyProps) {
-  const me = reading.me ?? '我';
-  const firstOther = reading.lines.findIndex((l) => l.speaker && l.speaker !== me);
-  const split = firstOther < 0 ? reading.lines.length : firstOther;
-  const post = reading.lines.slice(0, split);
-  const comments = reading.lines.slice(split);
-  return (
-    <div>
-      <p className="zh text-[0.72em] text-ink-2">{me}</p>
-      {post.map((line, i) => <PostLine key={i} line={line} i={i} {...{ reading, showEn, speaking, onSpeakLine }} />)}
-      {comments.length > 0 && (
-        <div className="mt-3 space-y-2 border-t border-line pt-3">
-          {comments.map((line, k) => line.kind !== 'break' && (
-            <PostLine key={split + k} line={line} i={split + k} showSpeaker {...{ reading, showEn, speaking, onSpeakLine }} />
-          ))}
-        </div>
-      )}
-    </div>
-  );
-}
-
-function PostLine({ line, i, showSpeaker, reading, showEn, speaking, onSpeakLine }: BodyProps & { line: Line; i: number; showSpeaker?: boolean }) {
-  return (
-    <div id={`line-${i}`} className={speaking === i ? 'line-speaking' : ''}>
-      {showSpeaker && line.speaker && <span className="zh mr-2 text-[0.72em] text-ink-2">{line.speaker}：</span>}
-      <ZhText text={line.zh} context={{ en: line.en, readingId: reading.id }} />
-      <LineTools line={line} i={i} onSpeakLine={onSpeakLine} />
-      <En line={line} show={showEn} />
-    </div>
-  );
-}
-
-function SongBody({ reading, showEn, speaking, onSpeakLine }: BodyProps) {
-  return (
-    <div className="py-2">
-      {reading.lines.map((line, i) =>
-        line.kind === 'break' ? (
-          <div key={i} className="h-6" />
-        ) : (
-          <div key={i} id={`line-${i}`} className={`px-2 ${speaking === i ? 'line-speaking' : ''}`}>
-            <ZhText text={line.zh} context={{ en: line.en, readingId: reading.id }} />
-            <LineTools line={line} i={i} onSpeakLine={onSpeakLine} />
-            <En line={line} show={showEn} />
-          </div>
-        ),
-      )}
-    </div>
-  );
-}
-
-function ScriptBody({ reading, showEn, speaking, onSpeakLine }: BodyProps) {
-  return (
-    <div className="space-y-2.5">
-      {reading.lines.map((line, i) => {
-        if (line.kind === 'break') return <div key={i} className="h-3" />;
-        if (line.kind === 'direction')
-          return (
-            <div key={i} id={`line-${i}`} className={`text-[0.78em] text-ink-3 px-2 ${speaking === i ? 'line-speaking' : ''}`}>
-              <ZhText text={line.zh} context={{ en: line.en, readingId: reading.id }} />
-              <En line={line} show={showEn} />
-            </div>
-          );
-        return (
-          <div key={i} id={`line-${i}`} className={`flex gap-3 px-2 ${speaking === i ? 'line-speaking' : ''}`}>
-            {line.speaker && <span className="zh shrink-0 text-[0.72em] text-accent pt-[0.45em] min-w-[3.2em]">{line.speaker}</span>}
-            <div className="min-w-0 flex-1">
-              <ZhText text={line.zh} context={{ en: line.en, readingId: reading.id }} />
-              <LineTools line={line} i={i} onSpeakLine={onSpeakLine} />
-              <En line={line} show={showEn} />
-            </div>
-          </div>
-        );
-      })}
-    </div>
-  );
-}
-
-function ProseBody({ reading, showEn, speaking, onSpeakLine }: BodyProps) {
-  const many = reading.lines.length > 120;
-  return (
-    <div className="space-y-3">
-      {reading.lines.map((line, i) =>
-        line.kind === 'break' ? (
-          <div key={i} className="h-2" />
-        ) : (
-          <div key={i} id={`line-${i}`} className={`${many ? 'cv-auto' : ''} ${speaking === i ? 'line-speaking' : ''} ${reading.style === 'diary' && i === 0 ? 'text-[0.8em] text-ink-3' : ''}`}>
-            {line.time && <span className="mr-2 font-mono text-[0.55em] text-ink-3">{line.time}</span>}
-            {line.speaker && <span className="zh mr-1 text-accent">{line.speaker}：</span>}
-            <ZhText text={line.zh} context={{ en: line.en, readingId: reading.id }} />
-            <LineTools line={line} i={i} onSpeakLine={onSpeakLine} />
-            <En line={line} show={showEn} />
-          </div>
-        ),
-      )}
-    </div>
   );
 }

@@ -1,28 +1,26 @@
-/**
- * Text-to-speech via the browser's Web Speech API (free, works offline on
- * most phones). Picks a Mandarin voice when one is installed.
- */
 let voicesCache: SpeechSynthesisVoice[] = [];
+let cancelCurrentSpeech: (() => void) | undefined;
 
 export const ttsSupported = () => typeof window !== 'undefined' && 'speechSynthesis' in window;
 
 export function zhVoices(): SpeechSynthesisVoice[] {
   if (!ttsSupported()) return [];
-  const all = speechSynthesis.getVoices();
-  if (all.length) voicesCache = all;
+  const availableVoices = speechSynthesis.getVoices();
+  // Some browsers return an empty list until the voices are ready.
+  if (availableVoices.length) voicesCache = availableVoices;
   return voicesCache
-    .filter((v) => /^(zh|cmn)/i.test(v.lang))
-    .sort((a, b) => score(b) - score(a));
+    .filter((voice) => /^(zh|cmn)/i.test(voice.lang))
+    .sort((a, b) => voiceScore(b) - voiceScore(a));
 }
 
-function score(v: SpeechSynthesisVoice) {
-  let s = 0;
-  if (/zh[-_]CN|cmn/i.test(v.lang)) s += 4;
-  if (/zh[-_]TW/i.test(v.lang)) s += 2;
-  if (/HK|yue|Cantonese/i.test(v.lang + v.name)) s -= 6;
-  if (/natural|neural|premium|enhanced|online/i.test(v.name)) s += 2;
-  if (/google/i.test(v.name)) s += 1;
-  return s;
+function voiceScore(voice: SpeechSynthesisVoice) {
+  let score = 0;
+  if (/zh[-_]CN|cmn/i.test(voice.lang)) score += 4;
+  if (/zh[-_]TW/i.test(voice.lang)) score += 2;
+  if (/HK|yue|Cantonese/i.test(voice.lang + voice.name)) score -= 6;
+  if (/natural|neural|premium|enhanced|online/i.test(voice.name)) score += 2;
+  if (/google/i.test(voice.name)) score += 1;
+  return score;
 }
 
 export function onVoicesChanged(cb: () => void): () => void {
@@ -35,25 +33,46 @@ export interface SpeakOptions {
   rate?: number;
   voice?: string;
   onEnd?: () => void;
+  onCancel?: () => void;
 }
 
-export function speak(text: string, opts: SpeakOptions = {}): void {
+export function speak(text: string, options: SpeakOptions = {}): (() => void) | undefined {
   if (!ttsSupported() || !text.trim()) {
-    opts.onEnd?.();
+    options.onEnd?.();
     return;
   }
-  speechSynthesis.cancel();
-  const u = new SpeechSynthesisUtterance(text);
+  stopSpeaking();
+  const utterance = new SpeechSynthesisUtterance(text);
   const voices = zhVoices();
-  const voice = voices.find((v) => v.name === opts.voice) ?? voices[0];
-  if (voice) u.voice = voice;
-  u.lang = voice?.lang ?? 'zh-CN';
-  u.rate = opts.rate ?? 0.85;
-  u.onend = () => opts.onEnd?.();
-  u.onerror = () => opts.onEnd?.();
-  speechSynthesis.speak(u);
+  const voice = voices.find((voice) => voice.name === options.voice) ?? voices[0];
+  if (voice) utterance.voice = voice;
+  utterance.lang = voice?.lang ?? 'zh-CN';
+  utterance.rate = options.rate ?? 0.85;
+
+  function cancel() {
+    if (cancelCurrentSpeech !== cancel) return;
+    // Cancel can deliver an error event from the old utterance.
+    cancelCurrentSpeech = undefined;
+    speechSynthesis.cancel();
+    options.onCancel?.();
+  }
+
+  function finish(callback?: () => void) {
+    if (cancelCurrentSpeech !== cancel) return;
+    cancelCurrentSpeech = undefined;
+    callback?.();
+  }
+
+  utterance.onend = () => finish(options.onEnd);
+  utterance.onerror = ({ error }) => {
+    if (error === 'canceled' || error === 'interrupted') finish(options.onCancel);
+    else finish(options.onEnd);
+  };
+  cancelCurrentSpeech = cancel;
+  speechSynthesis.speak(utterance);
+  return cancel;
 }
 
 export function stopSpeaking() {
-  if (ttsSupported()) speechSynthesis.cancel();
+  cancelCurrentSpeech?.();
 }
