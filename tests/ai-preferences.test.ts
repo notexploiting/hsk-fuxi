@@ -6,7 +6,10 @@ const state = vi.hoisted(() => ({
   readings: {} as Record<string, Reading>,
   stream: vi.fn(),
 }));
-vi.mock('../src/state/settings', () => ({ useSettings: { getState: () => state.settings } }));
+vi.mock('../src/state/settings', async (importOriginal) => ({
+  ...await importOriginal<typeof import('../src/state/settings')>(),
+  useSettings: { getState: () => state.settings },
+}));
 vi.mock('../src/state/library', () => ({
   uid: () => 'new-reading',
   useLibrary: { getState: () => ({ readings: state.readings,

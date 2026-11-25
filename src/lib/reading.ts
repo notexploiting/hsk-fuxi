@@ -59,6 +59,8 @@ export interface Reading {
   /** HSK level the reading was written for */
   level?: number;
   learningGoal?: LearningGoal;
+  aiProvider?: 'claude' | 'gemini' | 'ollama';
+  aiModel?: string;
   /** generated ahead of time; hidden until you ask for a new reading */
   prefetched?: boolean;
 }

@@ -11,8 +11,8 @@ Mandarin reading, chat and review practice built around the HSK 2.0 word lists, 
 
 ## What's in it
 
-- **First-time setup and learner profiles.** Create a named profile or import a Fùxí backup. Pick HSK 1–6 yourself or try an optional 18-question vocabulary diagnostic. Choose your learning goal, known vocabulary band, pinyin, translations, chat feedback, audio, and appearance. Each profile has separate settings, progress, readings, chats, and an optional API key.
-- **Endless readings at your level.** With a Claude API key, the app writes new colloquial readings on demand: family group chats, friends' chats, TV-drama scenes, original song lyrics, stories, 朋友圈 posts, diaries. Each one is built from the HSK words up to your level, and weaves in 5–12 words you haven't met yet, so every word gets practised over time. It streams in as it's written and the next one is pre-written in the background.
+- **First-time setup and learner profiles.** Create a named profile or import a Fùxí backup. Pick HSK 1–6 yourself or try an optional 18-question vocabulary diagnostic. Choose your learning goal, known vocabulary band, pinyin, translations, chat feedback, audio, and appearance. Each profile has separate settings, progress, readings, chats, and separate AI settings.
+- **Endless readings at your level.** With an AI provider configured, the app writes new colloquial readings on demand: family group chats, friends' chats, TV-drama scenes, original song lyrics, stories, 朋友圈 posts, diaries. Each one is built from the HSK words up to your level, and weaves in 5–12 words you haven't met yet, so every word gets practised over time. It streams in as it's written and the next one is pre-written in the background.
 - **A built-in library that covers every HSK 1–3 word.** 30 hand-written readings in the same styles, with an English line for every line and notes on spoken expressions. Together they use all 598 distinct HSK 1–3 words; a test checks this.
 - **Tap any word.** You get pinyin (tone-coloured), the HSK meaning, the full CC-CEDICT entries (120k words, so lyrics and subtitles work too), each character, the sentence it was in, and audio. You can mark it known or add it to review.
 - **Pinyin only where you need it.** Above-word pinyin can be on for every word, only for words you don't know, or off. Unknown words are underlined by type: within your level, above your level, or not on the HSK lists.
@@ -44,22 +44,35 @@ Under **Me → My data**, select **Reset profile** and confirm. This clears the 
 
 After a reset, the **Learner profiles** screen offers **Set up profile** and **Import backup**. Both update the learner you just reset. Refreshing returns you to this screen until you save the profile.
 
-### Turning on AI (optional, recommended)
+### AI providers
 
-1. Create an API key at [console.anthropic.com](https://console.anthropic.com/settings/keys).
-2. Paste it in **我的 → AI · Claude** and press **试一下 (Test)**.
+Open **Me → AI** and select a provider. **Test connection** sends a short request to the selected model.
 
-The key is stored only in your browser's localStorage, and requests go straight from your browser to Anthropic. There is no server in between. Approximate cost per reading:
+- **Claude** uses the existing Anthropic API key and model choice. Get a key from the [Anthropic Console](https://console.anthropic.com/settings/keys).
+- **Gemini** uses a key from [Google AI Studio](https://aistudio.google.com/apikey). The default is [Gemini 3.5 Flash-Lite](https://aistudio.google.com/docs/models/gemini-3.5-flash-lite). You can enter a different Gemini model that supports structured outputs.
+- **Ollama** uses a server URL and an installed model name from `ollama list`. Use a model that supports [structured outputs](https://docs.ollama.com/capabilities/structured-outputs).
 
-| Model | Cost per reading | Notes |
-| --- | --- | --- |
-| Claude Opus 5.5 (default) | ~5–10¢ | Best, most natural writing |
-| Claude Sonnet 5.5 | about half of Opus | Faster |
-| Claude Haiku 5.5 | under 1¢ | Fastest |
+Requests go straight from the learner’s browser to the selected provider. Backups exclude both API keys and the Ollama server URL. The built-in library, dictionary, review, quizzes, and pasted text work without AI.
 
-A chat message costs much less than a reading.
+#### Ollama on a remote Mac via Tailscale
 
-Everything except AI works without a key, including the built-in library, the dictionary, review, quizzes and your own pasted text.
+If you already have an HTTPS Ollama endpoint with CORS enabled for `https://notexploiting.github.io`, enter its base URL and model in **Me → AI → Ollama**. For a standard Ollama install listening on the Mac’s loopback port, use the included proxy.
+
+1. On the Mac Studio, with Ollama running, run `node scripts/ollama-proxy.mjs` from the repository and leave it running. The proxy listens on loopback and only forwards chat requests from the configured app origin.
+2. In a second terminal on the Mac, run `tailscale serve --bg --https=8443 http://127.0.0.1:11435`. Copy the HTTPS URL that Tailscale prints, including the port. [Tailscale Serve reference](https://tailscale.com/docs/reference/tailscale-cli/serve)
+3. From a device connected to your tailnet, open Fùxí. In **Me → AI → Ollama**, enter that URL and the exact model name from `ollama list`, then select **Test connection**. If the browser asks for local network access, allow it for Fùxí.
+
+For a different app origin, set `FUXI_APP_ORIGIN` when starting the proxy. For example, use `FUXI_APP_ORIGIN=http://localhost:5173 node scripts/ollama-proxy.mjs` for local development. For Ollama on the same device as the browser, you can instead enter `http://127.0.0.1:11434` directly. [Ollama origin settings](https://docs.ollama.com/faq)
+
+If you already have an HTTPS tailnet endpoint that requires `Host: localhost:11434`, run the proxy on the device running the local Fùxí app. Replace the example tailnet URL and use the exact origin in your browser’s address bar.
+
+```bash
+FUXI_APP_ORIGIN=http://127.0.0.1:5173 \
+OLLAMA_UPSTREAM_URL=https://mac-studio.example.ts.net:8443 \
+node scripts/ollama-proxy.mjs
+```
+
+Leave the proxy running and enter `http://127.0.0.1:11435` as the Ollama server URL.
 
 ## Deploying
 
@@ -78,7 +91,7 @@ The app uses hash routing (`/#/read/...`) and relative asset paths, so it works 
 | State | Zustand. A localStorage registry selects the learner; settings/progress and IndexedDB readings/chats use separate keys per profile. Legacy data keeps its original keys. Switching profiles reloads the app so in-flight work cannot write into another learner’s state |
 | Dictionary | Official HSK 2.0 (2012) lists, levels 1–6, plus CC-CEDICT, loaded as static files and cached by the service worker |
 | Word segmentation | Most-probable-path search using corpus word counts (as jieba does), with a small preference for HSK words. Compounds made of HSK words (这个, 看不懂, 你们) count as known when their parts are |
-| AI | `@anthropic-ai/sdk` in the browser using your key. Requests use structured outputs (Zod schemas), streaming for readings, prompt caching for the system prompt and word list, and server-side refusal fallbacks. The AI code is lazy-loaded |
+| AI | Claude, Gemini, and Ollama use structured outputs and stream readings. Claude also uses prompt caching and server-side refusal fallbacks. The AI code is lazy-loaded |
 | Speech | Web Speech API (`speechSynthesis`) |
 | Offline | `vite-plugin-pwa` (Workbox) |
 
@@ -120,7 +133,7 @@ The test suite checks the following:
 
 ```
 src/
-  ai/            Claude prompts, schemas, generation/chat (lazy-loaded)
+  ai/            provider clients, prompts, schemas, generation/chat (lazy-loaded)
   components/    word popup, tappable Chinese text, layout, UI kit
   content/       built-in readings (*.txt)
   i18n/          level-adaptive interface strings

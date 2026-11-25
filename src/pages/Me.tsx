@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import { Link, useLocation } from 'react-router';
 import { Download, Eye, EyeOff, LogOut, Upload } from 'lucide-react';
 import { useDict } from '../state/dict';
-import { useSettings, MODELS, type PinyinMode, type Theme } from '../state/settings';
+import { useSettings, AI_PROVIDERS, hasAiSettings, MODELS, type AiProvider, type PinyinMode, type SettingsData, type Theme } from '../state/settings';
 import { useProgress } from '../state/progress';
 import { activateProfile, logOutProfile, selectableProfiles, useProfiles } from '../state/profiles';
 import { makeBackup } from '../lib/backup';
@@ -12,7 +12,7 @@ import { resetCurrentProfile } from '../lib/profileReset';
 import { hskWordsIn } from '../lib/segment';
 import { zhVoices, onVoicesChanged, speak, ttsSupported } from '../lib/tts';
 import { downloadText } from '../lib/download';
-import { testKey } from '../ai';
+import { testConnection } from '../ai';
 import { T, useT } from '../i18n/T';
 import { Button, Chip, PageHeader, Segmented, Toggle } from '../components/ui';
 
@@ -258,72 +258,101 @@ function VoiceSettings() {
 
 function AISettings() {
   const t = useT();
-  const { apiKey, model, prefetch, chatFeedback, set } = useSettings();
+  const settings = useSettings();
+  const { aiProvider, model, geminiModel, ollamaModel, ollamaUrl, prefetch, chatFeedback, set } = settings;
   const [showKey, setShowKey] = useState(false);
-  const [keyMsg, setKeyMsg] = useState<{ ok: boolean; text: string } | null>(null);
+  const [testResult, setTestResult] = useState<{ ok: boolean; text: string } | null>(null);
   const [testing, setTesting] = useState(false);
+  const apiKey = aiProvider === 'gemini' ? settings.geminiApiKey : settings.apiKey;
+  const fieldClass = 'mt-1 w-full border border-line bg-bg px-3 py-2.5 text-base outline-none focus:border-accent';
 
-  function updateKey(value: string) {
-    set({ apiKey: value.trim() });
-    setKeyMsg(null);
+  function updateProviderSettings(patch: Partial<SettingsData>) {
+    set(patch);
+    setTestResult(null);
   }
 
-  async function verifyKey() {
+  async function verifyProvider() {
     setTesting(true);
-    setKeyMsg(null);
+    setTestResult(null);
     try {
-      await testKey();
-      setKeyMsg({ ok: true, text: 'API key verified.' });
-    } catch (e) {
-      setKeyMsg({ ok: false, text: (e as Error).message });
+      await testConnection();
+      setTestResult({ ok: true, text: `${AI_PROVIDERS[aiProvider]} responded.` });
+    } catch (error) {
+      setTestResult({ ok: false, text: error instanceof Error ? error.message : String(error) });
     } finally {
       setTesting(false);
     }
   }
 
   return (
-    <Section id="ai" title="AI · Claude">
-      <p className="text-sm text-ink-2">
-        The key is saved in this browser and sent to Anthropic.{" "}
-        <a className="underline" href="https://console.anthropic.com/settings/keys" target="_blank" rel="noreferrer">Get a Claude API key</a>
-      </p>
-      <label className="mt-4 block">
-        <span className="text-[15px]">{t('apiKey').text}</span>
-        <div className="mt-1 flex gap-2">
-          <div className="relative flex-1">
-            <input
-              type={showKey ? 'text' : 'password'}
-              value={apiKey}
-              onChange={(e) => updateKey(e.target.value)}
-              placeholder="sk-ant-…"
-              autoComplete="off"
-              spellCheck={false}
-              className="w-full border border-line bg-bg py-2.5 pl-3 pr-10 font-mono text-sm outline-none focus:border-accent"
-            />
-            <button onClick={() => setShowKey(!showKey)} className="absolute right-2 top-1/2 -translate-y-1/2 p-1 text-ink-3" aria-label={showKey ? 'Hide key' : 'Show key'}>
-              {showKey ? <EyeOff size={16} /> : <Eye size={16} />}
-            </button>
-          </div>
-          <Button onClick={verifyKey} disabled={!apiKey || testing}>
-            {testing ? '…' : <T k="testKey" />}
-          </Button>
-        </div>
-      </label>
-      {keyMsg && <p className={`mt-2 text-sm ${keyMsg.ok ? 'text-ok' : 'text-danger'}`}>{keyMsg.text}</p>}
-      <label className="mt-4 block">
-        <span className="text-[15px]">{t('model').text}</span>
-        <select
-          value={model}
-          onChange={(e) => set({ model: e.target.value })}
-          className="mt-1 w-full border border-line bg-bg px-3 py-2.5 text-[15px] outline-none focus:border-accent"
-        >
-          {MODELS.map((m) => (
-            <option key={m.id} value={m.id}>
-              {m.name}
-            </option>
-          ))}
-        </select>
-      </label>
+    <Section id="ai" title="AI">
+      <fieldset disabled={testing} className="space-y-3">
+        <label className="block">
+          <span className="text-[15px]">Provider</span>
+          <select value={aiProvider} className={fieldClass} onChange={(event) => {
+            setShowKey(false);
+            updateProviderSettings({ aiProvider: event.target.value as AiProvider });
+          }}>
+            {Object.entries(AI_PROVIDERS).map(([id, name]) => <option key={id} value={id}>{name}</option>)}
+          </select>
+        </label>
+
+        {aiProvider === 'ollama' ? (
+          <>
+            <p id="ollama-connection-note" className="text-sm text-ink-2">
+              If Ollama runs on another computer on your tailnet, use its HTTPS URL or, if you run the local proxy, <code>http://127.0.0.1:11435</code>.
+              Enter a model from <code>ollama list</code> (for example, <code>qwen3:14b</code>) and select Test connection.
+            </p>
+            <label className="block">
+              <span className="text-[15px]">Ollama server URL</span>
+              <input type="url" value={ollamaUrl} aria-describedby="ollama-connection-note" onChange={(event) => updateProviderSettings({ ollamaUrl: event.target.value })}
+                className={fieldClass} placeholder="https://ollama-host.example.ts.net" autoComplete="off" spellCheck={false} />
+            </label>
+          </>
+        ) : (
+          <>
+            <p className="text-sm text-ink-2">
+              The key is saved in this browser and sent to {aiProvider === 'gemini' ? 'Google' : 'Anthropic'}.{' '}
+              <a className="underline" href={aiProvider === 'gemini' ? 'https://aistudio.google.com/apikey' : 'https://console.anthropic.com/settings/keys'}
+                target="_blank" rel="noreferrer">Get a {AI_PROVIDERS[aiProvider]} API key</a>
+            </p>
+            <div>
+              <label htmlFor="provider-api-key" className="text-[15px]">{t('apiKey').text}</label>
+              <div className="relative">
+                <input id="provider-api-key" type={showKey ? 'text' : 'password'} value={apiKey}
+                  onChange={(event) => {
+                    const key = event.target.value.trim();
+                    updateProviderSettings(aiProvider === 'gemini' ? { geminiApiKey: key } : { apiKey: key });
+                  }}
+                  className={`${fieldClass} pr-11`} autoComplete="off" spellCheck={false} />
+                <button type="button" onClick={() => setShowKey(!showKey)}
+                  className="absolute right-2 top-1/2 -translate-y-1/2 p-2 text-ink-3" aria-label={showKey ? 'Hide key' : 'Show key'}>
+                  {showKey ? <EyeOff size={16} /> : <Eye size={16} />}
+                </button>
+              </div>
+            </div>
+          </>
+        )}
+
+        <label className="block">
+          <span className="text-[15px]">{t('model').text}</span>
+          {aiProvider === 'claude' ? (
+            <select value={model} onChange={(event) => updateProviderSettings({ model: event.target.value })} className={fieldClass}>
+              {MODELS.map(({ id, name }) => <option key={id} value={id}>{name}</option>)}
+            </select>
+          ) : (
+            <input value={aiProvider === 'gemini' ? geminiModel : ollamaModel} className={fieldClass}
+              placeholder={aiProvider === 'ollama' ? 'Model name from ollama list' : undefined}
+              autoComplete="off" spellCheck={false}
+              onChange={(event) => updateProviderSettings(aiProvider === 'gemini'
+                ? { geminiModel: event.target.value } : { ollamaModel: event.target.value })} />
+          )}
+        </label>
+      </fieldset>
+      <Button className="mt-3" onClick={verifyProvider} disabled={!hasAiSettings(settings) || testing}>
+        {testing ? 'Testing…' : 'Test connection'}
+      </Button>
+      {testResult && <p role={testResult.ok ? 'status' : 'alert'} className={`mt-2 text-sm [overflow-wrap:anywhere] ${testResult.ok ? 'text-ok' : 'text-danger'}`}>{testResult.text}</p>}
       <div className="mt-2">
         <Toggle checked={prefetch} onChange={(v) => set({ prefetch: v })} label={t('prefetch').text} />
         <Toggle checked={chatFeedback} onChange={(v) => set({ chatFeedback: v })} label={t('chatFeedback').text} />

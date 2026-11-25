@@ -5,6 +5,9 @@ import { profileStorageKey } from './profiles';
 
 export type PinyinMode = 'all' | 'unknown' | 'none';
 export type Theme = 'auto' | 'light' | 'dark';
+export type AiProvider = 'claude' | 'gemini' | 'ollama';
+export const AI_PROVIDERS = { claude: 'Claude', gemini: 'Gemini', ollama: 'Ollama' } as const;
+export const DEFAULT_GEMINI_MODEL = 'gemini-3.5-flash-lite';
 
 export const MODELS = [
   { id: 'claude-opus-5-5', name: 'Claude Opus 5.5' },
@@ -30,6 +33,11 @@ export interface Settings {
   theme: Theme;
   apiKey: string;
   model: string;
+  aiProvider: AiProvider;
+  geminiApiKey: string;
+  geminiModel: string;
+  ollamaUrl: string;
+  ollamaModel: string;
   /** keep one AI reading ready in the background */
   prefetch: boolean;
   /** feedback on your messages in chat */
@@ -56,10 +64,27 @@ export const DEFAULT_SETTINGS: SettingsData = {
   theme: 'auto',
   apiKey: '',
   model: 'claude-opus-5-5',
+  aiProvider: 'claude',
+  geminiApiKey: '',
+  geminiModel: DEFAULT_GEMINI_MODEL,
+  ollamaUrl: '',
+  ollamaModel: '',
   prefetch: true,
   chatFeedback: true,
   autoSpeak: true,
 };
+
+export function hasAiSettings(settings: SettingsData): boolean {
+  if (settings.aiProvider === 'gemini') return !!(settings.geminiApiKey.trim() && settings.geminiModel.trim());
+  if (settings.aiProvider === 'ollama') return !!(settings.ollamaUrl.trim() && settings.ollamaModel.trim());
+  return !!settings.apiKey.trim();
+}
+
+export function activeAiModel(settings: SettingsData): string {
+  if (settings.aiProvider === 'gemini') return settings.geminiModel.trim();
+  if (settings.aiProvider === 'ollama') return settings.ollamaModel.trim();
+  return settings.model || DEFAULT_SETTINGS.model;
+}
 
 export const useSettings = create<Settings>()(
   persist(

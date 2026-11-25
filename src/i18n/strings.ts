@@ -39,7 +39,7 @@ export const S = {
   levelProgress: s('HSK {l} 的词', 'HSK {l} words'),
   metWords: s('见过', 'Met'),
   knownWords: s('认识', 'Known'),
-  goSetUp: s('Claude API settings', 'Claude API settings', true),
+  goSetUp: s('AI settings', 'AI settings', true),
 
   // library
   library: s('书', 'Library'),
@@ -149,7 +149,7 @@ export const S = {
   // chat
   chatTitle: s('新的聊天', 'New chat'),
   chatHistory: s('以前的聊天', 'Past chats'),
-  chatNeedsAi: s('聊天需要 AI', 'Chat requires a Claude API key.'),
+  chatNeedsAi: s('聊天需要 AI', 'Set up an AI provider to use chat.'),
   typeHere: s('说点儿什么……', 'Message'),
   send: s('发', 'Send'),
   helpMeSay: s('帮我说', 'Translate'),
@@ -210,11 +210,10 @@ export const S = {
   speed: s('快慢', 'Speed', true),
   testVoice: s('听一下', 'Test'),
   ai: s('AI', 'AI'),
-  apiKey: s('Claude API key', 'Claude API key', true),
+  apiKey: s('API key', 'API key', true),
   model: s('Model', 'Model', true),
   prefetch: s('Keep the next AI reading ready', 'Generate next reading in advance', true),
   chatFeedback: s('Correct my chat messages', 'Correct my chat messages', true),
-  testKey: s('试一下', 'Test'),
   data: s('我的东西', 'My data'),
   exportData: s('Back up (download)', 'Export backup', true),
   importData: s('Restore from backup', 'Restore from backup', true),

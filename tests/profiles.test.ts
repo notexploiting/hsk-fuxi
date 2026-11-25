@@ -59,7 +59,7 @@ describe('learner profiles and backups', () => {
     let s = await loadStores();
     s.adoptLegacyProfile(true);
     expect(s.useProfiles.getState().activeId).toBe('legacy');
-    expect(s.useSettings.getState()).toMatchObject({ level: 3, knownUpTo: 2, learningGoal: 'heritage', apiKey: 'old-test-key' });
+    expect(s.useSettings.getState()).toMatchObject({ level: 3, knownUpTo: 2, learningGoal: 'heritage', aiProvider: 'claude', apiKey: 'old-test-key' });
     const { saveNewProfile } = await import('../src/lib/backup');
     const second = await saveNewProfile({ name: ' Second learner ', settings: { ...s.DEFAULT_SETTINGS, learningGoal: 'conversation' } });
     // The existing tab retains its own namespace until it reloads.
@@ -98,8 +98,11 @@ describe('learner profiles and backups', () => {
   it('round-trips a full profile and never exports or imports API keys or store methods', async () => {
     await loadStores();
     const { parseBackup, saveNewProfile } = await import('../src/lib/backup');
-    const data = parseBackup(backup({ settings: { level: 3, knownUpTo: 2, apiKey: 'untrusted-key', set: 'bad' }, progress: { known: { 我: 1 }, reset: 'bad' } }));
+    const data = parseBackup(backup({ settings: { level: 3, knownUpTo: 2, apiKey: 'untrusted-key', geminiApiKey: 'untrusted-gemini-key',
+      ollamaUrl: 'https://untrusted.example', set: 'bad' }, progress: { known: { 我: 1 }, reset: 'bad' } }));
     expect(data.settings.apiKey).toBe('');
+    expect(data.settings.geminiApiKey).toBe('');
+    expect(data.settings.ollamaUrl).toBe('');
     expect(data.settings.learningGoal).toBe('heritage');
     expect(data.settings).not.toHaveProperty('set');
     expect(data.progress).not.toHaveProperty('reset');
@@ -107,13 +110,18 @@ describe('learner profiles and backups', () => {
     vi.resetModules();
     const next = await loadStores();
     expect(next.useProfiles.getState().activeId).toBe(id);
-    next.useSettings.getState().set({ apiKey: 'private-key', learningGoal: 'exam' });
+    next.useSettings.getState().set({
+      apiKey: 'private-key', geminiApiKey: 'private-gemini-key', ollamaUrl: 'https://private.example', aiProvider: 'ollama',
+      ollamaModel: 'installed-model', learningGoal: 'exam',
+    });
     const b = (await import('../src/lib/backup')).makeBackup();
     expect(b.settings).not.toHaveProperty('apiKey');
+    expect(b.settings).not.toHaveProperty('geminiApiKey');
+    expect(b.settings).not.toHaveProperty('ollamaUrl');
     expect(b.settings).not.toHaveProperty('set');
     expect(b.progress).not.toHaveProperty('reset');
     expect((await import('../src/lib/backup')).parseBackup(JSON.stringify(b))).toMatchObject({
-      name: 'Imported profile', settings: { level: 3, knownUpTo: 2, learningGoal: 'exam', apiKey: '' },
+      name: 'Imported profile', settings: { level: 3, knownUpTo: 2, learningGoal: 'exam', apiKey: '', aiProvider: 'ollama', ollamaModel: 'installed-model' },
       library: { readings: { [reading.id]: reading }, chats: { [chat.id]: chat } },
     });
   });
