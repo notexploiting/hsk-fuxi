@@ -10,36 +10,40 @@ type Params = Record<string, string | number>;
 const levelCache = new WeakMap<Dictionary, Map<string, number>>();
 const pinyinCache = new WeakMap<Dictionary, Map<string, string>>();
 
-function fill(t: string, params?: Params) {
-  return params ? t.replace(/\{(\w+)\}/g, (_, k) => String(params[k] ?? '')) : t;
+function fillPlaceholders(template: string, params?: Params) {
+  return params ? template.replace(/\{(\w+)\}/g, (_, name) => String(params[name] ?? '')) : template;
 }
 
-function zhLevel(dict: Dictionary, zh: string): number {
-  let m = levelCache.get(dict);
-  if (!m) levelCache.set(dict, (m = new Map()));
-  // segmentation changes once the full dictionary arrives, so cache per state
-  const key = `${dict.cedictLoaded ? 1 : 0}|${zh}`;
-  let l = m.get(key);
-  if (l === undefined) {
-    l = hasHan(zh) ? textLevel(zh.replace(/\{\w+\}/g, ''), dict) : 0;
-    m.set(key, l);
+// CC-CEDICT changes segmentation and readings on the same Dictionary object.
+function labelCacheKey(dict: Dictionary, text: string): string {
+  return `${dict.cedictLoaded ? 1 : 0}|${text}`;
+}
+
+function chineseTemplateLevel(dict: Dictionary, template: string): number {
+  let levels = levelCache.get(dict);
+  if (!levels) levelCache.set(dict, (levels = new Map()));
+  const key = labelCacheKey(dict, template);
+  let level = levels.get(key);
+  if (level === undefined) {
+    level = textLevel(template.replace(/\{\w+\}/g, ''), dict);
+    levels.set(key, level);
   }
-  return l;
+  return level;
 }
 
 export function pinyinOfText(dict: Dictionary, zh: string): string {
-  let m = pinyinCache.get(dict);
-  if (!m) pinyinCache.set(dict, (m = new Map()));
-  const key = `${dict.cedictLoaded ? 1 : 0}|${zh}`;
-  let p = m.get(key);
-  if (p === undefined) {
-    p = segment(zh, dict)
-      .filter((t) => t.kind === 'word')
-      .map((t) => dict.pinyin(t.text))
+  let readings = pinyinCache.get(dict);
+  if (!readings) pinyinCache.set(dict, (readings = new Map()));
+  const key = labelCacheKey(dict, zh);
+  let pinyin = readings.get(key);
+  if (pinyin === undefined) {
+    pinyin = segment(zh, dict)
+      .filter((token) => token.kind === 'word')
+      .map((token) => dict.pinyin(token.text))
       .join(' ');
-    m.set(key, p);
+    readings.set(key, pinyin);
   }
-  return p;
+  return pinyin;
 }
 
 export interface Translated {
@@ -58,13 +62,15 @@ export function useT() {
   const level = useSettings((s) => s.level);
   return useCallback(
     (key: StringKey, params?: Params): Translated => {
-      const str = S[key];
-      const zh = fill(str.zh, params);
-      const en = fill(str.en, params);
-      const isZh = hasHan(str.zh) && zhLevel(dict, str.zh) <= level;
+      const template = S[key];
+      // Base the language on the label template so inserted values cannot change it.
+      const isZh = hasHan(template.zh) && chineseTemplateLevel(dict, template.zh) <= level;
+      const zh = fillPlaceholders(template.zh, params);
+      const en = fillPlaceholders(template.en, params);
       const title = isZh ? `${pinyinOfText(dict, zh)} · ${en}` : hasHan(zh) ? zh : en;
       return { text: isZh ? zh : en, isZh, zh, en, title };
     },
+    // Refresh memoized consumers when the full dictionary updates label difficulty.
     // eslint-disable-next-line react-hooks/exhaustive-deps
     [dict, version, level],
   );
@@ -79,7 +85,7 @@ export function useTs() {
 interface TProps {
   k: StringKey;
   params?: Params;
-  /** "sub": small English line under the Chinese (when hints are on); "none": tooltip only */
+  /** Place an optional English hint under or beside the Chinese, or use the tooltip alone. */
   hint?: 'sub' | 'inline' | 'none';
   className?: string;
 }

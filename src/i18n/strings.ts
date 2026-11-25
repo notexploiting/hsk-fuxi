@@ -3,9 +3,9 @@
  * when every word in it is within your HSK level (see <T>), otherwise the
  * English is. So as you move up a level, more of the interface turns Chinese.
  *
- * tests/ui-strings.test.ts checks that all Chinese here is within HSK 1–3,
- * except entries marked `beyond: true` (they'll switch to Chinese later).
- * {n}-style placeholders are filled in at runtime.
+ * The label tests use `beyond: true` to allow Chinese above HSK 3. At runtime,
+ * the dictionary level of the Chinese template controls the language.
+ * {n}-style placeholders are filled in after the language is chosen.
  */
 export interface UiString {
   zh: string;
