@@ -26,7 +26,7 @@ export function Layout() {
   }, [pathname]);
 
   return (
-    <div className="min-h-dvh md:pl-56">
+    <div className="app-layout min-h-dvh md:pl-56 md:[--page-padding-left:2rem] md:[--page-padding-right:2rem]">
       {/* desktop sidebar */}
       <aside className="hidden md:flex fixed inset-y-0 left-0 w-56 flex-col border-r border-line bg-surface px-3 py-5">
         <NavLink to="/" className="mb-5 block px-3">
@@ -61,30 +61,30 @@ export function Layout() {
       </aside>
 
       {/* mobile header */}
-      <header className="md:hidden sticky top-0 z-30 flex min-h-[52px] items-center justify-between border-b border-line bg-bg px-4 pt-[max(env(safe-area-inset-top),0.6rem)] pb-2">
+      <header className="md:hidden sticky top-0 z-30 flex h-[var(--mobile-header-height)] items-center justify-between border-b border-line bg-bg pl-[var(--page-padding-left)] pr-[var(--page-padding-right)] pt-[env(safe-area-inset-top)]">
         <NavLink to="/" className="flex items-center gap-2">
           <span>复习 Fùxí</span>
           <span className="text-xs text-ink-2">HSK {level}</span>
         </NavLink>
-        <NavLink to="/me" aria-label="Me" className="p-2 text-ink-2 hover:bg-surface-2">
+        <NavLink to="/me" aria-label="Me" className="grid size-11 place-items-center text-ink-2 hover:bg-surface-2">
           <UserRound size={20} />
         </NavLink>
       </header>
 
-      <main className="mx-auto w-full max-w-3xl px-4 pt-3 pb-28 md:px-8 md:pt-8 md:pb-12">
+      <main className="mx-auto w-full max-w-3xl pl-[var(--page-padding-left)] pr-[var(--page-padding-right)] pt-3 pb-[calc(var(--mobile-nav-height)+3rem)] md:pt-8 md:pb-12">
         <Outlet />
       </main>
 
       {/* mobile tab bar */}
-      <nav className="md:hidden fixed bottom-0 inset-x-0 z-30 border-t border-line bg-surface safe-bottom">
-        <div className="grid grid-cols-5">
+      <nav className="md:hidden fixed bottom-0 inset-x-0 z-30 h-[var(--mobile-nav-height)] border-t border-line bg-surface safe-bottom pl-[env(safe-area-inset-left)] pr-[env(safe-area-inset-right)]">
+        <div className="grid h-full grid-cols-5">
           {NAV.map(({ to, k, icon: Icon, end }) => (
             <NavLink
               key={to}
               to={to}
               end={end}
               className={({ isActive }) =>
-                `relative flex flex-col items-center gap-0.5 pt-2 pb-1.5 text-[12px] ${isActive ? 'bg-accent-soft underline' : 'text-ink-2'}`
+                `relative flex min-w-0 flex-col items-center justify-center gap-0.5 text-[12px] ${isActive ? 'bg-accent-soft underline' : 'text-ink-2'}`
               }
             >
               <Icon size={21} />

@@ -110,7 +110,7 @@ export function Paste() {
           <Button onClick={() => fileRef.current?.click()}>
             <FileUp size={16} /> <T k="chooseFile" />
           </Button>
-          {fileName && <span className="text-sm text-ink-3">{fileName}</span>}
+          {fileName && <span className="text-sm text-ink-3 [overflow-wrap:anywhere]">{fileName}</span>}
           {text && <span className="text-xs bg-surface-2 px-2 py-1 text-ink-3">{format}</span>}
         </div>
         <div className="-mx-1 flex flex-wrap gap-2">

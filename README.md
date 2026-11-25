@@ -30,17 +30,19 @@ npm install
 npm run dev        # http://localhost:5173
 ```
 
-The first time you open the app with no saved learner data, setup offers **Choose level / diagnostic** or **Import your profile**. There is no account service: returning on another device means importing an exported Fùxí JSON backup.
+On the **Learner profiles** screen, choose **Create profile** or **Import backup**. To move a learner to another browser or device, export a Fùxí JSON backup and import it there.
 
-Select the HSK level you want to work towards and the vocabulary band you already know, then choose your learning goal and preferences. New profiles start at **HSK 1 with no vocabulary assumed known**. The optional diagnostic samples three vocabulary questions at each level; it suggests a starting level and marks only correctly answered words as known. It is a rough vocabulary guide, not an official placement or speaking assessment. You can adjust its suggestion before saving.
+Choose your target HSK level and the vocabulary band you already know. New profiles default to **HSK 1** and **Individual words only**. You can take the optional vocabulary diagnostic on the same screen. It samples three questions at each level, suggests a starting level, and marks correctly answered words as known. You can adjust the suggested level before continuing. On **Profile details**, enter a name and select a learning goal, then choose your preferences and select **Save profile**.
 
 Your goal changes home suggestions, preferred reading styles, chat partners and scenarios, and AI instructions. HSK study uses standard, textbook-style Mandarin; conversation practice emphasizes practical spoken interactions; family and culture keeps the original chats, dramas, and songs. All modes retain access to the full library and practice tools.
 
-Use **Me → Learner profiles** to rename the current learner, switch learners, or add/import someone else. Use **Me → Your learning goal**, **My level**, and the display/voice settings to adjust the experience later. To bring in individual words you already know from Anki, paste your deck's word list into **Import known words**.
+Use **Me → Learner profiles** to rename the current learner, switch learners, or select **Add or import a profile**. Use **Me → Your learning goal**, **My Chinese level**, and the display and voice settings to adjust the experience later. To bring in individual words from Anki, paste your word list into **Import known words**.
 
 Existing browser data is automatically retained as **My profile**, with its saved level, vocabulary, API key, readings, and chats. Older profiles without a goal keep the family and culture experience. Export backs up only the current profile and excludes its API key. Imports are validated and create a separate profile, preserving other learners’ data. Older version 1 backups are supported.
 
-**Me → My data → Reset profile & return to welcome** opens an in-page confirmation. Confirming clears the current learner’s vocabulary, review deck, quiz history, reading history, activity, saved readings, chats, settings, and API key, then opens the welcome screen with **Import your profile** and **Choose level / diagnostic**. The profile name and other learners are kept. Export a backup first if you want to retain the old data. Refreshing during setup returns to this welcome screen until setup is completed; either importing a backup or completing fresh setup updates the same learner without adding a duplicate profile.
+Under **Me → My data**, select **Reset profile** and confirm. This clears the current learner’s progress, saved readings, chats, settings, and API key. The profile name and other learners are kept. Export a backup first if you want to retain the old data.
+
+After a reset, the **Learner profiles** screen offers **Set up profile** and **Import backup**. Both update the learner you just reset. Refreshing returns you to this screen until you save the profile.
 
 ### Turning on AI (optional, recommended)
 

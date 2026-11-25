@@ -64,7 +64,7 @@ export function Words() {
   return (
     <div>
       <PageHeader title={<T k="navWords" hint="inline" />} />
-      <div className="sticky top-[52px] md:top-0 z-20 -mx-4 md:-mx-8 px-4 md:px-8 py-2 bg-bg/90">
+      <div className="page-bleed sticky top-[var(--mobile-header-height)] md:top-0 z-20 py-2 bg-bg/90">
         <div className="relative">
           <Search size={18} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-ink-3" />
           <input

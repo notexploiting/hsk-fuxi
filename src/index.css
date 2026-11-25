@@ -155,3 +155,28 @@ rt {
 .safe-bottom {
   padding-bottom: env(safe-area-inset-bottom);
 }
+
+.app-layout {
+  --mobile-header-height: calc(3.5rem + env(safe-area-inset-top));
+  --mobile-nav-height: calc(4rem + env(safe-area-inset-bottom));
+  --page-padding-left: max(1rem, env(safe-area-inset-left));
+  --page-padding-right: max(1rem, env(safe-area-inset-right));
+}
+
+.page-bleed {
+  margin-left: calc(-1 * var(--page-padding-left));
+  margin-right: calc(-1 * var(--page-padding-right));
+  padding-left: var(--page-padding-left);
+  padding-right: var(--page-padding-right);
+}
+
+.setup-layout {
+  padding-top: max(var(--setup-padding-y, 2rem), env(safe-area-inset-top));
+  padding-right: max(var(--setup-padding-x, 1rem), env(safe-area-inset-right));
+  padding-bottom: max(var(--setup-padding-y, 2rem), env(safe-area-inset-bottom));
+  padding-left: max(var(--setup-padding-x, 1rem), env(safe-area-inset-left));
+}
+
+html:has(.word-sheet[open]) {
+  overflow: hidden;
+}

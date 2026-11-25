@@ -148,7 +148,7 @@ export function Setup() {
   );
 
   return (
-    <main className="mx-auto min-h-dvh w-full max-w-2xl px-4 py-8 sm:px-8 sm:py-14">
+    <main className="setup-layout mx-auto min-h-dvh w-full max-w-2xl sm:[--setup-padding-x:2rem] sm:[--setup-padding-y:3.5rem]">
       <div className="mb-6 flex items-center justify-between gap-3 border-b border-line pb-3">
         <span className="text-lg">复习 Fùxí</span>
         {activeId && !pendingProfile && !loggedOut && <Link to="/me" className="text-sm underline">Back to my profile</Link>}
