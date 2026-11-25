@@ -1,4 +1,4 @@
-import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from 'react';
+import { createContext, useCallback, useContext, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { useNavigate } from 'react-router';
 import { BookmarkCheck, BookmarkPlus, Check, ChevronRight, X } from 'lucide-react';
 import { useDict } from '../state/dict';
@@ -79,14 +79,18 @@ function WordSheet({
   const inDeck = useProgress((s) => !!s.cards[dict.toSimplified(word)]);
   const seen = useProgress((s) => s.seen[dict.toSimplified(word)] ?? 0);
   const [more, setMore] = useState(false);
+  const dialogRef = useRef<HTMLDialogElement>(null);
+  const scrollRef = useRef<HTMLDivElement>(null);
 
-  useEffect(() => {
-    const onKey = (e: KeyboardEvent) => e.key === 'Escape' && onClose();
-    window.addEventListener('keydown', onKey);
-    return () => window.removeEventListener('keydown', onKey);
-  }, [onClose]);
-  useEffect(() => {
+  useLayoutEffect(() => {
+    const dialog = dialogRef.current;
+    dialog?.showModal();
+    return () => dialog?.close();
+  }, []);
+
+  useLayoutEffect(() => {
     setMore(false);
+    if (scrollRef.current) scrollRef.current.scrollTop = 0;
   }, [word]);
 
   const simp = dict.toSimplified(word);
@@ -101,15 +105,25 @@ function WordSheet({
   const trad = hsk?.trad || entries[0]?.trad;
 
   return (
-    <div className="fixed inset-0 z-50 flex items-end md:items-center justify-center" role="dialog" aria-modal="true" aria-label={simp}>
-      <div className="absolute inset-0 bg-black/30" onClick={onClose} />
-      <div className="relative w-full md:max-w-lg max-h-[82vh] overflow-y-auto bg-surface border border-line safe-bottom">
+    <dialog
+      ref={dialogRef}
+      className="word-sheet fixed inset-0 m-0 h-dvh max-h-none w-full max-w-none items-end justify-center bg-transparent text-ink backdrop:bg-black/30 open:flex md:items-center"
+      aria-label={simp}
+      onCancel={(event) => {
+        event.preventDefault();
+        onClose();
+      }}
+      onClick={(event) => {
+        if (event.target === event.currentTarget) onClose();
+      }}
+    >
+      <div ref={scrollRef} className="relative ml-[env(safe-area-inset-left)] mr-[env(safe-area-inset-right)] max-h-[82dvh] w-full overflow-y-auto overscroll-contain border border-line bg-surface safe-bottom md:max-w-lg">
         <div className="sticky top-0 z-10 bg-surface/95 px-5 pt-3 pb-3 border-b border-line">
           <div className="mx-auto mb-2 h-1 w-10 bg-line md:hidden" />
           <div className="flex items-start gap-3">
             <div className="min-w-0 flex-1">
               <div className="flex items-baseline gap-3 flex-wrap">
-                <span className="zh text-5xl leading-tight">{simp}</span>
+                <span className="zh min-w-0 text-5xl leading-tight [overflow-wrap:anywhere]">{simp}</span>
                 {trad && trad !== simp && <span className="zh text-xl text-ink-3">{trad}</span>}
               </div>
               <div className="mt-1 flex items-center gap-2 flex-wrap">
@@ -232,6 +246,6 @@ function WordSheet({
           </div>
         </div>
       </div>
-    </div>
+    </dialog>
   );
 }

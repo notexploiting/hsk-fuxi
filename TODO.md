@@ -14,19 +14,19 @@ Make each flow easier to follow from the first user action to the result. Keep e
 
 ## Confirmed bugs
 
-- [ ] Word detail decodes route parameters twice. Opening `/#/words/%25` throws a `URIError`. Use the parameter React Router supplies and cover this URL with a regression test. [Word detail](src/pages/WordDetail.tsx)
+- [x] Word detail uses the parameter React Router supplies. Opening `/#/words/%25` displays the percent sign. [Regression test](tests/word-detail.test.ts)
 
 ## Test gaps
 
 - [x] Test playback cleanup and late speech callbacks. [Playback tests](tests/reading-playback.test.ts)
-- [ ] Check in a browser that playback stops when leaving or switching readings.
+- [x] Check in a browser that playback stops when leaving or switching readings.
 - [x] Check quiz replay, review grading, and whether a missed quiz word enters the review deck.
 - [x] Check that late chat replies and corrections stay with the conversation and message that initiated the request. [Chat reply tests](tests/chat-replies.test.ts)
 - [ ] Keep the existing tests for failed imports, interrupted resets, and legacy profile storage when changing profiles.
 
 ## Documentation
 
-- [ ] Update setup and reset instructions to match the current interface. Replace screenshots that show the old design. [README](README.md) · [Screenshots](docs/screenshots/)
+- [x] Update setup and reset instructions to match the current interface. Replace screenshots that show the old design. [README](README.md) · [Screenshots](docs/screenshots/)
 
 ## Completed
 

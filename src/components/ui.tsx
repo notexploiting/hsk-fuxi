@@ -118,7 +118,7 @@ export function PageHeader({ title, sub, right }: { title: ReactNode; sub?: Reac
     <div className="flex items-end justify-between gap-3 mb-5">
       <div className="min-w-0">
         <h1 className="text-2xl">{title}</h1>
-        {sub && <p className="text-ink-2 mt-1 text-[15px]">{sub}</p>}
+        {sub && <p className="text-ink-2 mt-1 text-[15px] [overflow-wrap:anywhere]">{sub}</p>}
       </div>
       {right}
     </div>

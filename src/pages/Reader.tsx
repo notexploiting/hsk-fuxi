@@ -93,7 +93,7 @@ function Generating({ job }: { job: GenJob }) {
 function ReaderTop({ title, children }: { title: string; children?: React.ReactNode }) {
   const navigate = useNavigate();
   return (
-    <div className="sticky top-[52px] md:top-0 z-20 -mx-4 md:-mx-8 px-4 md:px-8 py-2 bg-bg flex items-center gap-2 border-b border-line/70">
+    <div className="page-bleed sticky top-[var(--mobile-header-height)] md:top-0 z-20 py-2 bg-bg flex items-center gap-2 border-b border-line/70">
       <button onClick={() => (window.history.length > 1 ? navigate(-1) : navigate('/read'))} className="p-2 -ml-2 hover:bg-surface-2" aria-label="Back">
         <ArrowLeft size={20} />
       </button>
@@ -243,7 +243,7 @@ function ReaderView({ reading }: { reading: Reading }) {
           {reading.level && <LevelBadge level={reading.level} />}
           {doneAt && <CheckCircle2 size={15} className="text-ok" />}
         </div>
-        <h1 className="text-[1.9rem] leading-tight">
+        <h1 className="text-[1.9rem] leading-tight [overflow-wrap:anywhere]">
           <ZhText text={reading.title} context={{ readingId: reading.id, en: reading.titleEn }} />
         </h1>
         {reading.titleEn && showTranslations && <p className="mt-1 text-ink-2">{reading.titleEn}</p>}
@@ -255,7 +255,7 @@ function ReaderView({ reading }: { reading: Reading }) {
         {translateError && <p className="mt-2 text-sm text-danger">{translateError}</p>}
       </header>
 
-      <article style={{ fontSize }} className="leading-[2.05]">
+      <article style={{ fontSize }} className="leading-[2.05] [overflow-wrap:anywhere]">
         <ReadingBody reading={reading} showTranslations={showTranslations} playingLine={playingLine} playFromLine={playFromLine} />
       </article>
 

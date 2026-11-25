@@ -89,7 +89,7 @@ function Room({ session }: { session: ChatSession }) {
 
   return (
     <div className="flex flex-col min-h-[calc(100dvh-9rem)] md:min-h-[calc(100dvh-5rem)]">
-      <div className="sticky top-[52px] md:top-0 z-20 -mx-4 md:-mx-8 px-4 md:px-8 py-2 bg-bg flex items-center gap-3 border-b border-line/70">
+      <div className="page-bleed sticky top-[var(--mobile-header-height)] md:top-0 z-20 py-2 bg-bg flex items-center gap-3 border-b border-line/70">
         <Link to="/chat" className="p-2 -ml-2 hover:bg-surface-2" aria-label="Back">
           <ArrowLeft size={20} />
         </Link>
@@ -168,7 +168,7 @@ function Room({ session }: { session: ChatSession }) {
         <div ref={bottom} />
       </div>
 
-      <div className="sticky bottom-[64px] md:bottom-0 -mx-4 md:-mx-8 px-4 md:px-8 pt-2 pb-3 bg-bg border-t border-line/70">
+      <div className="page-bleed sticky bottom-[var(--mobile-nav-height)] md:bottom-0 pt-2 pb-3 bg-bg border-t border-line/70">
         {!busy && lastIsAssistant && lastAssistant?.suggestions && lastAssistant.suggestions.length > 0 && !sayOptions && (
           <div className="mb-2">
             <p className="mb-1 text-xs text-ink-3">

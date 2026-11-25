@@ -15,7 +15,7 @@ import { useWordSheet } from '../components/WordSheet';
 import { exampleSentences } from '../ai';
 
 export function WordDetail() {
-  const { word: raw = '' } = useParams();
+  const { word: routeWord = '' } = useParams();
   const navigate = useNavigate();
   const { dict, version, cedictReady } = useDict();
   const t = useT();
@@ -26,7 +26,7 @@ export function WordDetail() {
   const addCard = useProgress((s) => s.addCard);
   const removeCard = useProgress((s) => s.removeCard);
   const { open } = useWordSheet();
-  const word = dict.toSimplified(decodeURIComponent(raw));
+  const word = dict.toSimplified(routeWord);
   const inDeck = useProgress((s) => !!s.cards[word]);
   const seen = useProgress((s) => s.seen[word] ?? 0);
   const [aiExamples, setAiExamples] = useState<{ zh: string; en: string }[]>([]);
