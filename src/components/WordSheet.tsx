@@ -102,24 +102,24 @@ function WordSheet({
 
   return (
     <div className="fixed inset-0 z-50 flex items-end md:items-center justify-center" role="dialog" aria-modal="true" aria-label={simp}>
-      <div className="absolute inset-0 bg-black/30 backdrop-blur-[1px]" onClick={onClose} />
-      <div className="animate-sheet relative w-full md:max-w-lg max-h-[82vh] overflow-y-auto bg-surface rounded-t-3xl md:rounded-3xl shadow-2xl border border-line safe-bottom">
-        <div className="sticky top-0 z-10 bg-surface/95 backdrop-blur px-5 pt-3 pb-3 border-b border-line">
-          <div className="mx-auto mb-2 h-1 w-10 rounded-full bg-line md:hidden" />
+      <div className="absolute inset-0 bg-black/30" onClick={onClose} />
+      <div className="relative w-full md:max-w-lg max-h-[82vh] overflow-y-auto bg-surface border border-line safe-bottom">
+        <div className="sticky top-0 z-10 bg-surface/95 px-5 pt-3 pb-3 border-b border-line">
+          <div className="mx-auto mb-2 h-1 w-10 bg-line md:hidden" />
           <div className="flex items-start gap-3">
             <div className="min-w-0 flex-1">
               <div className="flex items-baseline gap-3 flex-wrap">
-                <span className="zh text-5xl font-semibold leading-tight">{simp}</span>
+                <span className="zh text-5xl leading-tight">{simp}</span>
                 {trad && trad !== simp && <span className="zh text-xl text-ink-3">{trad}</span>}
               </div>
               <div className="mt-1 flex items-center gap-2 flex-wrap">
-                {num && <Pinyin num={num} className="text-xl font-medium" />}
+                {num && <Pinyin num={num} className="text-xl" />}
                 <SpeakButton text={simp} />
                 {level ? <LevelBadge level={level} /> : info.effectiveLevel ? <span className="text-xs text-ink-3">≈ HSK {info.effectiveLevel}</span> : <span className="text-xs text-ink-3"><T k="notHsk" /></span>}
                 {seen > 0 && <span className="text-xs text-ink-3">{t('timesSeen', { n: seen }).text}</span>}
               </div>
             </div>
-            <button onClick={onClose} aria-label="Close" className="rounded-full p-2 text-ink-3 hover:bg-surface-2">
+            <button onClick={onClose} aria-label="Close" className="p-2 text-ink-3 hover:bg-surface-2">
               <X size={20} />
             </button>
           </div>
@@ -152,7 +152,7 @@ function WordSheet({
               <p className="text-ink-2 text-[15px]">{cedictReady ? t('notFound').text : t('dictLoading').text}</p>
             )}
             {entries.length > shownEntries.length && (
-              <button className="mt-2 text-sm text-accent font-medium" onClick={() => setMore(true)}>
+              <button className="mt-2 text-sm text-accent" onClick={() => setMore(true)}>
                 <T k="moreMeanings" /> ({entries.length - shownEntries.length})
               </button>
             )}
@@ -161,10 +161,10 @@ function WordSheet({
           {/* made of HSK words */}
           {!info.isHsk && info.parts && info.parts.length > 1 && (
             <section>
-              <h3 className="text-xs font-semibold uppercase tracking-wide text-ink-3 mb-2"><T k="madeOf" /></h3>
+              <h3 className="text-xs text-ink-3 mb-2"><T k="madeOf" /></h3>
               <div className="flex flex-wrap gap-2">
                 {info.parts.map((p, i) => (
-                  <button key={i} onClick={() => onOpen(p, context)} className="rounded-xl border border-line px-3 py-2 text-left hover:bg-surface-2">
+                  <button key={i} onClick={() => onOpen(p, context)} className="border border-line px-3 py-2 text-left hover:bg-surface-2">
                     <span className="zh text-lg mr-2">{p}</span>
                     <span className="text-sm text-ink-2">{dict.pinyin(p)}</span>
                     <span className="block text-xs text-ink-3 max-w-[14rem] truncate">{dict.gloss(p, 2)}</span>
@@ -177,12 +177,12 @@ function WordSheet({
           {/* characters */}
           {chars.length > 1 && (
             <section>
-              <h3 className="text-xs font-semibold uppercase tracking-wide text-ink-3 mb-2"><T k="eachChar" /></h3>
+              <h3 className="text-xs text-ink-3 mb-2"><T k="eachChar" /></h3>
               <div className="grid grid-cols-1 gap-1.5">
                 {chars.map((c, i) => {
                   const n = dict.bestNumeric(c);
                   return (
-                    <button key={i} onClick={() => onOpen(c, context)} className="flex items-center gap-3 rounded-xl px-2 py-1.5 hover:bg-surface-2 text-left">
+                    <button key={i} onClick={() => onOpen(c, context)} className="flex items-center gap-3 px-2 py-1.5 hover:bg-surface-2 text-left">
                       <span className="zh text-2xl w-8 text-center">{c}</span>
                       {n && <Pinyin num={n} className="text-sm w-12 shrink-0" />}
                       <span className="text-sm text-ink-2 truncate flex-1">{dict.gloss(c, 3)}</span>
@@ -196,7 +196,7 @@ function WordSheet({
 
           {/* context sentence */}
           {context?.zh && context.zh !== simp && (
-            <section className="rounded-2xl bg-surface-2 px-4 py-3">
+            <section className="bg-surface-2 px-4 py-3">
               <div className="flex items-start gap-2">
                 <p className="zh text-[17px] leading-relaxed flex-1">
                   <ZhText text={context.zh} highlight={simp} noRuby />

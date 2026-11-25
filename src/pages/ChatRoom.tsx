@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link, useParams } from 'react-router';
-import { ArrowLeft, Languages, Lightbulb, RotateCw, Send, Sparkles, Wand2 } from 'lucide-react';
+import { ArrowLeft, Languages, RotateCw, Send } from 'lucide-react';
 import { useLibrary, uid, type ChatMessage, type ChatSession } from '../state/library';
 import { useSettings } from '../state/settings';
 import { chatTurn, helpMeSay, personaOf } from '../ai';
@@ -93,13 +93,12 @@ function Room({ session }: { session: ChatSession }) {
 
   return (
     <div className="flex flex-col min-h-[calc(100dvh-9rem)] md:min-h-[calc(100dvh-5rem)]">
-      <div className="sticky top-[52px] md:top-0 z-20 -mx-4 md:-mx-8 px-4 md:px-8 py-2 bg-bg/90 backdrop-blur flex items-center gap-3 border-b border-line/70">
-        <Link to="/chat" className="rounded-full p-2 -ml-2 hover:bg-surface-2" aria-label="Back">
+      <div className="sticky top-[52px] md:top-0 z-20 -mx-4 md:-mx-8 px-4 md:px-8 py-2 bg-bg flex items-center gap-3 border-b border-line/70">
+        <Link to="/chat" className="p-2 -ml-2 hover:bg-surface-2" aria-label="Back">
           <ArrowLeft size={20} />
         </Link>
-        <span className="text-2xl">{persona.emoji}</span>
         <span>
-          <span className="zh block font-semibold leading-tight">{session.title}</span>
+          <span className="zh block leading-tight">{session.title}</span>
           <span className="block text-xs text-ink-3">
             {persona.en}
             {session.scenario && <span className="zh"> · {session.scenario}</span>}
@@ -110,40 +109,39 @@ function Room({ session }: { session: ChatSession }) {
       <div className="flex-1 space-y-3 py-4">
         {session.messages.map((m) =>
           m.role === 'assistant' ? (
-            <div key={m.id} className="space-y-1.5">
+            <div key={m.id} className="space-y-1 border-b border-line pb-2">
+              <p className="zh text-sm text-ink-2">{persona.name}</p>
               {m.parts.map((p, i) => (
-                <div key={i} className="flex items-end gap-2">
-                  {i === 0 ? <span className="text-2xl w-8 text-center">{persona.emoji}</span> : <span className="w-8" />}
-                  <div className="max-w-[80%] rounded-2xl rounded-tl-md bg-surface border border-line px-3.5 py-2 text-xl leading-[1.9] shadow-sm">
-                    <ZhText text={p.zh} context={{ en: p.en }} />
-                    <span className="ml-1 inline-flex align-middle opacity-60">
-                      <SpeakButton text={p.zh} size={14} />
-                      <button
-                        className="rounded-full p-1.5 text-ink-3 hover:text-accent"
-                        aria-label="Show meaning"
-                        onClick={() => setShowEn({ ...showEn, [`${m.id}-${i}`]: !showEn[`${m.id}-${i}`] })}
-                      >
-                        <Languages size={14} />
-                      </button>
-                    </span>
-                    {showEn[`${m.id}-${i}`] && p.en && <p className="font-sans text-sm text-ink-2 leading-snug">{p.en}</p>}
-                  </div>
+                <div key={i} className="break-words text-xl leading-[1.9]">
+                  <ZhText text={p.zh} context={{ en: p.en }} />
+                  <span className="ml-1 inline-flex align-middle">
+                    <SpeakButton text={p.zh} size={14} />
+                    <button
+                      className="p-1.5 text-ink-3 hover:text-accent"
+                      aria-label="Show meaning"
+                      aria-pressed={!!showEn[`${m.id}-${i}`]}
+                      onClick={() => setShowEn({ ...showEn, [`${m.id}-${i}`]: !showEn[`${m.id}-${i}`] })}
+                    >
+                      <Languages size={14} />
+                    </button>
+                  </span>
+                  {showEn[`${m.id}-${i}`] && p.en && <p className="font-sans text-sm text-ink-2 leading-snug">{p.en}</p>}
                 </div>
               ))}
             </div>
           ) : (
-            <div key={m.id} className="flex flex-col items-end">
-              <div className="max-w-[80%] rounded-2xl rounded-tr-md bg-[var(--me-bubble)] text-[var(--me-ink)] px-3.5 py-2 text-xl leading-[1.9] shadow-sm">
+            <div key={m.id} className="border-b border-line pb-2">
+              <p className="text-sm text-ink-2">You</p>
+              <div className="break-words text-xl leading-[1.9]">
                 <ZhText text={m.parts[0].zh} />
               </div>
               {m.feedback && (
-                <div className={`mt-1 max-w-[85%] rounded-xl px-3 py-2 text-sm ${m.feedback.ok ? 'text-ok' : 'bg-warm-soft text-ink'}`}>
+                <div className={`mt-1 text-sm ${m.feedback.ok ? 'text-ok' : 'text-ink'}`}>
                   {m.feedback.ok ? (
                     <span>✓ {t('saidWell').text}</span>
                   ) : (
                     <>
-                      <p className="font-semibold text-warm">
-                        <Lightbulb size={14} className="inline -mt-0.5 mr-1" />
+                      <p className="text-warm">
                         {t('moreNatural').text}
                       </p>
                       {m.feedback.natural && (
@@ -160,21 +158,12 @@ function Room({ session }: { session: ChatSession }) {
             </div>
           ),
         )}
-        {busy && (
-          <div className="flex items-center gap-2">
-            <span className="text-2xl w-8 text-center">{persona.emoji}</span>
-            <div className="flex gap-1.5 rounded-2xl bg-surface border border-line px-4 py-3">
-              <span className="typing-dot h-2 w-2 rounded-full bg-ink-3" />
-              <span className="typing-dot h-2 w-2 rounded-full bg-ink-3" />
-              <span className="typing-dot h-2 w-2 rounded-full bg-ink-3" />
-            </div>
-          </div>
-        )}
+        {busy && <p role="status" className="text-sm text-ink-2">Waiting for reply…</p>}
         {error && (
-          <div className="rounded-xl bg-danger-soft px-4 py-3 text-sm text-danger">
+          <div className="bg-danger-soft px-4 py-3 text-sm text-danger">
             {error}
             {!busy && !lastIsAssistant && (
-              <button className="ml-2 inline-flex items-center gap-1 font-semibold underline" onClick={() => void reply()}>
+              <button className="ml-2 inline-flex items-center gap-1 underline" onClick={() => void reply()}>
                 <RotateCw size={13} /> {t('tryAgain').text}
               </button>
             )}
@@ -183,16 +172,15 @@ function Room({ session }: { session: ChatSession }) {
         <div ref={bottom} />
       </div>
 
-      <div className="sticky bottom-[64px] md:bottom-0 -mx-4 md:-mx-8 px-4 md:px-8 pt-2 pb-3 bg-bg/95 backdrop-blur border-t border-line/70">
+      <div className="sticky bottom-[64px] md:bottom-0 -mx-4 md:-mx-8 px-4 md:px-8 pt-2 pb-3 bg-bg border-t border-line/70">
         {!busy && lastIsAssistant && lastAssistant?.suggestions && lastAssistant.suggestions.length > 0 && !sayOptions && (
           <div className="mb-2">
-            <p className="mb-1 text-xs font-medium text-ink-3">
-              <Sparkles size={12} className="inline -mt-0.5 mr-1" />
+            <p className="mb-1 text-xs text-ink-3">
               {t('suggestions').text}
             </p>
-            <div className="flex gap-1.5 overflow-x-auto no-scrollbar">
+            <div className="flex flex-wrap gap-1.5">
               {lastAssistant.suggestions.map((s, i) => (
-                <button key={i} onClick={() => setInput(s.zh)} title={s.en} className="zh shrink-0 rounded-xl border border-line bg-surface px-3 py-1.5 text-left hover:bg-surface-2">
+                <button key={i} onClick={() => setInput(s.zh)} className="zh max-w-full break-words border border-line bg-surface px-3 py-1.5 text-left hover:bg-surface-2">
                   <span className="block">{s.zh}</span>
                   <span className="block font-sans text-[11px] text-ink-3">{s.en}</span>
                 </button>
@@ -201,9 +189,9 @@ function Room({ session }: { session: ChatSession }) {
           </div>
         )}
         {sayOptions && (
-          <div className="mb-2 rounded-xl border border-accent/30 bg-accent-soft/50 p-2">
+          <div className="mb-2 border border-line p-2">
             {sayOptions.map((o, i) => (
-              <button key={i} onClick={() => { setInput(o.zh); setSayOptions(null); }} className="block w-full rounded-lg px-2 py-1.5 text-left hover:bg-surface">
+              <button key={i} onClick={() => { setInput(o.zh); setSayOptions(null); }} className="block w-full px-2 py-1.5 text-left hover:bg-surface">
                 <span className="zh text-lg">{o.zh}</span>
                 <span className="ml-2 text-xs text-ink-3">{o.en}</span>
               </button>
@@ -221,20 +209,17 @@ function Room({ session }: { session: ChatSession }) {
               }
             }}
             rows={1}
+            aria-label={t('typeHere').text}
             placeholder={t('typeHere').text}
-            className="zh min-h-[46px] max-h-32 flex-1 resize-none rounded-2xl border border-line bg-surface px-4 py-2.5 text-[17px] outline-none focus:border-accent"
+            className="zh min-h-[46px] max-h-32 min-w-0 flex-1 resize-none border border-line bg-surface px-3 py-2.5 text-[17px] outline-none focus:border-accent"
           />
           <Button onClick={askHelp} disabled={!input.trim() || sayBusy} title={t('helpMeSayHint').text} aria-label={t('helpMeSay').text} className="h-[46px]">
-            <Wand2 size={17} />
-            <span className="hidden sm:inline">{sayBusy ? '…' : <T k="helpMeSay" />}</span>
+            <span>{sayBusy ? '…' : <T k="helpMeSay" />}</span>
           </Button>
           <Button variant="primary" onClick={() => send()} disabled={!input.trim() || busy} aria-label={t('send').text} className="h-[46px]">
             <Send size={17} />
           </Button>
         </div>
-        <p className="mt-1 text-[11px] text-ink-3">
-          {t('helpMeSay').text}: type in English (or mixed) and tap <Wand2 size={11} className="inline" /> to see how to say it.
-        </p>
       </div>
     </div>
   );

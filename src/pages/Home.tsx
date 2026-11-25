@@ -1,6 +1,5 @@
 import { useMemo } from 'react';
 import { Link, useNavigate } from 'react-router';
-import { ArrowRight, BookOpen, Dumbbell, Flame, KeyRound, MessageCircle, Sparkles } from 'lucide-react';
 import { useDict } from '../state/dict';
 import { useSettings } from '../state/settings';
 import { streak, useProgress } from '../state/progress';
@@ -9,7 +8,7 @@ import { useReading } from '../state/readings';
 import { LIBRARY } from '../content/library';
 import { isDue } from '../lib/srs';
 import { T, useT } from '../i18n/T';
-import { Card, ProgressBar } from '../components/ui';
+import { Button, PageHeader } from '../components/ui';
 import { claimOrGenerate } from '../ai';
 import { LEARNING_GOALS } from '../lib/preferences';
 import { useProfiles } from '../state/profiles';
@@ -32,7 +31,6 @@ export function Home() {
   const last = useReading(lastId || undefined);
   const due = Object.values(cards).filter((c) => isDue(c)).length;
   const days = streak(activity);
-  const hour = new Date().getHours();
 
   const levels = useMemo(() => {
     const out: { level: number; total: number; met: number; known: number }[] = [];
@@ -47,8 +45,6 @@ export function Home() {
     }
     return out;
   }, [dict, level, seen, isKnown]);
-  const total = levels.reduce((a, b) => a + b.total, 0);
-  const met = levels.reduce((a, b) => a + b.met, 0);
 
   const nextLibrary = useMemo(() => {
     const unread = LIBRARY.filter((r) => !done[r.id]);
@@ -69,130 +65,60 @@ export function Home() {
   };
 
   return (
-    <div className="space-y-6">
-      <section className="pt-2">
-        <h1 className="text-3xl font-bold tracking-tight">
-          <T k={hour < 12 ? 'morning' : hour < 18 ? 'afternoon' : 'evening'} />
-        </h1>
-        <p className="mt-1 text-lg text-ink-2">
-          <T k="whatToday" hint="inline" />
-        </p>
-        {days > 1 && (
-          <p className="mt-2 inline-flex items-center gap-1.5 rounded-full bg-warm-soft px-3 py-1 text-sm font-medium text-warm">
-            <Flame size={15} /> {t('studyDays', { n: days }).text}
-          </p>
-        )}
-      </section>
+    <div className="space-y-5">
+      <PageHeader title={<T k="navToday" hint="inline" />} sub={[profileName, `HSK ${level}`].filter(Boolean).join(' · ')} />
 
-      <Card className="p-4">
-        <p className="text-xs font-semibold uppercase tracking-wide text-accent">{profileName} · HSK {level}</p>
-        <h2 className="mt-1 text-lg font-bold">{LEARNING_GOALS[goal].label}</h2>
-        <p className="mt-1 text-sm text-ink-2">{LEARNING_GOALS[goal].home}</p>
-        <Link to="/me#learning-goal" className="mt-2 inline-block text-sm font-medium text-accent">Adjust your learning goal →</Link>
-      </Card>
+      <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-sm">
+        <Link to="/me#learning-goal" className="underline">{LEARNING_GOALS[goal].label}</Link>
+        {days > 1 && <span>{t('studyDays', { n: days }).text}</span>}
+      </div>
 
       {continueReading && (
-        <Link to={`/read/${continueReading.id}`} className="block">
-          <Card className="p-4 flex items-center gap-4 hover:bg-surface-2 transition">
-            <BookOpen className="text-accent shrink-0" />
-            <div className="min-w-0 flex-1">
-              <p className="text-xs font-semibold uppercase tracking-wide text-ink-3">
-                <T k="continueReading" hint="inline" />
-              </p>
-              <p className="zh truncate text-lg font-semibold">{continueReading.title}</p>
-            </div>
-            <ArrowRight className="text-ink-3" />
-          </Card>
+        <Link to={`/read/${continueReading.id}`} className="inline-block underline">
+          <T k="continueReading" hint="inline" /> · <span className="zh">{continueReading.title}</span>
         </Link>
       )}
 
-      <section className="grid grid-cols-2 gap-3">
-        <button onClick={primaryAction} className="text-left">
-          <Card accent className="p-4 h-full hover:brightness-110 transition">
-            <Sparkles size={22} />
-            <p className="mt-4 text-lg font-bold leading-tight">
-              {goal === 'exam' ? `Practise HSK ${level} vocabulary` : goal === 'conversation' ? 'Start a conversation' : <T k={hasAi ? 'newStory' : 'nextInLibrary'} hint="sub" />}
-            </p>
-          </Card>
-        </button>
-        <Link to={goal === 'exam' || goal === 'conversation' ? '/read' : '/chat'}>
-          <Card className="p-4 h-full hover:bg-surface-2 transition">
-            <MessageCircle size={22} className="text-accent" />
-            <p className="mt-4 text-lg font-bold leading-tight">
-              {goal === 'exam' ? 'Read for comprehension' : goal === 'conversation' ? 'Read everyday dialogues' : goal === 'heritage' ? <T k="chatWithFamily" hint="sub" /> : 'Practise a conversation'}
-            </p>
-          </Card>
+      <div className="flex flex-wrap items-center gap-3">
+        <Button variant="primary" onClick={primaryAction}>
+          {goal === 'exam' ? `HSK ${level} quiz` : goal === 'conversation' ? 'Start chat' : <T k={hasAi ? 'newStory' : 'nextInLibrary'} hint="inline" />}
+        </Button>
+        <Link to={goal === 'exam' || goal === 'conversation' ? '/read' : '/chat'} className="underline">
+          <T k={goal === 'exam' || goal === 'conversation' ? 'navRead' : 'navChat'} hint="inline" />
         </Link>
-        <Link to="/practice/review">
-          <Card className="p-4 h-full hover:bg-surface-2 transition">
-            <div className="flex items-center justify-between">
-              <Dumbbell size={22} className="text-accent" />
-              {due > 0 && <span className="rounded-full bg-accent px-2 text-sm font-semibold text-accent-ink">{due}</span>}
-            </div>
-            <p className="mt-4 text-lg font-bold leading-tight">
-              {due ? <T k="reviewDue" params={{ n: due }} hint="sub" /> : <T k="nothingDue" hint="sub" />}
-            </p>
-          </Card>
+        <Link to="/practice/review" className="underline">
+          <T k="review" hint="inline" /> · {t(due ? 'reviewDue' : 'nothingDue', { n: due }).text}
         </Link>
-        <Link to={`/practice/quiz?level=${level}`}>
-          <Card className="p-4 h-full hover:bg-surface-2 transition">
-            <span className="text-[22px] leading-none">⚡</span>
-            <p className="mt-4 text-lg font-bold leading-tight">
-              <T k="quickQuiz" hint="sub" />
-            </p>
-          </Card>
-        </Link>
+        {goal !== 'exam' && (
+          <Link to={`/practice/quiz?level=${level}`} className="underline">
+            <T k="quickQuiz" hint="inline" />
+          </Link>
+        )}
+      </div>
+
+      <section aria-labelledby="vocabulary-progress" className="max-w-lg">
+        <h2 id="vocabulary-progress" className="mb-2 text-lg">Vocabulary progress</h2>
+        <table className="w-full border-collapse text-sm tabular-nums">
+          <thead className="border-b border-line">
+            <tr>
+              <th scope="col" className="py-2 text-left font-normal">Level</th>
+              <th scope="col" className="py-2 text-right font-normal">{t('metWords').text}</th>
+              <th scope="col" className="py-2 text-right font-normal">{t('knownWords').text}</th>
+              <th scope="col" className="py-2 text-right font-normal">Total</th>
+            </tr>
+          </thead>
+          <tbody>
+            {levels.map((l) => (
+              <tr key={l.level}>
+                <th scope="row" className="py-2 text-left font-normal">HSK {l.level}</th>
+                <td className="py-2 text-right">{l.met}</td>
+                <td className="py-2 text-right">{l.known}</td>
+                <td className="py-2 text-right">{l.total}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
       </section>
-
-      {!hasAi && (
-        <Card className="p-5 border-dashed">
-          <div className="flex gap-3">
-            <KeyRound className="text-accent shrink-0 mt-0.5" />
-            <div>
-              <p className="font-bold">
-                <T k="aiOffTitle" hint="sub" />
-              </p>
-              <p className="mt-1 text-[15px] text-ink-2">{t('aiOffBody').text}</p>
-              <Link to="/me#ai" className="mt-3 inline-flex items-center gap-1 font-medium text-accent">
-                <T k="goSetUp" /> <ArrowRight size={16} />
-              </Link>
-            </div>
-          </div>
-        </Card>
-      )}
-
-      <Card className="p-5">
-        <p className="text-[15px] text-ink-2">{t('metOfTotal', { l: level, total, n: met }).text}</p>
-        <div className="mt-1 text-3xl font-bold tabular-nums">
-          {met} <span className="text-lg font-medium text-ink-3">/ {total}</span>
-        </div>
-        <div className="mt-4 space-y-3">
-          {levels.map((l) => (
-            <div key={l.level}>
-              <div className="mb-1 flex justify-between text-sm">
-                <span className="font-semibold">HSK {l.level}</span>
-                <span className="text-ink-3 tabular-nums">
-                  {t('metWords').text} {l.met} · {t('knownWords').text} {l.known} / {l.total}
-                </span>
-              </div>
-              <div className="relative">
-                <ProgressBar value={l.known} max={l.total} tone="ok" />
-                <div className="absolute inset-0">
-                  <ProgressBar value={l.met} max={l.total} className="bg-transparent opacity-60" />
-                </div>
-              </div>
-            </div>
-          ))}
-        </div>
-        <p className="mt-3 flex gap-4 text-xs text-ink-3">
-          <span className="inline-flex items-center gap-1.5">
-            <span className="h-2 w-2 rounded-full bg-ok" /> {t('knownWords').text}
-          </span>
-          <span className="inline-flex items-center gap-1.5">
-            <span className="h-2 w-2 rounded-full bg-accent opacity-60" /> {t('metWords').text}
-          </span>
-        </p>
-      </Card>
     </div>
   );
 }

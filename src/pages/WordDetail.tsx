@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router';
-import { ArrowLeft, BookmarkCheck, BookmarkPlus, Check, Sparkles } from 'lucide-react';
+import { ArrowLeft, BookmarkCheck, BookmarkPlus, Check } from 'lucide-react';
 import { useDict } from '../state/dict';
 import { useProgress } from '../state/progress';
 import { useLibrary } from '../state/library';
@@ -83,9 +83,9 @@ export function WordDetail() {
       <Card className="p-5">
         <div className="flex items-start justify-between gap-3">
           <div>
-            <h1 className="zh text-6xl font-semibold">{word}</h1>
+            <h1 className="zh text-6xl">{word}</h1>
             <div className="mt-2 flex items-center gap-2 flex-wrap">
-              {num && <Pinyin num={num} className="text-2xl font-medium" />}
+              {num && <Pinyin num={num} className="text-2xl" />}
               <SpeakButton text={word} size={20} />
               {hsk ? <LevelBadge level={hsk.level} /> : <span className="text-xs text-ink-3">{info.effectiveLevel ? `≈ HSK ${info.effectiveLevel}` : t('notHsk').text}</span>}
               {seen > 0 && <span className="text-sm text-ink-3">{t('timesSeen', { n: seen }).text}</span>}
@@ -121,7 +121,7 @@ export function WordDetail() {
 
       {[...word].length > 1 && (
         <section className="mt-6">
-          <h2 className="mb-2 font-bold">
+          <h2 className="mb-2">
             <T k="eachChar" hint="inline" />
           </h2>
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
@@ -142,7 +142,7 @@ export function WordDetail() {
       )}
 
       <section className="mt-6">
-        <h2 className="mb-2 font-bold">
+        <h2 className="mb-2">
           <T k="examples" hint="inline" />
         </h2>
         <div className="space-y-2">
@@ -174,7 +174,7 @@ export function WordDetail() {
           {!examples.length && !aiExamples.length && <p className="text-sm text-ink-3">—</p>}
           {hasAi && (
             <Button size="sm" onClick={loadAi} disabled={aiState === 'loading'}>
-              <Sparkles size={15} /> {aiState === 'loading' ? '…' : <T k="aiExamples" />}
+              {aiState === 'loading' ? 'Generating examples…' : <T k="aiExamples" />}
             </Button>
           )}
           {aiState === 'error' && <p className="text-sm text-danger">{aiError}</p>}
@@ -183,12 +183,12 @@ export function WordDetail() {
 
       {related.length > 0 && (
         <section className="mt-6">
-          <h2 className="mb-2 font-bold">
+          <h2 className="mb-2">
             <T k="wordsWithChar" hint="inline" />
           </h2>
           <div className="flex flex-wrap gap-2">
             {related.map((h) => (
-              <button key={h.simp} onClick={() => open(h.simp)} className="rounded-xl border border-line bg-surface px-3 py-1.5 text-left hover:bg-surface-2">
+              <button key={h.simp} onClick={() => open(h.simp)} className="border border-line bg-surface px-3 py-1.5 text-left hover:bg-surface-2">
                 <span className="zh text-lg">{h.simp}</span>
                 <span className="ml-2 text-xs text-ink-3">HSK {h.level}</span>
               </button>

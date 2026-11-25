@@ -94,14 +94,14 @@ export function T({ k, params, hint = 'none', className }: TProps) {
     return (
       <span className={`inline-flex flex-col leading-tight ${className ?? ''}`} title={tr.title}>
         <span className="zh">{tr.text}</span>
-        <span className="text-[0.68em] font-normal opacity-60 tracking-normal">{tr.en}</span>
+        <span className="text-[0.68em] opacity-60 tracking-normal">{tr.en}</span>
       </span>
     );
   }
   return (
     <span className={`${tr.isZh ? 'zh' : ''} ${className ?? ''}`} title={tr.title}>
       {tr.text}
-      {showHint && hint === 'inline' && <span className="ml-1.5 text-[0.8em] font-normal opacity-60">{tr.en}</span>}
+      {showHint && hint === 'inline' && <span className="ml-1.5 text-[0.8em] opacity-60">{tr.en}</span>}
     </span>
   );
 }

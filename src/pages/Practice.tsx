@@ -1,6 +1,6 @@
 import { useState } from 'react';
-import { Link, useNavigate } from 'react-router';
-import { Download, Dumbbell, Headphones, Layers, Trash2 } from 'lucide-react';
+import { useNavigate } from 'react-router';
+import { Download, Headphones, Trash2 } from 'lucide-react';
 import { useDict } from '../state/dict';
 import { useSettings } from '../state/settings';
 import { useProgress } from '../state/progress';
@@ -49,12 +49,10 @@ export function Practice() {
 
       <Card className="p-5">
         <div className="flex items-start gap-3">
-          <Layers className="text-accent mt-0.5" />
           <div className="flex-1">
-            <h2 className="text-lg font-bold">
+            <h2 className="text-lg">
               <T k="review" hint="inline" />
             </h2>
-            <p className="text-sm text-ink-2">{t('reviewSub').text}</p>
             <p className="mt-2 text-sm">
               {due ? t('reviewDue', { n: due }).text : t('nothingDue').text} · {all.length} total
             </p>
@@ -67,12 +65,11 @@ export function Practice() {
 
       <Card className="p-5">
         <div className="flex items-start gap-3">
-          <Dumbbell className="text-accent mt-0.5" />
           <div className="flex-1">
-            <h2 className="text-lg font-bold">
+            <h2 className="text-lg">
               <T k="quiz" hint="inline" />
             </h2>
-            <p className="text-sm text-ink-2">{t('quizSub').text}</p>
+            <p className="text-sm text-ink-2">10 questions</p>
           </div>
           {stats.right + stats.wrong > 0 && (
             <span className="text-sm text-ink-3 tabular-nums">{Math.round((100 * stats.right) / (stats.right + stats.wrong))}%</span>
@@ -100,7 +97,7 @@ export function Practice() {
 
       <section>
         <div className="mb-2 flex items-center justify-between">
-          <h2 className="font-bold">
+          <h2>
             <T k="savedWords" hint="inline" /> · {all.length}
           </h2>
           {all.length > 0 && (
@@ -111,10 +108,10 @@ export function Practice() {
         </div>
         {all.length === 0 ? (
           <p className="text-sm text-ink-3">
-            Tap any word while reading, then <span className="zh">“{t('addToReview').text}”</span>.
+            To save a word, open it and select <T k="addToReview" hint="inline" />.
           </p>
         ) : (
-          <ul className="divide-y divide-line rounded-2xl border border-line bg-surface overflow-hidden">
+          <ul className="divide-y divide-line border border-line bg-surface overflow-hidden">
             {all.map((c) => (
               <li key={c.word} className="flex items-center gap-3 px-4 py-2.5">
                 <button className="flex min-w-0 flex-1 items-center gap-3 text-left" onClick={() => open(c.word, c.context)}>
@@ -124,18 +121,16 @@ export function Practice() {
                     <span className="block truncate text-xs text-ink-3">{dict.gloss(c.word, 2)}</span>
                   </span>
                   <LevelBadge level={dict.level(c.word)} />
-                  {isDue(c) && <span className="h-2 w-2 rounded-full bg-accent" title="due" />}
+                  {isDue(c) && <span className="text-xs text-ink-2">Due</span>}
                 </button>
-                <button onClick={() => removeCard(c.word)} className="rounded-full p-1.5 text-ink-3 hover:bg-surface-2" aria-label="Remove">
+                <button onClick={() => removeCard(c.word)} className="p-1.5 text-ink-3 hover:bg-surface-2" aria-label="Remove">
                   <Trash2 size={15} />
                 </button>
               </li>
             ))}
           </ul>
         )}
-        <p className="mt-3 text-xs text-ink-3">
-          Anki: File → Import, choose the downloaded .txt. Fields: Hanzi, Pinyin, Meaning, Sentence, Sentence meaning. Or <Link className="text-accent" to="/words">browse the HSK lists</Link>.
-        </p>
+        {all.length > 0 && <p className="mt-3 text-xs text-ink-3">In Anki, use File → Import to open the downloaded text file.</p>}
       </section>
     </div>
   );
