@@ -2,8 +2,9 @@ import { useEffect, useRef, useState } from 'react';
 import { Link, useParams } from 'react-router';
 import { ArrowLeft, Languages, RotateCw, Send } from 'lucide-react';
 import { useLibrary, uid, type ChatMessage, type ChatSession } from '../state/library';
+import { requestChatReply, useChatReplies } from '../state/chatReplies';
 import { useSettings } from '../state/settings';
-import { chatTurn, helpMeSay, personaOf } from '../ai';
+import { helpMeSay, personaOf } from '../ai';
 import { speak } from '../lib/tts';
 import { T, useT } from '../i18n/T';
 import { Button, SpeakButton } from '../components/ui';
@@ -14,75 +15,70 @@ export function ChatRoom() {
   const session = useLibrary((s) => (id ? s.chats[id] : undefined));
   const hydrated = useLibrary((s) => s.hydrated);
   if (!session) return hydrated ? <p className="py-10 text-center text-ink-3">—</p> : null;
-  return <Room session={session} />;
+  return <Room key={session.id} session={session} />;
 }
 
 function Room({ session }: { session: ChatSession }) {
   const t = useT();
-  const saveChat = useLibrary((s) => s.saveChat);
+  const replyRequest = useChatReplies((state) => state.requests[session.id]);
+  const busy = replyRequest?.status === 'pending';
   const { ttsRate, ttsVoice, autoSpeak } = useSettings();
   const persona = personaOf(session.persona);
   const [input, setInput] = useState('');
-  const [busy, setBusy] = useState(false);
-  const [error, setError] = useState('');
+  const [helpError, setHelpError] = useState('');
   const [showEn, setShowEn] = useState<Record<string, boolean>>({});
   const [sayOptions, setSayOptions] = useState<{ zh: string; en: string }[] | null>(null);
   const [sayBusy, setSayBusy] = useState(false);
   const bottom = useRef<HTMLDivElement>(null);
   const started = useRef(false);
+  const roomOpen = useRef(false);
+  const error = helpError || (replyRequest?.status === 'error' ? replyRequest.message : '');
 
-  const latest = () => useLibrary.getState().chats[session.id] ?? session;
-  const save = (messages: ChatMessage[]) => saveChat({ ...latest(), messages, updatedAt: Date.now() });
-
-  const reply = async () => {
-    setBusy(true);
-    setError('');
-    try {
-      const msg = await chatTurn(latest());
-      const cur = latest();
-      // attach feedback to the user's message it refers to
-      const messages = [...cur.messages];
-      if (msg.feedback) {
-        const lastUser = messages.map((m) => m.role).lastIndexOf('user');
-        if (lastUser >= 0) messages[lastUser] = { ...messages[lastUser], feedback: msg.feedback };
-      }
-      save([...messages, { ...msg, feedback: undefined }]);
-      if (autoSpeak && msg.parts[0]) speak(msg.parts.map((p) => p.zh).join('，'), { rate: ttsRate, voice: ttsVoice });
-    } catch (e) {
-      setError((e as Error).message);
-    } finally {
-      setBusy(false);
+  async function replyToChat() {
+    setHelpError('');
+    const reply = await requestChatReply(session.id);
+    if (roomOpen.current && autoSpeak && reply?.parts[0]) {
+      speak(reply.parts.map((part) => part.zh).join('，'), { rate: ttsRate, voice: ttsVoice });
     }
-  };
+  }
 
   useEffect(() => {
+    roomOpen.current = true;
     if (!started.current && session.messages.length === 0) {
       started.current = true;
-      void reply();
+      void replyToChat();
     }
+    return () => {
+      roomOpen.current = false;
+    };
   }, []); // eslint-disable-line react-hooks/exhaustive-deps
 
   useEffect(() => {
     bottom.current?.scrollIntoView({ behavior: 'smooth', block: 'end' });
   }, [session.messages.length, busy, sayOptions]);
 
-  const send = (text = input) => {
-    const v = text.trim();
-    if (!v || busy) return;
+  function sendMessage() {
+    const text = input.trim();
+    if (!text || useChatReplies.getState().requests[session.id]?.status === 'pending') return;
+
+    const { chats, saveChat } = useLibrary.getState();
+    const latest = chats[session.id];
+    if (!latest) return;
+    const message: ChatMessage = { id: uid('m'), role: 'user', parts: [{ zh: text }], at: Date.now() };
     setInput('');
     setSayOptions(null);
-    save([...latest().messages, { id: uid('m'), role: 'user', parts: [{ zh: v }], at: Date.now() }]);
-    void reply();
-  };
+    saveChat({ ...latest, messages: [...latest.messages, message], updatedAt: message.at });
+    void replyToChat();
+  }
 
   const askHelp = async () => {
     if (!input.trim()) return;
     setSayBusy(true);
-    setError('');
+    setHelpError('');
     try {
-      setSayOptions(await helpMeSay(input, latest()));
+      setSayOptions(await helpMeSay(input, useLibrary.getState().chats[session.id] ?? session));
     } catch (e) {
-      setError((e as Error).message);
+      setHelpError((e as Error).message);
     } finally {
       setSayBusy(false);
     }
@@ -163,7 +159,7 @@ function Room({ session }: { session: ChatSession }) {
           <div className="bg-danger-soft px-4 py-3 text-sm text-danger">
             {error}
             {!busy && !lastIsAssistant && (
-              <button className="ml-2 inline-flex items-center gap-1 underline" onClick={() => void reply()}>
+              <button className="ml-2 inline-flex items-center gap-1 underline" onClick={replyToChat}>
                 <RotateCw size={13} /> {t('tryAgain').text}
               </button>
             )}
@@ -205,7 +201,7 @@ function Room({ session }: { session: ChatSession }) {
             onKeyDown={(e) => {
               if (e.key === 'Enter' && !e.shiftKey && !e.nativeEvent.isComposing) {
                 e.preventDefault();
-                send();
+                sendMessage();
               }
             }}
             rows={1}
@@ -216,7 +212,7 @@ function Room({ session }: { session: ChatSession }) {
           <Button onClick={askHelp} disabled={!input.trim() || sayBusy} title={t('helpMeSayHint').text} aria-label={t('helpMeSay').text} className="h-[46px]">
             <span>{sayBusy ? '…' : <T k="helpMeSay" />}</span>
           </Button>
-          <Button variant="primary" onClick={() => send()} disabled={!input.trim() || busy} aria-label={t('send').text} className="h-[46px]">
+          <Button variant="primary" onClick={sendMessage} disabled={!input.trim() || busy} aria-label={t('send').text} className="h-[46px]">
             <Send size={17} />
           </Button>
         </div>

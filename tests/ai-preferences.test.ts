@@ -19,7 +19,8 @@ vi.mock('../src/ai/client', () => ({
   model: () => 'test-model', FALLBACK: {}, checkStop: () => {},
   friendlyError: (error: Error) => error.message,
 }));
-import { claimOrGenerate } from '../src/ai/run';
+import { claimOrGenerate, maybePrefetch, startGeneration } from '../src/ai/run';
+import { useGeneration } from '../src/state/generation';
 
 const ready: Reading = { id: 'ready', source: 'ai', style: 'story', title: '我', createdAt: 1,
   lines: [{ zh: '你好' }], level: 2, learningGoal: 'exam', prefetched: true };
@@ -28,9 +29,35 @@ beforeEach(() => {
   vi.useFakeTimers();
   state.settings = { level: 2, learningGoal: 'exam', prefetch: false, apiKey: '' };
   state.readings = { ready: { ...ready } };
+  useGeneration.setState({ jobs: {} });
   state.stream.mockReset().mockReturnValue({ on: () => {}, finalMessage: async () => ({
     parsed_output: { title: '我', title_en: 'Me', lines: [{ speaker: '', zh: '你好', en: 'Hello' }], notes: [], questions: [] },
   }) });
+});
+
+it('shows a streaming preview and retries a failed reading under the same ID', async () => {
+  let publishPreview!: (delta: string, snapshot: string) => void;
+  let failStream!: (error: Error) => void;
+  state.stream.mockReturnValueOnce({
+    on: (_event: string, preview: typeof publishPreview) => { publishPreview = preview; },
+    finalMessage: () => new Promise((_resolve, reject) => { failStream = reject; }),
+  });
+
+  const id = startGeneration({ style: 'dialogue', topic: 'A café' });
+  const job = () => useGeneration.getState().jobs[id];
+  expect(job()).toMatchObject({ status: 'running', partial: { style: 'dialogue' } });
+  publishPreview('', '{"title":"咖啡","lines":[{"zh":"你好"}]}');
+  expect(job().partial).toMatchObject({ title: '咖啡', lines: [{ zh: '你好' }] });
+  failStream(new Error('Offline'));
+  await Promise.resolve();
+  expect(job()).toMatchObject({ status: 'error', error: 'Offline' });
+
+  job().retry?.();
+  expect(job()).toMatchObject({ status: 'running', partial: { style: 'dialogue' } });
+  await Promise.resolve();
+  expect(state.stream.mock.calls[1][0].messages[0].content).toContain('A café');
+  expect(state.readings[id]).toMatchObject({ id, style: 'dialogue', lines: [{ zh: '你好', en: 'Hello' }] });
+  expect(job()).toBeUndefined();
 });
 afterEach(() => { vi.clearAllTimers(); vi.useRealTimers(); });
 
@@ -61,5 +88,22 @@ describe('goal-aware reading prefetch', () => {
     expect(state.readings['new-reading'].style).toBe('dialogue');
     expect(state.stream.mock.calls[0][0].messages[0].content).toContain('Ordering food');
     expect(state.readings.ready.prefetched).toBe(true);
+  });
+
+  it('prefetches one matching reading without creating a foreground job', async () => {
+    state.settings = { ...state.settings, prefetch: true, apiKey: 'test-key' };
+    state.readings = {};
+
+    maybePrefetch();
+    maybePrefetch();
+    expect(state.stream).toHaveBeenCalledTimes(1);
+    await Promise.resolve();
+    expect(state.readings['new-reading']).toMatchObject({ prefetched: true, level: 2, learningGoal: 'exam' });
+    expect(useGeneration.getState().jobs).toEqual({});
+
+    maybePrefetch();
+    expect(state.stream).toHaveBeenCalledTimes(1);
+    expect(claimOrGenerate({})).toBe('new-reading');
+    expect(state.readings['new-reading'].prefetched).toBeUndefined();
   });
 });
