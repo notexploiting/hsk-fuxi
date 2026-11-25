@@ -7,13 +7,12 @@ import { betaZodOutputFormat } from '@anthropic-ai/sdk/helpers/beta/zod';
 import { z } from 'zod';
 import { parse as parsePartial, Allow } from 'partial-json';
 import { getClient, model, FALLBACK, friendlyError, checkStop } from './client';
-import { readingSystemPrompt, readingUserPrompt, chatSystemPrompt, type Length } from './prompts';
+import { readingSystemPrompt, readingUserPrompt, chatSystemPrompt, personaOf, type Length } from './prompts';
 import { getDict } from '../state/dict';
 import { useSettings } from '../state/settings';
 import { useLibrary, uid, type ChatMessage, type ChatSession } from '../state/library';
 import { useGeneration } from '../state/generation';
 import { pickTargets, recentAi } from './targets';
-import { personaOf } from './prompts';
 import type { Line, Reading, ReadingStyle } from '../lib/reading';
 import { LEARNING_GOALS, type LearningGoal } from '../lib/preferences';
 
@@ -82,6 +81,40 @@ function randomStyle(goal: LearningGoal): ReadingStyle {
 
 let prefetching = false;
 
+/** Start a reading job and return the ID that the reader uses to show progress. */
+export function startGeneration(options: GenOptions): string {
+  const id = uid('ai');
+  void runReadingGeneration(id, options, 'foreground');
+  return id;
+}
+
+/** Claim a matching prepared reading for a general request, or start a new job. */
+export function claimOrGenerate(options: GenOptions): string {
+  const { level, learningGoal } = useSettings.getState();
+  const specific = options.topic || options.length || (options.style && options.style !== 'any') || options.targets?.length;
+  const ready = specific ? undefined : findPrefetchedReading(level, learningGoal);
+  if (!ready) return startGeneration(options);
+
+  useLibrary.getState().saveReading({ ...ready, prefetched: undefined, createdAt: Date.now() });
+  setTimeout(maybePrefetch, 500);
+  return ready.id;
+}
+
+/** Keep one reading ready for the current level and learning goal. */
+export function maybePrefetch() {
+  const { prefetch, apiKey, level, learningGoal } = useSettings.getState();
+  if (!prefetch || !apiKey.trim() || prefetching || findPrefetchedReading(level, learningGoal)) return;
+
+  prefetching = true;
+  void runReadingGeneration(uid('ai'), {}, 'prefetch');
+}
+
+function findPrefetchedReading(level: number, learningGoal: LearningGoal): Reading | undefined {
+  return Object.values(useLibrary.getState().readings).find(
+    (reading) => reading.prefetched && reading.level === level && reading.learningGoal === learningGoal,
+  );
+}
+
 function toReading(id: string, out: ReadingOut, style: ReadingStyle, targets: string[], level: number, prefetched: boolean, learningGoal: LearningGoal): Reading {
   const lines: Line[] = out.lines.map((l) => {
     const zh = l.zh.trim();
@@ -107,14 +140,24 @@ function toReading(id: string, out: ReadingOut, style: ReadingStyle, targets: st
   };
 }
 
-async function generate(id: string, opts: GenOptions, prefetch: boolean) {
-  const gen = useGeneration.getState();
+async function runReadingGeneration(id: string, options: GenOptions, mode: 'foreground' | 'prefetch') {
+  const { update, remove } = useGeneration.getState();
+  const showProgress = mode === 'foreground';
   const { level, learningGoal } = useSettings.getState();
   const dict = getDict();
-  const style = !opts.style || opts.style === 'any' ? randomStyle(learningGoal) : opts.style;
-  const length = opts.length ?? 'medium';
-  const targets = opts.targets?.length ? opts.targets : pickTargets(length === 'short' ? 5 : length === 'long' ? 12 : 8);
-  if (!prefetch) gen.update(id, { status: 'running', partial: { style }, error: undefined, retry: () => void generate(id, opts, false) });
+  const style = !options.style || options.style === 'any' ? randomStyle(learningGoal) : options.style;
+  const length = options.length ?? 'medium';
+  const targets = options.targets?.length ? options.targets : pickTargets(length === 'short' ? 5 : length === 'long' ? 12 : 8);
+  if (showProgress) {
+    update(id, {
+      status: 'running',
+      partial: { style },
+      error: undefined,
+      // The reader stays on the same ID and retries with the requested options.
+      retry: () => void runReadingGeneration(id, options, mode),
+    });
+  }
+
   try {
     const stream = getClient().beta.messages.stream({
       ...FALLBACK,
@@ -126,68 +169,42 @@ async function generate(id: string, opts: GenOptions, prefetch: boolean) {
       messages: [
         {
           role: 'user',
-          content: readingUserPrompt({ style, topic: opts.topic, length, targets, avoidTitles: recentAi(8).map((r) => r.title) }),
+          content: readingUserPrompt({ style, topic: options.topic, length, targets, avoidTitles: recentAi(8).map((r) => r.title) }),
         },
       ],
     });
-    if (!prefetch) {
-      let last = 0;
+    if (showProgress) {
+      let lastPreviewAt = 0;
       stream.on('text', (_delta, snapshot) => {
         const now = Date.now();
-        if (now - last < 150) return;
-        last = now;
+        if (now - lastPreviewAt < 150) return;
+        lastPreviewAt = now;
         try {
-          const p = parsePartial(snapshot, Allow.ALL) as Partial<ReadingOut>;
-          useGeneration.getState().update(id, {
-            partial: { style, title: p.title, lines: (p.lines ?? []).filter((l) => l?.zh).map((l) => ({ zh: l.zh, speaker: l.speaker || undefined })) },
-          });
+          const preview = parsePartial(snapshot, Allow.ALL) as Partial<ReadingOut>;
+          const lines = (preview.lines ?? [])
+            .filter((line) => line?.zh)
+            .map((line) => ({ zh: line.zh, speaker: line.speaker || undefined }));
+          update(id, { partial: { style, title: preview.title, lines } });
         } catch {
           /* partial JSON not parseable yet */
         }
       });
     }
-    const msg = await stream.finalMessage();
-    const out = parsed(msg, ReadingOut);
-    if (!out.lines.some((l) => l.zh.trim())) throw new Error('The model returned an empty reading.');
-    useLibrary.getState().saveReading(toReading(id, out, style, targets, level, prefetch, learningGoal));
-    if (!prefetch) gen.remove(id);
-  } catch (e) {
-    if (!prefetch) gen.update(id, { status: 'error', error: friendlyError(e) });
-    else console.warn('prefetch failed', e);
+    const result = parsed(await stream.finalMessage(), ReadingOut);
+    if (!result.lines.some((line) => line.zh.trim())) throw new Error('The model returned an empty reading.');
+
+    // Save under the job ID before clearing the preview so the reader can open it.
+    const reading = toReading(id, result, style, targets, level, mode === 'prefetch', learningGoal);
+    useLibrary.getState().saveReading(reading);
+    if (showProgress) remove(id);
+  } catch (error) {
+    if (showProgress) update(id, { status: 'error', error: friendlyError(error) });
+    else console.warn('prefetch failed', error);
   } finally {
-    if (prefetch) prefetching = false;
+    if (mode === 'prefetch') prefetching = false;
   }
-  if (!prefetch) maybePrefetch();
-}
 
-/** Start writing a new reading; returns its id right away (the reader shows progress). */
-export function startGeneration(opts: GenOptions): string {
-  const id = uid('ai');
-  void generate(id, opts, false);
-  return id;
-}
-
-/** Keep one reading ready in the background so "next" is instant. */
-export function maybePrefetch() {
-  const { prefetch, apiKey, level, learningGoal } = useSettings.getState();
-  if (!prefetch || !apiKey.trim() || prefetching) return;
-  if (Object.values(useLibrary.getState().readings).some((r) => r.prefetched && r.level === level && r.learningGoal === learningGoal)) return;
-  prefetching = true;
-  void generate(uid('ai'), {}, true);
-}
-
-/** Use the prefetched reading if there is one (and no specific request), otherwise write a new one. */
-export function claimOrGenerate(opts: GenOptions): string {
-  const lib = useLibrary.getState();
-  const { level, learningGoal } = useSettings.getState();
-  const specific = opts.topic || opts.length || (opts.style && opts.style !== 'any') || opts.targets?.length;
-  const ready = Object.values(lib.readings).find((r) => r.prefetched && r.level === level && r.learningGoal === learningGoal);
-  if (ready && !specific) {
-    lib.saveReading({ ...ready, prefetched: undefined, createdAt: Date.now() });
-    setTimeout(maybePrefetch, 500);
-    return ready.id;
-  }
-  return startGeneration(opts);
+  if (showProgress) maybePrefetch();
 }
 
 /** Add English to a reading that has none (e.g. pasted lyrics). */
