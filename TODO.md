@@ -5,7 +5,7 @@ Make each flow easier to follow from the first user action to the result. Keep e
 ## Readability passes
 
 - [x] Reader and audio. Separate opening a reading, stepping through playback, showing reading content, and recording completion. Make playback cleanup easy to find. [Reader](src/pages/Reader.tsx) · [Playback](src/lib/readingPlayback.ts) · [Speech](src/lib/tts.ts)
-- [ ] Setup and settings. Give diagnostic answers, imports, and profile saves clear handlers. Keep each settings section close to the actions it controls. [Setup](src/pages/Setup.tsx) · [Settings](src/pages/Me.tsx)
+- [x] Setup and settings. Give diagnostic answers, imports, and profile saves clear handlers. Keep each settings section close to the actions it controls. [Setup](src/pages/Setup.tsx) · [Settings](src/pages/Me.tsx)
 - [ ] Profile storage and startup. Trace startup, profile switching, backup imports, and resets in the order they happen. Explain why the storage key stays fixed until reload and which writes must happen before cleanup. [Startup](src/App.tsx) · [Profiles](src/state/profiles.ts) · [Reset](src/lib/profileReset.ts) · [Backup](src/lib/backup.ts)
 - [ ] Dictionary and word lookup. Add a short worked example of word segmentation. Clarify HSK list membership, compound difficulty, and how the app decides what a learner knows. Make search ranking and cache invalidation easy to find. [Segmentation](src/lib/segment.ts) · [Knowledge](src/lib/knowledge.ts) · [Search](src/lib/search.ts) · [Dictionary loading](src/state/dict.tsx)
 - [ ] Quiz and review. Make it clear when a round chooses its questions or cards, how answers update progress, and when a new round starts. [Quiz](src/pages/Quiz.tsx) · [Review](src/pages/Review.tsx)
