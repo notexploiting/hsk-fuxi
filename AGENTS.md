@@ -12,5 +12,6 @@ Use functionality over aesthetics until the project owner changes this direction
 ## Code and documentation
 
 - Use direct names, simple control flow and existing patterns. Add abstractions, dependencies, comments, and formatting only when they make the code easier to understand, verify, or maintain.
+- Write code that a learner can trace from the entry point to the result. Use explicit steps and descriptive names when they help. Keep comments short and explain the reason for a decision or a rule the code depends on.
+- Run the relevant tests as each group of changes is made. Cover specific regressions when behavior changes.
 - In documentation, state what readers need to know or do. Use plain headings and concise instructions. Use emphasis, callouts, tables, and examples when they clarify technical, instructional, or scientific details.
-- Apply these rules when touching code and documentation. The current cleanup is limited to the app interface.

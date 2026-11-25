@@ -5,7 +5,7 @@ import { useLibrary, uid } from '../state/library';
 import { useDict } from '../state/dict';
 import { useSettings } from '../state/settings';
 import { useIsKnown } from '../state/hooks';
-import { detectFormat, parseText, type TextFormat } from '../lib/subtitles';
+import { detectFormat, parseText } from '../lib/subtitles';
 import { analyzeTexts } from '../lib/analysis';
 import type { ReadingStyle } from '../lib/reading';
 import { T, useT } from '../i18n/T';
@@ -24,35 +24,44 @@ export function Paste() {
   const [title, setTitle] = useState('');
   const [text, setText] = useState('');
   const [fileName, setFileName] = useState('');
-  const [style, setStyle] = useState<ReadingStyle | null>(null);
+  const [selectedStyle, setSelectedStyle] = useState<ReadingStyle | null>(null);
   const fileRef = useRef<HTMLInputElement>(null);
 
-  const format: TextFormat = useMemo(() => detectFormat(text, fileName), [text, fileName]);
+  const format = useMemo(() => detectFormat(text, fileName), [text, fileName]);
   const lines = useMemo(() => (text.trim() ? parseText(text, format) : []), [text, format]);
-  const guessedStyle: ReadingStyle =
-    format === 'lrc' ? 'song' : format === 'text' ? (lines.some((l) => l.speaker) ? 'chat' : 'text') : 'subtitles';
-  const finalStyle = style ?? guessedStyle;
-  const stats = useMemo(
-    () => (lines.length ? analyzeTexts(dict, lines.map((l) => l.zh), isKnown, level) : null),
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-    [lines, dict, version, isKnown, level],
-  );
 
-  const onFile = async (f: File) => {
-    setFileName(f.name);
-    setText(await f.text());
-    if (!title) setTitle(f.name.replace(/\.[^.]+$/, ''));
+  let defaultStyle: ReadingStyle = 'subtitles';
+  if (format === 'lrc') {
+    defaultStyle = 'song';
+  } else if (format === 'text') {
+    defaultStyle = lines.some((line) => line.speaker) ? 'chat' : 'text';
+  }
+  const style = selectedStyle ?? defaultStyle;
+
+  const stats = useMemo(() => {
+    if (!lines.length) return null;
+    return analyzeTexts(dict, lines.map((line) => line.zh), isKnown, level);
+    // The full dictionary loads into the existing object and increments version.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [lines, dict, version, isKnown, level]);
+
+  const importFile = async (file: File) => {
+    const contents = await file.text();
+    setText(contents);
+    setFileName(file.name);
+    setTitle((currentTitle) => currentTitle || file.name.replace(/\.[^.]+$/, ''));
   };
 
-  const save = () => {
+  const saveAndOpenReading = () => {
     const id = uid('mine');
-    const speakers = [...new Set(lines.map((l) => l.speaker).filter(Boolean))];
+    const firstChineseLine = lines.find((line) => line.zh);
+    const readingTitle = title.trim() || firstChineseLine?.zh.slice(0, 16) || '我的';
     saveReading({
       id,
       source: 'mine',
-      title: title.trim() || lines.find((l) => l.zh)?.zh.slice(0, 16) || '我的',
-      style: finalStyle,
-      me: speakers.includes('我') ? '我' : undefined,
+      title: readingTitle,
+      style,
+      me: lines.some((line) => line.speaker === '我') ? '我' : undefined,
       lines,
       createdAt: Date.now(),
     });
@@ -93,7 +102,10 @@ export function Paste() {
             type="file"
             accept=".srt,.vtt,.ass,.ssa,.lrc,.txt,text/plain"
             className="hidden"
-            onChange={(e) => e.target.files?.[0] && onFile(e.target.files[0])}
+            onChange={(event) => {
+              const file = event.target.files?.[0];
+              if (file) void importFile(file);
+            }}
           />
           <Button onClick={() => fileRef.current?.click()}>
             <FileUp size={16} /> <T k="chooseFile" />
@@ -102,9 +114,9 @@ export function Paste() {
           {text && <span className="text-xs bg-surface-2 px-2 py-1 text-ink-3">{format}</span>}
         </div>
         <div className="-mx-1 flex flex-wrap gap-2">
-          {STYLES.map((s) => (
-            <Chip key={s} active={finalStyle === s} onClick={() => setStyle(s)}>
-              <T k={STYLE_KEY[s]} />
+          {STYLES.map((option) => (
+            <Chip key={option} active={style === option} onClick={() => setSelectedStyle(option)}>
+              <T k={STYLE_KEY[option]} />
             </Chip>
           ))}
         </div>
@@ -128,7 +140,7 @@ export function Paste() {
         </Card>
       )}
 
-      <Button variant="primary" size="lg" className="mt-5 w-full sm:w-auto" disabled={!lines.length} onClick={save}>
+      <Button variant="primary" size="lg" className="mt-5 w-full sm:w-auto" disabled={!lines.length} onClick={saveAndOpenReading}>
         <T k="save" hint="sub" />
       </Button>
     </div>

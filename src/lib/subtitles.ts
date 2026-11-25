@@ -1,16 +1,19 @@
-/**
- * Turn pasted text or subtitle / lyric files into reading lines.
- * Supports .srt, .vtt, .ass/.ssa, .lrc and plain text. Bilingual subtitles
- * (a Chinese line + an English line per cue) keep the English as the meaning.
- */
 import type { Line } from './reading';
 import { hasHan } from './segment';
 
 export type TextFormat = 'srt' | 'vtt' | 'ass' | 'lrc' | 'text';
 
 export function detectFormat(text: string, filename = ''): TextFormat {
-  const ext = filename.toLowerCase().split('.').pop() ?? '';
-  if (['srt', 'vtt', 'ass', 'ssa', 'lrc'].includes(ext)) return (ext === 'ssa' ? 'ass' : ext) as TextFormat;
+  const extension = filename.toLowerCase().split('.').pop();
+  switch (extension) {
+    case 'ssa':
+      return 'ass';
+    case 'srt':
+    case 'vtt':
+    case 'ass':
+    case 'lrc':
+      return extension;
+  }
   if (/^WEBVTT/m.test(text)) return 'vtt';
   if (/^\[Script Info\]/m.test(text) || /^Dialogue:/m.test(text)) return 'ass';
   if (/^\d+\s*\n\d{2}:\d{2}:\d{2}[,.]\d{3}\s*-->/m.test(text)) return 'srt';
@@ -18,125 +21,146 @@ export function detectFormat(text: string, filename = ''): TextFormat {
   return 'text';
 }
 
-const clean = (s: string) =>
-  s
-    .replace(/<[^>]+>/g, '') // html-ish tags in srt/vtt
-    .replace(/\{[^}]*\}/g, '') // ass override tags
+function cleanCueText(text: string): string {
+  return text
+    .replace(/<[^>]+>/g, '')
+    .replace(/\{[^}]*\}/g, '')
     .replace(/\\N|\\n/g, '\n')
     .replace(/&nbsp;/g, ' ')
     .trim();
-
-function cueToLine(textLines: string[], time?: string): Line | null {
-  const zh: string[] = [];
-  const en: string[] = [];
-  for (const raw of textLines) {
-    const l = raw.trim();
-    if (!l) continue;
-    if (hasHan(l)) zh.push(l);
-    else if (/[a-z]/i.test(l)) en.push(l);
-  }
-  if (!zh.length) return null;
-  return { zh: zh.join(' '), en: en.length ? en.join(' ') : undefined, time };
 }
 
-/** "00:01:23,456" → "01:23"; "00:01.000" → "00:01" */
-const shortTime = (t: string) => {
-  const noMs = t.replace(/[,.]\d+$/, '');
-  return noMs.split(':').length === 3 ? noMs.replace(/^0?0:/, '') : noMs;
-};
+function splitCueText(text: string) {
+  const chinese: string[] = [];
+  const english: string[] = [];
+  for (const row of cleanCueText(text).split('\n')) {
+    const line = row.trim();
+    if (hasHan(line)) chinese.push(line);
+    else if (/[a-z]/i.test(line)) english.push(line);
+  }
+  return { zh: chinese.join(' '), en: english.join(' ') || undefined };
+}
+
+function displayTime(timestamp: string): string {
+  const wholeSeconds = timestamp.replace(/[,.]\d+$/, '');
+  if (wholeSeconds.split(':').length === 3) return wholeSeconds.replace(/^0?0:/, '');
+  return wholeSeconds;
+}
 
 function parseSrtLike(text: string): Line[] {
-  const out: Line[] = [];
-  const blocks = text.replace(/\r/g, '').split(/\n\s*\n/);
-  for (const b of blocks) {
-    const rows = b.split('\n');
-    const ti = rows.findIndex((r) => r.includes('-->'));
-    if (ti < 0) continue;
-    const time = shortTime(rows[ti].split('-->')[0].trim());
-    const line = cueToLine(rows.slice(ti + 1).map(clean), time);
-    if (line && line.zh !== out[out.length - 1]?.zh) out.push(line);
+  const lines: Line[] = [];
+  for (const cue of text.split(/\n\s*\n/)) {
+    const rows = cue.split('\n');
+    const timingIndex = rows.findIndex((row) => row.includes('-->'));
+    if (timingIndex < 0) continue;
+
+    const [start] = rows[timingIndex].split('-->');
+    const { zh, en } = splitCueText(rows.slice(timingIndex + 1).join('\n'));
+    if (zh) lines.push({ zh, en, time: displayTime(start.trim()) });
   }
-  return out;
+  return lines;
 }
 
 function parseAss(text: string): Line[] {
-  const out: Line[] = [];
-  let textIdx = 9;
-  let startIdx = 1;
-  for (const raw of text.replace(/\r/g, '').split('\n')) {
-    if (/^Format:/i.test(raw) && /Text/i.test(raw)) {
-      const cols = raw.replace(/^Format:\s*/i, '').split(',').map((c) => c.trim().toLowerCase());
-      textIdx = cols.indexOf('text');
-      startIdx = cols.indexOf('start');
+  const lines: Line[] = [];
+  const untranslatedCues = new Map<string, Line>();
+  const separateTranslations = new Map<string, string>();
+  let textIndex = 9;
+  let startIndex = 1;
+  let endIndex = 2;
+
+  for (const row of text.split('\n')) {
+    if (/^Format:/i.test(row)) {
+      const columns = row.slice('Format:'.length).split(',').map((column) => column.trim().toLowerCase());
+      if (columns.includes('text')) {
+        textIndex = columns.indexOf('text');
+        startIndex = columns.indexOf('start');
+        endIndex = columns.indexOf('end');
+      }
     }
-    if (!/^Dialogue:/i.test(raw)) continue;
-    const parts = raw.replace(/^Dialogue:\s*/i, '').split(',');
-    const body = parts.slice(textIdx).join(',');
-    const line = cueToLine(clean(body).split('\n'), shortTime(parts[startIdx] ?? ''));
-    if (line) {
-      const prev = out[out.length - 1];
-      // bilingual .ass files often put Chinese and English in two Dialogue rows with the same time
-      if (prev && prev.time === line.time && !prev.en && line.en) prev.en = line.en;
-      else out.push(line);
-    } else {
-      const prev = out[out.length - 1];
-      const enOnly = clean(body);
-      if (prev && !prev.en && /[a-z]/i.test(enOnly) && prev.time === shortTime(parts[startIdx] ?? '')) prev.en = enOnly;
+    if (!/^Dialogue:/i.test(row)) continue;
+
+    const fields = row.slice('Dialogue:'.length).split(',');
+    const start = fields[startIndex]?.trim() ?? '';
+    const end = fields[endIndex]?.trim() ?? '';
+    const interval = start && end ? start + ',' + end : '';
+    // Text is the last field and can contain commas.
+    const { zh, en } = splitCueText(fields.slice(textIndex).join(','));
+
+    if (zh) {
+      const line = { zh, en, time: displayTime(start) };
+      lines.push(line);
+      if (interval && !en) untranslatedCues.set(interval, line);
+    } else if (interval && en && !separateTranslations.has(interval)) {
+      separateTranslations.set(interval, en);
     }
   }
-  return out;
+
+  // A translation can come first. Pair cues using the full times, including fractions of a second.
+  for (const [interval, line] of untranslatedCues) {
+    line.en = separateTranslations.get(interval);
+  }
+  return lines;
 }
 
 function parseLrc(text: string): Line[] {
-  const out: Line[] = [];
-  for (const raw of text.replace(/\r/g, '').split('\n')) {
-    const times = [...raw.matchAll(/\[(\d{1,2}:\d{2})(?:[.:]\d{1,3})?\]/g)].map((m) => m[1]);
-    const body = raw.replace(/\[[^\]]*\]/g, '').trim();
+  const lines: Line[] = [];
+  for (const row of text.split('\n')) {
+    const time = /\[(\d{1,2}:\d{2})(?:[.:]\d{1,3})?\]/.exec(row)?.[1];
+    const body = row.replace(/\[[^\]]*\]/g, '').trim();
+    const previous = lines.at(-1);
     if (!body) {
-      if (out.length && out[out.length - 1].kind !== 'break') out.push({ zh: '', kind: 'break' });
+      if (previous && previous.kind !== 'break') lines.push({ zh: '', kind: 'break' });
       continue;
     }
-    const line = cueToLine([body], times[0]);
-    if (line) out.push(line);
-    else if (out.length && /[a-z]/i.test(body) && !out[out.length - 1].en) out[out.length - 1].en = body;
+    if (hasHan(body)) {
+      lines.push({ zh: body, en: undefined, time });
+    } else if (previous && !previous.en && /[a-z]/i.test(body)) {
+      previous.en = body;
+    }
   }
-  while (out.length && out[out.length - 1].kind === 'break') out.pop();
-  return out;
+  if (lines.at(-1)?.kind === 'break') lines.pop();
+  return lines;
 }
 
 function parsePlain(text: string): Line[] {
-  const out: Line[] = [];
-  const rows = text.replace(/\r/g, '').split('\n');
-  for (let i = 0; i < rows.length; i++) {
-    const l = rows[i].trim();
-    if (!l) {
-      if (out.length && out[out.length - 1].kind !== 'break') out.push({ zh: '', kind: 'break' });
+  const lines: Line[] = [];
+  for (const row of text.split('\n')) {
+    const lineText = row.trim();
+    const previous = lines.at(-1);
+    if (!lineText) {
+      if (previous && previous.kind !== 'break') lines.push({ zh: '', kind: 'break' });
       continue;
     }
-    if (hasHan(l)) {
-      // "speaker: text" or "speaker：text" (WeChat copy-paste)
-      const m = /^([^\s:：]{1,8})[:：]\s*(.+)$/.exec(l);
-      const zhPart = m && hasHan(m[2]) ? m[2] : l;
-      out.push({ zh: zhPart, speaker: m && hasHan(m[2]) ? m[1] : undefined });
-    } else if (out.length && /[a-z]/i.test(l) && !out[out.length - 1].en && out[out.length - 1].kind !== 'break') {
-      // English line right after a Chinese line = its translation
-      out[out.length - 1].en = l;
+
+    if (hasHan(lineText)) {
+      // Pasted chats can prefix a message with the speaker's name.
+      const match = /^([^\s:：]{1,8})[:：]\s*(.+)$/.exec(lineText);
+      if (match && hasHan(match[2])) {
+        const [, speaker, message] = match;
+        lines.push({ zh: message, speaker });
+      } else {
+        lines.push({ zh: lineText, speaker: undefined });
+      }
+    } else if (previous && previous.kind !== 'break' && !previous.en && /[a-z]/i.test(lineText)) {
+      previous.en = lineText;
     }
   }
-  while (out.length && out[out.length - 1].kind === 'break') out.pop();
-  return out;
+  if (lines.at(-1)?.kind === 'break') lines.pop();
+  return lines;
 }
 
 export function parseText(text: string, format: TextFormat = detectFormat(text)): Line[] {
+  const normalizedText = text.replace(/\r/g, '');
   switch (format) {
     case 'srt':
     case 'vtt':
-      return parseSrtLike(text);
+      return parseSrtLike(normalizedText);
     case 'ass':
-      return parseAss(text);
+      return parseAss(normalizedText);
     case 'lrc':
-      return parseLrc(text);
-    default:
-      return parsePlain(text);
+      return parseLrc(normalizedText);
+    case 'text':
+      return parsePlain(normalizedText);
   }
 }

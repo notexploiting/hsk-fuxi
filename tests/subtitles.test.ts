@@ -14,9 +14,37 @@ describe('subtitle / lyrics import', () => {
     const vtt = `WEBVTT\n\n00:01.000 --> 00:02.000\n你好\n`;
     expect(parseText(vtt)).toEqual([{ zh: '你好', en: undefined, time: '00:01' }]);
   });
+
+  it.each([
+    ['srt', '1\n00:00:01,000 --> 00:00:02,000', '2\n00:00:03,000 --> 00:00:04,000'],
+    ['vtt', 'WEBVTT\n\n00:01.000 --> 00:02.000', '00:03.000 --> 00:04.000'],
+  ])('keeps repeated Chinese text in separate %s cues', (format, firstCue, secondCue) => {
+    const text = [firstCue, '你好', 'Hello.', '', secondCue, '你好', 'Hi.'].join('\n');
+    expect(detectFormat(text)).toBe(format);
+    expect(parseText(text)).toEqual([
+      { zh: '你好', en: 'Hello.', time: '00:01' },
+      { zh: '你好', en: 'Hi.', time: '00:03' },
+    ]);
+  });
   it('parses ass with override tags and \\N', () => {
     const ass = `[Script Info]\n[Events]\nFormat: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text\nDialogue: 0,0:00:01.00,0:00:02.00,Default,,0,0,0,,{\\an8}我爱你\\NI love you\n`;
     expect(parseText(ass)).toEqual([{ zh: '我爱你', en: 'I love you', time: '00:01' }]);
+  });
+
+  it('pairs separate ASS translations by full start and end times', () => {
+    const ass = [
+      '[Script Info]',
+      '[Events]',
+      'Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text',
+      'Dialogue: 0,0:00:01.10,0:00:01.40,Default,,0,0,0,,你好',
+      'Dialogue: 0,0:00:01.60,0:00:01.90,Default,,0,0,0,,Goodbye.',
+      'Dialogue: 0,0:00:01.60,0:00:01.90,Default,,0,0,0,,再见',
+      'Dialogue: 0,0:00:01.60,0:00:01.95,Default,,0,0,0,,Unrelated text.',
+    ].join('\n');
+    expect(parseText(ass)).toEqual([
+      { zh: '你好', en: undefined, time: '00:01' },
+      { zh: '再见', en: 'Goodbye.', time: '00:01' },
+    ]);
   });
   it('parses lrc lyrics with verse breaks', () => {
     const lrc = `[ti:月亮]\n[00:12.30]月亮代表我的心\n\n[00:20.00]你问我爱你有多深\n`;
