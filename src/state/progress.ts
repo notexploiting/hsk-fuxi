@@ -17,6 +17,8 @@ export interface Progress {
   lookups: Record<string, number>;
   /** readings you've finished: id → timestamp */
   done: Record<string, number>;
+  /** readings you've opened */
+  opened: Record<string, 1>;
   /** last reading opened */
   lastReading: string;
   /** activity per day (YYYY-MM-DD → count of actions) */
@@ -45,6 +47,7 @@ export const EMPTY_PROGRESS = {
   seen: {},
   lookups: {},
   done: {},
+  opened: {},
   lastReading: '',
   activity: {},
   cards: {},
@@ -88,7 +91,9 @@ export const useProgress = create<Progress>()(
           for (const w of words) seen[w] = (seen[w] ?? 0) + 1;
           return { seen, done: { ...s.done, [id]: Date.now() }, activity: bump(s.activity, 5) };
         }),
-      openReading: (id) => set((s) => ({ lastReading: id, activity: bump(s.activity) })),
+      openReading: (id) => set((s) => ({
+        opened: { ...s.opened, [id]: 1 }, lastReading: id, activity: bump(s.activity),
+      })),
       addCard: (word, context) =>
         set((s) => (s.cards[word] ? s : { cards: { ...s.cards, [word]: newCard(word, context) }, activity: bump(s.activity) })),
       removeCard: (word) =>
@@ -110,9 +115,27 @@ export const useProgress = create<Progress>()(
       importAll: (data) => set((s) => ({ ...s, ...data })),
       reset: () => set({ ...EMPTY_PROGRESS }),
     }),
-    { name: profileStorageKey('fuxi-progress'), version: 1 },
+    {
+      name: profileStorageKey('fuxi-progress'),
+      version: 1,
+      merge: (saved, current) => {
+        const progress = { ...current, ...(saved as Partial<Progress> | undefined) };
+        // Earlier versions remembered only the most recently opened reading.
+        if (progress.lastReading && !Object.hasOwn(progress.opened, progress.lastReading)) {
+          progress.opened = { ...progress.opened, [progress.lastReading]: 1 };
+        }
+        return progress;
+      },
+    },
   ),
 );
+
+export type ReadingStatus = 'read' | 'in-progress' | 'unread';
+
+export function readingStatus(id: string, done: Progress['done'], opened: Progress['opened']): ReadingStatus {
+  if (Object.hasOwn(done, id)) return 'read';
+  return Object.hasOwn(opened, id) ? 'in-progress' : 'unread';
+}
 
 /** consecutive days with activity, ending today (or yesterday) */
 export function streak(activity: Record<string, number>): number {

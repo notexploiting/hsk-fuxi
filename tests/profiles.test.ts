@@ -95,6 +95,35 @@ describe('learner profiles and backups', () => {
     expect(s.useLibrary.getState().readings[reading.id]).toEqual(reading);
   });
 
+  it('keeps each reading’s status across reloads and backups for the active learner', async () => {
+    storage.set('fuxi-progress', encode({ lastReading: reading.id, done: { 'old-finished': 1 } }));
+    let s = await loadStores();
+    s.adoptLegacyProfile(false);
+
+    s.useProgress.getState().openReading('started-story');
+    s.useProgress.getState().openReading('finished-story');
+    s.useProgress.getState().finishReading('finished-story', []);
+    s.useProgress.getState().openReading('finished-story');
+
+    vi.resetModules();
+    s = await loadStores();
+    const { readingStatus } = await import('../src/state/progress');
+    const { makeBackup, parseBackup, saveNewProfile } = await import('../src/lib/backup');
+    const { done, opened } = s.useProgress.getState();
+    expect(readingStatus(reading.id, done, opened)).toBe('in-progress');
+    expect(readingStatus('started-story', done, opened)).toBe('in-progress');
+    expect(readingStatus('old-finished', done, opened)).toBe('read');
+    expect(readingStatus('finished-story', done, opened)).toBe('read');
+    expect(readingStatus('unopened-story', done, opened)).toBe('unread');
+    expect(parseBackup(JSON.stringify(makeBackup())).progress).toMatchObject({ done, opened });
+    expect(parseBackup(backup()).progress).toMatchObject({ lastReading: reading.id, opened: {} });
+
+    await saveNewProfile({ name: 'Another learner', settings: s.DEFAULT_SETTINGS });
+    vi.resetModules();
+    s = await loadStores();
+    expect(s.useProgress.getState()).toMatchObject({ done: {}, opened: {}, lastReading: '' });
+  });
+
   it('round-trips a full profile and never exports or imports API keys or store methods', async () => {
     await loadStores();
     const { parseBackup, saveNewProfile } = await import('../src/lib/backup');
