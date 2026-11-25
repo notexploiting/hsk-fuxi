@@ -1,38 +1,28 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Link } from 'react-router';
 import { ArrowLeft } from 'lucide-react';
 import { useDict } from '../state/dict';
 import { useProgress } from '../state/progress';
 import { useSettings } from '../state/settings';
-import { isDue, nextIntervalLabel, type Grade } from '../lib/srs';
+import { isDue, nextIntervalLabel, type Card as ReviewCard, type Grade } from '../lib/srs';
 import { speak } from '../lib/tts';
 import { T } from '../i18n/T';
 import { Button, Card, LevelBadge, Pinyin, ProgressBar, SpeakButton } from '../components/ui';
 import { ZhText } from '../components/ZhText';
 
+const GRADES = [[0, 'again'], [1, 'hard'], [2, 'good'], [3, 'easy']] as const;
+
 export function Review() {
   const { dict } = useDict();
   const cards = useProgress((s) => s.cards);
-  const grade = useProgress((s) => s.grade);
+  const saveGrade = useProgress((s) => s.grade);
   const { ttsRate, ttsVoice } = useSettings();
-  const [ahead, setAhead] = useState(false);
-  // fix the queue when the session starts so graded cards leave it
-  const [queue, setQueue] = useState<string[]>([]);
+  const [reviewingAhead, setReviewingAhead] = useState(false);
+  // Take the card list at the start of the round. Grading changes the saved
+  // schedule, while the queue controls which cards are shown in this round.
+  const [queue, setQueue] = useState(() => selectReviewWords(cards, false));
   const [revealed, setRevealed] = useState(false);
   const [doneCount, setDoneCount] = useState(0);
-
-  const dueWords = useMemo(
-    () =>
-      Object.values(cards)
-        .filter((c) => ahead || isDue(c))
-        .sort((a, b) => a.due - b.due)
-        .map((c) => c.word),
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-    [ahead],
-  );
-  useEffect(() => {
-    setQueue(dueWords.slice(0, 50));
-  }, [dueWords]);
 
   const word = queue[0];
   const card = word ? cards[word] : undefined;
@@ -41,22 +31,35 @@ export function Review() {
     setRevealed(false);
   }, [word]);
 
-  const answer = (g: Grade) => {
+  function revealCurrentCard() {
     if (!card) return;
-    grade(card.word, g);
+    setRevealed(true);
+    speak(card.word, { rate: ttsRate, voice: ttsVoice });
+  }
+
+  function gradeCurrentCard(grade: Grade) {
+    if (!card) return;
+
+    saveGrade(card.word, grade);
     setDoneCount((n) => n + 1);
-    // "again" puts the card back at the end of today's queue
-    setQueue((q) => (g === 0 ? [...q.slice(1), q[0]] : q.slice(1)));
-  };
+    // Again puts the card at the end of this round even though it is scheduled for later.
+    setQueue(([first, ...remaining]) => grade === 0 ? [...remaining, first] : remaining);
+  }
+
+  function startReviewAhead() {
+    setReviewingAhead(true);
+    setQueue(selectReviewWords(cards, true));
+  }
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       if (!card) return;
       if (!revealed && (e.key === ' ' || e.key === 'Enter')) {
         e.preventDefault();
-        setRevealed(true);
-        speak(card.word, { rate: ttsRate, voice: ttsVoice });
-      } else if (revealed && ['1', '2', '3', '4'].includes(e.key)) answer((Number(e.key) - 1) as Grade);
+        revealCurrentCard();
+      } else if (revealed && ['1', '2', '3', '4'].includes(e.key)) {
+        gradeCurrentCard((Number(e.key) - 1) as Grade);
+      }
     };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
@@ -75,7 +78,7 @@ export function Review() {
               <ArrowLeft size={16} /> <T k="navPractice" />
             </Button>
           </Link>
-          {!ahead && Object.keys(cards).length > 0 && <Button onClick={() => setAhead(true)}>Review ahead</Button>}
+          {!reviewingAhead && Object.keys(cards).length > 0 && <Button onClick={startReviewAhead}>Review ahead</Button>}
         </div>
       </div>
     );
@@ -117,26 +120,16 @@ export function Review() {
             variant="primary"
             size="lg"
             className="mt-6 w-full"
-            onClick={() => {
-              setRevealed(true);
-              speak(card.word, { rate: ttsRate, voice: ttsVoice });
-            }}
+            onClick={revealCurrentCard}
           >
             <T k="showAnswer" hint="sub" />
           </Button>
         ) : (
           <div className="mt-6 grid grid-cols-4 gap-2">
-            {(
-              [
-                [0, 'again'],
-                [1, 'hard'],
-                [2, 'good'],
-                [3, 'easy'],
-              ] as const
-            ).map(([g, k]) => (
-              <button key={g} onClick={() => answer(g)} className="border border-line px-1 py-2.5 hover:bg-surface-2">
-                <T k={k} hint="sub" className="items-center" />
-                <span className="block text-[11px] opacity-70 mt-0.5">{nextIntervalLabel(card, g)}</span>
+            {GRADES.map(([grade, label]) => (
+              <button key={grade} onClick={() => gradeCurrentCard(grade)} className="border border-line px-1 py-2.5 hover:bg-surface-2">
+                <T k={label} hint="sub" className="items-center" />
+                <span className="block text-[11px] opacity-70 mt-0.5">{nextIntervalLabel(card, grade)}</span>
               </button>
             ))}
           </div>
@@ -145,4 +138,12 @@ export function Review() {
       <p className="mt-3 text-center text-xs text-ink-3">Keyboard: space to reveal, 1–4 to grade</p>
     </div>
   );
+}
+
+function selectReviewWords(cards: Record<string, ReviewCard>, includeFutureCards: boolean) {
+  return Object.values(cards)
+    .filter((card) => includeFutureCards || isDue(card))
+    .sort((a, b) => a.due - b.due)
+    .slice(0, 50)
+    .map((card) => card.word);
 }
