@@ -72,6 +72,7 @@ export function Setup() {
     setBusy(true);
     try {
       if (file.size > 50 * 1024 * 1024) throw new Error('Choose a backup smaller than 50 MB.');
+      // Hold the validated backup in setup until the learner saves the profile.
       const data = parseBackup(await file.text());
       setImported(data);
       setName(data.name);

@@ -58,46 +58,56 @@ function Splash({ error }: { error?: string }) {
 
 export function App() {
   useTheme();
-  const hydrated = useLibrary((s) => s.hydrated);
+  const libraryHydrated = useLibrary((s) => s.hydrated);
   const activeId = useProfiles((s) => s.activeId);
   const profiles = useProfiles((s) => s.profiles);
   const loggedOut = useProfiles((s) => s.loggedOut);
-  const [initialized, setInitialized] = useState(false);
+  const [profilesReady, setProfilesReady] = useState(false);
+
   useEffect(() => {
-    if (!hydrated) return;
+    // Older installs can have readings or chats only in IndexedDB.
+    if (!libraryHydrated) return;
+
     const { readings, chats } = useLibrary.getState();
-    const adopted = adoptLegacyProfile(Object.keys(readings).length > 0 || Object.keys(chats).length > 0);
-    // An older learner may have used only readings, without ever saving settings.
+    const hasSavedLibrary = Object.keys(readings).length > 0 || Object.keys(chats).length > 0;
+    const adopted = adoptLegacyProfile(hasSavedLibrary);
     if (adopted && !localStorage.getItem('fuxi-settings')) {
       useSettings.getState().set({ level: 3, knownUpTo: 2, learningGoal: 'heritage' });
     }
-    setInitialized(true);
-  }, [hydrated]);
-  if (!initialized) return <Splash />;
+    setProfilesReady(true);
+  }, [libraryHydrated]);
+
+  if (!profilesReady) return <Splash />;
+
   const activeProfile = profiles.find((p) => p.id === activeId);
-  const hasProfile = activeProfile && !activeProfile.needsSetup && !loggedOut;
+  const canOpenApp = activeProfile && !activeProfile.needsSetup && !loggedOut;
+
   return (
     <DictionaryProvider fallback={(e) => <Splash error={e} />}>
       <HashRouter>
         <WordSheetProvider>
           <Routes>
             <Route path="setup" element={<Setup key={activeId} />} />
-            {!hasProfile ? <Route path="*" element={<Setup key={activeId} />} /> : <Route element={<Layout />}>
-              <Route index element={<Home />} />
-              <Route path="read" element={<Library />} />
-              <Route path="read/new" element={<Generate />} />
-              <Route path="read/paste" element={<Paste />} />
-              <Route path="read/:id" element={<Reader />} />
-              <Route path="words" element={<Words />} />
-              <Route path="words/:word" element={<WordDetail />} />
-              <Route path="practice" element={<Practice />} />
-              <Route path="practice/review" element={<Review />} />
-              <Route path="practice/quiz" element={<Quiz />} />
-              <Route path="chat" element={<Chat />} />
-              <Route path="chat/:id" element={<ChatRoom />} />
-              <Route path="me" element={<Me />} />
-              <Route path="*" element={<Home />} />
-            </Route>}
+            {canOpenApp ? (
+              <Route element={<Layout />}>
+                <Route index element={<Home />} />
+                <Route path="read" element={<Library />} />
+                <Route path="read/new" element={<Generate />} />
+                <Route path="read/paste" element={<Paste />} />
+                <Route path="read/:id" element={<Reader />} />
+                <Route path="words" element={<Words />} />
+                <Route path="words/:word" element={<WordDetail />} />
+                <Route path="practice" element={<Practice />} />
+                <Route path="practice/review" element={<Review />} />
+                <Route path="practice/quiz" element={<Quiz />} />
+                <Route path="chat" element={<Chat />} />
+                <Route path="chat/:id" element={<ChatRoom />} />
+                <Route path="me" element={<Me />} />
+                <Route path="*" element={<Home />} />
+              </Route>
+            ) : (
+              <Route path="*" element={<Setup key={activeId} />} />
+            )}
           </Routes>
         </WordSheetProvider>
       </HashRouter>
