@@ -5,9 +5,8 @@ import { useHasAi } from '../state/hooks';
 import { useLibrary, uid } from '../state/library';
 import { PERSONAS } from '../ai';
 import { T, useT } from '../i18n/T';
-import { Button, Card, PageHeader } from '../components/ui';
+import { Button, PageHeader } from '../components/ui';
 import { useSettings } from '../state/settings';
-import { LEARNING_GOALS } from '../lib/preferences';
 
 const SCENARIOS = ['', '你今天过得怎么样', '周末有什么打算', '过年回不回家', '最近在看什么电视剧', '想吃什么', '工作/学习累不累'];
 
@@ -28,18 +27,8 @@ export function Chat() {
     return (
       <div>
         <PageHeader title={<T k="navChat" hint="inline" />} />
-        <Card className="p-6 text-center">
-          <MessageCircle size={36} className="mx-auto text-accent" />
-          <p className="mt-3 text-lg font-bold">
-            <T k="chatNeedsAi" hint="sub" />
-          </p>
-          <p className="mt-2 text-[15px] text-ink-2">{t('aiOffBody').text}</p>
-          <Link to="/me#ai">
-            <Button variant="primary" className="mt-4">
-              <T k="goSetUp" hint="sub" />
-            </Button>
-          </Link>
-        </Card>
+        <p className="mb-3"><T k="chatNeedsAi" hint="inline" /></p>
+        <Link to="/me#ai" className="underline"><T k="goSetUp" hint="inline" /></Link>
       </div>
     );
   }
@@ -54,30 +43,31 @@ export function Chat() {
 
   return (
     <div className="space-y-6">
-      <PageHeader title={<T k="chatTitle" hint="inline" />} sub={LEARNING_GOALS[goal].label} />
+      <PageHeader title={<T k="chatTitle" hint="inline" />} />
       <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
         {[...PERSONAS].sort((a, b) => Number(b.id === recommended) - Number(a.id === recommended)).map((p) => (
           <button
             key={p.id}
+            aria-pressed={persona === p.id}
             onClick={() => setPersona(p.id)}
-            className={`rounded-2xl border p-3 text-left transition ${persona === p.id ? 'border-accent bg-accent-soft' : 'border-line bg-surface hover:bg-surface-2'}`}
+            className={`border p-3 text-left ${persona === p.id ? 'border-accent bg-accent-soft' : 'border-line bg-surface hover:bg-surface-2'}`}
           >
-            <span className="text-2xl">{p.emoji}</span>
-            <span className="zh mt-1 block font-semibold">{p.name}</span>
+            <span className="zh mt-1 block">{p.name}</span>
             <span className="block text-xs text-ink-3">{p.en}</span>
           </button>
         ))}
       </div>
       <div>
-        <p className="mb-2 text-sm font-medium text-ink-2">
+        <p className="mb-2 text-sm text-ink-2">
           <T k="scenario" hint="inline" />
         </p>
         <div className="flex flex-wrap gap-1.5">
           {(goal === 'exam' ? ['', 'Practise vocabulary from my HSK level', 'Talk about daily routines', 'Ask me comprehension questions'] : goal === 'conversation' ? ['', 'Order a meal', 'Ask for directions', 'Meet a new neighbour', 'Ask about prices', 'Make small talk'] : SCENARIOS).map((s) => (
             <button
               key={s}
+              aria-pressed={scenario === s}
               onClick={() => setScenario(s)}
-              className={`zh rounded-lg px-2.5 py-1 text-sm ${scenario === s ? 'bg-ink text-bg' : 'bg-surface-2 text-ink-2 hover:text-ink'}`}
+              className={`zh px-2.5 py-1 text-sm ${scenario === s ? 'bg-ink text-bg' : 'bg-surface-2 text-ink-2 hover:text-ink'}`}
             >
               {s || t('genAnything').text}
             </button>
@@ -90,23 +80,21 @@ export function Chat() {
 
       {past.length > 0 && (
         <section>
-          <h2 className="mb-2 text-sm font-semibold uppercase tracking-wide text-ink-3">
+          <h2 className="mb-2 text-sm text-ink-3">
             <T k="chatHistory" hint="inline" />
           </h2>
-          <div className="divide-y divide-line rounded-2xl border border-line bg-surface overflow-hidden">
+          <div className="divide-y divide-line border border-line bg-surface overflow-hidden">
             {past.map((c) => {
-              const p = PERSONAS.find((x) => x.id === c.persona);
               const lastMsg = c.messages[c.messages.length - 1];
               return (
                 <div key={c.id} className="flex items-center gap-3 px-4 py-3">
                   <Link to={`/chat/${c.id}`} className="flex min-w-0 flex-1 items-center gap-3">
-                    <span className="text-2xl">{p?.emoji}</span>
                     <span className="min-w-0">
-                      <span className="zh block font-semibold">{c.title}</span>
+                      <span className="zh block">{c.title}</span>
                       <span className="zh block truncate text-sm text-ink-3">{lastMsg?.parts.map((x) => x.zh).join(' ') ?? '…'}</span>
                     </span>
                   </Link>
-                  <button onClick={() => deleteChat(c.id)} className="rounded-full p-1.5 text-ink-3 hover:bg-surface-2" aria-label="Delete chat">
+                  <button onClick={() => deleteChat(c.id)} className="p-1.5 text-ink-3 hover:bg-surface-2" aria-label="Delete chat">
                     <Trash2 size={15} />
                   </button>
                 </div>

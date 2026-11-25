@@ -90,7 +90,7 @@ export function Quiz() {
   };
 
   const back = (
-    <Link to={reading ? `/read/${reading.id}` : '/practice'} className="rounded-full p-2 -ml-2 hover:bg-surface-2" aria-label="Back">
+    <Link to={reading ? `/read/${reading.id}` : '/practice'} className="p-2 -ml-2 hover:bg-surface-2" aria-label="Back">
       <ArrowLeft size={20} />
     </Link>
   );
@@ -100,10 +100,10 @@ export function Quiz() {
   if (!q) {
     return (
       <div className="mx-auto max-w-xl py-8 text-center">
-        <p className="text-5xl font-bold tabular-nums">
+        <p className="text-5xl tabular-nums">
           {score}/{questions.length}
         </p>
-        <p className="mt-2 text-lg">{t('score', { n: score, total: questions.length }).text}</p>
+        <p className="text-xl">{t('score', { n: score, total: questions.length }).text}</p>
         {missed.length > 0 && (
           <>
             <p className="mt-6 text-sm text-ink-2">{t('wrongWordsAdded').text}</p>
@@ -131,18 +131,18 @@ export function Quiz() {
         </span>
       </div>
       <Card className="p-6">
-        <p className="text-sm font-medium text-ink-3">
+        <p className="text-sm text-ink-3">
           <T k={PROMPT[q.type]} hint="inline" />
         </p>
         <div className="mt-4 mb-6 text-center">
           {q.type === 'listen' ? (
-            <button onClick={() => speak(q.word, { rate: ttsRate, voice: ttsVoice })} className="mx-auto grid h-20 w-20 place-items-center rounded-full bg-accent-soft text-accent hover:brightness-95" aria-label="Play again">
+            <button onClick={() => speak(q.word, { rate: ttsRate, voice: ttsVoice })} className="mx-auto grid h-20 w-20 place-items-center bg-accent-soft text-accent" aria-label="Play again">
               <Headphones size={34} />
             </button>
           ) : q.type === 'cloze' ? (
             <p className="zh text-2xl leading-relaxed">{q.sentence}</p>
           ) : (
-            <p className="zh text-6xl font-semibold">{q.word}</p>
+            <p className="zh text-6xl">{q.word}</p>
           )}
         </div>
         <div className="grid gap-2">
@@ -154,7 +154,7 @@ export function Quiz() {
                 key={k}
                 onClick={() => choose(k)}
                 disabled={chosen !== null}
-                className={`flex items-center justify-between rounded-xl border border-line px-4 py-3 text-left transition ${state} ${zhOption ? 'zh text-2xl' : 'text-[17px]'}`}
+                className={`flex items-center justify-between border border-line px-4 py-3 text-left ${state} ${zhOption ? 'zh text-2xl' : 'text-[17px]'}`}
               >
                 <span>{o}</span>
                 {chosen !== null && k === q.answer && <Check size={18} className="text-ok" />}
@@ -164,8 +164,8 @@ export function Quiz() {
           })}
         </div>
         {chosen !== null && (
-          <div className="mt-5 rounded-xl bg-surface-2 p-4">
-            <p className={`font-semibold ${isRight ? 'text-ok' : 'text-danger'}`}>
+          <div className="mt-5 bg-surface-2 p-4">
+            <p className={`${isRight ? 'text-ok' : 'text-danger'}`}>
               <T k={isRight ? 'right' : 'wrong'} hint="inline" />
             </p>
             <div className="mt-1 flex items-center gap-2">

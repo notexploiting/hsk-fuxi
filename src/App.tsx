@@ -43,7 +43,7 @@ function Splash({ error }: { error?: string }) {
   return (
     <div className="min-h-dvh grid place-items-center p-6 text-center">
       <div>
-        <div className="zh mx-auto mb-4 grid h-16 w-16 place-items-center rounded-2xl bg-accent text-3xl font-bold text-accent-ink">复</div>
+        <div className="zh mx-auto mb-4 grid h-16 w-16 place-items-center bg-accent text-3xl text-accent-ink">复</div>
         {error ? (
           <p className="text-danger max-w-sm">{error}. Check your connection and reload.</p>
         ) : (

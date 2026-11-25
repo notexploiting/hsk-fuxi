@@ -22,19 +22,20 @@ function renderSetup() {
 
 it('opens the welcome screen with import and level/diagnostic choices after reset, including when revisiting /me', () => {
   const html = renderSetup();
-  expect(html).toContain('Welcome to Fùxí');
-  expect(html).toContain('Choose level / diagnostic');
-  expect(html).toContain('Import your profile');
+  expect(html).toContain('Learner profiles');
+  expect(html).toContain('>Set up profile</button>');
+  expect(html).toContain('>Import backup</button>');
   expect(html).toContain('Import Fùxí backup');
   expect(html).not.toContain('What does this word mean?');
   expect(html).not.toContain('Back to my profile');
-  expect(html).not.toContain('Continue with a profile on this device');
+  expect(html).not.toContain('Open a profile');
 });
 
 it('keeps the usual create/import screen for adding a learner after setup is complete', () => {
   profile.needsSetup = false;
   const html = renderSetup();
-  expect(html).toContain('Choose level / diagnostic');
-  expect(html).toContain('Import your profile');
+  expect(html).toContain('>Create profile</button>');
+  expect(html).toContain('>Import backup</button>');
+  expect(html).toContain('aria-label="Open Learner"');
   expect(html).not.toContain('What does this word mean?');
 });

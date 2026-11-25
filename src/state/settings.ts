@@ -7,9 +7,9 @@ export type PinyinMode = 'all' | 'unknown' | 'none';
 export type Theme = 'auto' | 'light' | 'dark';
 
 export const MODELS = [
-  { id: 'claude-opus-5-5', name: 'Claude Opus 5.5', note: 'Best writing quality (default)' },
-  { id: 'claude-sonnet-5-5', name: 'Claude Sonnet 5.5', note: 'Faster, about half the price' },
-  { id: 'claude-haiku-5-5', name: 'Claude Haiku 5.5', note: 'Fastest and cheapest' },
+  { id: 'claude-opus-5-5', name: 'Claude Opus 5.5' },
+  { id: 'claude-sonnet-5-5', name: 'Claude Sonnet 5.5' },
+  { id: 'claude-haiku-5-5', name: 'Claude Haiku 5.5' },
 ] as const;
 
 export interface Settings {

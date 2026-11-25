@@ -12,7 +12,6 @@ import {
   Play,
   Plus,
   RotateCw,
-  Sparkles,
   Trash2,
 } from 'lucide-react';
 import { useReading } from '../state/readings';
@@ -72,7 +71,7 @@ function Generating({ id }: { id: string }) {
       <ReaderTop title={p.title ?? ''} />
       {job.status === 'error' ? (
         <Card className="p-5 mt-6">
-          <p className="font-semibold text-danger">
+          <p className="text-danger">
             <T k="writingFailed" hint="sub" />
           </p>
           <p className="mt-2 text-sm text-ink-2 break-words">{job.error}</p>
@@ -84,22 +83,15 @@ function Generating({ id }: { id: string }) {
         </Card>
       ) : (
         <>
-          <div className="mt-2 flex items-center gap-2 text-accent text-sm font-medium">
-            <Sparkles size={16} className="animate-pulse" /> {t('writing').text}
-          </div>
-          {p.title && <h1 className="zh mt-4 text-3xl font-bold">{p.title}</h1>}
+          <p role="status" className="mt-2 text-sm">{t('writing').text}</p>
+          {p.title && <h1 className="zh mt-4 text-3xl">{p.title}</h1>}
           <div className="mt-5 space-y-3">
             {(p.lines ?? []).map((l, i) => (
               <p key={i} className="zh text-xl leading-relaxed text-ink-2">
-                {l.speaker && <span className="font-semibold text-ink mr-1">{l.speaker}：</span>}
+                {l.speaker && <span className="text-ink mr-1">{l.speaker}：</span>}
                 {l.zh}
               </p>
             ))}
-            <div className="flex gap-1.5 py-2">
-              <span className="typing-dot h-2 w-2 rounded-full bg-ink-3" />
-              <span className="typing-dot h-2 w-2 rounded-full bg-ink-3" />
-              <span className="typing-dot h-2 w-2 rounded-full bg-ink-3" />
-            </div>
           </div>
         </>
       )}
@@ -110,11 +102,11 @@ function Generating({ id }: { id: string }) {
 function ReaderTop({ title, children }: { title: string; children?: React.ReactNode }) {
   const navigate = useNavigate();
   return (
-    <div className="sticky top-[52px] md:top-0 z-20 -mx-4 md:-mx-8 px-4 md:px-8 py-2 bg-bg/90 backdrop-blur flex items-center gap-2 border-b border-line/70">
-      <button onClick={() => (window.history.length > 1 ? navigate(-1) : navigate('/read'))} className="rounded-full p-2 -ml-2 hover:bg-surface-2" aria-label="Back">
+    <div className="sticky top-[52px] md:top-0 z-20 -mx-4 md:-mx-8 px-4 md:px-8 py-2 bg-bg flex items-center gap-2 border-b border-line/70">
+      <button onClick={() => (window.history.length > 1 ? navigate(-1) : navigate('/read'))} className="p-2 -ml-2 hover:bg-surface-2" aria-label="Back">
         <ArrowLeft size={20} />
       </button>
-      <span className="zh truncate flex-1 font-medium text-ink-2">{title}</span>
+      <span className="zh truncate flex-1 text-ink-2">{title}</span>
       {children}
     </div>
   );
@@ -219,9 +211,9 @@ function ReaderView({ reading }: { reading: Reading }) {
           onClick={() => set({ pinyinMode: PINYIN_CYCLE[(PINYIN_CYCLE.indexOf(pinyinMode) + 1) % 3] })}
           active={pinyinMode !== 'none'}
         >
-          <span className="text-[13px] font-semibold leading-none">
+          <span className="text-[13px] leading-none">
             pīn
-            <span className="block text-[9px] font-normal opacity-70">{pinyinMode === 'all' ? 'all' : pinyinMode === 'unknown' ? 'new' : 'off'}</span>
+            <span className="block text-[9px] opacity-70">{pinyinMode === 'all' ? 'all' : pinyinMode === 'unknown' ? 'new' : 'off'}</span>
           </span>
         </ToolbarButton>
         {hasEnglish && (
@@ -250,7 +242,7 @@ function ReaderView({ reading }: { reading: Reading }) {
           {reading.level && <LevelBadge level={reading.level} />}
           {doneAt && <CheckCircle2 size={15} className="text-ok" />}
         </div>
-        <h1 className="text-[1.9rem] leading-tight font-bold">
+        <h1 className="text-[1.9rem] leading-tight">
           <ZhText text={reading.title} context={{ readingId: reading.id, en: reading.titleEn }} />
         </h1>
         {reading.titleEn && showTranslations && <p className="mt-1 text-ink-2">{reading.titleEn}</p>}
@@ -268,17 +260,17 @@ function ReaderView({ reading }: { reading: Reading }) {
 
       {reading.notes && reading.notes.length > 0 && (
         <section className="mt-10">
-          <h2 className="text-lg font-bold mb-3">
+          <h2 className="text-lg mb-3">
             <T k="notes" hint="inline" />
           </h2>
           <div className="space-y-2">
             {reading.notes.map((n, i) => (
-              <Card key={i} className="px-4 py-3">
+              <div key={i}>
                 <p className="text-lg">
                   <ZhText text={n.zh} context={{ readingId: reading.id }} />
                 </p>
                 <p className="text-[15px] text-ink-2 mt-0.5">{n.en}</p>
-              </Card>
+              </div>
             ))}
           </div>
         </section>
@@ -286,7 +278,7 @@ function ReaderView({ reading }: { reading: Reading }) {
 
       {reading.questions && reading.questions.length > 0 && (
         <section className="mt-10">
-          <h2 className="text-lg font-bold mb-3">
+          <h2 className="text-lg mb-3">
             <T k="questions" hint="inline" />
           </h2>
           <div className="space-y-3">
@@ -305,9 +297,11 @@ function ReaderView({ reading }: { reading: Reading }) {
                         key={oi}
                         disabled={chosen !== undefined}
                         onClick={() => setAnswers({ ...answers, [qi]: oi })}
-                        className={`zh text-left rounded-xl border border-line px-3 py-2 text-[17px] hover:bg-surface-2 ${state}`}
+                        className={`zh text-left border border-line px-3 py-2 text-[17px] enabled:hover:bg-surface-2 ${state}`}
                       >
                         {o}
+                        {chosen !== undefined && oi === q.answer && <span className="ml-2 text-sm text-ok">{t('right').text}</span>}
+                        {chosen === oi && oi !== q.answer && <span className="ml-2 text-sm text-danger">{t('wrong').text}</span>}
                       </button>
                     );
                   })}
@@ -321,8 +315,8 @@ function ReaderView({ reading }: { reading: Reading }) {
       {/* words + finish */}
       <section className="mt-10">
         <Card className="p-5">
-          <h2 className="font-bold text-lg">
-            {stats.unknown.length ? <T k="newWordsHere" params={{ n: stats.unknown.length }} hint="sub" /> : <T k="allKnownHere" hint="sub" />}
+          <h2 className="text-lg">
+            {stats.unknown.length ? <T k="newWordsHere" params={{ n: stats.unknown.length }} hint="inline" /> : <T k="allKnownHere" hint="inline" />}
           </h2>
           {stats.unknown.length > 0 && (
             <>
@@ -331,8 +325,8 @@ function ReaderView({ reading }: { reading: Reading }) {
                   <button
                     key={w.word}
                     onClick={() => open(w.word, { readingId: reading.id })}
-                    className={`zh rounded-lg border px-2.5 py-1 text-[17px] hover:bg-surface-2 ${
-                      w.status === 'new' ? 'border-accent/40' : w.status === 'above' ? 'border-warm/40' : 'border-line'
+                    className={`zh border px-2.5 py-1 text-[17px] hover:bg-surface-2 ${
+                      w.status === 'new' ? 'border-dotted border-line' : w.status === 'above' ? 'border-dashed border-line' : 'border-line'
                     } ${cards[w.word] ? 'bg-accent-soft' : ''}`}
                   >
                     {w.word}
@@ -355,8 +349,8 @@ function ReaderView({ reading }: { reading: Reading }) {
 
         <div className="mt-4 flex flex-wrap gap-2">
           {justDone || doneAt ? (
-            <span className="inline-flex items-center gap-2 rounded-xl bg-ok-soft text-ok px-4 py-3 font-medium">
-              <CheckCircle2 size={18} /> {justDone ? <T k="doneThanks" hint="sub" /> : <T k="finished" hint="sub" />}
+            <span className="inline-flex items-center gap-2 bg-ok-soft text-ok px-4 py-3">
+              <CheckCircle2 size={18} /> <T k="finished" hint="sub" />
             </span>
           ) : (
             <Button variant="primary" size="lg" onClick={done}>
@@ -402,7 +396,7 @@ function ToolbarButton({ children, label, onClick, active }: { children: React.R
       title={label}
       aria-label={label}
       aria-pressed={active}
-      className={`grid h-9 min-w-9 place-items-center rounded-full px-1.5 transition-colors ${active ? 'bg-accent-soft text-accent' : 'text-ink-2 hover:bg-surface-2'}`}
+      className={`grid h-9 min-w-9 place-items-center px-1.5 ${active ? 'bg-accent-soft text-accent' : 'text-ink-2 hover:bg-surface-2'}`}
     >
       {children}
     </button>
@@ -421,14 +415,13 @@ interface BodyProps {
 function Body(props: BodyProps) {
   const { reading } = props;
   switch (reading.style) {
-    case 'chat':
-      return <ChatBody {...props} />;
     case 'post':
       return <PostBody {...props} />;
     case 'song':
       return <SongBody {...props} />;
     case 'drama':
     case 'dialogue':
+    case 'chat':
       return <ScriptBody {...props} />;
     default:
       return <ProseBody {...props} />;
@@ -445,65 +438,18 @@ function LineTools({ line, i, onSpeakLine }: { line: Line; i: number; onSpeakLin
   const global = useSettings((s) => s.showTranslations);
   return (
     <>
-      <span className="inline-flex align-middle ml-1 opacity-60 hover:opacity-100 transition-opacity">
-        <button onClick={() => onSpeakLine(i)} className="rounded-full p-1 text-ink-3 hover:text-accent" aria-label="Listen to this line">
+      <span className="inline-flex align-middle ml-1">
+        <button onClick={() => onSpeakLine(i)} className="p-1 text-ink-3 hover:text-accent" aria-label="Listen to this line">
           <Play size={13} />
         </button>
         {line.en && !global && (
-          <button onClick={() => setShowEn(!showEn)} className="rounded-full p-1 text-ink-3 hover:text-accent font-sans text-[11px] font-bold" aria-label="Show meaning">
+          <button onClick={() => setShowEn(!showEn)} className="p-1 text-ink-3 hover:text-accent font-sans text-[11px]" aria-label="Show meaning">
             EN
           </button>
         )}
       </span>
       {showEn && !global && <En line={line} show />}
     </>
-  );
-}
-
-const speakerColors = ['bg-rose-200 text-rose-900', 'bg-sky-200 text-sky-900', 'bg-amber-200 text-amber-900', 'bg-violet-200 text-violet-900', 'bg-emerald-200 text-emerald-900', 'bg-orange-200 text-orange-900'];
-function colorFor(name: string) {
-  let h = 0;
-  for (const ch of name) h = (h * 31 + ch.charCodeAt(0)) >>> 0;
-  return speakerColors[h % speakerColors.length];
-}
-
-function Avatar({ name }: { name: string }) {
-  return <span className={`zh grid h-9 w-9 shrink-0 place-items-center rounded-lg text-[15px] font-semibold ${colorFor(name)}`}>{[...name].slice(-1)[0]}</span>;
-}
-
-function ChatBody({ reading, showEn, speaking, onSpeakLine }: BodyProps) {
-  const me = reading.me ?? '我';
-  return (
-    <div className="rounded-3xl bg-surface-2 p-3 sm:p-5 space-y-3">
-      {reading.lines.map((line, i) => {
-        if (line.kind === 'break') return <div key={i} className="h-2" />;
-        if (line.kind === 'direction' || !line.speaker)
-          return (
-            <p key={i} id={`line-${i}`} className="text-center text-[0.7em] text-ink-3">
-              <ZhText text={line.zh} context={{ en: line.en, readingId: reading.id }} />
-              <En line={line} show={showEn} />
-            </p>
-          );
-        const mine = line.speaker === me;
-        return (
-          <div key={i} id={`line-${i}`} className={`flex gap-2 ${mine ? 'flex-row-reverse' : ''}`}>
-            {!mine && <Avatar name={line.speaker} />}
-            <div className={`max-w-[82%] ${mine ? 'items-end' : 'items-start'} flex flex-col`}>
-              {!mine && <span className="zh text-[0.55em] text-ink-3 mb-0.5 ml-1">{line.speaker}</span>}
-              <div
-                className={`relative rounded-2xl px-3.5 py-1.5 leading-[1.9] shadow-sm ${
-                  mine ? 'bg-[var(--me-bubble)] text-[var(--me-ink)] rounded-tr-md' : 'bg-surface rounded-tl-md'
-                } ${speaking === i ? 'ring-2 ring-accent' : ''}`}
-              >
-                <ZhText text={line.zh} context={{ en: line.en, readingId: reading.id }} />
-                <LineTools line={line} i={i} onSpeakLine={onSpeakLine} />
-                <En line={line} show={showEn} />
-              </div>
-            </div>
-          </div>
-        );
-      })}
-    </div>
   );
 }
 
@@ -514,44 +460,34 @@ function PostBody({ reading, showEn, speaking, onSpeakLine }: BodyProps) {
   const post = reading.lines.slice(0, split);
   const comments = reading.lines.slice(split);
   return (
-    <Card className="p-4 sm:p-5">
-      <div className="flex gap-3">
-        <Avatar name={me} />
-        <div className="min-w-0 flex-1">
-          <p className="zh text-[0.6em] font-semibold text-accent">{me}</p>
-          {post.map((line, i) => (
-            <div key={i} id={`line-${i}`} className={speaking === i ? 'line-speaking' : ''}>
-              <ZhText text={line.zh} context={{ en: line.en, readingId: reading.id }} />
-              <LineTools line={line} i={i} onSpeakLine={onSpeakLine} />
-              <En line={line} show={showEn} />
-            </div>
+    <div>
+      <p className="zh text-[0.72em] text-ink-2">{me}</p>
+      {post.map((line, i) => <PostLine key={i} line={line} i={i} {...{ reading, showEn, speaking, onSpeakLine }} />)}
+      {comments.length > 0 && (
+        <div className="mt-3 space-y-2 border-t border-line pt-3">
+          {comments.map((line, k) => line.kind !== 'break' && (
+            <PostLine key={split + k} line={line} i={split + k} showSpeaker {...{ reading, showEn, speaking, onSpeakLine }} />
           ))}
-          {comments.length > 0 && (
-            <div className="mt-3 rounded-xl bg-surface-2 px-3 py-2 space-y-1 text-[0.85em] leading-[1.9]">
-              <p className="text-[0.7em] text-ink-3">♡ {comments.filter((c) => c.speaker).length}</p>
-              {comments.map((line, k) => {
-                const i = split + k;
-                if (line.kind === 'break') return null;
-                return (
-                  <div key={i} id={`line-${i}`} className={speaking === i ? 'line-speaking' : ''}>
-                    <span className="zh font-semibold text-accent">{line.speaker}：</span>
-                    <ZhText text={line.zh} context={{ en: line.en, readingId: reading.id }} />
-                    <LineTools line={line} i={i} onSpeakLine={onSpeakLine} />
-                    <En line={line} show={showEn} />
-                  </div>
-                );
-              })}
-            </div>
-          )}
         </div>
-      </div>
-    </Card>
+      )}
+    </div>
+  );
+}
+
+function PostLine({ line, i, showSpeaker, reading, showEn, speaking, onSpeakLine }: BodyProps & { line: Line; i: number; showSpeaker?: boolean }) {
+  return (
+    <div id={`line-${i}`} className={speaking === i ? 'line-speaking' : ''}>
+      {showSpeaker && line.speaker && <span className="zh mr-2 text-[0.72em] text-ink-2">{line.speaker}：</span>}
+      <ZhText text={line.zh} context={{ en: line.en, readingId: reading.id }} />
+      <LineTools line={line} i={i} onSpeakLine={onSpeakLine} />
+      <En line={line} show={showEn} />
+    </div>
   );
 }
 
 function SongBody({ reading, showEn, speaking, onSpeakLine }: BodyProps) {
   return (
-    <div className="text-center py-2">
+    <div className="py-2">
       {reading.lines.map((line, i) =>
         line.kind === 'break' ? (
           <div key={i} className="h-6" />
@@ -574,14 +510,14 @@ function ScriptBody({ reading, showEn, speaking, onSpeakLine }: BodyProps) {
         if (line.kind === 'break') return <div key={i} className="h-3" />;
         if (line.kind === 'direction')
           return (
-            <div key={i} id={`line-${i}`} className={`text-[0.78em] text-ink-3 italic px-2 ${speaking === i ? 'line-speaking' : ''}`}>
+            <div key={i} id={`line-${i}`} className={`text-[0.78em] text-ink-3 px-2 ${speaking === i ? 'line-speaking' : ''}`}>
               <ZhText text={line.zh} context={{ en: line.en, readingId: reading.id }} />
               <En line={line} show={showEn} />
             </div>
           );
         return (
           <div key={i} id={`line-${i}`} className={`flex gap-3 px-2 ${speaking === i ? 'line-speaking' : ''}`}>
-            {line.speaker && <span className="zh shrink-0 text-[0.72em] font-semibold text-accent pt-[0.45em] min-w-[3.2em]">{line.speaker}</span>}
+            {line.speaker && <span className="zh shrink-0 text-[0.72em] text-accent pt-[0.45em] min-w-[3.2em]">{line.speaker}</span>}
             <div className="min-w-0 flex-1">
               <ZhText text={line.zh} context={{ en: line.en, readingId: reading.id }} />
               <LineTools line={line} i={i} onSpeakLine={onSpeakLine} />
@@ -604,7 +540,7 @@ function ProseBody({ reading, showEn, speaking, onSpeakLine }: BodyProps) {
         ) : (
           <div key={i} id={`line-${i}`} className={`${many ? 'cv-auto' : ''} ${speaking === i ? 'line-speaking' : ''} ${reading.style === 'diary' && i === 0 ? 'text-[0.8em] text-ink-3' : ''}`}>
             {line.time && <span className="mr-2 font-mono text-[0.55em] text-ink-3">{line.time}</span>}
-            {line.speaker && <span className="zh mr-1 font-semibold text-accent">{line.speaker}：</span>}
+            {line.speaker && <span className="zh mr-1 text-accent">{line.speaker}：</span>}
             <ZhText text={line.zh} context={{ en: line.en, readingId: reading.id }} />
             <LineTools line={line} i={i} onSpeakLine={onSpeakLine} />
             <En line={line} show={showEn} />
@@ -614,4 +550,3 @@ function ProseBody({ reading, showEn, speaking, onSpeakLine }: BodyProps) {
     </div>
   );
 }
-

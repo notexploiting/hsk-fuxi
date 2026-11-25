@@ -66,7 +66,7 @@ export const ZhText = memo(function ZhText({ text, context, highlight, noRuby, a
             role="button"
             tabIndex={0}
             data-w={t.text}
-            className={`tok st-${status} ${isActive ? 'is-active' : ''} ${strong ? 'font-bold text-accent' : ''}`}
+            className={`tok st-${status} ${isActive ? 'is-active' : ''} ${strong ? 'underline decoration-2' : ''}`}
             onClick={(e) => {
               e.stopPropagation();
               open(t.text, lookupContext(i));

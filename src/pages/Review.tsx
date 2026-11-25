@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router';
-import { ArrowLeft, PartyPopper } from 'lucide-react';
+import { ArrowLeft } from 'lucide-react';
 import { useDict } from '../state/dict';
 import { useProgress } from '../state/progress';
 import { useSettings } from '../state/settings';
@@ -65,8 +65,7 @@ export function Review() {
   if (!card) {
     return (
       <div className="py-14 text-center">
-        <PartyPopper size={40} className="mx-auto text-accent" />
-        <p className="mt-4 text-xl font-bold">
+        <p className="mt-4 text-xl">
           <T k="reviewDone" hint="sub" />
         </p>
         {doneCount > 0 && <p className="mt-1 text-ink-3">{doneCount} reviewed</p>}
@@ -87,7 +86,7 @@ export function Review() {
   return (
     <div className="mx-auto max-w-xl">
       <div className="mb-4 flex items-center gap-3">
-        <Link to="/practice" className="rounded-full p-2 -ml-2 hover:bg-surface-2" aria-label="Back">
+        <Link to="/practice" className="p-2 -ml-2 hover:bg-surface-2" aria-label="Back">
           <ArrowLeft size={20} />
         </Link>
         <ProgressBar value={doneCount} max={doneCount + queue.length} className="flex-1" />
@@ -95,7 +94,7 @@ export function Review() {
       </div>
       <Card className="p-6 text-center min-h-[22rem] flex flex-col">
         <div className="flex-1">
-          <p className="zh text-6xl font-semibold mt-4">{card.word}</p>
+          <p className="zh text-6xl mt-4">{card.word}</p>
           {ctx && (
             <p className="mt-6 text-xl leading-relaxed text-ink-2">
               <ZhText text={ctx} highlight={card.word} noRuby />
@@ -104,7 +103,7 @@ export function Review() {
           {revealed && (
             <div className="mt-6 border-t border-line pt-5">
               <div className="flex items-center justify-center gap-2">
-                {num && <Pinyin num={num} className="text-2xl font-medium" />}
+                {num && <Pinyin num={num} className="text-2xl" />}
                 <SpeakButton text={card.word} />
                 <LevelBadge level={dict.level(card.word)} />
               </div>
@@ -129,13 +128,13 @@ export function Review() {
           <div className="mt-6 grid grid-cols-4 gap-2">
             {(
               [
-                [0, 'again', 'bg-danger-soft text-danger'],
-                [1, 'hard', 'bg-warm-soft text-warm'],
-                [2, 'good', 'bg-ok-soft text-ok'],
-                [3, 'easy', 'bg-accent-soft text-accent'],
+                [0, 'again'],
+                [1, 'hard'],
+                [2, 'good'],
+                [3, 'easy'],
               ] as const
-            ).map(([g, k, cls]) => (
-              <button key={g} onClick={() => answer(g)} className={`rounded-xl px-1 py-2.5 font-medium ${cls} hover:brightness-95`}>
+            ).map(([g, k]) => (
+              <button key={g} onClick={() => answer(g)} className="border border-line px-1 py-2.5 hover:bg-surface-2">
                 <T k={k} hint="sub" className="items-center" />
                 <span className="block text-[11px] opacity-70 mt-0.5">{nextIntervalLabel(card, g)}</span>
               </button>

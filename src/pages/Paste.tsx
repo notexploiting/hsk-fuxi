@@ -62,20 +62,19 @@ export function Paste() {
   return (
     <div>
       <PageHeader title={<T k="pasteTitle" hint="inline" />} sub={t('pasteHint').text} />
-      <Card className="p-4 space-y-4">
+      <div className="space-y-4">
         <label className="block">
-          <span className="text-sm font-medium text-ink-2">
+          <span className="text-sm text-ink-2">
             <T k="titleLabel" hint="inline" />
           </span>
           <input
             value={title}
             onChange={(e) => setTitle(e.target.value)}
-            placeholder="月亮代表我的心 / 第3集"
-            className="zh mt-1 w-full rounded-xl border border-line bg-bg px-3 py-2.5 text-[17px] outline-none focus:border-accent"
+            className="zh mt-1 w-full border border-line bg-bg px-3 py-2.5 text-[17px] outline-none focus:border-accent"
           />
         </label>
         <label className="block">
-          <span className="text-sm font-medium text-ink-2">
+          <span className="text-sm text-ink-2">
             <T k="textLabel" hint="inline" />
           </span>
           <textarea
@@ -85,8 +84,7 @@ export function Paste() {
               setFileName('');
             }}
             rows={10}
-            placeholder={'你问我爱你有多深\n我爱你有几分……'}
-            className="zh mt-1 w-full rounded-xl border border-line bg-bg px-3 py-2.5 text-[17px] leading-relaxed outline-none focus:border-accent"
+            className="zh mt-1 w-full border border-line bg-bg px-3 py-2.5 text-[17px] leading-relaxed outline-none focus:border-accent"
           />
         </label>
         <div className="flex flex-wrap items-center gap-2">
@@ -101,7 +99,7 @@ export function Paste() {
             <FileUp size={16} /> <T k="chooseFile" />
           </Button>
           {fileName && <span className="text-sm text-ink-3">{fileName}</span>}
-          {text && <span className="text-xs rounded-md bg-surface-2 px-2 py-1 text-ink-3 uppercase">{format}</span>}
+          {text && <span className="text-xs bg-surface-2 px-2 py-1 text-ink-3">{format}</span>}
         </div>
         <div className="-mx-1 flex flex-wrap gap-2">
           {STYLES.map((s) => (
@@ -110,14 +108,14 @@ export function Paste() {
             </Chip>
           ))}
         </div>
-      </Card>
+      </div>
 
       {stats && (
         <Card className="mt-4 p-4">
           <p className="text-sm text-ink-2">
             {lines.filter((l) => l.kind !== 'break').length} lines · {t('youKnow', { n: stats.knownPct }).text}
           </p>
-          <p className="mt-2 font-semibold">
+          <p className="mt-2">
             {stats.unknown.length ? <T k="newWordsHere" params={{ n: stats.unknown.length }} hint="sub" /> : <T k="allKnownHere" />}
           </p>
           <p className="zh mt-2 text-lg leading-relaxed text-ink-2">

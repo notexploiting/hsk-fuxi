@@ -7,7 +7,7 @@ import { useIsKnown } from '../state/hooks';
 import { search } from '../lib/search';
 import { T, useT } from '../i18n/T';
 import type { StringKey } from '../i18n/strings';
-import { Chip, LevelBadge, PageHeader, ProgressBar } from '../components/ui';
+import { Chip, LevelBadge, PageHeader } from '../components/ui';
 import { useWordSheet } from '../components/WordSheet';
 
 type Filter = 'all' | 'unseen' | 'seen' | 'known' | 'unknown' | 'review';
@@ -63,7 +63,7 @@ export function Words() {
   return (
     <div>
       <PageHeader title={<T k="navWords" hint="inline" />} />
-      <div className="sticky top-[52px] md:top-0 z-20 -mx-4 md:-mx-8 px-4 md:px-8 py-2 bg-bg/90 backdrop-blur">
+      <div className="sticky top-[52px] md:top-0 z-20 -mx-4 md:-mx-8 px-4 md:px-8 py-2 bg-bg/90">
         <div className="relative">
           <Search size={18} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-ink-3" />
           <input
@@ -73,10 +73,10 @@ export function Words() {
             autoCapitalize="off"
             autoCorrect="off"
             spellCheck={false}
-            className="zh w-full rounded-2xl border border-line bg-surface pl-10 pr-10 py-3 text-[17px] outline-none focus:border-accent"
+            className="zh w-full border border-line bg-surface pl-10 pr-10 py-3 text-[17px] outline-none focus:border-accent"
           />
           {q && (
-            <button onClick={() => setQ('')} className="absolute right-3 top-1/2 -translate-y-1/2 rounded-full p-1 text-ink-3 hover:bg-surface-2" aria-label="Clear">
+            <button onClick={() => setQ('')} className="absolute right-3 top-1/2 -translate-y-1/2 p-1 text-ink-3 hover:bg-surface-2" aria-label="Clear">
               <X size={18} />
             </button>
           )}
@@ -101,26 +101,17 @@ export function Words() {
         </div>
       ) : (
         <div className="mt-3">
-          <div className="flex gap-2 overflow-x-auto no-scrollbar -mx-4 px-4 pb-1">
+          <div className="flex flex-wrap gap-2">
             {dict.levels.map((l) => (
               <Chip key={l} active={tab === l} onClick={() => { setTab(l); setLimit(120); }}>
                 HSK {l}
               </Chip>
             ))}
           </div>
-          <div className="mt-4 rounded-2xl bg-surface border border-line p-4">
-            <div className="flex justify-between text-sm">
-              <span className="font-semibold">
-                HSK {tab} · {allTab.length}
-              </span>
-              <span className="text-ink-3 tabular-nums">
-                {t('metWords').text} {metCount} · {t('knownWords').text} {knownCount}
-              </span>
-            </div>
-            <ProgressBar value={knownCount} max={allTab.length} tone="ok" className="mt-2" />
-            <ProgressBar value={metCount} max={allTab.length} className="mt-1.5" />
-          </div>
-          <div className="mt-3 flex gap-2 overflow-x-auto no-scrollbar -mx-4 px-4 pb-1">
+          <p className="mt-3 text-sm tabular-nums text-ink-2">
+            {t('metWords').text} {metCount} · {t('knownWords').text} {knownCount} · {allTab.length} total
+          </p>
+          <div className="mt-3 flex flex-wrap gap-2">
             {FILTERS.map(([f, k]) => (
               <Chip key={f} active={filter === f} onClick={() => { setFilter(f); setLimit(120); }}>
                 <T k={k} />
@@ -136,7 +127,7 @@ export function Words() {
               isKnown={isKnown}
             />
             {levelWords.length > limit && (
-              <button onClick={() => setLimit(limit + 200)} className="mt-3 w-full rounded-xl border border-line py-3 text-accent font-medium hover:bg-surface-2">
+              <button onClick={() => setLimit(limit + 200)} className="mt-3 w-full border border-line py-3 text-accent hover:bg-surface-2">
                 <T k="showMore" /> ({levelWords.length - limit})
               </button>
             )}
@@ -161,11 +152,11 @@ function WordRows({
   isKnown: (w: string) => boolean;
 }) {
   return (
-    <ul className="divide-y divide-line rounded-2xl border border-line bg-surface overflow-hidden">
+    <ul className="divide-y divide-line border border-line bg-surface overflow-hidden">
       {words.map((w) => (
         <li key={w.word}>
           <button onClick={() => onOpen(w.word)} className="flex w-full items-center gap-3 px-4 py-2.5 text-left hover:bg-surface-2">
-            <span className="zh min-w-[3.5rem] text-[22px] font-medium">{w.word}</span>
+            <span className="zh min-w-[3.5rem] text-[22px]">{w.word}</span>
             <span className="min-w-0 flex-1">
               <span className="block text-[15px] text-ink-2">{w.py}</span>
               <span className="block truncate text-sm text-ink-3">{w.gloss}</span>

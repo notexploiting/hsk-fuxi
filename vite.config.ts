@@ -15,10 +15,10 @@ export default defineConfig({
       manifest: {
         name: '复习 Fùxí — Mandarin reading practice',
         short_name: '复习',
-        description: 'Endless Mandarin readings, chat and review at your HSK level, with tap-to-look-up on every word.',
+        description: 'Mandarin reading, chat, and review for HSK learners.',
         lang: 'zh-Hans',
-        theme_color: '#0f766e',
-        background_color: '#f7f4ee',
+        theme_color: '#262626',
+        background_color: '#ffffff',
         display: 'standalone',
         start_url: './',
         scope: './',
