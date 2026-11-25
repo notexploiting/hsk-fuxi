@@ -1,12 +1,3 @@
-/**
- * Chinese word segmentation + per-word analysis.
- *
- * Segmentation is a shortest-path search over the dictionary (HSK words are
- * slightly preferred so text splits the way a learner's word lists do).
- * Words that aren't on the HSK lists but are made entirely of HSK words
- * (这个, 看不懂, 吃饭 …) are "composite": they count as the highest level of
- * their parts, so they aren't flagged as unknown vocabulary.
- */
 import type { Dictionary } from './dict';
 
 export type TokenKind = 'word' | 'punct' | 'space' | 'latin' | 'newline';
@@ -28,7 +19,7 @@ export const hasHan = (s: string) => HAN_RE.test(s);
 function wordCost(dict: Dictionary, w: string): number {
   const logTotal = Math.log(dict.corpusTotal);
   const level = dict.level(w);
-  // HSK words are common by definition, even when the corpus list lacks them (不客气)
+  // Give HSK words such as 不客气 a fallback count when the corpus omits them.
   const count = dict.count(w) || (level ? 300 : 0);
   let cost = logTotal - Math.log(count + 0.5);
   if (!count) {
@@ -43,41 +34,51 @@ function wordCost(dict: Dictionary, w: string): number {
 /** Dictionary compounds we never keep as one token (they read better split, or carry a misleading gloss). */
 const NEVER_WORD = new Set(['你妈', '你爸', '我妈', '我爸', '他妈', '她妈', '他爸', '她爸']);
 
-/** Segment a run of Han characters. */
-function segmentHan(run: string, dict: Dictionary, mode: 'all' | 'hsk' | 'partial' = 'all'): string[] | null {
+type SegmentationMode = 'dictionary' | 'hsk' | 'hskWithFallback';
+
+/**
+ * Work from right to left. At each character, add each candidate's cost to the
+ * cheapest split of the remaining text and record where the winning word ends.
+ * In 今天天气很好, compare 天 plus the best split of 气很好 with 天气 plus the
+ * best split of 很好. 天气 wins, leaving 很 / 好. At 今, 今天 wins and leaves
+ * 天气 / 很 / 好, so the complete split is 今天 / 天气 / 很 / 好.
+ */
+function segmentHan(run: string, dict: Dictionary, mode: SegmentationMode = 'dictionary'): string[] | null {
   const chars = [...run];
-  const n = chars.length;
-  const maxLen = Math.min(dict.maxWordLength, 8);
-  const best = new Float64Array(n + 1).fill(Infinity);
-  const next = new Int32Array(n + 1).fill(-1);
-  best[n] = 0;
-  for (let i = n - 1; i >= 0; i--) {
-    let w = '';
-    for (let L = 1; L <= maxLen && i + L <= n; L++) {
-      w += chars[i + L - 1];
+  const maxLength = Math.min(dict.maxWordLength, 8);
+  const bestCost = new Float64Array(chars.length + 1).fill(Infinity);
+  const wordEnd = new Int32Array(chars.length + 1).fill(-1);
+  bestCost[chars.length] = 0;
+  for (let start = chars.length - 1; start >= 0; start--) {
+    let word = '';
+    for (let end = start + 1; end <= chars.length && end - start <= maxLength; end++) {
+      word += chars[end - 1];
       let cost: number;
-      if (mode === 'hsk') {
-        if (!dict.isHsk(w)) continue;
+      if (mode === 'dictionary') {
+        if (end - start > 1 && (!dict.has(word) || NEVER_WORD.has(word))) continue;
+        cost = wordCost(dict, word);
+      } else if (dict.isHsk(word)) {
         cost = 1;
-      } else if (mode === 'partial') {
-        if (dict.isHsk(w)) cost = 1;
-        else if (L === 1) cost = 2;
-        else continue;
+      } else if (mode === 'hskWithFallback' && end === start + 1) {
+        cost = 2;
       } else {
-        if (L > 1 && (!dict.has(w) || NEVER_WORD.has(w))) continue;
-        cost = wordCost(dict, w);
+        continue;
       }
-      const total = cost + best[i + L];
-      if (total < best[i]) {
-        best[i] = total;
-        next[i] = i + L;
+
+      const total = cost + bestCost[end];
+      if (total < bestCost[start]) {
+        bestCost[start] = total;
+        wordEnd[start] = end;
       }
     }
   }
-  if (!Number.isFinite(best[0])) return null;
-  const out: string[] = [];
-  for (let i = 0; i < n; i = next[i]) out.push(chars.slice(i, next[i]).join(''));
-  return out;
+
+  if (!Number.isFinite(bestCost[0])) return null;
+  const words: string[] = [];
+  for (let start = 0; start < chars.length; start = wordEnd[start]) {
+    words.push(chars.slice(start, wordEnd[start]).join(''));
+  }
+  return words;
 }
 
 /** Split text into tokens (words, punctuation, spaces, Latin runs, newlines). */
@@ -103,31 +104,26 @@ export function segment(text: string, dict: Dictionary): Token[] {
 }
 
 export interface WordInfo {
-  /** HSK level of the word, or the highest level among its HSK parts; null = not made of HSK words */
+  /** HSK list level or an estimate based on the word's parts or characters. */
   level: number | null;
-  /**
-   * Level a learner effectively needs: the HSK level for list words and for
-   * "transparent" compounds (这个, 看不懂, 我们的, 天天 …); null for words
-   * whose meaning isn't obvious from their parts (外卖, 小说 …) or that aren't
-   * made of HSK words at all.
-   */
+  /** Level used for study difficulty. Opaque compounds such as 外卖 have no effective level. */
   effectiveLevel: number | null;
-  /** HSK words this word is made of ([word] itself for HSK words); null when not fully composable */
+  /** Full HSK split, or the canonical entry for a list word. */
   parts: string[] | null;
-  /** HSK words found inside the word even when it isn't fully composable (吃饭 → 吃) */
+  /** HSK words found even when some characters cannot be matched to list words. */
   subwords: string[];
-  /** True when the word itself is an HSK list entry (or its 儿-form) */
+  /** True for a list entry or a spelling matched to one through 儿. */
   isHsk: boolean;
-  /** Composite of HSK words whose meaning follows from its parts */
+  /** True for list entries and compounds the app treats as understandable from their parts. */
   transparent: boolean;
 }
 
-/** Characters whose presence makes a compound grammatical rather than a new word. */
+/** Characters that suggest a compound is understandable from its parts. */
 const FUNCTION_CHARS = new Set(
   '不没了的得地个一二两三四五六七八九十百千万零这那哪们着过很太也都就还吗呢吧啊么些每几来去完给见到'.split(''),
 );
 
-/** Common two-character combinations that are just their parts. */
+/** Common combinations treated as understandable from their parts. */
 const TRANSPARENT = new Set(
   (
     '吃饭 喝水 喝茶 看书 读书 写字 回家 上课 下课 好看 好听 好玩 每天 今年 明年 男生 女生 男朋友 女朋友 ' +
@@ -139,8 +135,7 @@ const TRANSPARENT = new Set(
   ).split(/\s+/),
 );
 
-const infoCache = new WeakMap<Dictionary, Map<string, WordInfo>>();
-const cacheState = new WeakMap<Dictionary, boolean>();
+const infoCache = new WeakMap<Dictionary, { cedictLoaded: boolean; words: Map<string, WordInfo> }>();
 
 function isReduplication(w: string, dict: Dictionary): boolean {
   const c = [...w];
@@ -153,51 +148,60 @@ function isReduplication(w: string, dict: Dictionary): boolean {
 }
 
 export function wordInfo(dict: Dictionary, word: string): WordInfo {
-  // results depend on whether CC-CEDICT has loaded (traditional forms, segmentation)
+  // CC-CEDICT adds traditional mappings and can change how a word is split.
   let cache = infoCache.get(dict);
-  if (!cache || cacheState.get(dict) !== dict.cedictLoaded) {
-    infoCache.set(dict, (cache = new Map()));
-    cacheState.set(dict, dict.cedictLoaded);
+  if (!cache || cache.cedictLoaded !== dict.cedictLoaded) {
+    cache = { cedictLoaded: dict.cedictLoaded, words: new Map() };
+    infoCache.set(dict, cache);
   }
-  const hit = cache.get(word);
-  if (hit) return hit;
-  let info: WordInfo;
+  const cached = cache.words.get(word);
+  if (cached) return cached;
+
+  const info = analyzeWord(dict, word);
+  cache.words.set(word, info);
+  return info;
+}
+
+function analyzeWord(dict: Dictionary, word: string): WordInfo {
   const simp = dict.toSimplified(word);
-  // 玩儿 → 玩, 一点 → 一点儿, 一会 → 一会儿: treat erhua and non-erhua forms as the same word
-  const h =
+  // 玩儿 can match 玩, and 一点 can match 一点儿.
+  const entry =
     dict.hsk(simp) ??
     (simp.length > 1 && simp.endsWith('儿') ? dict.hsk(simp.slice(0, -1)) : undefined) ??
     (simp.length > 1 ? dict.hsk(simp + '儿') : undefined);
-  if (h) info = { level: h.level, effectiveLevel: h.level, parts: [h.simp], subwords: [h.simp], isHsk: true, transparent: true };
-  else if (!hasHan(simp)) info = { level: null, effectiveLevel: null, parts: null, subwords: [], isHsk: false, transparent: false };
-  else {
-    const chars = [...simp];
-    const parts = segmentHan(simp, dict, 'hsk');
-    const subwords = parts ?? segmentHan(simp, dict, 'partial')!.filter((p) => dict.isHsk(p));
-    const charLevels = chars.map((c) => dict.charLevel(c));
-    const charsKnown = charLevels.every((l) => l !== null);
-    const allow = TRANSPARENT.has(simp);
-    if (parts || charsKnown || allow) {
-      const levels = parts
-        ? parts.map((p) => dict.level(p)!)
-        : charsKnown
-          ? (charLevels as number[])
-          : subwords.map((p) => dict.level(p)!);
-      const level = levels.length ? Math.max(...levels) : 1;
-      const transparent =
-        allow ||
-        chars.length === 1 ||
-        chars.length >= 3 ||
-        simp.endsWith('们') ||
-        chars.some((ch) => FUNCTION_CHARS.has(ch)) ||
-        isReduplication(simp, dict);
-      info = { level, effectiveLevel: transparent ? level : null, parts, subwords, isHsk: false, transparent };
-    } else {
-      info = { level: null, effectiveLevel: null, parts: null, subwords, isHsk: false, transparent: false };
-    }
+  if (entry) {
+    return { level: entry.level, effectiveLevel: entry.level, parts: [entry.simp], subwords: [entry.simp], isHsk: true, transparent: true };
   }
-  cache.set(word, info);
-  return info;
+  if (!hasHan(simp)) {
+    return { level: null, effectiveLevel: null, parts: null, subwords: [], isHsk: false, transparent: false };
+  }
+
+  const chars = [...simp];
+  const parts = segmentHan(simp, dict, 'hsk');
+  const subwords = parts ?? segmentHan(simp, dict, 'hskWithFallback')!.filter((part) => dict.isHsk(part));
+  const charLevels = chars.map((char) => dict.charLevel(char));
+  const allCharsInListWords = charLevels.every((level) => level !== null);
+  const listedAsTransparent = TRANSPARENT.has(simp);
+  if (!parts && !allCharsInListWords && !listedAsTransparent) {
+    return { level: null, effectiveLevel: null, parts: null, subwords, isHsk: false, transparent: false };
+  }
+
+  // Estimate difficulty from the hardest part, or from character levels when
+  // only the characters occur on the lists. Allowlisted forms can use partial matches.
+  const levels = parts
+    ? parts.map((part) => dict.level(part)!)
+    : allCharsInListWords
+      ? charLevels
+      : subwords.map((part) => dict.level(part)!);
+  const level = levels.length ? Math.max(...levels) : 1;
+  const transparent =
+    listedAsTransparent ||
+    chars.length === 1 ||
+    chars.length >= 3 ||
+    simp.endsWith('们') ||
+    chars.some((char) => FUNCTION_CHARS.has(char)) ||
+    isReduplication(simp, dict);
+  return { level, effectiveLevel: transparent ? level : null, parts, subwords, isHsk: false, transparent };
 }
 
 /** HSK words a text contains (compounds contribute the HSK words inside them). */
@@ -212,7 +216,7 @@ export function hskWordsIn(text: string, dict: Dictionary): string[] {
 
 /**
  * The HSK level needed to read a piece of text: the highest level of any word
- * in it. Returns Infinity if some word isn't covered by the HSK lists at all.
+ * in it. Returns Infinity if any word has no effective level.
  */
 export function textLevel(text: string, dict: Dictionary): number {
   let max = 0;

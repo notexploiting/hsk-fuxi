@@ -1,5 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { loadDict } from './helpers';
+import { Dictionary } from '../src/lib/dict';
+import { makeIsKnown } from '../src/lib/knowledge';
 import { segment, wordInfo, textLevel, hskWordsIn, sentences } from '../src/lib/segment';
 import { search } from '../src/lib/search';
 
@@ -26,6 +28,18 @@ describe('dictionary', () => {
     expect(dict.toSimplified('電腦')).toBe('电脑');
     expect(dict.level('電腦')).toBe(1);
     expect(dict.entries('愛').length).toBeGreaterThan(0);
+  });
+  it('refreshes cached word analysis and pinyin keys when CC-CEDICT loads', () => {
+    const loadingDict = new Dictionary({
+      standard: 'hsk2', name: 'HSK 2.0', source: 'test', levels: { 1: 1 },
+      words: [['猫', '猫', 1, 1, [['māo', 'mao1', 'cat']]]],
+    });
+    expect(wordInfo(loadingDict, '貓').isHsk).toBe(false);
+    expect(loadingDict.pinyinIndex().plain).toEqual([]);
+
+    loadingDict.addCedict('猫\t貓\tmao1\t/cat/\t10');
+    expect(wordInfo(loadingDict, '貓')).toMatchObject({ isHsk: true, parts: ['猫'] });
+    expect(loadingDict.pinyinIndex().plain).toEqual(['mao']);
   });
 });
 
@@ -58,6 +72,23 @@ describe('segmentation', () => {
   });
   it('splits sentences', () => {
     expect(sentences('你好！你叫什么名字？我叫小明。')).toEqual(['你好！', '你叫什么名字？', '我叫小明。']);
+  });
+});
+
+describe('learner knowledge', () => {
+  it('uses explicit marks before inferring knowledge from list levels or compound parts', () => {
+    const defaultKnowledge = makeIsKnown(dict, { knownUpTo: 1, known: {}, unknown: {} });
+    expect(defaultKnowledge('这个')).toBe(true);
+    expect(defaultKnowledge('外卖')).toBe(false);
+
+    const markedKnowledge = makeIsKnown(dict, {
+      knownUpTo: 1,
+      known: { 外卖: 1, 電腦: 1 },
+      unknown: { 个: 1, 电脑: 1 },
+    });
+    expect(markedKnowledge('这个')).toBe(false);
+    expect(markedKnowledge('外卖')).toBe(true);
+    expect(markedKnowledge('電腦')).toBe(false);
   });
 });
 

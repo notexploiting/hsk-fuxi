@@ -15,83 +15,97 @@ export interface SearchResult {
 }
 
 export function search(dict: Dictionary, raw: string, limit = 60): SearchResult[] {
-  const q = raw.trim();
-  if (!q) return [];
-  const results = new Map<string, SearchResult>();
-  const add = (word: string, score: number, match: SearchResult['match']) => {
-    const level = dict.level(word);
-    const h = dict.hsk(word);
-    // HSK words first, then common ones (frequency rank), then shorter words
-    const bonus = (level ? 40 - level * 3 : 0) + (h?.freq ? Math.max(0, 10 - h.freq / 600) : 0) - word.length * 0.5;
-    const total = score + bonus;
-    const prev = results.get(word);
-    if (prev && prev.score >= total) return;
-    results.set(word, { word, py: dict.pinyin(word), gloss: dict.gloss(word, 4), level, score: total, match });
-  };
+  const query = raw.trim();
+  if (!query) return [];
 
-  if (hasHan(q)) {
-    const simp = dict.toSimplified(q);
-    if (dict.has(q) || dict.has(simp)) add(simp, 100, 'hanzi');
+  const results = new Map<string, SearchResult>();
+
+  if (hasHan(query)) {
+    collectHanziMatches();
+  } else {
+    collectPinyinMatches();
+    collectEnglishMatches();
+  }
+  return [...results.values()].sort((a, b) => b.score - a.score).slice(0, limit);
+
+  // Each match contributes a base score. Add ranking adjustments and keep the
+  // highest-scoring match per word across entries, readings, and search types.
+  function addMatch(word: string, baseScore: number, match: SearchResult['match']) {
+    const entry = dict.hsk(word);
+    const level = entry?.level ?? null;
+    const levelBonus = level ? 40 - level * 3 : 0;
+    const frequencyBonus = entry?.freq ? Math.max(0, 10 - entry.freq / 600) : 0;
+    const bonus = levelBonus + frequencyBonus - word.length * 0.5;
+    const score = baseScore + bonus;
+    const previous = results.get(word);
+    if (previous && previous.score >= score) return;
+    results.set(word, { word, py: dict.pinyin(word), gloss: dict.gloss(word, 4), level, score, match });
+  }
+
+  function collectHanziMatches() {
+    const simp = dict.toSimplified(query);
+    if (dict.has(query) || dict.has(simp)) addMatch(simp, 100, 'hanzi');
     for (const h of dict.allHsk()) {
       if (h.simp === simp) continue;
-      if (h.simp.startsWith(simp)) add(h.simp, 60, 'hanzi');
-      else if (h.simp.includes(simp)) add(h.simp, 45, 'hanzi');
+      if (h.simp.startsWith(simp)) addMatch(h.simp, 60, 'hanzi');
+      else if (h.simp.includes(simp)) addMatch(h.simp, 45, 'hanzi');
     }
     let extra = 0;
     dict.forEachCedict((w) => {
       if (extra > 400 || w === simp || results.has(w)) return;
       if (w.startsWith(simp)) {
-        add(w, 30, 'hanzi');
+        addMatch(w, 30, 'hanzi');
         extra++;
       } else if (w.length <= simp.length + 3 && w.includes(simp)) {
-        add(w, 15, 'hanzi');
+        addMatch(w, 15, 'hanzi');
         extra++;
       }
     });
-    return top(results, limit);
   }
 
-  const lower = q.toLowerCase();
-  const looksPinyin = /^[a-zA-Züāáǎàēéěèīíǐìōóǒòūúǔùǖǘǚǜ:\s1-5']+$/u.test(q.normalize('NFC'));
+  function collectPinyinMatches() {
+    const looksPinyin = /^[a-zA-Züāáǎàēéěèīíǐìōóǒòūúǔùǖǘǚǜ:\s1-5']+$/u.test(query.normalize('NFC'));
+    if (!looksPinyin) return;
 
-  // ---- pinyin ----
-  if (looksPinyin) {
-    const toned = hasToneInfo(q);
-    const key = toned ? markedKey(q) : plainKey(q);
-    if (key) {
-      for (const h of dict.allHsk()) {
-        for (const r of h.readings) {
-          const k = toned ? markedKey(r.num) : plainKey(r.num);
-          if (k === key) add(h.simp, 90, 'pinyin');
-          else if (k.startsWith(key) && key.length >= 2) add(h.simp, 50, 'pinyin');
-        }
+    const useTones = hasToneInfo(query);
+    const toKey = useTones ? markedKey : plainKey;
+    const key = toKey(query);
+    if (!key) return;
+
+    for (const entry of dict.allHsk()) {
+      for (const reading of entry.readings) {
+        const readingKey = toKey(reading.num);
+        if (readingKey === key) addMatch(entry.simp, 90, 'pinyin');
+        else if (readingKey.startsWith(key) && key.length >= 2) addMatch(entry.simp, 50, 'pinyin');
       }
-      if (dict.cedictLoaded) {
-        const idx = dict.pinyinIndex();
-        const keys = toned ? idx.marked : idx.plain;
-        let n = 0;
-        for (let i = 0; i < keys.length && n < 300; i++) {
-          if (keys[i] === key) {
-            const e = dict.entryAt(i);
-            add(e.simp, e.proper ? 40 : 70, 'pinyin');
-            n++;
-          }
-        }
-        if (key.length >= 3) {
-          for (let i = 0; i < keys.length && n < 300; i++) {
-            if (keys[i].length > key.length && keys[i].startsWith(key)) {
-              const e = dict.entryAt(i);
-              if (!e.proper) add(e.simp, 20, 'pinyin');
-              n++;
-            }
-          }
-        }
+    }
+    if (!dict.cedictLoaded) return;
+
+    const index = dict.pinyinIndex();
+    const keys = useTones ? index.marked : index.plain;
+    let matches = 0;
+    // Exact matches use the CC-CEDICT match limit first.
+    for (let i = 0; i < keys.length && matches < 300; i++) {
+      if (keys[i] === key) {
+        const entry = dict.entryAt(i);
+        addMatch(entry.simp, entry.proper ? 40 : 70, 'pinyin');
+        matches++;
+      }
+    }
+    if (key.length < 3) return;
+    for (let i = 0; i < keys.length && matches < 300; i++) {
+      if (keys[i].length > key.length && keys[i].startsWith(key)) {
+        const entry = dict.entryAt(i);
+        if (!entry.proper) addMatch(entry.simp, 20, 'pinyin');
+        matches++;
       }
     }
   }
 
-  // ---- English ----
-  if (/[a-z]/i.test(lower) && lower.length >= 2) {
+  function collectEnglishMatches() {
+    const lower = query.toLowerCase();
+    if (!/[a-z]/i.test(lower) || lower.length < 2) return;
+
     const wordRe = new RegExp(`(^|[^a-z])${escapeRe(lower)}($|[^a-z])`);
     const scoreDefs = (defs: string[]): number => {
       let best = 0;
@@ -105,7 +119,7 @@ export function search(dict: Dictionary, raw: string, limit = 60): SearchResult[
     };
     for (const h of dict.allHsk()) {
       const s = scoreDefs(h.readings.flatMap((r) => r.defs));
-      if (s) add(h.simp, s, 'english');
+      if (s) addMatch(h.simp, s, 'english');
     }
     if (dict.cedictLoaded) {
       let n = 0;
@@ -117,17 +131,12 @@ export function search(dict: Dictionary, raw: string, limit = 60): SearchResult[
         if (e.proper) return;
         const s = scoreDefs(e.defs);
         if (s) {
-          add(w, s - 10, 'english');
+          addMatch(w, s - 10, 'english');
           n++;
         }
       });
     }
   }
-  return top(results, limit);
-}
-
-function top(results: Map<string, SearchResult>, limit: number) {
-  return [...results.values()].sort((a, b) => b.score - a.score).slice(0, limit);
 }
 
 function escapeRe(s: string) {

@@ -9,23 +9,28 @@ export interface KnowledgeInput {
   unknown: Record<string, 1>;
 }
 
-/** Returns a function telling whether you (probably) know a word. */
-export function makeIsKnown(dict: Dictionary, k: KnowledgeInput) {
-  const hskKnown = (w: string) => {
-    if (k.unknown[w]) return false;
-    if (k.known[w]) return true;
-    const l = dict.level(w);
-    return l !== null && l <= k.knownUpTo;
-  };
-  return (word: string): boolean => {
+export function makeIsKnown(dict: Dictionary, { knownUpTo, known, unknown }: KnowledgeInput) {
+  function isKnownHskEntry(entry: string): boolean {
+    if (unknown[entry]) return false;
+    if (known[entry]) return true;
+    const level = dict.level(entry);
+    return level !== null && level <= knownUpTo;
+  }
+
+  return function isKnown(word: string): boolean {
+    // Explicit marks for either spelling take priority over an estimated level.
     const simp = dict.toSimplified(word);
-    if (k.unknown[simp] || k.unknown[word]) return false;
-    if (k.known[simp] || k.known[word]) return true;
+    if (unknown[simp] || unknown[word]) return false;
+    if (known[simp] || known[word]) return true;
+
     const info = wordInfo(dict, simp);
-    if (info.isHsk) return hskKnown(info.parts![0]);
+    if (info.isHsk) return isKnownHskEntry(info.parts![0]);
+
+    // Infer knowledge of a transparent compound from all its HSK parts.
+    // Without a full HSK split, compare its estimated level to the known cutoff.
     if (!info.transparent || info.level === null) return false;
-    if (info.parts) return info.parts.every(hskKnown);
-    return info.level <= k.knownUpTo;
+    if (info.parts) return info.parts.every(isKnownHskEntry);
+    return info.level <= knownUpTo;
   };
 }
 

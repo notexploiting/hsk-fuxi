@@ -34,6 +34,7 @@ export function Words() {
   const isKnown = useIsKnown();
   const { open } = useWordSheet();
 
+  // Refresh results when CC-CEDICT extends the same dict instance.
   // eslint-disable-next-line react-hooks/exhaustive-deps
   const results = useMemo(() => (query.trim() ? search(dict, query) : null), [query, dict, version]);
 
