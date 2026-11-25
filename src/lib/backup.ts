@@ -75,11 +75,17 @@ const backupSchema = z.object({
 export function parseBackup(raw: string) {
   const result = backupSchema.safeParse(JSON.parse(raw));
   if (!result.success) throw new Error('This is not a supported Fùxí backup, or it contains invalid data. Choose an exported Fùxí JSON file.');
+
   const data = result.data;
   return {
     name: data.profile?.name ?? 'Imported profile',
-    // Legacy exports had no goal; preserve the original family/drama experience.
-    settings: { ...DEFAULT_SETTINGS, ...data.settings, learningGoal: data.settings.learningGoal ?? 'heritage', apiKey: '' },
+    settings: {
+      ...DEFAULT_SETTINGS,
+      ...data.settings,
+      // Older backups used the heritage content before learning goals existed.
+      learningGoal: data.settings.learningGoal ?? 'heritage',
+      apiKey: '',
+    },
     progress: data.progress,
     library: data.library ?? { readings: {}, chats: {} },
   };
@@ -88,12 +94,15 @@ export function parseBackup(raw: string) {
 export type ProfileData = ReturnType<typeof parseBackup>;
 
 export interface ProfileInput {
-  name: string; settings: SettingsData;
-  progress?: ProfileData['progress']; library?: ProfileData['library'];
+  name: string;
+  settings: SettingsData;
+  progress?: ProfileData['progress'];
+  library?: ProfileData['library'];
 }
 
 export async function writeProfileData(id: string, data: ProfileInput): Promise<void> {
   const encode = (state: unknown) => JSON.stringify({ state, version: 1 });
+  // Setup and reset write to the destination ID while the live stores use the page's ID.
   await idbSet(profileStorageKey('fuxi-library', id), encode(data.library ?? { readings: {}, chats: {} }));
   localStorage.setItem(profileStorageKey('fuxi-settings', id), encode(data.settings));
   localStorage.setItem(profileStorageKey('fuxi-progress', id), encode(data.progress ?? EMPTY_PROGRESS));
@@ -102,9 +111,10 @@ export async function writeProfileData(id: string, data: ProfileInput): Promise<
 export async function saveNewProfile(data: ProfileInput): Promise<string> {
   const name = data.name.trim().slice(0, 60);
   if (!name) throw new Error('Give your profile a name.');
+
   const id = uid('profile');
-  // Persist all data before making this profile available or changing learners.
   await writeProfileData(id, data);
+  // Only a fully written profile joins the list and becomes active.
   useProfiles.getState().add({ id, name, createdAt: Date.now() });
   return id;
 }
