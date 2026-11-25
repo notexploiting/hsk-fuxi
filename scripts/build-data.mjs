@@ -28,12 +28,20 @@ const CEDICT_PKG = 'cedict-json@1.3.20251213';
 const HSKHSK = 'https://raw.githubusercontent.com/glxxyz/hskhsk.com/main/data/lists';
 const DRK = 'https://raw.githubusercontent.com/drkameleon/complete-hsk-vocabulary/main/wordlists/exclusive/old';
 const JIEBA = 'https://raw.githubusercontent.com/fxsjy/jieba/master/jieba/dict.txt';
+const isHan = (s) => /^[㐀-鿿豈-﫿]+$/u.test(s);
+const VARIANT_ONLY = /^(old |archaic |ancient |Japanese |erroneous )?(variant|form) of /i;
+
+mkdirSync(OUT, { recursive: true });
+// Both outputs use the same corpus counts for segmentation.
+const corpus = await loadCorpusCounts();
+await buildHskData(corpus);
+buildCedictData(corpus);
 
 /** word → corpus count from jieba's dictionary (used to pick the most likely segmentation) */
-async function loadCounts() {
+async function loadCorpusCounts() {
   const counts = new Map();
   let total = 0;
-  for (const line of (await text(JIEBA)).split('\n')) {
+  for (const line of (await fetchText(JIEBA)).split('\n')) {
     const [w, c] = line.split(' ');
     const n = Number(c);
     if (!w || !n) continue;
@@ -43,21 +51,46 @@ async function loadCounts() {
   return { counts, total };
 }
 
-async function text(url) {
+async function fetchText(url) {
   const res = await fetch(url);
   if (!res.ok) throw new Error(`${res.status} fetching ${url}`);
   return res.text();
 }
 
-const isHan = (s) => /^[㐀-鿿豈-﫿]+$/u.test(s);
-
 /* ---------------------------- HSK 2.0 lists ---------------------------- */
 
-async function buildHsk({ counts, total }) {
+async function buildHskData({ counts, total }) {
+  const words = await loadHskEntries();
+  await applyFrequencyRanks(words);
+  fixReadings(words);
+
+  const levelCounts = {};
+  for (const w of words.values()) levelCounts[w.level] = (levelCounts[w.level] ?? 0) + 1;
+  const out = {
+    standard: 'hsk2',
+    name: 'HSK 2.0 (2012)',
+    source: 'Official HSK 2012 word lists via hskhsk.com (MIT); frequency ranks via complete-hsk-vocabulary (MIT); corpus counts via jieba (MIT)',
+    levels: levelCounts,
+    corpusTotal: total,
+    // [simplified, traditional|'' , level, frequency rank, [[pinyin, numeric, "def1; def2"], ...], corpus count]
+    words: [...words.values()].map((w) => [
+      w.simp,
+      w.trad,
+      w.level,
+      w.freq,
+      w.readings.map((r) => [r.py, r.num, r.defs.join('; ')]),
+      counts.get(w.simp) ?? 0,
+    ]),
+  };
+  writeFileSync(join(OUT, 'hsk2.json'), JSON.stringify(out));
+  console.log('HSK 2.0 levels:', levelCounts, 'total', words.size);
+}
+
+async function loadHskEntries() {
   const words = new Map(); // simplified -> entry
   for (let level = 1; level <= 6; level++) {
     const url = `${HSKHSK}/${encodeURIComponent(`HSK Official With Definitions 2012 L${level}.txt`)}`;
-    const raw = (await text(url)).replace(/^﻿/, '');
+    const raw = (await fetchText(url)).replace(/^﻿/, '');
     for (const line of raw.split(/\r?\n/)) {
       if (!line.trim()) continue;
       const [simp, trad, num, marks, defs] = line.split('\t').map((s) => (s ?? '').trim());
@@ -87,16 +120,21 @@ async function buildHsk({ counts, total }) {
       words.set(simp, { simp, trad: trad === simp ? '' : trad, level, readings, freq: 0 });
     }
   }
+  return words;
+}
 
-  // Frequency ranks (lower = more common)
+// Frequency rank is separate from the corpus count. A lower rank means a more common word.
+async function applyFrequencyRanks(words) {
   for (let level = 1; level <= 6; level++) {
-    const list = JSON.parse(await text(`${DRK}/${level}.json`));
+    const list = JSON.parse(await fetchText(`${DRK}/${level}.json`));
     for (const e of list) {
       const w = words.get(e.simplified);
       if (w && e.frequency) w.freq = e.frequency;
     }
   }
+}
 
+function fixReadings(words) {
   // Hand fixes for rows where the source lines up readings and meanings wrongly.
   const FIXUPS = {
     只: [
@@ -118,27 +156,6 @@ async function buildHsk({ counts, total }) {
     const w = words.get(simp);
     if (w) w.readings = readings;
   }
-
-  const levelCounts = {};
-  for (const w of words.values()) levelCounts[w.level] = (levelCounts[w.level] ?? 0) + 1;
-  const out = {
-    standard: 'hsk2',
-    name: 'HSK 2.0 (2012)',
-    source: 'Official HSK 2012 word lists via hskhsk.com (MIT); frequency ranks via complete-hsk-vocabulary (MIT); corpus counts via jieba (MIT)',
-    levels: levelCounts,
-    corpusTotal: total,
-    // [simplified, traditional|'' , level, frequency rank, [[pinyin, numeric, "def1; def2"], ...], corpus count]
-    words: [...words.values()].map((w) => [
-      w.simp,
-      w.trad,
-      w.level,
-      w.freq,
-      w.readings.map((r) => [r.py, r.num, r.defs.join('; ')]),
-      counts.get(w.simp) ?? 0,
-    ]),
-  };
-  writeFileSync(join(OUT, 'hsk2.json'), JSON.stringify(out));
-  console.log('HSK 2.0 levels:', levelCounts, 'total', words.size);
 }
 
 function splitDefs(s) {
@@ -150,11 +167,10 @@ function splitDefs(s) {
 
 /* ------------------------------ CC-CEDICT ------------------------------ */
 
-const VARIANT_ONLY = /^(old |archaic |ancient |Japanese |erroneous )?(variant|form) of /i;
-
-function buildCedict({ counts }) {
+function buildCedictData({ counts }) {
   const dir = mkdtempSync(join(tmpdir(), 'cedict-'));
   try {
+    // Read the pinned npm release without adding a runtime dependency.
     execFileSync('npm', ['pack', CEDICT_PKG, '--silent'], { cwd: dir, stdio: ['ignore', 'pipe', 'inherit'] });
     execFileSync('tar', ['xzf', `${CEDICT_PKG.replace('@', '-')}.tgz`], { cwd: dir });
     const entries = JSON.parse(readFileSync(join(dir, 'package', 'cedict.json'), 'utf8'));
@@ -164,14 +180,15 @@ function buildCedict({ counts }) {
       `# packaged from ${CEDICT_PKG}; corpus counts from jieba (MIT)`,
       '# format: simplified<TAB>traditional-if-different<TAB>pinyin<TAB>def/def/...<TAB>corpus count',
     ];
-    for (const e of entries) {
-      const simp = e.simplified;
+    // Keep Han headwords with at least one definition after removing cross-references.
+    for (const entry of entries) {
+      const simp = entry.simplified;
       if (!isHan(simp.replace(/[·，]/g, ''))) continue; // skip entries with Latin letters/digits
-      const defs = e.english.filter((d) => !VARIANT_ONLY.test(d) && !/^see [^\s]+$/i.test(d));
+      const defs = entry.english.filter((d) => !VARIANT_ONLY.test(d) && !/^see [^\s]+$/i.test(d));
       if (!defs.length) continue;
       const clean = defs.map((d) => d.replace(/\t|\//g, ' ').trim());
-      const count = counts.get(simp) ?? counts.get(e.traditional) ?? 0;
-      lines.push([simp, e.traditional === simp ? '' : e.traditional, e.pinyin, clean.join('/'), count || ''].join('\t'));
+      const count = counts.get(simp) ?? counts.get(entry.traditional) ?? 0;
+      lines.push([simp, entry.traditional === simp ? '' : entry.traditional, entry.pinyin, clean.join('/'), count || ''].join('\t'));
       kept++;
     }
     writeFileSync(join(OUT, 'cedict.txt'), lines.join('\n') + '\n');
@@ -180,8 +197,3 @@ function buildCedict({ counts }) {
     rmSync(dir, { recursive: true, force: true });
   }
 }
-
-mkdirSync(OUT, { recursive: true });
-const corpus = await loadCounts();
-await buildHsk(corpus);
-buildCedict(corpus);
