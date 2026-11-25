@@ -4,7 +4,7 @@ import { loadCedict, loadHsk } from '../lib/data';
 
 interface DictState {
   dict: Dictionary;
-  /** bumps when CC-CEDICT finishes loading, so segmentation is redone */
+  /** Changes when CC-CEDICT extends this same Dictionary instance. Memoized callers depend on it. */
   version: number;
   cedictReady: boolean;
 }
@@ -23,17 +23,27 @@ export function DictionaryProvider({ children, fallback }: { children: ReactNode
   const [error, setError] = useState<string>();
 
   useEffect(() => {
-    let alive = true;
-    loadHsk()
-      .then((dict) => {
-        if (!alive) return;
+    let active = true;
+
+    async function loadDictionary() {
+      try {
+        // Show the app as soon as the HSK list is ready.
+        const dict = await loadHsk();
+        if (!active) return;
         current = dict;
         setState({ dict, version: 0, cedictReady: false });
-        return loadCedict(dict).then(() => alive && setState({ dict, version: 1, cedictReady: true }));
-      })
-      .catch((e: Error) => alive && setError(e.message));
+
+        // Extend the same dictionary and invalidate memoized search and segmentation.
+        await loadCedict(dict);
+        if (active) setState({ dict, version: 1, cedictReady: true });
+      } catch (error) {
+        if (active) setError((error as Error).message);
+      }
+    }
+
+    void loadDictionary();
     return () => {
-      alive = false;
+      active = false;
     };
   }, []);
 

@@ -166,6 +166,7 @@ export class Dictionary {
     }
     this.maxWordLength = 8;
     this.cedictLoaded = true;
+    // Rebuild the pinyin index on the next request. Its keys align with cedictLines.
     this.pinyinKeys = null;
   }
 
@@ -221,7 +222,7 @@ export class Dictionary {
     return this.hsk(word) !== undefined;
   }
 
-  /** HSK level of a word, or null when the word isn't on the HSK lists. */
+  /** HSK list level after normalizing the spelling. Compound estimates live in wordInfo. */
   level(word: string): number | null {
     return this.hsk(word)?.level ?? null;
   }
