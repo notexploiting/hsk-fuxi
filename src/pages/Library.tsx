@@ -1,10 +1,10 @@
-import { useMemo, useState } from 'react';
-import { Link } from 'react-router';
+import { useMemo } from 'react';
+import { Link, useSearchParams } from 'react-router';
 import { LIBRARY } from '../content/library';
 import { useMyReadings } from '../state/readings';
 import { useDict } from '../state/dict';
 import { useSettings } from '../state/settings';
-import { useProgress } from '../state/progress';
+import { readingStatus, useProgress, type ReadingStatus } from '../state/progress';
 import { useHasAi, useIsKnown } from '../state/hooks';
 import { analyzeReading } from '../lib/analysis';
 import type { Reading, ReadingStyle } from '../lib/reading';
@@ -26,13 +26,39 @@ export const STYLE_KEY: Record<ReadingStyle, StringKey> = {
 };
 
 const FILTERS: (ReadingStyle | 'all')[] = ['all', 'chat', 'drama', 'song', 'story', 'diary', 'dialogue', 'post'];
+const STATUS_FILTERS: (ReadingStatus | 'all')[] = ['all', 'read', 'in-progress', 'unread'];
+const STATUS_KEY: Record<ReadingStatus | 'all', StringKey> = {
+  all: 'all',
+  read: 'readingRead',
+  'in-progress': 'readingInProgress',
+  unread: 'readingUnread',
+};
 
 export function Library() {
-  const mine = useMyReadings().filter((r) => !r.prefetched);
+  const myReadings = useMyReadings();
   const hasAi = useHasAi();
   const goal = useSettings((s) => s.learningGoal);
-  const [filter, setFilter] = useState<ReadingStyle | 'all'>('all');
-  const match = (r: Reading) => filter === 'all' || r.style === filter || (filter === 'chat' && r.style === 'post');
+  const done = useProgress((s) => s.done);
+  const opened = useProgress((s) => s.opened);
+  const [params, setParams] = useSearchParams();
+  const t = useT();
+  const style = FILTERS.find((value) => value === params.get('style')) ?? 'all';
+  const status = STATUS_FILTERS.find((value) => value === params.get('status')) ?? 'all';
+  const getStatus = (id: string) => readingStatus(id, done, opened);
+  const match = (reading: Reading) => {
+    const styleMatches = style === 'all' || reading.style === style || (style === 'chat' && reading.style === 'post');
+    return styleMatches && (status === 'all' || getStatus(reading.id) === status);
+  };
+  const mine = myReadings.filter((reading) => !reading.prefetched && match(reading));
+  const preferredStyles = LEARNING_GOALS[goal].styles;
+  const builtIn = LIBRARY.filter(match).sort((a, b) => Number(preferredStyles.includes(b.style)) - Number(preferredStyles.includes(a.style)));
+
+  function setFilter(key: 'style' | 'status', value: string) {
+    const next = new URLSearchParams(params);
+    if (value === 'all') next.delete(key);
+    else next.set(key, value);
+    setParams(next, { replace: true });
+  }
 
   return (
     <div>
@@ -44,38 +70,51 @@ export function Library() {
         <Link to="/read/paste" className="underline"><T k="pasteOwn" hint="inline" /></Link>
       </div>
 
-      <div className="mb-4 flex flex-wrap gap-2">
+      <label className="mb-3 flex flex-wrap items-center gap-2 text-sm">
+        <T k="readingStatus" hint="inline" />
+        <select className="border border-line bg-surface px-2 py-1.5" value={status} onChange={(event) => setFilter('status', event.target.value)}>
+          {STATUS_FILTERS.map((value) => (
+            <option key={value} value={value}>{t(STATUS_KEY[value]).text}</option>
+          ))}
+        </select>
+      </label>
+      <div className="mb-4 flex flex-wrap gap-2" role="group" aria-label={t('readingStyle').text}>
         {FILTERS.map((f) => (
-          <Chip key={f} active={filter === f} onClick={() => setFilter(f)}>
+          <Chip key={f} active={style === f} onClick={() => setFilter('style', f)}>
             <T k={f === 'all' ? 'all' : STYLE_KEY[f]} />
           </Chip>
         ))}
       </div>
 
-      {mine.filter(match).length > 0 && (
+      {mine.length > 0 && (
         <section className="mb-8">
           <h2 className="text-sm text-ink-3 mb-3">
             <T k="libraryMine" hint="inline" />
           </h2>
-          <ReadingList readings={mine.filter(match)} />
+          <ReadingList readings={mine} getStatus={getStatus} />
         </section>
       )}
 
-      <section>
-        <h2 className="text-sm text-ink-3 mb-3">
-          <T k="libraryBuiltIn" hint="inline" /> · {LIBRARY.length}
-        </h2>
-        <ReadingList readings={LIBRARY.filter(match).sort((a, b) => Number(LEARNING_GOALS[goal].styles.includes(b.style)) - Number(LEARNING_GOALS[goal].styles.includes(a.style)))} />
-      </section>
+      {builtIn.length > 0 && (
+        <section>
+          <h2 className="text-sm text-ink-3 mb-3">
+            <T k="libraryBuiltIn" hint="inline" /> · {builtIn.length}
+          </h2>
+          <ReadingList readings={builtIn} getStatus={getStatus} />
+        </section>
+      )}
+
+      {mine.length === 0 && builtIn.length === 0 && (
+        <p role="status" className="text-sm text-ink-3"><T k="noMatchingReadings" hint="inline" /></p>
+      )}
     </div>
   );
 }
 
-export function ReadingList({ readings }: { readings: Reading[] }) {
+function ReadingList({ readings, getStatus }: { readings: Reading[]; getStatus: (id: string) => ReadingStatus }) {
   const { dict, version } = useDict();
   const isKnown = useIsKnown();
   const level = useSettings((s) => s.level);
-  const done = useProgress((s) => s.done);
   const t = useT();
   const pct = useMemo(
     () => new Map(readings.map((r) => [r.id, analyzeReading(dict, r, isKnown, level).knownPct])),
@@ -90,7 +129,7 @@ export function ReadingList({ readings }: { readings: Reading[] }) {
           {r.titleEn && <p className="text-sm text-ink-3">{r.titleEn}</p>}
           <p className="mt-1 text-xs text-ink-3">
             {t(STYLE_KEY[r.style]).text} · {t('youKnow', { n: pct.get(r.id) ?? 0 }).text}
-            {done[r.id] && <> · {t('finished').text}</>}
+            {' · '}<T k={STATUS_KEY[getStatus(r.id)]} hint="inline" />
           </p>
         </Link>
       ))}

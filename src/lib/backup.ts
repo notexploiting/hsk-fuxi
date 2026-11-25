@@ -32,7 +32,7 @@ const card = z.object({
 const progressSchema = z.object({
   known: textMap.default({}), unknown: textMap.default({}), seen: counts.default({}),
   lookups: counts.default({}), done: counts.default({}), activity: counts.default({}),
-  lastReading: z.string().default(''), cards: z.record(z.string(), card).default({}),
+  opened: textMap.default({}), lastReading: z.string().default(''), cards: z.record(z.string(), card).default({}),
   quizStats: z.object({ right: count, wrong: count }).default({ right: 0, wrong: 0 }),
 });
 const reading = z.object({
