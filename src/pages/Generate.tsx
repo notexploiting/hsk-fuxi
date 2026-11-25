@@ -3,7 +3,7 @@ import { Navigate, useNavigate } from 'react-router';
 import { RefreshCw } from 'lucide-react';
 import { useHasAi } from '../state/hooks';
 import { useDict } from '../state/dict';
-import { useSettings, MODELS } from '../state/settings';
+import { useSettings, activeAiModel, MODELS } from '../state/settings';
 import { pickTargets, startGeneration } from '../ai';
 import type { Length } from '../ai/prompts';
 import type { ReadingStyle } from '../lib/reading';
@@ -30,7 +30,8 @@ export function Generate() {
   const hasAi = useHasAi();
   const navigate = useNavigate();
   const { dict } = useDict();
-  const model = useSettings((s) => s.model);
+  const provider = useSettings((s) => s.aiProvider);
+  const model = useSettings(activeAiModel);
   const level = useSettings((s) => s.level);
   const goal = useSettings((s) => s.learningGoal);
   const [kind, setKind] = useState(0);
@@ -126,9 +127,7 @@ export function Generate() {
       <Button variant="primary" size="lg" className="mt-5 w-full sm:w-auto" onClick={go}>
         <T k="genGo" hint="sub" />
       </Button>
-      <p className="mt-3 text-xs text-ink-3">
-        Generation uses your Claude API key and may incur charges.
-      </p>
+      {provider !== 'ollama' && <p className="mt-3 text-xs text-ink-3">Generation may incur API charges.</p>}
     </div>
   );
 }

@@ -19,4 +19,4 @@ export const translateReading = async (r: Reading) => (await load()).translateRe
 export const exampleSentences = async (w: string) => (await load()).exampleSentences(w);
 export const chatTurn = async (s: ChatSession) => (await load()).chatTurn(s);
 export const helpMeSay = async (t: string, s?: ChatSession) => (await load()).helpMeSay(t, s);
-export const testKey = async () => (await load()).testKey();
+export const testConnection = async () => (await load()).testConnection();

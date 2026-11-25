@@ -20,6 +20,8 @@ const settingsSchema = z.object({
   uiHints: z.boolean().optional(), ttsRate: z.number().min(0.5).max(1.3).optional(),
   ttsVoice: z.string().optional(), theme: z.enum(['auto', 'light', 'dark']).optional(),
   model: z.string().optional(), prefetch: z.boolean().optional(),
+  aiProvider: z.enum(['claude', 'gemini', 'ollama']).optional(),
+  geminiModel: z.string().optional(), ollamaModel: z.string().optional(),
   chatFeedback: z.boolean().optional(), autoSpeak: z.boolean().optional(),
 }).refine((s) => s.knownUpTo <= s.level, { message: 'Known level must not exceed study level' });
 
@@ -44,6 +46,7 @@ const reading = z.object({
   questions: z.array(z.object({ q: z.string(), qEn: z.string().optional(), options: z.array(z.string()).min(2),
     answer: z.number().int().nonnegative() }).refine((q) => q.answer < q.options.length)).optional(),
   targets: z.array(z.string()).optional(), prefetched: z.boolean().optional(),
+  aiProvider: z.enum(['claude', 'gemini', 'ollama']).optional(), aiModel: z.string().optional(),
 });
 const chat = z.object({
   id: z.string(), persona: z.string(), scenario: z.string().optional(), title: z.string(),
@@ -120,7 +123,7 @@ export async function saveNewProfile(data: ProfileInput): Promise<string> {
 }
 
 export function makeBackup() {
-  const { apiKey: _key, set: _set, ...settings } = useSettings.getState();
+  const { apiKey: _key, geminiApiKey: _geminiKey, ollamaUrl: _ollamaUrl, set: _set, ...settings } = useSettings.getState();
   const progress = Object.fromEntries(Object.entries(useProgress.getState()).filter(([, v]) => typeof v !== 'function'));
   const { readings, chats } = useLibrary.getState();
   const { activeId, profiles } = useProfiles.getState();

@@ -1,6 +1,6 @@
 import { useMemo } from 'react';
 import { useDict } from './dict';
-import { useSettings } from './settings';
+import { hasAiSettings, useSettings } from './settings';
 import { useProgress } from './progress';
 import { makeIsKnown } from '../lib/knowledge';
 
@@ -15,5 +15,5 @@ export function useIsKnown() {
 }
 
 export function useHasAi() {
-  return useSettings((s) => s.apiKey.trim().length > 0);
+  return useSettings(hasAiSettings);
 }

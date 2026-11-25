@@ -1,6 +1,6 @@
 /**
  * AI features: endless readings (coverage-driven), translations, example
- * sentences and chat turns. All calls go to the Claude API from the browser.
+ * sentences and chat turns. Requests go from the browser to the selected provider.
  */
 import type Anthropic from '@anthropic-ai/sdk';
 import { betaZodOutputFormat } from '@anthropic-ai/sdk/helpers/beta/zod';
@@ -9,7 +9,8 @@ import { parse as parsePartial, Allow } from 'partial-json';
 import { getClient, model, FALLBACK, friendlyError, checkStop } from './client';
 import { readingSystemPrompt, readingUserPrompt, chatSystemPrompt, personaOf, type Length } from './prompts';
 import { getDict } from '../state/dict';
-import { useSettings } from '../state/settings';
+import { activeAiModel, hasAiSettings, useSettings, type SettingsData } from '../state/settings';
+import { requestProviderText, type TextMessage } from './providers';
 import { useLibrary, uid, type ChatMessage, type ChatSession } from '../state/library';
 import { useGeneration } from '../state/generation';
 import { pickTargets, recentAi } from './targets';
@@ -50,9 +51,13 @@ function parsed<T>(msg: Anthropic.Beta.BetaMessage & { parsed_output?: unknown }
 async function structured<T>(
   schema: z.ZodType<T>,
   system: string,
-  messages: Anthropic.Beta.BetaMessageParam[],
+  messages: TextMessage[],
   effort: 'low' | 'medium' = 'low',
 ): Promise<T> {
+  const settings = useSettings.getState();
+  if (settings.aiProvider === 'gemini' || settings.aiProvider === 'ollama') {
+    return schema.parse(JSON.parse(await requestProviderText(settings, system, messages, schema)));
+  }
   const msg = await getClient().beta.messages.create({
     ...FALLBACK,
     model: model(),
@@ -90,9 +95,9 @@ export function startGeneration(options: GenOptions): string {
 
 /** Claim a matching prepared reading for a general request, or start a new job. */
 export function claimOrGenerate(options: GenOptions): string {
-  const { level, learningGoal } = useSettings.getState();
+  const settings = useSettings.getState();
   const specific = options.topic || options.length || (options.style && options.style !== 'any') || options.targets?.length;
-  const ready = specific ? undefined : findPrefetchedReading(level, learningGoal);
+  const ready = specific ? undefined : findPrefetchedReading(settings);
   if (!ready) return startGeneration(options);
 
   useLibrary.getState().saveReading({ ...ready, prefetched: undefined, createdAt: Date.now() });
@@ -102,16 +107,19 @@ export function claimOrGenerate(options: GenOptions): string {
 
 /** Keep one reading ready for the current level and learning goal. */
 export function maybePrefetch() {
-  const { prefetch, apiKey, level, learningGoal } = useSettings.getState();
-  if (!prefetch || !apiKey.trim() || prefetching || findPrefetchedReading(level, learningGoal)) return;
+  const settings = useSettings.getState();
+  if (!settings.prefetch || !hasAiSettings(settings) || prefetching || findPrefetchedReading(settings)) return;
 
   prefetching = true;
   void runReadingGeneration(uid('ai'), {}, 'prefetch');
 }
 
-function findPrefetchedReading(level: number, learningGoal: LearningGoal): Reading | undefined {
+function findPrefetchedReading(settings: SettingsData): Reading | undefined {
+  const provider = settings.aiProvider ?? 'claude';
+  const modelId = activeAiModel(settings);
   return Object.values(useLibrary.getState().readings).find(
-    (reading) => reading.prefetched && reading.level === level && reading.learningGoal === learningGoal,
+    (reading) => reading.prefetched && reading.level === settings.level && reading.learningGoal === settings.learningGoal
+      && (reading.aiProvider ?? 'claude') === provider && (!reading.aiModel || reading.aiModel === modelId),
   );
 }
 
@@ -143,7 +151,8 @@ function toReading(id: string, out: ReadingOut, style: ReadingStyle, targets: st
 async function runReadingGeneration(id: string, options: GenOptions, mode: 'foreground' | 'prefetch') {
   const { update, remove } = useGeneration.getState();
   const showProgress = mode === 'foreground';
-  const { level, learningGoal } = useSettings.getState();
+  const settings = useSettings.getState();
+  const { level, learningGoal } = settings;
   const dict = getDict();
   const style = !options.style || options.style === 'any' ? randomStyle(learningGoal) : options.style;
   const length = options.length ?? 'medium';
@@ -159,42 +168,49 @@ async function runReadingGeneration(id: string, options: GenOptions, mode: 'fore
   }
 
   try {
-    const stream = getClient().beta.messages.stream({
-      ...FALLBACK,
-      model: model(),
-      max_tokens: 32000,
-      output_config: { effort: 'medium', format: betaZodOutputFormat(ReadingOut) },
-      // the system prompt (instructions + word list) is identical between requests, so cache it
-      system: [{ type: 'text', text: readingSystemPrompt(dict, level, learningGoal), cache_control: { type: 'ephemeral' } }],
-      messages: [
-        {
-          role: 'user',
-          content: readingUserPrompt({ style, topic: options.topic, length, targets, avoidTitles: recentAi(8).map((r) => r.title) }),
-        },
-      ],
-    });
-    if (showProgress) {
-      let lastPreviewAt = 0;
-      stream.on('text', (_delta, snapshot) => {
-        const now = Date.now();
-        if (now - lastPreviewAt < 150) return;
-        lastPreviewAt = now;
-        try {
-          const preview = parsePartial(snapshot, Allow.ALL) as Partial<ReadingOut>;
-          const lines = (preview.lines ?? [])
-            .filter((line) => line?.zh)
-            .map((line) => ({ zh: line.zh, speaker: line.speaker || undefined }));
-          update(id, { partial: { style, title: preview.title, lines } });
-        } catch {
-          /* partial JSON not parseable yet */
-        }
-      });
+    let lastPreviewAt = 0;
+    function updatePreview(snapshot: string) {
+      const now = Date.now();
+      if (now - lastPreviewAt < 150) return;
+      lastPreviewAt = now;
+      try {
+        const preview = parsePartial(snapshot, Allow.ALL) as Partial<ReadingOut>;
+        const lines = (preview.lines ?? [])
+          .filter((line) => line?.zh)
+          .map((line) => ({ zh: line.zh, speaker: line.speaker || undefined }));
+        update(id, { partial: { style, title: preview.title, lines } });
+      } catch {
+        /* partial JSON not parseable yet */
+      }
     }
-    const result = parsed(await stream.finalMessage(), ReadingOut);
+
+    const system = readingSystemPrompt(dict, level, learningGoal);
+    const messages: TextMessage[] = [{
+      role: 'user',
+      content: readingUserPrompt({ style, topic: options.topic, length, targets, avoidTitles: recentAi(8).map((r) => r.title) }),
+    }];
+    let result: ReadingOut;
+    if (settings.aiProvider === 'gemini' || settings.aiProvider === 'ollama') {
+      const output = await requestProviderText(settings, system, messages, ReadingOut, showProgress ? updatePreview : undefined);
+      result = ReadingOut.parse(JSON.parse(output));
+    } else {
+      const stream = getClient().beta.messages.stream({
+        ...FALLBACK,
+        model: model(),
+        max_tokens: 32000,
+        output_config: { effort: 'medium', format: betaZodOutputFormat(ReadingOut) },
+        system: [{ type: 'text', text: system, cache_control: { type: 'ephemeral' } }],
+        messages,
+      });
+      if (showProgress) stream.on('text', (_delta, snapshot) => updatePreview(snapshot));
+      result = parsed(await stream.finalMessage(), ReadingOut);
+    }
     if (!result.lines.some((line) => line.zh.trim())) throw new Error('The model returned an empty reading.');
 
     // Save under the job ID before clearing the preview so the reader can open it.
     const reading = toReading(id, result, style, targets, level, mode === 'prefetch', learningGoal);
+    reading.aiProvider = settings.aiProvider ?? 'claude';
+    reading.aiModel = activeAiModel(settings);
     useLibrary.getState().saveReading(reading);
     if (showProgress) remove(id);
   } catch (error) {
@@ -251,8 +267,8 @@ export async function exampleSentences(word: string): Promise<{ zh: string; en: 
 
 const START = '（聊天开始了。请你先发第一条消息。）';
 
-function history(session: ChatSession): Anthropic.Beta.BetaMessageParam[] {
-  const msgs: Anthropic.Beta.BetaMessageParam[] = [{ role: 'user', content: START }];
+function history(session: ChatSession): TextMessage[] {
+  const msgs: TextMessage[] = [{ role: 'user', content: START }];
   for (const m of session.messages) {
     msgs.push({ role: m.role, content: m.parts.map((p) => p.zh).join('\n') || '…' });
   }
@@ -308,7 +324,14 @@ export async function helpMeSay(text: string, session?: ChatSession): Promise<{ 
 }
 
 /** Quick check that the key + model work. */
-export async function testKey(): Promise<string> {
+export async function testConnection(): Promise<string> {
+  const settings = useSettings.getState();
+  if (settings.aiProvider === 'gemini' || settings.aiProvider === 'ollama') {
+    const schema = z.object({ reply: z.string().min(1) });
+    const output = await requestProviderText(settings, '', [{ role: 'user', content: 'Reply in JSON with a single field called "reply", containing 你好！' }], schema);
+    return schema.parse(JSON.parse(output)).reply;
+  }
+
   try {
     const msg = await getClient().beta.messages.create({
       ...FALLBACK,
