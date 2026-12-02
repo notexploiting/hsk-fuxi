@@ -1,0 +1,226 @@
+:root {
+  font-family: "Source Sans 3", system-ui, sans-serif;
+  color: #262626;
+  background: #fafafa;
+  font-size: 16px;
+  --selection: #215648;
+  --line: #d4d4d4;
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+}
+header {
+  background: #fff;
+  border-bottom: 1px solid var(--line);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 14px max(4vw, 16px);
+  flex-wrap: wrap;
+}
+header strong {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 20px;
+}
+main {
+  max-width: 1040px;
+  margin: auto;
+  padding: 32px 22px 72px;
+}
+button,
+select,
+input {
+  font: inherit;
+  color: inherit;
+  border: 1px solid #aaa;
+  background: white;
+  padding: 8px 12px;
+  min-height: 42px;
+}
+button {
+  cursor: pointer;
+}
+button:hover {
+  background: #e7eee8;
+}
+button.active,
+.primary {
+  background: var(--selection);
+  color: #fff;
+}
+.primary:hover,
+.active:hover {
+  background: #173e34;
+}
+nav button {
+  border: 0;
+}
+nav,
+.row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.spread {
+  justify-content: space-between;
+}
+.card,
+article,
+fieldset {
+  background: white;
+  border: 1px solid var(--line);
+  padding: 20px;
+  margin: 12px 0;
+}
+.continue {
+  background: #fff;
+  border-left: 4px solid var(--selection);
+}
+h1,
+h2,
+h3,
+p {
+  margin: 0 0 12px;
+}
+h1 {
+  font:
+    400 36px Georgia,
+    serif;
+}
+h2 {
+  font-size: 23px;
+}
+small,
+.muted {
+  color: #52665d;
+}
+label {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+dialog {
+  width: min(560px, 94vw);
+  border: 1px solid var(--line);
+  max-height: 86vh;
+  color: inherit;
+  padding: 22px;
+}
+dialog::backdrop {
+  background: #112e275c;
+}
+button:focus-visible,
+input:focus-visible,
+select:focus-visible {
+  outline: 3px solid #b75e16;
+  outline-offset: 2px;
+}
+.sentence {
+  padding: 12px 14px;
+  border-left: 4px solid transparent;
+  scroll-margin: 15vh;
+}
+.current {
+  background: #eef3ec;
+  border-color: var(--selection);
+}
+.han {
+  font:
+    26px/2.6 "Noto Serif CJK SC",
+    serif;
+}
+.token {
+  min-height: 44px;
+  padding: 1px;
+  border: none;
+  font: inherit;
+  background: transparent;
+}
+rt {
+  font: 13px system-ui;
+  color: #49705d;
+}
+.sentence .row button {
+  font-size: 14px;
+}
+.translation {
+  margin-top: 8px;
+}
+.list {
+  display: grid;
+  gap: 8px;
+}
+.entry {
+  display: flex;
+  flex-direction: column;
+  text-align: left;
+  padding: 16px;
+  gap: 4px;
+}
+.entry b {
+  font-size: 22px;
+}
+fieldset {
+  display: grid;
+  gap: 14px;
+}
+legend {
+  font-weight: bold;
+}
+#notice:not(:empty) {
+  position: fixed;
+  bottom: 12px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 12px;
+  background: #243d34;
+  color: white;
+  z-index: 8;
+}
+dialog #notice {
+  position: static;
+  transform: none;
+}
+.light {
+  font-weight: normal;
+}
+.bar {
+  margin: 16px 0;
+}
+hr {
+  border: 0;
+  border-top: 1px solid var(--line);
+}
+@media (max-width: 700px) {
+  header {
+    gap: 8px;
+  }
+  nav {
+    order: 3;
+    width: 100%;
+  }
+  header strong {
+    font-size: 16px;
+  }
+  main {
+    padding: 20px 12px;
+  }
+  input {
+    max-width: 100%;
+  }
+  .card,
+  article,
+  fieldset {
+    padding: 14px;
+  }
+}
+
+nav .active { text-decoration: underline; }

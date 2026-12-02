@@ -1,0 +1,145 @@
+const { chromium } = require("playwright-core"),
+  assert = require("node:assert/strict");
+(async () => {
+  const browser = await chromium.launch({
+    executablePath: process.env.CHROMIUM,
+    headless: true,
+    args: ["--no-sandbox"],
+  });
+  try {
+    const page = await browser.newPage();
+    page.setDefaultTimeout(5000);
+    const errors = [];
+    page.on("pageerror", (e) => errors.push(e.message));
+    await page.addInitScript(() => {
+      window.spoken = [];
+      window.selected = [];
+      const voices = [
+        { name: "Fixture Mandarin", voiceURI: "fixture", lang: "zh-CN" },
+        { name: "Other Mandarin", voiceURI: "other", lang: "zh-TW" },
+      ];
+      Object.defineProperty(window, "speechSynthesis", {
+        value: {
+          getVoices: () => voices,
+          cancel() {},
+          pause() {},
+          resume() {},
+          speak(u) {
+            window.spoken.push(u.text);
+            window.selected.push(u.voice.voiceURI);
+            setTimeout(() => u.onend?.(), 5);
+          },
+        },
+      });
+      window.SpeechSynthesisUtterance = class {
+        constructor(text) {
+          this.text = text;
+        }
+      };
+    });
+    await page.goto(process.env.READER_URL || "http://127.0.0.1:3000");
+    const button = (s) =>
+        page.getByRole("button", { name: s, exact: true }).first(),
+      sel = (s) => page.getByRole("combobox", { name: s, exact: true }).first();
+    if (process.argv.includes("--after-restart")) {
+      await page.getByText("The borrowed bicycle").first().waitFor();
+      await button("Open reading").click();
+      assert.equal(
+        await page.locator(".current").getAttribute("id"),
+        "starter-3.2",
+      );
+      assert.match(
+        await page.locator("main small").first().innerText(),
+        /Read/,
+      );
+      const restored = await page.evaluate(async () => {
+        const res = await fetch("/api/backup", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: "{}",
+        });
+        return res.json();
+      });
+      assert.equal(
+        restored.learning.find((x) => x.w === "可是").state,
+        "Learning",
+      );
+      assert.equal(restored.characters.find((x) => x.c === "可").known, 1);
+      assert.equal(
+        JSON.parse(restored.settings.find((x) => x.k === "immersion").v),
+        "2",
+      );
+      console.log("Verified browser state after restart and replacement");
+      return;
+    }
+    await button("Open reading").waitFor();
+    await sel("Level").selectOption("3");
+    await page.getByText("The borrowed bicycle").first().waitFor();
+    await button("Open reading").click();
+    for (const v of ["All", "Off", "Unfamiliar"]) {
+      await sel("Pinyin").selectOption(v);
+      await page.waitForFunction(
+        (v) =>
+          (document.querySelectorAll("ruby").length === 0) === (v === "Off"),
+        v,
+      );
+    }
+    const second = page.locator(".sentence").nth(1);
+    await second.getByRole("button", { name: "Show translation" }).click();
+    await page.getByText("But my bicycle is broken.").waitFor();
+    await second.locator(".token").first().click();
+    await button("Good").click();
+    await page.getByText("Learning · Practising for the first time").waitFor();
+    await button("I know this word").click();
+    await button("Undo known").waitFor();
+    await button("Undo known").click();
+    await page
+      .getByRole("dialog")
+      .getByRole("button", { name: "可", exact: true })
+      .click();
+    await button("I know this character").click();
+    await button("Undo known").waitFor();
+    await button("Close").click();
+    await second.getByRole("button", { name: "Play sentence" }).click();
+    await page.waitForFunction(() => window.spoken.length === 1);
+    await button("Back to library").click();
+    await button("Continue reading").click();
+    assert.equal(
+      await page.locator(".current").getAttribute("id"),
+      "starter-3.2",
+    );
+    await button("Mark as read").click();
+    await page.getByText("HSK 3 · Read").waitFor();
+    await button("Settings").click();
+    await sel("Voice").selectOption("other");
+    await button("Preview voice").click();
+    await page.waitForFunction(() => window.selected.at(-1) === "other");
+    await sel("Speech engine").selectOption("Azure");
+    await button("Preview voice").click();
+    await page.waitForFunction(() => window.selected.at(-1) === "fixture");
+    await page
+      .getByText("Azure unavailable. Playing a device voice.")
+      .waitFor();
+    await sel("Speech engine").selectOption("Device");
+    await sel("Voice").waitFor();
+    await page.evaluate(() => {
+      speechSynthesis.getVoices = () => [];
+      speechSynthesis.onvoiceschanged();
+    });
+    await page
+      .getByText(
+        "Install a Mandarin speech voice in device settings or choose Azure in Settings.",
+      )
+      .first()
+      .waitFor();
+    await sel("English / 中文").selectOption("2");
+    await page.getByRole("button", { name: "我的书" }).waitFor();
+    console.log("Reader UI passed, speech invocation verified with fixture.");
+    assert.deepEqual(errors, []);
+  } finally {
+    await browser.close();
+  }
+})().catch((e) => {
+  console.error(e);
+  process.exit(1);
+});
