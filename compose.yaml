@@ -1,0 +1,14 @@
+name: hsk-fuxi-reader
+services:
+  reader:
+    image: ghcr.io/notexploiting/hsk-fuxi-reader:0.1.0
+    ports:
+      - "127.0.0.1:3000:3000"
+    volumes:
+      - reader-data:/data
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    restart: unless-stopped
+volumes:
+  reader-data:
+    name: ${FUXI_VOLUME:-hsk-fuxi-reader_reader-data}

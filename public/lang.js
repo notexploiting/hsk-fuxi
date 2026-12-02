@@ -1,0 +1,566 @@
+export const strings={
+  "Library": [
+    "我的书",
+    1
+  ],
+  "Vocabulary": [
+    "词语",
+    3
+  ],
+  "Review": [
+    "复习",
+    3
+  ],
+  "Settings": [
+    "设置",
+    6
+  ],
+  "Start reading": [
+    "开始读",
+    2
+  ],
+  "Open reading": [
+    "读文章",
+    4
+  ],
+  "Continue reading": [
+    "继续读",
+    4
+  ],
+  "Generate readings": [
+    "生成文章",
+    7
+  ],
+  "Search": [
+    "找",
+    2
+  ],
+  "Search title or text": [
+    "查找标题或正文",
+    7
+  ],
+  "Hanzi, pinyin or English": [
+    "汉字、拼音或英文",
+    7
+  ],
+  "All levels": [
+    "所有级别",
+    6
+  ],
+  "All states": [
+    "所有状态",
+    5
+  ],
+  "Level": [
+    "级别",
+    6
+  ],
+  "State": [
+    "状态",
+    5
+  ],
+  "Unread": [
+    "没读过",
+    4
+  ],
+  "In progress": [
+    "在读",
+    1
+  ],
+  "Read": [
+    "已读",
+    7
+  ],
+  "Reading status": [
+    "阅读状态",
+    5
+  ],
+  "Next": [
+    "下一页",
+    4
+  ],
+  "Previous": [
+    "上一页",
+    4
+  ],
+  "No matching readings": [
+    "没有找到文章",
+    7
+  ],
+  "Quantity": [
+    "数量",
+    4
+  ],
+  "Length": [
+    "长度",
+    7
+  ],
+  "Topic": [
+    "话题",
+    5
+  ],
+  "Optional topic": [
+    "话题（可以不写）",
+    5
+  ],
+  "Short": [
+    "短",
+    3
+  ],
+  "Medium": [
+    "中等",
+    7
+  ],
+  "Long": [
+    "长",
+    2
+  ],
+  "Generate": [
+    "生成",
+    7
+  ],
+  "Choose a model in Settings": [
+    "请在设置中选择模型",
+    7
+  ],
+  "Close": [
+    "关闭",
+    5
+  ],
+  "Back to library": [
+    "回到书架",
+    7
+  ],
+  "Level coverage": [
+    "级别内词语占比",
+    7
+  ],
+  "Pinyin": [
+    "拼音",
+    7
+  ],
+  "All words": [
+    "所有词语",
+    4
+  ],
+  "New or unfamiliar words": [
+    "新词或不熟悉的词",
+    7
+  ],
+  "Off": [
+    "关",
+    3
+  ],
+  "English translation": [
+    "英文翻译",
+    7
+  ],
+  "Hidden": [
+    "隐藏",
+    7
+  ],
+  "On demand": [
+    "按需显示",
+    7
+  ],
+  "Shown": [
+    "全部显示",
+    5
+  ],
+  "Play reading": [
+    "听文章",
+    4
+  ],
+  "Pause": [
+    "暂停",
+    7
+  ],
+  "Resume": [
+    "继续",
+    4
+  ],
+  "Stop": [
+    "停止",
+    4
+  ],
+  "Play sentence": [
+    "听这句话",
+    7
+  ],
+  "Show translation": [
+    "看翻译",
+    4
+  ],
+  "Hide translation": [
+    "收起翻译",
+    7
+  ],
+  "Mark as read": [
+    "标为已读",
+    7
+  ],
+  "Outside this edition": [
+    "本版本未收录",
+    7
+  ],
+  "No dictionary entry": [
+    "词典未收录",
+    7
+  ],
+  "Play word": [
+    "听读音",
+    7
+  ],
+  "New": [
+    "新词",
+    7
+  ],
+  "Learning": [
+    "学习中",
+    7
+  ],
+  "Relearning": [
+    "重新学习",
+    4
+  ],
+  "Known": [
+    "已掌握",
+    7
+  ],
+  "No reviews yet": [
+    "还没复习过",
+    4
+  ],
+  "Practising for the first time": [
+    "初次练习中",
+    7
+  ],
+  "Scheduled for review": [
+    "已安排复习",
+    7
+  ],
+  "Practising after a lapse": [
+    "忘记后重新练习",
+    7
+  ],
+  "Marked familiar by you": [
+    "你已标为熟悉",
+    7
+  ],
+  "Encounters": [
+    "遇见次数",
+    7
+  ],
+  "Due": [
+    "复习时间",
+    3
+  ],
+  "Again": [
+    "再来",
+    2
+  ],
+  "Hard": [
+    "难",
+    3
+  ],
+  "Good": [
+    "好",
+    1
+  ],
+  "Easy": [
+    "容易",
+    3
+  ],
+  "Undo known": [
+    "撤销已掌握",
+    7
+  ],
+  "I know this word": [
+    "我认识这个词",
+    7
+  ],
+  "I know this character": [
+    "我认识这个字",
+    1
+  ],
+  "Character familiarity": [
+    "汉字熟悉程度",
+    7
+  ],
+  "Words containing this character": [
+    "含这个字的词",
+    7
+  ],
+  "Back": [
+    "返回",
+    7
+  ],
+  "Familiar words": [
+    "熟悉的词",
+    7
+  ],
+  "Known characters": [
+    "认识的字",
+    1
+  ],
+  "No matching words": [
+    "没有找到词语",
+    7
+  ],
+  "Due for review": [
+    "待复习",
+    7
+  ],
+  "No words due. Rate a word while reading to schedule it.": [
+    "暂时没有要复习的词。阅读时给词语评分，就能安排复习。",
+    7
+  ],
+  "Reading preferences": [
+    "阅读偏好",
+    7
+  ],
+  "Reading level": [
+    "阅读级别",
+    6
+  ],
+  "HSK edition": [
+    "HSK 版本",
+    6
+  ],
+  "Reading generation": [
+    "文章生成",
+    7
+  ],
+  "Hosted models require API access. Charges may be separate from your subscription.": [
+    "在线模型需要接口权限，可能在订阅费用之外另行收费。",
+    7
+  ],
+  "Provider": [
+    "服务商",
+    7
+  ],
+  "Ollama server URL": [
+    "Ollama 服务地址",
+    7
+  ],
+  "API key": [
+    "接口密钥",
+    7
+  ],
+  "Save key": [
+    "保存密钥",
+    7
+  ],
+  "Model ID": [
+    "模型标识",
+    7
+  ],
+  "Save model": [
+    "保存模型",
+    6
+  ],
+  "Save": [
+    "保存",
+    5
+  ],
+  "Saved": [
+    "已保存",
+    7
+  ],
+  "Test connection and list models": [
+    "测试连接并列出模型",
+    7
+  ],
+  "Connection successful": [
+    "连接成功",
+    7
+  ],
+  "Mandarin audio": [
+    "普通话语音",
+    7
+  ],
+  "Speech engine": [
+    "语音引擎",
+    7
+  ],
+  "Device": [
+    "设备语音",
+    7
+  ],
+  "Azure receives the text you play.": [
+    "播放的文字会发送到 Azure。",
+    7
+  ],
+  "Azure region": [
+    "Azure 区域",
+    6
+  ],
+  "Voice": [
+    "声音",
+    3
+  ],
+  "Select a voice": [
+    "选择声音",
+    3
+  ],
+  "List voices": [
+    "列出声音",
+    7
+  ],
+  "Speed": [
+    "语速",
+    7
+  ],
+  "Preview voice": [
+    "试听声音",
+    4
+  ],
+  "Learner backup": [
+    "学习数据备份",
+    6
+  ],
+  "Export backup": [
+    "导出备份",
+    7
+  ],
+  "Restore backup": [
+    "恢复备份",
+    6
+  ],
+  "Choose a backup file": [
+    "请先选择备份文件",
+    6
+  ],
+  "Replace readings and progress with this backup?": [
+    "用此备份替换文章和学习进度吗？",
+    7
+  ],
+  "Restore": [
+    "恢复",
+    5
+  ],
+  "Install a Mandarin speech voice in device settings or choose Azure in Settings.": [
+    "请在设备设置中安装普通话语音，或在本应用设置中选择 Azure。",
+    7
+  ],
+  "Azure unavailable. Playing a device voice.": [
+    "Azure 暂不可用，正在使用设备语音。",
+    7
+  ],
+  "Azure unavailable. Install a Mandarin device voice for fallback.": [
+    "Azure 暂不可用。请安装普通话设备语音以便离线播放。",
+    7
+  ],
+  "Playback failed": [
+    "播放失败",
+    6
+  ],
+  "Queued": [
+    "排队中",
+    7
+  ],
+  "Generating": [
+    "正在生成",
+    7
+  ],
+  "Cancelled": [
+    "已取消",
+    7
+  ],
+  "Failed": [
+    "失败",
+    4
+  ],
+  "Retry": [
+    "重试",
+    5
+  ],
+  "Cancel batch": [
+    "取消本批次",
+    5
+  ],
+  "Rate limit reached": [
+    "请求过于频繁",
+    6
+  ],
+  "Endpoint unreachable or timed out": [
+    "无法连接服务或请求超时",
+    7
+  ],
+  "Save an API key in Settings": [
+    "请在设置中保存接口密钥",
+    7
+  ],
+  "Invalid reading format": [
+    "文章格式无效",
+    7
+  ],
+  "Interrupted before completion": [
+    "任务中断",
+    6
+  ],
+  "Request failed": [
+    "请求失败",
+    5
+  ],
+  "Invalid request": [
+    "请求无效",
+    7
+  ],
+  "Configure Azure region and key": [
+    "请设置 Azure 区域和密钥",
+    7
+  ],
+  "Select a Mandarin voice": [
+    "请选择普通话语音",
+    7
+  ],
+  "Choose 1–50 readings": [
+    "请选择一到五十篇文章",
+    4
+  ],
+  "Reading unavailable": [
+    "找不到文章",
+    4
+  ],
+  "Origin rejected": [
+    "来源不受支持",
+    7
+  ],
+  "Finish or cancel generation first": [
+    "请先完成或取消生成任务",
+    7
+  ],
+  "Invalid rating": [
+    "评分无效",
+    7
+  ],
+  "Unknown action": [
+    "未知操作",
+    7
+  ],
+  "Invalid provider": [
+    "服务商无效",
+    7
+  ],
+  "Invalid Ollama URL": [
+    "Ollama 地址无效",
+    7
+  ],
+  "Generation history": [
+    "生成记录",
+    7
+  ],
+  "All readings and senses": [
+    "所有读音和释义",
+    7
+  ],
+  "Last seen": [
+    "上次遇见",
+    7
+  ],
+  "Recent ratings": [
+    "最近的评分",
+    7
+  ]
+};
