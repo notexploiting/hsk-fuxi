@@ -1,0 +1,1024 @@
+import { strings } from "./lang.js";
+const $ = (s) => document.querySelector(s),
+  main = $("main"),
+  dialog = $("dialog"),
+  panel = $("#panel");
+let p,
+  editions,
+  page = "Library",
+  r = null,
+  active = "",
+  pageNo = 0,
+  filterLevel,
+  query = "",
+  filter = "",
+  reveals = new Set(),
+  jobTimer,
+  noticeTimer;
+function t(s) {
+  if (p?.immersion === "中文" && /^Provider HTTP [0-9]+$/.test(s))
+    return "服务返回 HTTP " + s.split(" ").pop();
+  const v = Object.hasOwn(strings, s) ? strings[s] : null;
+  return v && (p?.immersion === "中文" || Number(p?.immersion) >= v[1])
+    ? v[0]
+    : s;
+}
+function el(tag, cls, ...kids) {
+  const e = document.createElement(tag);
+  if (cls) e.className = cls;
+  e.append(...kids.filter((x) => x !== undefined && x !== null));
+  return e;
+}
+const row = (...kids) => el("div", "row", ...kids),
+  head = (tag, s) => el(tag, "", t(s));
+const btn = (s, fn, cls = "") => {
+  const b = el("button", cls, t(s));
+  b.onclick = () =>
+    Promise.resolve()
+      .then(fn)
+      .catch((err) => notice(err.message));
+  return b;
+};
+function notice(s) {
+  clearTimeout(noticeTimer);
+  const n = $("#notice");
+  (dialog.open ? panel : document.body).append(n);
+  n.textContent = t(s);
+  noticeTimer = setTimeout(() => (n.textContent = ""), 6500);
+}
+let tokenFocus;
+dialog.onclose = () => {
+  if (tokenFocus) {
+    document
+      .getElementById(tokenFocus.id)
+      ?.querySelector('[data-offset="' + tokenFocus.at + '"]')
+      ?.focus({ preventScroll: true });
+    tokenFocus = null;
+  }
+  if (panel.contains($("#notice"))) document.body.append($("#notice"));
+};
+function modal(...kids) {
+  if (panel.contains($("#notice"))) document.body.append($("#notice"));
+  panel.replaceChildren(
+    ...kids.filter((x) => x != null),
+    el("hr"),
+    btn("Close", () => dialog.close()),
+  );
+  if (!dialog.open) dialog.showModal();
+}
+function select(values, value, change, label) {
+  const e = el("select");
+  e.setAttribute("aria-label", t(label));
+  for (let v of values) {
+    const [key, name] = Array.isArray(v) ? v : [v, v];
+    const o = el("option", "", t(String(name)));
+    o.value = key;
+    e.append(o);
+  }
+  e.value = value;
+  e.onchange = () =>
+    Promise.resolve(change(e.value)).catch((x) => notice(x.message));
+  return e;
+}
+function input(value, label, type = "text") {
+  const e = el("input");
+  e.type = type;
+  e.value = value;
+  e.placeholder = t(label);
+  e.setAttribute("aria-label", t(label));
+  return e;
+}
+const field = (s, e) => el("label", "", t(s), e);
+async function api(a, b = {}) {
+  const res = await fetch("/api/" + a, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(b),
+  });
+  if (!res.ok) throw Error((await res.json()).error);
+  return a === "speech" ? res.blob() : res.json();
+}
+async function save(v) {
+  p = await api("save", v);
+}
+const levels = [1, 2, 3, 4, 5, 6].map((n) => [n, "HSK " + n]);
+function language() {
+  return select(
+    ["English", ...levels.map(([n, s]) => [String(n), s]), "中文"],
+    p.immersion,
+    async (v) => {
+      await save({ immersion: v });
+      shell();
+      await render();
+    },
+    "English / 中文",
+  );
+}
+function shell() {
+  document.documentElement.lang = p.immersion === "中文" ? "zh-CN" : "en";
+  $("nav").replaceChildren(
+    ...["Library", "Vocabulary", "Review", "Settings"].map((s) =>
+      btn(s, () => go(s), page === s ? "active" : ""),
+    ),
+  );
+  $("#lang").replaceChildren("English / 中文 ", language());
+}
+async function go(s) {
+  stop();
+  page = s;
+  r = null;
+  pageNo = 0;
+  query = "";
+  filter = "";
+  filterLevel = p.level;
+  shell();
+  await render();
+  window.scrollTo(0, 0);
+}
+function render() {
+  clearTimeout(jobTimer);
+  return r
+    ? drawReader()
+    : {
+        Library: library,
+        Vocabulary: vocabulary,
+        Review: review,
+        Settings: settings,
+      }[page]();
+}
+function filters(kind) {
+  const q = input(
+    query,
+    kind === "Library" ? "Search title or text" : "Hanzi, pinyin or English",
+  );
+  const apply = () => {
+    query = q.value;
+    pageNo = 0;
+    return render();
+  };
+  q.onkeydown = (e) => {
+    if (e.key === "Enter") apply();
+  };
+  const change = async (v) => {
+    filterLevel = Number(v);
+    pageNo = 0;
+    if (filterLevel) await save({ level: filterLevel });
+    await render();
+  };
+  return row(
+    q,
+    btn("Search", apply),
+    select([[0, "All levels"], ...levels], filterLevel, change, "Level"),
+    select(
+      [["", "All states"], ...(kind === "Library" ? statuses : states)],
+      filter,
+      (v) => {
+        filter = v;
+        pageNo = 0;
+        return render();
+      },
+      "State",
+    ),
+  );
+}
+const statuses = ["Unread", "In progress", "Read"],
+  states = ["New", "Learning", "Review", "Relearning", "Known"];
+function pages(rows) {
+  return row(
+    pageNo
+      ? btn("Previous", () => {
+          pageNo--;
+          return render();
+        })
+      : null,
+    rows.length > 25
+      ? btn("Next", () => {
+          pageNo++;
+          return render();
+        })
+      : null,
+  );
+}
+async function library() {
+  const { rows, resume } = await api("library", {
+    q: query,
+    level: filterLevel,
+    status: filter,
+    page: pageNo,
+  });
+  if (page !== "Library" || r) return;
+  main.replaceChildren(
+    el(
+      "div",
+      "row spread",
+      head("h1", "Library"),
+      btn("Generate readings", generate, "primary"),
+    ),
+  );
+  const first = resume ?? rows[0];
+  if (first)
+    main.append(
+      el(
+        "section",
+        "card continue",
+        head("h3", resume ? "Continue reading" : "Start reading"),
+        head("h2", first.title),
+        el("p", "muted", first.en),
+        btn(
+          resume ? "Continue reading" : "Open reading",
+          () => openRead(first.id),
+          "primary",
+        ),
+      ),
+    );
+  main.append(filters("Library"));
+  for (const x of rows.slice(0, 25))
+    main.append(
+      el(
+        "div",
+        "card row spread",
+        el(
+          "div",
+          "",
+          el("small", "", "HSK " + x.level + " · " + t(x.status)),
+          head("h2", x.title),
+          el("div", "muted", x.en),
+        ),
+        row(
+          btn("Open reading", () => openRead(x.id)),
+          select(
+            statuses,
+            x.status,
+            async (status) => {
+              await api("status", { id: x.id, status });
+              await library();
+            },
+            "Reading status",
+          ),
+        ),
+      ),
+    );
+  if (!rows.length) main.append(head("p", "No matching readings"));
+  main.append(pages(rows));
+  const box = el("section");
+  main.append(box);
+  updateJobs(box);
+}
+async function updateJobs(box) {
+  const jobs = await api("jobs");
+  if (!box.isConnected) return;
+  box.replaceChildren();
+  if (!jobs.length) return;
+  const summary = el(
+    "details",
+    "card",
+    el(
+      "summary",
+      "",
+      t("Generation history") +
+        " · " +
+        jobs.filter((j) => j.status === "Saved").length +
+        " " +
+        t("Saved"),
+    ),
+  );
+  summary.open = jobs.some((j) => j.status !== "Saved");
+  box.append(summary);
+  for (const [index, j] of jobs.entries()) {
+    const line = row(el("small", "", String(index + 1) + ". " + t(j.status)));
+    if (j.status === "Saved") line.append(btn(j.title, () => openRead(j.id)));
+    else if (["Failed", "Cancelled"].includes(j.status))
+      line.append(
+        el("span", "", t(j.error)),
+        btn("Retry", async () => {
+          await api("retry", { id: j.id });
+          await updateJobs(box);
+        }),
+      );
+    else
+      line.append(
+        btn("Cancel batch", async () => {
+          await api("cancel", { batch: j.batch });
+          await updateJobs(box);
+        }),
+      );
+    summary.append(line);
+  }
+  if (jobs.some((j) => ["Generating", "Queued"].includes(j.status))) {
+    clearTimeout(jobTimer);
+    jobTimer = setTimeout(
+      () => updateJobs(box).catch((e) => notice(e.message)),
+      1500,
+    );
+  }
+}
+function generate() {
+  const level = select(levels, p.level, () => {}, "Level"),
+    qty = input(5, "Quantity", "number"),
+    topic = input("", "Topic"),
+    length = select(
+      [
+        [3, "Short"],
+        [6, "Medium"],
+        [12, "Long"],
+      ],
+      6,
+      () => {},
+      "Length",
+    );
+  qty.min = 1;
+  qty.max = 50;
+  modal(
+    head("h2", "Generate readings"),
+    el(
+      "fieldset",
+      "",
+      field("Level", level),
+      field("Quantity", qty),
+      field("Length", length),
+      field("Optional topic", topic),
+      el(
+        "p",
+        "muted",
+        p.provider + " · " + (p.model || t("Choose a model in Settings")),
+      ),
+      !p.model
+        ? btn("Settings", () => {
+            dialog.close();
+            return go("Settings");
+          })
+        : btn(
+            "Generate",
+            async () => {
+              await api("generate", {
+                level: +level.value,
+                quantity: +qty.value,
+                topic: topic.value,
+                length: +length.value,
+              });
+              dialog.close();
+              await library();
+            },
+            "primary",
+          ),
+    ),
+  );
+}
+async function openRead(id) {
+  stop();
+  r = await api("read", { id });
+  active = r.position;
+  reveals = new Set();
+  drawReader();
+  scrollActive();
+}
+function scrollActive() {
+  requestAnimationFrame(() =>
+    document.getElementById(active)?.scrollIntoView({ block: "nearest" }),
+  );
+}
+async function position(s) {
+  if (!r) return;
+  active = s.id;
+  document.querySelector(".current")?.classList.remove("current");
+  document.getElementById(active)?.classList.add("current");
+  await api("position", { id: r.id, position: active });
+}
+async function pref(k, v) {
+  await save({ [k]: v });
+  drawReader();
+}
+function drawReader() {
+  main.replaceChildren(
+    btn("Back to library", () => go("Library")),
+    el(
+      "div",
+      "card",
+      el(
+        "small",
+        "",
+        "HSK " + r.edition + " · HSK " + r.level + " · " + t(r.status),
+      ),
+      head("h1", r.title),
+      el("p", "muted", r.en),
+      el(
+        "small",
+        "",
+        t("Level coverage") +
+          " " +
+          r.inside +
+          "/" +
+          r.total +
+          " (" +
+          Math.round((100 * r.inside) / r.total) +
+          "%)",
+      ),
+    ),
+  );
+  main.append(
+    row(
+      field(
+        "Pinyin",
+        select(
+          [
+            ["All", "All words"],
+            ["Unfamiliar", "New or unfamiliar words"],
+            ["Off", "Off"],
+          ],
+          p.pinyin,
+          (v) => pref("pinyin", v),
+          "Pinyin",
+        ),
+      ),
+      field(
+        "English translation",
+        select(
+          ["Hidden", "On demand", "Shown"],
+          p.translation,
+          (v) => pref("translation", v),
+          "English translation",
+        ),
+      ),
+    ),
+    el(
+      "div",
+      "row bar",
+      btn("Play reading", () => play(r.body.flat(), 0)),
+      btn("Pause", pause),
+      btn("Resume", resumeAudio),
+      btn("Stop", stop),
+    ),
+  );
+  for (const para of r.body) {
+    const article = el("article");
+    for (const s of para) {
+      const line = el("div", "han");
+      line.lang = "zh-CN";
+      for (const token of s.tokens) {
+        if (!token.word) {
+          line.append(token.w);
+          continue;
+        }
+        const b = btn(
+          "",
+          async () => {
+            tokenFocus = { id: s.id, at: token.at };
+            await position(s);
+            await word(token.w, s.zh, token.py, true);
+          },
+          "token",
+        );
+        b.dataset.offset = token.at;
+        b.append(
+          token.py &&
+            (p.pinyin === "All" ||
+              (p.pinyin === "Unfamiliar" && !r.familiar.includes(token.w)))
+            ? el("ruby", "", token.w, el("rt", "", token.py))
+            : token.w,
+        );
+        line.append(b);
+      }
+      const section = el(
+        "section",
+        "sentence" + (active === s.id ? " current" : ""),
+        line,
+        row(
+          btn("Play sentence", () => play([s], 0)),
+          p.translation === "On demand"
+            ? btn(
+                reveals.has(s.id) ? "Hide translation" : "Show translation",
+                async () => {
+                  await position(s);
+                  reveals.has(s.id) ? reveals.delete(s.id) : reveals.add(s.id);
+                  drawReader();
+                  document
+                    .getElementById(s.id)
+                    ?.querySelectorAll(".row button")[1]
+                    ?.focus();
+                },
+              )
+            : null,
+        ),
+      );
+      section.id = s.id;
+      section.onclick = (e) => {
+        if (!e.target.closest("button")) position(s);
+      };
+      if (
+        p.translation === "Shown" ||
+        (p.translation === "On demand" && reveals.has(s.id))
+      )
+        section.append(el("p", "translation", s.en));
+      article.append(section);
+    }
+    main.append(article);
+  }
+  main.append(
+    btn(
+      "Mark as read",
+      async () => {
+        await api("status", { id: r.id, status: "Read" });
+        r.status = "Read";
+        drawReader();
+        notice("Read");
+      },
+      "primary",
+    ),
+  );
+}
+const descriptions = {
+  New: "No reviews yet",
+  Learning: "Practising for the first time",
+  Review: "Scheduled for review",
+  Relearning: "Practising after a lapse",
+  Known: "Marked familiar by you",
+};
+async function word(w, context = "", py = "", exposure = true) {
+  const x = await api("word", { w, context, exposure }),
+    s = x.familiarity || "New";
+  const forms = [...x.forms].sort(
+    (a, b) => Number(b[0] === py) - Number(a[0] === py),
+  );
+  async function refresh() {
+    if (r) {
+      const known = await api("word", { w });
+      r.familiar = r.familiar.filter((k) => k !== w);
+      if (["Review", "Known"].includes(known.familiarity)) r.familiar.push(w);
+      drawReader();
+    } else if (page === "Vocabulary") await vocabulary();
+    else if (page === "Review") await review();
+    await word(w, context, py, false);
+  }
+  modal(
+    head("h2", w),
+    py ? el("b", "", py) : null,
+    el(
+      "small",
+      "",
+      x.level
+        ? "HSK " + p.edition + " · " + x.level
+        : t("Outside this edition"),
+    ),
+    forms.length
+      ? el(
+          "p",
+          "",
+          el("b", "", forms[0][0]),
+          " · " + forms[0][1].slice(0, 3).join(" / "),
+        )
+      : null,
+    forms.length > 1 || forms[0]?.[1].length > 3
+      ? el(
+          "details",
+          "",
+          head("summary", "All readings and senses"),
+          ...forms.map(([pron, g]) =>
+            el("p", "", pron + " · " + g.join(" / ")),
+          ),
+        )
+      : null,
+    !forms.length ? head("p", "No dictionary entry") : null,
+    el("p", "", context || x.context || ""),
+    btn("Play word", () => play([{ zh: w }], 0)),
+    row(
+      ...[...new Set(w)].map((c) =>
+        btn(c, () => character(c, () => word(w, context, py))),
+      ),
+    ),
+    el("hr"),
+    el("p", "", t(s) + " · " + t(descriptions[s])),
+    el(
+      "small",
+      "",
+      t("Encounters") +
+        " " +
+        (x.encounters || 0) +
+        (x.due
+          ? " · " + t("Due") + " " + new Date(x.due).toLocaleString()
+          : ""),
+    ),
+    row(
+      ...["Again", "Hard", "Good", "Easy"].map((v, i) =>
+        btn(v, async () => {
+          await api("rate", { w, rating: i + 1 });
+          await refresh();
+        }),
+      ),
+    ),
+    x.seen
+      ? el(
+          "small",
+          "",
+          t("Last seen") + " " + new Date(x.seen).toLocaleString(),
+        )
+      : null,
+    x.reviews.length
+      ? el(
+          "details",
+          "",
+          head("summary", "Recent ratings"),
+          ...x.reviews.map((review) =>
+            el(
+              "p",
+              "",
+              t(["", "Again", "Hard", "Good", "Easy"][review.rating]) +
+                " · " +
+                new Date(review.time).toLocaleString(),
+            ),
+          ),
+        )
+      : null,
+    btn(x.known ? "Undo known" : "I know this word", async () => {
+      await api("known", { w, known: !x.known });
+      await refresh();
+    }),
+  );
+}
+async function character(c, back) {
+  const x = await api("character", { c });
+  modal(
+    head("h2", c),
+    head("p", "Character familiarity"),
+    el("p", "", x.forms.map(([p, g]) => p + " · " + g.join(", ")).join(" / ")),
+    btn(x.known ? "Undo known" : "I know this character", async () => {
+      await api("charKnow", { c, known: !x.known });
+      if (page === "Vocabulary") await vocabulary();
+      await character(c, back);
+    }),
+    head("h3", "Words containing this character"),
+    row(...x.words.map((x) => btn(x.w + " · " + x.level, () => word(x.w)))),
+    btn("Back", back),
+  );
+}
+async function vocabulary() {
+  const d = await api("vocab", {
+    q: query,
+    level: filterLevel,
+    state: filter,
+    page: pageNo,
+  });
+  main.replaceChildren(
+    head("h1", "Vocabulary"),
+    el(
+      "p",
+      "muted",
+      t("Familiar words") +
+        " " +
+        d.known +
+        " / " +
+        d.words +
+        " · " +
+        t("Known characters") +
+        " " +
+        d.charKnown +
+        " / " +
+        d.chars,
+    ),
+    filters("Vocabulary"),
+  );
+  const list = el("div", "list bar");
+  for (const x of d.rows.slice(0, 25)) {
+    const b = btn("", () => word(x.w, "", "", true), "entry");
+    b.append(
+      el("b", "", x.w),
+      el(
+        "span",
+        "",
+        x.form?.[0] || "",
+        " · ",
+        x.form?.[1]?.slice(0, 2).join(", ") || "",
+      ),
+      el("small", "", "HSK " + x.level + " · " + t(x.familiarity)),
+    );
+    list.append(b);
+  }
+  main.append(list, pages(d.rows));
+  if (!d.rows.length) main.append(head("p", "No matching words"));
+}
+async function review() {
+  const rows = await api("review");
+  main.replaceChildren(
+    head("h1", "Review"),
+    head(
+      "p",
+      rows.length
+        ? "Due for review"
+        : "No words due. Rate a word while reading to schedule it.",
+    ),
+  );
+  for (const x of rows)
+    main.append(
+      el(
+        "div",
+        "card",
+        btn(x.w, () => word(x.w, x.context)),
+        el("p", "", x.context),
+      ),
+    );
+}
+let epoch = 0,
+  audio = null,
+  audioUrl = "",
+  paused = false,
+  utterance = null;
+const deviceVoices = () =>
+  (window.speechSynthesis?.getVoices() || []).filter(
+    (v) =>
+      v.localService !== false &&
+      /^(?:zh$|zh[-_](?:CN|TW|SG|Hans|Hant|cmn)(?:[-_]|$)|cmn(?:[-_]|$))/i.test(
+        v.lang,
+      ) &&
+      !/yue|cantonese|粤/i.test(v.name),
+  );
+function stop() {
+  epoch++;
+  paused = false;
+  window.speechSynthesis?.cancel();
+  utterance = null;
+  if (audio) {
+    audio.pause();
+    audio = null;
+  }
+  if (audioUrl) {
+    URL.revokeObjectURL(audioUrl);
+    audioUrl = "";
+  }
+}
+function pause() {
+  paused = true;
+  audio?.pause();
+  window.speechSynthesis?.pause();
+}
+function resumeAudio() {
+  paused = false;
+  if (audio) audio.play().catch(() => notice("Playback failed"));
+  window.speechSynthesis?.resume();
+}
+function speakDevice(text, selected, next) {
+  const voices = deviceVoices(),
+    voice = voices.find((v) => v.voiceURI === selected) || voices[0];
+  if (!voice) {
+    notice(
+      "Install a Mandarin speech voice in device settings or choose Azure in Settings.",
+    );
+    return;
+  }
+  utterance = new SpeechSynthesisUtterance(text);
+  utterance.lang = voice.lang;
+  utterance.voice = voice;
+  utterance.rate = p.speed;
+  utterance.onend = next;
+  utterance.onerror = (e) => {
+    if (!["interrupted", "canceled"].includes(e.error))
+      notice("Playback failed");
+  };
+  speechSynthesis.speak(utterance);
+}
+async function play(sentences, start) {
+  stop();
+  const token = epoch;
+  async function at(i) {
+    if (token !== epoch || i >= sentences.length) return;
+    const s = sentences[i],
+      next = () => at(i + 1).catch((e) => notice(e.message));
+    if (s.id) {
+      await position(s);
+      scrollActive();
+    }
+    if (token !== epoch) return;
+    if (p.engine === "Device") {
+      speakDevice(s.zh, p.voice, next);
+      return;
+    }
+    let failed = false;
+    function fallback() {
+      if (token !== epoch || failed) return;
+      failed = true;
+      if (deviceVoices().length) {
+        notice("Azure unavailable. Playing a device voice.");
+        speakDevice(s.zh, "", next);
+      } else
+        notice(
+          "Azure unavailable. Install a Mandarin device voice for fallback.",
+        );
+    }
+    try {
+      const blob = await api("speech", { text: s.zh });
+      if (token !== epoch) return;
+      if (audioUrl) URL.revokeObjectURL(audioUrl);
+      audioUrl = URL.createObjectURL(blob);
+      audio = new Audio(audioUrl);
+      audio.onended = next;
+      audio.onerror = fallback;
+      if (!paused) await audio.play();
+    } catch {
+      fallback();
+    }
+  }
+  await at(start);
+}
+const preview = "今天天气很好，我们一起去公园吧。";
+async function settings() {
+  const group = (name, ...kids) =>
+    el("fieldset", "", el("legend", "", t(name)), ...kids);
+  const choose = (k, opts, name) =>
+    field(
+      name,
+      select(
+        opts,
+        p[k],
+        async (v) => {
+          stop();
+          await save({ [k]: k === "level" ? +v : v });
+          shell();
+          await settings();
+        },
+        name,
+      ),
+    );
+  const persist = (k, name) => {
+    const e = input(p[k], name);
+    return field(
+      name,
+      e,
+      btn("Save", async () => {
+        await save({ [k]: e.value.trim() });
+        notice("Saved");
+      }),
+    );
+  };
+  function key(provider) {
+    const e = input("", "API key", "password");
+    e.autocomplete = "new-password";
+    return field(
+      "API key",
+      e,
+      btn("Save key", async () => {
+        await api("key", { provider, key: e.value });
+        e.value = "";
+        notice("Saved");
+      }),
+    );
+  }
+  const model = input(p.model, "Model ID"),
+    modelList = el("datalist");
+  modelList.id = "models";
+  model.setAttribute("list", "models");
+  const discovery = btn("Test connection and list models", async () => {
+    const models = await api("models");
+    modelList.replaceChildren(
+      ...models.map((m) => {
+        const o = el("option");
+        o.value = m;
+        return o;
+      }),
+    );
+    notice("Connection successful");
+    model.focus();
+  });
+  const voices = el("div", "row");
+  function showVoices(list) {
+    voices.replaceChildren(
+      field(
+        "Voice",
+        select(
+          [
+            ["", "Select a voice"],
+            ...list.map((v) => [v.id, v.name + " · " + v.locale]),
+          ],
+          p.voice,
+          async (v) => {
+            stop();
+            await save({ voice: v });
+          },
+          "Voice",
+        ),
+      ),
+    );
+    if (!list.length)
+      voices.append(
+        head(
+          "small",
+          "Install a Mandarin speech voice in device settings or choose Azure in Settings.",
+        ),
+      );
+  }
+  const devices = () =>
+    showVoices(
+      deviceVoices().map((v) => ({
+        id: v.voiceURI,
+        name: v.name,
+        locale: v.lang,
+      })),
+    );
+  if (p.engine === "Device") {
+    devices();
+    if (window.speechSynthesis) speechSynthesis.onvoiceschanged = devices;
+  } else {
+    if (window.speechSynthesis) speechSynthesis.onvoiceschanged = null;
+    voices.append(
+      el("span", "", p.voice),
+      btn("List voices", async () =>
+        showVoices((await api("voices")).map((v) => ({ ...v, id: v.name }))),
+      ),
+    );
+  }
+  const speed = select(
+    [0.5, 0.75, 1, 1.25, 1.5, 2],
+    p.speed,
+    async (v) => {
+      stop();
+      await save({ speed: +v });
+    },
+    "Speed",
+  );
+  const file = input("", "Restore backup", "file");
+  file.accept = ".json";
+  const backup = btn("Export backup", async () => {
+    const url = URL.createObjectURL(
+        new Blob([JSON.stringify(await api("backup"))], {
+          type: "application/json",
+        }),
+      ),
+      a = el("a");
+    a.href = url;
+    a.download = "fuxi-backup.json";
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  });
+  main.replaceChildren(
+    head("h1", "Settings"),
+    group(
+      "Reading preferences",
+      choose("level", levels, "Reading level"),
+      choose("edition", editions, "HSK edition"),
+      field("English / 中文", language()),
+    ),
+    group(
+      "Reading generation",
+      head(
+        "p",
+        "Hosted models require API access. Charges may be separate from your subscription.",
+      ),
+      choose(
+        "provider",
+        [
+          "Ollama",
+          ["OpenAI", "OpenAI / ChatGPT models"],
+          ["Gemini", "Google Gemini"],
+          ["Claude", "Anthropic Claude"],
+        ],
+        "Provider",
+      ),
+      p.provider === "Ollama"
+        ? persist("ollama", "Ollama server URL")
+        : key(p.provider),
+      field(
+        "Model ID",
+        model,
+        modelList,
+        btn("Save model", async () => {
+          await save({ model: model.value.trim() });
+          notice("Saved");
+        }),
+      ),
+      discovery,
+    ),
+    group(
+      "Mandarin audio",
+      choose("engine", ["Device", "Azure"], "Speech engine"),
+      p.engine === "Azure"
+        ? head("p", "Azure receives the text you play.")
+        : null,
+      p.engine === "Azure" ? persist("region", "Azure region") : null,
+      p.engine === "Azure" ? key("Azure") : null,
+      voices,
+      field("Speed", speed),
+      row(
+        btn("Preview voice", () => play([{ zh: preview }], 0)),
+        btn("Stop", stop),
+      ),
+    ),
+    group(
+      "Learner backup",
+      backup,
+      file,
+      btn("Restore backup", () => {
+        if (!file.files.length) return notice("Choose a backup file");
+        modal(
+          head("h2", "Replace readings and progress with this backup?"),
+          btn("Restore", async () => {
+            await api("restore", JSON.parse(await file.files[0].text()));
+            dialog.close();
+            await init();
+          }),
+        );
+      }),
+    ),
+  );
+}
+async function init() {
+  ({ p, editions } = await api("settings"));
+  await go("Library");
+}
+init().catch((e) => notice(e.message));
