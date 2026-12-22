@@ -481,6 +481,7 @@ function drawReader() {
       const section = el(
         "section",
         "sentence" + (active === s.id ? " current" : ""),
+        s.speaker ? el("small", "", s.speaker) : null,
         line,
         row(
           btn("Play sentence", () => play([s], 0)),
@@ -513,6 +514,15 @@ function drawReader() {
     }
     main.append(article);
   }
+  if (r.notes.length)
+    main.append(
+      el(
+        "details",
+        "card",
+        head("summary", "Notes"),
+        ...r.notes.map((note) => el("p", "", note.zh + " · " + note.en)),
+      ),
+    );
   main.append(
     btn(
       "Mark as read",

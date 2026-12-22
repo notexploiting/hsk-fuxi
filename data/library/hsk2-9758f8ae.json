@@ -1,0 +1,50 @@
+{
+  "id": "hsk2-9758f8ae",
+  "level": 2,
+  "style": "chat",
+  "topic": "借钱和还钱",
+  "title": "这是谁的钱？",
+  "english": "Whose Money Is This?",
+  "agents": {
+    "writer": "claude",
+    "editor": "codex",
+    "translator": "claude",
+    "pinyin": [
+      "local",
+      "codex-personal"
+    ],
+    "pinyinJudge": "claude",
+    "auditor": "codex-personal"
+  },
+  "paragraphs": [
+    [
+      {"speaker":"小东","zh":"姐，忙吗？","en":"Hey sis, you busy?","words":[["姐","jiě"],["忙","máng"],["吗","ma"]]},
+      {"speaker":"我","zh":"不忙，说吧。","en":"Nope, what's up?","words":[["不","bù"],["忙","máng"],["说","shuō"],["吧","ba"]]},
+      {"speaker":"小东","zh":"上个月找你拿的五百，现在还你。","en":"The five hundred I got from you last month, I'm paying you back now.","words":[["上个月","shàng ge yuè"],["找","zhǎo"],["你","nǐ"],["拿","ná"],["的","de"],["五","wǔ"],["百","bǎi"],["现在","xiàn zài"],["还","huán"],["你","nǐ"]]},
+      {"speaker":"我","zh":"今天都二十八号了，你哪来的钱？","en":"It's already the 28th. Where'd you get the money?","words":[["今天","jīn tiān"],["都","dōu"],["二","èr"],["十","shí"],["八","bā"],["号","hào"],["了","le"],["你","nǐ"],["哪","nǎ"],["来","lái"],["的","de"],["钱","qián"]]},
+      {"speaker":"小东","zh":"别问了，有钱还你就行。","en":"Don't ask. All that matters is that I have the money to pay you back.","words":[["别","bié"],["问","wèn"],["了","le"],["有","yǒu"],["钱","qián"],["还","huán"],["你","nǐ"],["就","jiù"],["行","xíng"]]},
+      {"speaker":"我","zh":"不说我不要。","en":"I'm not taking it unless you tell me.","words":[["不","bù"],["说","shuō"],["我","wǒ"],["不要","bú yào"]]}
+    ],
+    [
+      {"speaker":"小东","zh":"好吧，找妈拿的。","en":"Okay, fine, I got it from Mom.","words":[["好","hǎo"],["吧","ba"],["找","zhǎo"],["妈","mā"],["拿","ná"],["的","de"]]},
+      {"speaker":"我","zh":"什么时候？","en":"When?","words":[["什么","shén me"],["时候","shí hou"]]},
+      {"speaker":"小东","zh":"就今天中午，一开始她还说没钱呢，没几分钟就给我了。","en":"Just today at noon. At first she said she didn't have any money, but a few minutes later she gave it to me.","words":[["就","jiù"],["今天","jīn tiān"],["中午","zhōng wǔ"],["一","yì"],["开始","kāi shǐ"],["她","tā"],["还","hái"],["说","shuō"],["没","méi"],["钱","qián"],["呢","ne"],["没","méi"],["几","jǐ"],["分钟","fēn zhōng"],["就","jiù"],["给","gěi"],["我","wǒ"],["了","le"]]},
+      {"speaker":"我","zh":"她中午找我要了五百，说去买羊肉。","en":"She asked me for five hundred at noon, and I gave it to her. She said she was going to buy lamb.","words":[["她","tā"],["中午","zhōng wǔ"],["找","zhǎo"],["我","wǒ"],["要","yào"],["了","le"],["五","wǔ"],["百","bǎi"],["说","shuō"],["去","qù"],["买","mǎi"],["羊肉","yáng ròu"]]},
+      {"speaker":"小东","zh":"那这不就是你的钱吗？","en":"Then isn't this your money?","words":[["那","nà"],["这","zhè"],["不","bú"],["就是","jiù shì"],["你","nǐ"],["的","de"],["钱","qián"],["吗","ma"]]},
+      {"speaker":"我","zh":"你说呢？","en":"What do you think?","words":[["你","nǐ"],["说","shuō"],["呢","ne"]]}
+    ],
+    [
+      {"speaker":"小东","zh":"那妈那儿，我就不还了吧？","en":"Then I don't have to pay Mom back, right?","words":[["那","nà"],["妈","mā"],["那儿","nà r"],["我","wǒ"],["就","jiù"],["不","bù"],["还","huán"],["了","le"],["吧","ba"]]},
+      {"speaker":"我","zh":"想什么呢，下个月一号就还！","en":"In your dreams! You're paying her back on the 1st of next month!","words":[["想","xiǎng"],["什么","shén me"],["呢","ne"],["下个月","xià ge yuè"],["一","yī"],["号","hào"],["就","jiù"],["还","huán"]]},
+      {"speaker":"小东","zh":"好吧……那今天晚上有羊肉吃吗？","en":"Okay... so are we having lamb tonight?","words":[["好","hǎo"],["吧","ba"],["那","nà"],["今天","jīn tiān"],["晚上","wǎn shang"],["有","yǒu"],["羊肉","yáng ròu"],["吃","chī"],["吗","ma"]]},
+      {"speaker":"我","zh":"买羊肉的钱都给你了，还吃什么羊肉！","en":"All the money for the lamb went to you. How are we supposed to have lamb now?!","words":[["买","mǎi"],["羊肉","yáng ròu"],["的","de"],["钱","qián"],["都","dōu"],["给","gěi"],["你","nǐ"],["了","le"],["还","hái"],["吃","chī"],["什么","shén me"],["羊肉","yáng ròu"]]}
+    ]
+  ],
+  "notes": [
+      {"zh":"你哪来的钱？","en":"哪来的 asks where something came from, and it often sounds suspicious because the speaker doubts you should have it."},
+      {"zh":"不说我不要","en":"This means \"if you don't tell me, I won't take it\", with the word for \"if\" left out, as is common in speech."},
+      {"zh":"你说呢？","en":"This throws the question back at the other person when the answer is obvious, like \"What do you think?\""},
+      {"zh":"想什么呢","en":"This is not a real question here but a way of telling someone their idea is out of the question."},
+      {"zh":"还吃什么羊肉","en":"Putting 什么 between a verb and its object can reject the idea, so this means there is no way you are getting lamb."}
+  ]
+}

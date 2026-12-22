@@ -1,0 +1,250 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { readFileSync, readdirSync } from "node:fs";
+import {
+  checkReading,
+  checkWords,
+  format,
+  normalizeWords,
+  restoreWords,
+  wordsAboveLevel,
+} from "../scripts/check.js";
+import { createAsk } from "../scripts/agents.js";
+import { produce, Rejected } from "../scripts/pipeline.js";
+
+const agents = {
+  claude: { kind: "fake", family: "claude" },
+  codex: { kind: "fake", family: "gpt" },
+  local: { kind: "fake", family: "qwen" },
+};
+const config = {
+  agents,
+  writers: ["claude", "codex"],
+  reviewers: ["codex", "claude"],
+  annotators: ["local", "codex", "claude"],
+};
+const words = (...pairs) => pairs.map(([w, py]) => ({ w, py }));
+const right = words(["我", "wǒ"], ["还", "huán"], ["了", "le"], ["钱", "qián"]);
+const wrong = words(["我", "wǒ"], ["还", "hái"], ["了", "le"], ["钱", "qián"]);
+const newState = () => ({
+  turn: 0,
+  reading: { id: "hsk2-test", level: 2, style: "story", topic: "钱" },
+  request: {
+    level: 2,
+    topic: "钱",
+    style: "story",
+    length: "short",
+    targets: [],
+    avoid: [],
+  },
+});
+// Answers each step by recognising its schema.
+function fakeAgent(overrides = {}) {
+  const calls = [];
+  const run = async (agent, prompt, schema) => {
+    const name = Object.keys(agents).find((n) => agents[n] === agent);
+    const key = Object.keys(schema.properties)[0];
+    calls.push([key, name]);
+    if (overrides[key]) return overrides[key](name, prompt);
+    return {
+      title: {
+        title: "还钱",
+        names: [],
+        paragraphs: [[{ speaker: "", zh: "我还了钱。" }]],
+      },
+      usable: { usable: true, problems: [] },
+      english: {
+        english: "Paying it back",
+        translations: [{ n: 1, en: "I paid the money back." }],
+        notes: [{ zh: "还", en: "huán, to give back" }],
+      },
+      sentences: { sentences: [{ n: 1, words: right }] },
+      errors: { errors: [] },
+    }[key];
+  };
+  return { calls, ask: createAsk(agents, () => {}, { fake: run }) };
+}
+const produceWith = (overrides, state = newState()) => {
+  const { calls, ask } = fakeAgent(overrides);
+  return { calls, result: produce(state, { ask, config, save() {} }) };
+};
+
+test("every library file passes the checks and has a unique ID", () => {
+  const files = readdirSync("data/library");
+  assert.ok(files.length >= 30);
+  for (const file of files) {
+    const text = readFileSync("data/library/" + file, "utf8");
+    const reading = checkReading(JSON.parse(text));
+    assert.equal(reading.id + ".json", file);
+    assert.equal(format(reading), text);
+  }
+});
+test("pinyin checks accept spoken forms and reject impossible syllables", () => {
+  checkWords("一点儿也不是。", [
+    ["一点儿", "yì diǎn r"],
+    ["也", "yě"],
+    ["不", "bú"],
+    ["是", "shì"],
+  ]);
+  assert.throws(() => checkWords("银行", [["银行", "yín hé"]]), /not read/);
+  assert.throws(() => checkWords("银行", [["银行", "yínháng"]]), /syllable/);
+  assert.throws(() => checkWords("我还钱", [["我", "wǒ"]]), /do not match/);
+  assert.deepEqual(normalizeWords(words(["吃完饭", "Chī wán fàn"])), [
+    ["吃", "chī"],
+    ["完", "wán"],
+    ["饭", "fàn"],
+  ]);
+});
+test("a sentence returned one character at a time gets its words back", () => {
+  const split = [
+    ["所", "suǒ"],
+    ["以", "yǐ"],
+    ["来", "lái"],
+  ];
+  const whole = [
+    ["所以", "suǒ yǐ"],
+    ["来", "lái"],
+  ];
+  assert.deepEqual(restoreWords(split, whole), whole);
+  assert.deepEqual(restoreWords(whole, split), whole);
+});
+test("the level check allows names and words made of listed characters", () => {
+  const sentences = [{ zh: "小林说他喜欢经济。" }];
+  assert.deepEqual(wordsAboveLevel(sentences, 1, ["小林"]).above, ["经济"]);
+});
+test("a disputed pinyin reading goes to a third agent", async () => {
+  const { calls, result } = produceWith({
+    sentences: (name) => ({
+      sentences: [{ n: 1, words: name === "local" ? wrong : right }],
+    }),
+  });
+  const reading = await result;
+  assert.deepEqual(reading.paragraphs[0][0].words[1], ["还", "huán"]);
+  assert.deepEqual(
+    calls.filter(([key]) => key === "sentences").map(([, name]) => name),
+    ["local", "codex", "claude"],
+  );
+  assert.equal(reading.agents.writer, "claude");
+  assert.equal(reading.agents.editor, "codex");
+  assert.equal(reading.agents.auditor, "codex");
+});
+test("the auditor's correction is applied and checked again", async () => {
+  let audits = 0;
+  const { result } = produceWith({
+    sentences: () => ({ sentences: [{ n: 1, words: wrong }] }),
+    errors: () => ({
+      errors:
+        audits++ === 0
+          ? [
+              {
+                n: 1,
+                reason: "还 means return",
+                serious: false,
+                zh: "我还了钱。",
+                en: "I paid the money back.",
+                words: right,
+              },
+            ]
+          : [],
+    }),
+  });
+  assert.deepEqual((await result).paragraphs[0][0].words[1], ["还", "huán"]);
+  assert.equal(audits, 2);
+});
+test("an edited line loses its old translation and pinyin", async () => {
+  const state = newState();
+  state.done = ["write"];
+  state.agents = { writer: "claude" };
+  Object.assign(state.reading, {
+    title: "还钱",
+    english: "Paying it back",
+    paragraphs: [[{ zh: "我归还了钱。", en: "Old line" }]],
+    notes: [{ zh: "还", en: "to give back" }],
+  });
+  let edits = 0;
+  const { result } = produceWith(
+    {
+      usable: () => ({
+        usable: true,
+        problems:
+          edits++ === 0 ? [{ n: 1, reason: "stiff", zh: "我还了钱。" }] : [],
+      }),
+    },
+    state,
+  );
+  const reading = await result;
+  assert.equal(reading.paragraphs[0][0].en, "I paid the money back.");
+  assert.equal(reading.english, "Paying it back");
+});
+test("unusable text is rejected and a finished step is not repeated", async () => {
+  await assert.rejects(
+    produceWith({ usable: () => ({ usable: false, problems: [] }) }).result,
+    Rejected,
+  );
+  const state = newState();
+  await assert.rejects(
+    produceWith(
+      {
+        errors: () => {
+          throw Error("offline");
+        },
+      },
+      state,
+    ).result,
+    /No agent/,
+  );
+  assert.deepEqual(state.done, ["write", "edit", "annotate"]);
+});
+test("a note about removed text is dropped", async () => {
+  const state = newState();
+  state.done = ["write"];
+  state.agents = { writer: "claude" };
+  Object.assign(state.reading, {
+    title: "还钱",
+    english: "Paying it back",
+    paragraphs: [[{ zh: "我还了钱。", en: "I paid the money back." }]],
+    notes: [
+      { zh: "认识你很高兴", en: "Nice to meet you" },
+      { zh: "还……钱", en: "to pay back money" },
+    ],
+  });
+  const { result } = produceWith({}, state);
+  assert.deepEqual(
+    (await result).notes.map((n) => n.zh),
+    ["还"],
+  );
+});
+test("a refused answer is retried with the reason", async () => {
+  const prompts = [];
+  const run = {
+    fake: async (agent, prompt) => {
+      prompts.push(prompt);
+      return prompts.length;
+    },
+  };
+  const { answer } = await createAsk(agents, () => {}, run)(
+    ["local"],
+    "Question",
+    {},
+    (n) => {
+      if (n === 1) throw Error("Sentence 3 is missing");
+      return n;
+    },
+  );
+  assert.equal(answer, 2);
+  assert.match(prompts[1], /Sentence 3 is missing/);
+});
+test("another agent takes over when one fails", async () => {
+  const run = {
+    fake: async (agent) => {
+      if (agent === agents.codex) throw Error("usage limit");
+      return { ok: true };
+    },
+  };
+  const { name } = await createAsk(agents, () => {}, run)(
+    ["codex", "claude"],
+    "",
+    {},
+  );
+  assert.equal(name, "claude");
+});

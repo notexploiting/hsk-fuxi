@@ -1,6 +1,6 @@
 # HSK Fuxi Reader · 复习
 
-A single-user Mandarin guided reader for simplified Chinese. It starts with six original bilingual readings, an offline dictionary and 5,000 HSK 2.0 vocabulary entries. Choose HSK 3 in Library and open **借来的自行车**. Tap any word to see its pronunciation and meanings. The default interface is English.
+A single-user Mandarin guided reader for simplified Chinese. It starts with a library of original bilingual readings, an offline dictionary and 5,000 HSK 2.0 vocabulary entries. Choose HSK 3 in Library and open **吃饭了吗？**. Tap any word to see its pronunciation and meanings. The default interface is English.
 
 ## Install v0.1.0
 
@@ -47,6 +47,32 @@ Open Settings, choose a provider, save its connection details, then **Test conne
 Hosted services need API access and may charge separately from consumer subscriptions. They receive the practice terms, topic and generation instructions. The offline library requires no provider. Connection tests check discovery; generating a reading exercises the model itself.
 
 **Ollama on the host.** The default server URL inside the container is `http://host.docker.internal:11434`. Docker Desktop on macOS and Windows exposes the host by this name. The supplied Compose file also provides the host-gateway mapping for Linux. Configure Ollama to listen on an address reachable from Docker. On Linux, set `Environment="OLLAMA_HOST=0.0.0.0:11434"` in `sudo systemctl edit ollama`, then run `sudo systemctl daemon-reload` and `sudo systemctl restart ollama`. On macOS run `launchctl setenv OLLAMA_HOST "0.0.0.0:11434"` and fully restart Ollama. On Windows set the user environment variable `OLLAMA_HOST` to `0.0.0.0:11434` and quit and restart Ollama. Limit inbound access to trusted Docker clients with the host firewall. If Ollama runs in another container on the same network, enter its service name and port instead.
+
+## Generate library readings
+
+This is separate from Library → Generate readings in the app. The pipeline runs on a computer signed in to the Claude and Codex command line tools and uses those subscriptions. It writes audited readings to data/library, which every installation then includes. It needs Node 24 and `npm ci`.
+
+```sh
+npm run generate -- --level 2 --count 20
+npm run generate -- --level 3 --topic 租房子 --style chat --length long
+npm run generate -- --resume
+npm run generate -- --audit READING-ID
+```
+
+| Step | Who | Result |
+| --- | --- | --- |
+| Write | A writer | Chinese only, using the HSK word list for the level, the topic and practice words that no reading contains yet |
+| Edit | A different model family | Corrects lines a native speaker would not say, until none are left or four rounds have passed |
+| Translate | A writer | English for each sentence, and notes |
+| Pinyin | Two agents separately | Word boundaries and pinyin. A third agent settles any difference |
+| Audit | A different model family than the writer | Checks Chinese, pinyin, English and notes. Corrected Chinese, pinyin or meaning is checked again |
+| Check | Code | Vocabulary level, one valid syllable for each character, no missing translation |
+
+Topics come from scripts/topics.txt, least used first. Styles are chat, dialogue, story, diary, drama and post. Lengths are short, medium and long. `--jobs` sets how many readings run at once.
+
+A run can be stopped at any time. `--resume` continues from the last finished step. When an account fails or reaches its limit, another agent takes over for 15 minutes. If no suitable agent is left, the reading waits for `--resume`. Finished states in var/finished list every correction and its reason. Rejected readings are in var/rejected.
+
+Set models, accounts and roles in scripts/agents.json. For the local model, set `OLLAMA_URL` in .env. AI review reduces errors but does not replace a native reader. Review new files before committing them, then rebuild the image or restart the server. A corrected file replaces the installed text and keeps the learner's status and place.
 
 ## Listen
 

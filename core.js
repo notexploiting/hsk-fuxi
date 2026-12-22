@@ -1,122 +1,18 @@
 import { DatabaseSync } from "node:sqlite";
-import { readFileSync, readdirSync, mkdirSync } from "node:fs";
+import { mkdirSync } from "node:fs";
 import { join } from "node:path";
-import { pinyin } from "pinyin-pro";
 import { fsrs, createEmptyCard } from "ts-fsrs";
+import {
+  read,
+  dictionary,
+  editions,
+  library,
+  membership,
+  fold,
+  prepare,
+} from "./language.js";
+export * from "./language.js";
 
-const data = new URL("./data/", import.meta.url);
-const read = (name) => JSON.parse(readFileSync(new URL(name, data)));
-export const dictionary = Object.assign(
-  Object.create(null),
-  read("dictionary.json"),
-);
-export const editions = Object.fromEntries(
-  readdirSync(data)
-    .filter((x) => x.startsWith("edition-"))
-    .map((x) => [x.slice(8, -5), read(x)]),
-);
-// Written form is the identity. Keep the earliest level within an edition.
-export function membership(rows) {
-  const map = new Map();
-  for (const [word, level] of rows)
-    map.set(word, Math.min(level, map.get(word) ?? Infinity));
-  return map;
-}
-const segmenter = new Intl.Segmenter("zh-CN", { granularity: "word" });
-const han = /\p{Script=Han}/u;
-export const fold = (s) =>
-  s
-    .toLowerCase()
-    .replaceAll("ü", "v")
-    .normalize("NFD")
-    .replace(/u\p{M}*\u0308/gu, "v")
-    .replace(/\p{M}|[\s'1-5]/gu, "");
-export function tokenize(sentence) {
-  const parts = [...segmenter.segment(sentence)];
-  const syllables = pinyin(sentence, { type: "array", nonZh: "spaced" }),
-    pron = new Map();
-  let offset = 0;
-  [...sentence].forEach((ch, i) => {
-    pron.set(offset, syllables[i]);
-    offset += ch.length;
-  });
-  const tokens = [];
-  for (let i = 0; i < parts.length; i++) {
-    let { index: start, segment: word } = parts[i],
-      j = i;
-    if (han.test(word)) {
-      let probe = word;
-      for (
-        let k = i + 1;
-        k < parts.length && probe.length < 8 && han.test(parts[k].segment);
-        k++
-      ) {
-        probe += parts[k].segment;
-        if (Object.hasOwn(dictionary, probe)) {
-          word = probe;
-          j = k;
-        }
-      }
-    }
-    const push = (w, at) => {
-      let forms = dictionary[w] ?? [];
-      const preferred =
-        w === "还"
-          ? /^还[给书车钱债]/.test(sentence.slice(at))
-            ? "huán"
-            : "hái"
-          : w === "行" && sentence.slice(at - 1, at) === "银"
-            ? "háng"
-            : null;
-      const context = Array.from({ length: w.length }, (_, i) =>
-        pron.get(at + i),
-      )
-        .filter(Boolean)
-        .join(" ");
-      const py =
-        preferred ??
-        forms.find(
-          (f) => f[0].replaceAll(" ", "") === context.replaceAll(" ", ""),
-        )?.[0] ??
-        context;
-      tokens.push({ w, at, end: at + w.length, py, word: han.test(w) });
-    };
-    if (han.test(word) && !dictionary[word] && word.length > 1) {
-      let at = 0;
-      const pieces = [];
-      while (at < word.length) {
-        let end = word.length;
-        while (end > at + 1 && !dictionary[word.slice(at, end)]) end--;
-        pieces.push([word.slice(at, end), start + at]);
-        at = end;
-      }
-      if (
-        pieces.some(([w]) => w.length > 1) ||
-        pieces.every(([w]) => dictionary[w])
-      )
-        for (const [w, i] of pieces) push(w, i);
-      else push(word, start);
-    } else push(word, start);
-    i = j;
-  }
-  return tokens;
-}
-export function prepare(id, paras, levels, level) {
-  let n = 0,
-    total = 0,
-    inside = 0;
-  const body = paras.map((p) =>
-    p.map(([zh, en]) => {
-      const tokens = tokenize(zh);
-      for (const t of tokens.filter((t) => t.word)) {
-        total++;
-        if (levels.get(t.w) <= level) inside++;
-      }
-      return { id: id + "." + ++n, zh, en, tokens };
-    }),
-  );
-  return { body, total, inside };
-}
 export const dir = process.env.DATA_DIR || "var";
 mkdirSync(dir, { recursive: true, mode: 0o700 });
 export const db = new DatabaseSync(join(dir, "reader.sqlite"));
@@ -207,6 +103,42 @@ read("readings.json").forEach(([title, en, p], i) => {
   if (!one("select id from readings where id=?", id))
     addReading(id, title, en, i + 1, "2.0", p);
 });
+// Library files can be corrected after installation. Replace a changed reading
+// and keep the learner's status and place. Delete and insert so that the search
+// index triggers run.
+for (const x of library) {
+  const old = one("select * from readings where id=?", x.id);
+  if (old) {
+    const { body } = prepare(
+      x.id,
+      x.paragraphs,
+      membership(editions["2.0"]),
+      x.level,
+    );
+    if (
+      old.body === JSON.stringify(body) &&
+      old.title === x.title &&
+      old.en === x.english &&
+      old.level === x.level
+    )
+      continue;
+  }
+  tx(() => {
+    run("delete from readings where id=?", x.id);
+    addReading(x.id, x.title, x.english, x.level, "2.0", x.paragraphs);
+    if (!old) return;
+    const body = JSON.parse(
+      one("select body from readings where id=?", x.id).body,
+    ).flat();
+    run(
+      "update readings set status=?,updated=?,position=? where id=?",
+      old.status,
+      old.updated,
+      body.some((s) => s.id === old.position) ? old.position : body[0].id,
+      x.id,
+    );
+  });
+}
 export const defaults = {
   level: 1,
   edition: "2.0",
@@ -220,6 +152,9 @@ export const defaults = {
   voice: "",
   speed: 1,
   region: "",
+  // The last model used with each provider and voice used with each engine.
+  models: {},
+  voices: {},
 };
 export const prefs = () => ({
   ...defaults,

@@ -1,0 +1,41 @@
+{
+  "id": "story-library-cat",
+  "level": 3,
+  "style": "story",
+  "topic": "daily life",
+  "title": "图书馆的猫",
+  "english": "The library cat",
+  "agents": {
+    "writer": "claude",
+    "editor": "codex",
+    "translator": "claude",
+    "pinyin": [
+      "local",
+      "codex-personal"
+    ],
+    "pinyinJudge": "codex",
+    "auditor": "codex-personal"
+  },
+  "paragraphs": [
+    [
+      {"zh":"我家附近有一个小图书馆。图书馆里有一只白色的猫，大家都叫它\"书书\"。","en":"There's a small library near my home. It has a white cat, and everyone calls it \"Shushu\" (Booky).","words":[["我","wǒ"],["家","jiā"],["附近","fù jìn"],["有","yǒu"],["一","yí"],["个","gè"],["小","xiǎo"],["图书馆","tú shū guǎn"],["图书馆","tú shū guǎn"],["里","li"],["有","yǒu"],["一","yì"],["只","zhī"],["白色","bái sè"],["的","de"],["猫","māo"],["大家","dà jiā"],["都","dōu"],["叫","jiào"],["它","tā"],["书","shū"],["书","shu"]]},
+      {"zh":"没有人知道书书是从哪儿来的。三年前的冬天，它突然出现在门口，后来就一直住在那里。","en":"Nobody knows where Shushu came from. One winter three years ago, it suddenly appeared at the door, and it's lived there ever since.","words":[["没有","méi yǒu"],["人","rén"],["知道","zhī dào"],["书","shū"],["书","shu"],["是","shì"],["从","cóng"],["哪儿","nǎ r"],["来","lái"],["的","de"],["三","sān"],["年","nián"],["前","qián"],["的","de"],["冬天","dōng tiān"],["它","tā"],["突然","tū rán"],["出现","chū xiàn"],["在","zài"],["门口","mén kǒu"],["后来","hòu lái"],["就","jiù"],["一直","yì zhí"],["住","zhù"],["在","zài"],["那里","nà li"]]},
+      {"zh":"书书每天早上在窗户旁边晒太阳，中午睡在报纸上，下午坐在桌子上看大家学习。","en":"Every day, Shushu sunbathes by the window in the morning, sleeps on the newspapers at noon, and sits on a table watching everyone study in the afternoon.","words":[["书","shū"],["书","shu"],["每","měi"],["天","tiān"],["早上","zǎo shang"],["在","zài"],["窗户","chuāng hu"],["旁边","páng biān"],["晒","shài"],["太阳","tài yáng"],["中午","zhōng wǔ"],["睡","shuì"],["在","zài"],["报纸","bào zhǐ"],["上","shang"],["下午","xià wǔ"],["坐","zuò"],["在","zài"],["桌子","zhuō zi"],["上","shang"],["看","kàn"],["大家","dà jiā"],["学习","xué xí"]]},
+      {"zh":"我经常去那里写作业或者看书。","en":"I often go there to do homework or read.","words":[["我","wǒ"],["经常","jīng cháng"],["去","qù"],["那里","nà li"],["写","xiě"],["作业","zuò yè"],["或者","huò zhě"],["看","kàn"],["书","shū"]]},
+      {"zh":"有一次，我在看中文书，有一句话看不懂。我拿出词典，一个字一个字地查。","en":"One time, I was reading a Chinese book and there was a sentence I couldn't understand. I took out my dictionary and looked it up one character at a time.","words":[["有","yǒu"],["一","yí"],["次","cì"],["我","wǒ"],["在","zài"],["看","kàn"],["中文","zhōng wén"],["书","shū"],["有","yǒu"],["一","yí"],["句","jù"],["话","huà"],["看","kàn"],["不","bu"],["懂","dǒng"],["我","wǒ"],["拿出","ná chū"],["词典","cí diǎn"],["一","yí"],["个","gè"],["字","zì"],["一","yí"],["个","gè"],["字","zì"],["地","de"],["查","chá"]]},
+      {"zh":"书书跳到我的桌子上，在词典上坐下了，一点儿也不客气。","en":"Shushu jumped onto my table and sat right down on the dictionary, making itself right at home.","words":[["书","shū"],["书","shu"],["跳","tiào"],["到","dào"],["我","wǒ"],["的","de"],["桌子","zhuō zi"],["上","shang"],["在","zài"],["词典","cí diǎn"],["上","shang"],["坐下","zuò xià"],["了","le"],["一点儿","yì diǎn r"],["也","yě"],["不","bú"],["客气","kè qi"]]},
+      {"zh":"\"你也想学汉语吗？\"我问它。它看了看我，没有回答。","en":"\"Do you want to learn Chinese too?\" I asked it. It looked at me and didn't answer.","words":[["你","nǐ"],["也","yě"],["想","xiǎng"],["学","xué"],["汉语","hàn yǔ"],["吗","ma"],["我","wǒ"],["问","wèn"],["它","tā"],["它","tā"],["看","kàn"],["了","le"],["看","kan"],["我","wǒ"],["没有","méi yǒu"],["回答","huí dá"]]},
+      {"zh":"图书馆的阿姨笑着说：“它天天在这儿‘读书’，说不定学得比你还好呢！”","en":"The library lady said with a smile, \"It's here 'reading' every day. It might even be learning better than you are!\"","words":[["图书馆","tú shū guǎn"],["的","de"],["阿姨","ā yí"],["笑","xiào"],["着","zhe"],["说","shuō"],["它","tā"],["天","tiān"],["天","tiān"],["在","zài"],["这儿","zhè r"],["读书","dú shū"],["说不定","shuō bu dìng"],["学","xué"],["得","de"],["比","bǐ"],["你","nǐ"],["还","hái"],["好","hǎo"],["呢","ne"]]},
+      {"zh":"等书书走了，我接着查，这才看懂书上那句话。","en":"Once Shushu had left, I went on looking up the characters, and only then did I understand that sentence in the book.","words":[["等","děng"],["书","shū"],["书","shu"],["走","zǒu"],["了","le"],["我","wǒ"],["接着","jiē zhe"],["查","chá"],["这","zhè"],["才","cái"],["看","kàn"],["懂","dǒng"],["书","shū"],["上","shang"],["那","nà"],["句","jù"],["话","huà"]]},
+      {"zh":"现在，我每个星期都会来这里借几本书。","en":"Now I come here every week to borrow a few books.","words":[["现在","xiàn zài"],["我","wǒ"],["每","měi"],["个","gè"],["星期","xīng qī"],["都","dōu"],["会","huì"],["来","lái"],["这里","zhè li"],["借","jiè"],["几","jǐ"],["本","běn"],["书","shū"]]},
+      {"zh":"借书以后，我总是先跟书书说\"再见\"，然后才走。","en":"After borrowing books, I always say \"bye\" to Shushu first before I leave.","words":[["借","jiè"],["书","shū"],["以后","yǐ hòu"],["我","wǒ"],["总是","zǒng shì"],["先","xiān"],["跟","gēn"],["书","shū"],["书","shu"],["说","shuō"],["再见","zài jiàn"],["然后","rán hòu"],["才","cái"],["走","zǒu"]]},
+      {"zh":"书书好像也认识我了。每次我来，它都会走过来，在我的椅子下面睡觉。","en":"Shushu seems to know me now too. Every time I come, it walks over and sleeps under my chair.","words":[["书","shū"],["书","shu"],["好像","hǎo xiàng"],["也","yě"],["认识","rèn shi"],["我","wǒ"],["了","le"],["每","měi"],["次","cì"],["我","wǒ"],["来","lái"],["它","tā"],["都","dōu"],["会","huì"],["走","zǒu"],["过来","guò lai"],["在","zài"],["我","wǒ"],["的","de"],["椅子","yǐ zi"],["下面","xià mian"],["睡觉","shuì jiào"]]}
+    ]
+  ],
+  "notes": [
+      {"zh":"一个字一个字地查","en":"\"look it up character by character\" — 地 de marks the preceding phrase as describing how the action is done."},
+      {"zh":"一点儿也不客气","en":"\"not at all shy/polite\" — said jokingly about the cat."},
+      {"zh":"先……然后才……","en":"\"first… and only then…\"."},
+      {"zh":"好像","en":"hǎoxiàng — \"it seems; as if\"."}
+  ]
+}

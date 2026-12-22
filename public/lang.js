@@ -562,5 +562,9 @@ export const strings={
   "Recent ratings": [
     "最近的评分",
     7
+  ],
+  "Notes": [
+    "注释",
+    6
   ]
 };

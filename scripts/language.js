@@ -1,4 +1,4 @@
-import { tokenize, membership, editions } from "../core.js";
+import { tokenize, membership, editions } from "../language.js";
 import { readFileSync, writeFileSync } from "node:fs";
 const levels = membership(editions["2.0"]),
   labels = {};

@@ -1,0 +1,49 @@
+{
+  "id": "chat-grandma-learns-wechat",
+  "level": 3,
+  "style": "chat",
+  "topic": "family",
+  "title": "奶奶学用手机",
+  "english": "Grandma learns to use a mobile phone",
+  "agents": {
+    "writer": "claude",
+    "editor": "codex-personal",
+    "translator": "claude",
+    "pinyin": [
+      "local",
+      "codex-personal"
+    ],
+    "pinyinJudge": "codex",
+    "auditor": "codex"
+  },
+  "paragraphs": [
+    [
+      {"speaker":"奶奶","zh":"喂？喂？能听见吗？","en":"Hello? Hello? Can you hear me?","words":[["喂","wéi"],["喂","wéi"],["能","néng"],["听见","tīng jiàn"],["吗","ma"]]},
+      {"speaker":"我","zh":"奶奶，这是发消息，不是打电话 😂","en":"Grandma, this is texting, not a phone call 😂","words":[["奶奶","nǎi nai"],["这","zhè"],["是","shì"],["发","fā"],["消息","xiāo xi"],["不","bú"],["是","shì"],["打","dǎ"],["电话","diàn huà"]]},
+      {"speaker":"奶奶","zh":"哎呀，我不会用。你叔叔昨天教了我，我又忘记了。","en":"Oh dear, I don't know how to use it. Your uncle showed me yesterday and I forgot again.","words":[["哎呀","āi yā"],["我","wǒ"],["不","bú"],["会","huì"],["用","yòng"],["你","nǐ"],["叔叔","shū shu"],["昨天","zuó tiān"],["教","jiāo"],["了","le"],["我","wǒ"],["我","wǒ"],["又","yòu"],["忘记","wàng jì"],["了","le"]]},
+      {"speaker":"我","zh":"没关系！很简单的。先点一下下面的小图标，再按住中间说话。","en":"That's okay! It's really easy. First tap the little icon at the bottom, then press and hold in the center while you talk.","words":[["没关系","méi guān xi"],["很","hěn"],["简单","jiǎn dān"],["的","de"],["先","xiān"],["点","diǎn"],["一","yí"],["下","xià"],["下面","xià mian"],["的","de"],["小","xiǎo"],["图","tú"],["标","biāo"],["再","zài"],["按","àn"],["住","zhù"],["中间","zhōng jiān"],["说话","shuō huà"]]},
+      {"speaker":"奶奶","zh":"下面？哪个？","en":"At the bottom? Which one?","words":[["下面","xià mian"],["哪","nǎ"],["个","ge"]]},
+      {"speaker":"我","zh":"左边那个，像一个小喇叭。","en":"The one on the left — it looks like a little speaker.","words":[["左边","zuǒ bian"],["那","nà"],["个","ge"],["像","xiàng"],["一","yí"],["个","ge"],["小","xiǎo"],["喇叭","lǎ ba"]]},
+      {"speaker":"奶奶","zh":"[语音 0:12]","en":"[voice message 0:12]","words":[["语音","yǔ yīn"]]},
+      {"speaker":"我","zh":"听到了！奶奶你说得很清楚。","en":"I heard you! Grandma, you spoke very clearly.","words":[["听到","tīng dào"],["了","le"],["奶奶","nǎi nai"],["你","nǐ"],["说","shuō"],["得","de"],["很","hěn"],["清楚","qīng chu"]]},
+      {"speaker":"奶奶","zh":"真的吗？太好了！那我以后每天给你发。","en":"Really? Wonderful! Then from now on I'll send you one every day.","words":[["真的","zhēn de"],["吗","ma"],["太","tài"],["好","hǎo"],["了","le"],["那","nà"],["我","wǒ"],["以后","yǐ hòu"],["每","měi"],["天","tiān"],["给","gěi"],["你","nǐ"],["发","fā"]]},
+      {"speaker":"我","zh":"好啊 😄 你还可以给我发照片。","en":"Sure 😄 You can send me photos too.","words":[["好","hǎo"],["啊","a"],["你","nǐ"],["还","hái"],["可以","kě yǐ"],["给","gěi"],["我","wǒ"],["发","fā"],["照片","zhào piàn"]]},
+      {"speaker":"奶奶","zh":"照片怎么发？","en":"How do I send photos?","words":[["照片","zhào piàn"],["怎么","zěn me"],["发","fā"]]},
+      {"speaker":"我","zh":"你先点右边的\"+\"，然后选你想发的照片。","en":"First tap the \"+\" on the right, then choose the photo you want to send.","words":[["你","nǐ"],["先","xiān"],["点","diǎn"],["右边","yòu bian"],["的","de"],["然后","rán hòu"],["选","xuǎn"],["你","nǐ"],["想","xiǎng"],["发","fā"],["的","de"],["照片","zhào piàn"]]},
+      {"speaker":"奶奶","zh":"[图片]","en":"[image]","words":[["图片","tú piàn"]]},
+      {"speaker":"我","zh":"哈哈，这是爷爷吗？他在干什么？","en":"Haha, is this Grandpa? What's he doing?","words":[["哈哈","hā hā"],["这","zhè"],["是","shì"],["爷爷","yé ye"],["吗","ma"],["他","tā"],["在","zài"],["干","gàn"],["什么","shén me"]]},
+      {"speaker":"奶奶","zh":"他在看电视，看着看着就睡着了。","en":"He was watching TV and ended up falling asleep.","words":[["他","tā"],["在","zài"],["看","kàn"],["电视","diàn shì"],["看","kàn"],["着","zhe"],["看","kàn"],["着","zhe"],["就","jiù"],["睡着","shuì zháo"],["了","le"]]},
+      {"speaker":"我","zh":"哈哈哈哈，爷爷太可爱了。","en":"Hahaha, Grandpa is so cute.","words":[["哈哈","hā hā"],["哈哈","hā hā"],["爷爷","yé ye"],["太","tài"],["可爱","kě ài"],["了","le"]]},
+      {"speaker":"奶奶","zh":"你什么时候回来看我们？奶奶想你了。","en":"When are you coming back to see us? Grandma misses you.","words":[["你","nǐ"],["什么","shén me"],["时候","shí hou"],["回来","huí lái"],["看","kàn"],["我们","wǒ men"],["奶奶","nǎi nai"],["想","xiǎng"],["你","nǐ"],["了","le"]]},
+      {"speaker":"我","zh":"我也想你们！今年一定回去。","en":"I miss you too! I'll definitely come back this year.","words":[["我","wǒ"],["也","yě"],["想","xiǎng"],["你们","nǐ men"],["今年","jīn nián"],["一定","yí dìng"],["回去","huí qù"]]},
+      {"speaker":"奶奶","zh":"好，好。你在那边要吃好、睡好，别太累。","en":"Good, good. Make sure you're eating well and sleeping well over there, and don't wear yourself out.","words":[["好","hǎo"],["好","hǎo"],["你","nǐ"],["在","zài"],["那边","nà biān"],["要","yào"],["吃","chī"],["好","hǎo"],["睡","shuì"],["好","hǎo"],["别","bié"],["太","tài"],["累","lèi"]]},
+      {"speaker":"我","zh":"知道了，奶奶，你也是！","en":"Got it, Grandma — you too!","words":[["知道","zhī dào"],["了","le"],["奶奶","nǎi nai"],["你","nǐ"],["也","yě"],["是","shì"]]}
+    ]
+  ],
+  "notes": [
+      {"zh":"哎呀","en":"āi yā — “oh dear” here. This common interjection can express surprise, annoyance, or dismay."},
+      {"zh":"看着看着就睡着了","en":"V着V着就…… means that something happens as someone keeps doing V. Here, he falls asleep while watching TV."},
+      {"zh":"奶奶想你了","en":"Here 想你 means “miss you.” The final 了 presents the feeling as something Grandma is experiencing now."},
+      {"zh":"吃好、睡好","en":"\"eat well, sleep well\" — a common caring phrase."}
+  ]
+}

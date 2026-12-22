@@ -1,0 +1,475 @@
+// Produces one reading. Each step saves the state, so a stopped run continues
+// from the last finished step.
+//
+//   write -> edit -> translate + pinyin -> audit -> checkReading
+//
+// The editor and auditor come from a different model family than the writer.
+import {
+  checkChinese,
+  checkReading,
+  checkWords,
+  draftWords,
+  levels,
+  maxAbove,
+  normalizeWords,
+  noteMatches,
+  restoreWords,
+  wordsAboveLevel,
+} from "./check.js";
+
+const text = { type: "string" };
+const list = (items) => ({ type: "array", items });
+const object = (properties) => ({
+  type: "object",
+  additionalProperties: false,
+  required: Object.keys(properties),
+  properties,
+});
+const wordList = list(object({ w: text, py: text }));
+
+export const styles = {
+  chat: "A WeChat conversation. 我 is one speaker. Short messages, one per sentence object, each with a speaker.",
+  dialogue:
+    "A face-to-face everyday conversation between two or three people. Every line has a speaker.",
+  story:
+    "A short narrative about one specific event, told with concrete details. speaker is empty.",
+  diary: "A personal diary entry in a casual voice. speaker is empty.",
+  drama:
+    "A scene from a modern TV drama. Spoken lines have a speaker. Stage directions are in （） with an empty speaker.",
+  post: "A 朋友圈 post by 我 followed by comments and replies. Every line has a speaker.",
+};
+export const lengths = {
+  short: "6 to 9 sentences",
+  medium: "12 to 16 sentences",
+  long: "20 to 28 sentences",
+};
+const nativeStandard = `Standard: a native speaker from mainland China would believe another native wrote this for natives, using simple words.
+- Use what people actually say in this situation today, including natural particles (吧, 呢, 啊, 嘛), dropped subjects, and set phrases.
+- Avoid translated English, textbook drills, stacked 很 + adjective, needless 我/你/他 and 的, needless linking words, neat moral endings, and lines where characters explain what both already know.
+- Speech must fit the age, relationship and setting. Facts, times, places, prices and customs must be plausible and consistent.`;
+const pinyinStandard = `Pinyin rules:
+- Give the reading used in this sentence, as spoken in standard Mainland Putonghua. Check every character with more than one reading (还 得 地 着 了 长 行 都 觉 教 重 发 好 种 为 只 便 空 干 差).
+- Lower case with tone marks. One syllable per character, separated by spaces: 银行 is "yín háng".
+- Write the changed tones of 一 and 不 as spoken: yí gè, yì qǐ, bú shì. Keep yī for numbers, dates and ordinals.
+- Do not mark third-tone changes: 你好 is "nǐ hǎo".
+- Use the neutral tone where Mainland speakers do: 妈妈 mā ma, 朋友 péng you, 东西 (thing) dōng xi, 看看 kàn kan, 知道 zhī dào but 不知道 bù zhī dào.
+- 儿 that only colours the syllable before it is the separate syllable "r": 一点儿 is "yì diǎn r". In 女儿 and 儿子 it is ér.
+- Prefer the everyday Mainland reading when dictionaries differ: 卡 for a slow phone or computer is kǎ.
+- Write the particle 啊 as "a", even where it is said as ya, wa or na.`;
+
+const chinese = (r) =>
+  JSON.stringify(
+    {
+      title: r.title,
+      sentences: r.paragraphs
+        .flat()
+        .map(({ speaker, zh }, i) => ({ n: i + 1, speaker, zh })),
+    },
+    null,
+    1,
+  );
+const wordText = (words) => words.map(([w, py]) => w + "(" + py + ")").join(" ");
+
+// Agents other than the writer's family, or everyone if that leaves nobody.
+function independent(names, agents, writer) {
+  const family = agents[writer]?.family;
+  const others = names.filter((n) => agents[n].family !== family);
+  return others.length ? others : names;
+}
+// Different readings start with a different agent. The rest are fallbacks.
+const rotate = (names, turn) => [
+  ...names.slice(turn % names.length),
+  ...names.slice(0, turn % names.length),
+];
+
+async function write(state, { ask, config }) {
+  const { level, topic, style, length, targets, avoid } = state.request;
+  const allowed =
+    level <= 4
+      ? `Vocabulary: write almost entirely with these HSK 1–${level} words. Words built from the same characters, people's names and numbers are also fine. Up to three other everyday words are fine when avoiding them would sound odd.\n${[...levels]
+          .filter(([, l]) => l <= level)
+          .map(([w]) => w)
+          .join(" ")}`
+      : `Vocabulary and grammar: suitable for an HSK ${level} learner. Avoid rare or literary words beyond that level.`;
+  let feedback = "";
+  for (let round = 1; ; round++) {
+    const { name, answer } = await ask(
+      rotate(config.writers, state.turn),
+      `Write an original reading in simplified Mandarin for an HSK 2.0 level ${level} learner. Think and compose in Chinese.
+
+Topic: ${topic}
+Form: ${styles[style]}
+Length: ${lengths[length]}
+
+${nativeStandard}
+
+Build it on one small, specific situation with a reason to keep reading. Do not reuse these titles or their plots: ${avoid.join("；") || "none"}
+
+${allowed}
+
+Practice words: ${targets.join("、")}. Use the ones that belong in this situation and ignore the rest. Never bend a sentence to fit one in.
+
+Return title (Chinese), names (every person or place name used), and paragraphs. A paragraph is a list of {speaker, zh}. Put one sentence or one message in each zh. Use full-width punctuation. No pinyin or English.${feedback}`,
+      object({
+        title: text,
+        names: list(text),
+        paragraphs: list(list(object({ speaker: text, zh: text }))),
+      }),
+      (draft) => {
+        draft.paragraphs = draft.paragraphs.filter((p) => p.length);
+        checkChinese(draft);
+        return draft;
+      },
+    );
+    const { above, share } = wordsAboveLevel(
+      answer.paragraphs.flat(),
+      level,
+      answer.names,
+    );
+    if (share <= maxAbove[level - 1]) {
+      state.agents.writer = name;
+      state.names = answer.names;
+      state.reading = {
+        ...state.reading,
+        title: answer.title,
+        paragraphs: answer.paragraphs,
+      };
+      return;
+    }
+    if (round === 3)
+      throw new Rejected("Too many words above the level: " + above.join(" "));
+    feedback = `\n\nYour previous version was too hard. These words are above the level: ${above.join(" ")}. Write a new version that does not need them.\n${chinese(answer)}`;
+  }
+}
+export class Rejected extends Error {}
+
+async function edit(state, { ask, config }) {
+  const { reading } = state;
+  const reviewers = rotate(
+    independent(config.reviewers, config.agents, state.agents.writer),
+    state.turn,
+  );
+  for (let round = 1; round <= 4; round++) {
+    const sentences = reading.paragraphs.flat();
+    const { name, answer } = await ask(
+      reviewers,
+      `You are a native Mandarin editor from mainland China. Read this ${reading.style} for HSK ${reading.level} learners aloud in your head.
+
+${nativeStandard}
+
+Report only real problems: a line a native would not say or write here, wrong word choice or measure word, wrong grammar, a line that does not follow from the one before, or an implausible detail. Simple wording is intended and is not a problem. Do not report lines that are merely one of several good options. An empty list is the right answer for a good text.
+
+For each problem give n (0 for the title), the reason, and zh: the full corrected line, no harder than HSK ${reading.level}.
+Set usable to false only if the text needs a complete rewrite.
+
+${chinese(reading)}`,
+      object({
+        usable: { type: "boolean" },
+        problems: list(object({ n: { type: "integer" }, reason: text, zh: text })),
+      }),
+      (review) => {
+        for (const p of review.problems)
+          if (p.n < 0 || p.n > sentences.length || !p.zh.trim())
+            throw Error("The review names a sentence that does not exist");
+        return review;
+      },
+    );
+    state.agents.editor = name;
+    if (!answer.usable)
+      throw new Rejected(
+        "Editor: " + answer.problems.map((p) => p.reason).join("; "),
+      );
+    const changes = answer.problems.filter(
+      (p) => p.zh.trim() !== (p.n ? sentences[p.n - 1].zh : reading.title),
+    );
+    if (!changes.length) return;
+    for (const { n, zh, reason } of changes) {
+      state.log.push({ step: "edit", round, by: name, n, reason, zh });
+      if (n === 0) {
+        reading.title = zh.trim();
+        delete reading.english;
+        continue;
+      }
+      // A changed line needs a new translation and new pinyin.
+      sentences[n - 1].zh = zh.trim();
+      delete sentences[n - 1].en;
+      delete sentences[n - 1].words;
+    }
+    checkChinese(reading);
+  }
+  // The last corrections stay. The auditor still has to accept them.
+}
+
+async function translate(state, { ask, config }) {
+  const { reading } = state;
+  const sentences = reading.paragraphs.flat();
+  // Editing can remove the text a note is about.
+  reading.notes = (reading.notes ?? []).filter((n) => noteMatches(n, reading));
+  if (
+    reading.english &&
+    reading.notes.length >= 3 &&
+    sentences.every((s) => s.en)
+  )
+    return;
+  const { name, answer } = await ask(
+    rotate(config.writers, state.turn),
+    `Translate this Mandarin ${reading.style} for English-speaking learners. Translate every sentence separately, into the English a native speaker would use in the same situation, with the same tone and meaning. Do not add or drop information.
+Where en is given it is already approved. Return it unchanged.
+
+Also give 3 to 5 notes on expressions or grammar in the text that a learner would not work out from a dictionary. zh is copied exactly from the text, with …… between separate parts. en explains it in one short plain sentence.
+
+title is ${reading.title}. Return its translation as english.
+${JSON.stringify(
+  sentences.map(({ speaker, zh, en }, i) => ({ n: i + 1, speaker, zh, en })),
+  null,
+  1,
+)}`,
+    object({
+      english: text,
+      translations: list(object({ n: { type: "integer" }, en: text })),
+      notes: list(object({ zh: text, en: text })),
+    }),
+    (result) => {
+      const byNumber = new Map(result.translations.map((t) => [t.n, t.en]));
+      if (sentences.some((_, i) => !byNumber.get(i + 1)?.trim()))
+        throw Error("A sentence has no translation");
+      for (const note of result.notes)
+        if (!noteMatches(note, reading))
+          throw Error("This note does not quote the text: " + note.zh);
+      return { ...result, byNumber };
+    },
+  );
+  state.agents.translator = name;
+  reading.english ||= answer.english;
+  if (reading.notes.length < 3) reading.notes = answer.notes;
+  sentences.forEach((s, i) => (s.en ||= answer.byNumber.get(i + 1).trim()));
+}
+
+// Two agents read each sentence separately. If they agree, their answer is used.
+// A third agent settles the rest.
+async function annotate(state, { ask, config }) {
+  const { reading, names } = state;
+  const sentences = reading.paragraphs.flat();
+  const todo = sentences.filter((s) => !s.words);
+  if (!todo.length) return;
+  const schema = object({
+    sentences: list(object({ n: { type: "integer" }, words: wordList })),
+  });
+  const parse = (numbers) => (answer) => {
+    const result = new Map();
+    for (const { n, words } of answer.sentences)
+      if (numbers.includes(n))
+        result.set(
+          n,
+          checkWords(
+            sentences[n - 1].zh,
+            restoreWords(
+              normalizeWords(words, names),
+              draftWords(sentences[n - 1].zh),
+            ),
+          ),
+        );
+    for (const n of numbers)
+      if (!result.has(n)) throw Error("Sentence " + n + " has no pinyin");
+    return result;
+  };
+  const numbers = todo.map((s) => sentences.indexOf(s) + 1);
+  const context = sentences.map((s, i) => i + 1 + ". " + s.zh).join("\n");
+  const segmentation =
+    "Split into words as a dictionary would list them, keep names whole, leave out punctuation, digits and Latin text, and keep every Hanzi in order.";
+  const [first, ...others] = config.annotators;
+  const readAll = (agentNames) =>
+    ask(
+      agentNames,
+      `Add pinyin to this Mandarin text. A program made the draft. It often gets characters with several readings, neutral tones and word boundaries wrong, so work out each reading from the meaning.
+
+${pinyinStandard}
+${segmentation}
+
+Text:
+${context}
+
+Return words for these sentences:
+${numbers.map((n) => n + ". " + wordText(draftWords(sentences[n - 1].zh))).join("\n")}`,
+      schema,
+      parse(numbers),
+    );
+  const [a, b] = await Promise.all([
+    readAll([first, ...others.slice(1)]),
+    readAll(others),
+  ]);
+  state.agents.pinyin = [a.name, b.name];
+  const disputed = [];
+  for (const n of numbers) {
+    const one = a.answer.get(n),
+      two = b.answer.get(n);
+    if (JSON.stringify(one) === JSON.stringify(two)) sentences[n - 1].words = one;
+    else disputed.push(n);
+  }
+  if (!disputed.length) return;
+  const judge = config.reviewers.filter((n) => ![a.name, b.name].includes(n));
+  const { name, answer } = await ask(
+    judge.length ? judge : config.reviewers,
+    `Two annotators disagree about the pinyin or word boundaries of some sentences. Decide the correct answer for each. Either may be wrong, and both may be.
+
+${pinyinStandard}
+${segmentation}
+
+Text:
+${context}
+
+Disputed:
+${disputed.map((n) => `${n}. A: ${wordText(a.answer.get(n))}\n   B: ${wordText(b.answer.get(n))}`).join("\n")}`,
+    schema,
+    parse(disputed),
+  );
+  state.agents.pinyinJudge = name;
+  for (const n of disputed) sentences[n - 1].words = answer.get(n);
+}
+
+async function audit(state, { ask, config }) {
+  const { reading, names } = state;
+  const reviewers = rotate(
+    independent(config.reviewers, config.agents, state.agents.writer),
+    state.turn + 1,
+  );
+  for (let round = 1; round <= 4; round++) {
+    const sentences = reading.paragraphs.flat();
+    const { name, answer } = await ask(
+      reviewers,
+      `You are the final checker for a published Mandarin reader, HSK ${reading.level}. Learners will copy whatever it says. Check every sentence for:
+1. Chinese that a mainland native would not write or say here.
+2. Pinyin that is wrong in this context, one syllable at a time.
+3. English that changes, adds or drops meaning, or sounds unnatural.
+4. Notes that are inaccurate.
+
+${pinyinStandard}
+Word boundaries follow the app's dictionary. Do not report them.
+
+Report only definite errors, not preferences. These are not errors: another good translation, English comma style in casual lines, and the spacing of pinyin inside notes. An empty list is the right answer for a correct text.
+For each error give n, the reason, serious (true if a learner would learn wrong Chinese, wrong pinyin or a wrong meaning), and the full corrected zh, en and words for that sentence. Copy the parts that are already right. words covers every Hanzi in order without punctuation.
+For the title use n 0 with the corrected zh and en. For note 1 use n -1, for note 2 use n -2, and so on. Leave words empty for titles and notes.
+
+${JSON.stringify(
+  {
+    title: { zh: reading.title, en: reading.english },
+    sentences: sentences.map((s, i) => ({
+      n: i + 1,
+      speaker: s.speaker,
+      zh: s.zh,
+      pinyin: wordText(s.words),
+      en: s.en,
+    })),
+    notes: reading.notes.map((note, i) => ({ n: -(i + 1), ...note })),
+  },
+  null,
+  1,
+)}`,
+      object({
+        errors: list(
+          object({
+            n: { type: "integer" },
+            reason: text,
+            serious: { type: "boolean" },
+            zh: text,
+            en: text,
+            words: wordList,
+          }),
+        ),
+      }),
+      (result) => ({
+        errors: result.errors.map((e) => {
+          if (e.n > sentences.length || e.n < -reading.notes.length)
+            throw Error("The audit names a line that does not exist");
+          if (!e.zh.trim() || !e.en.trim())
+            throw Error("A correction is incomplete");
+          if (e.n <= 0) return e;
+          const zh = e.zh.trim(),
+            old = sentences[e.n - 1];
+          const words = restoreWords(
+            normalizeWords(e.words, names),
+            zh === old.zh ? old.words : draftWords(zh),
+          );
+          return { ...e, zh, words: checkWords(zh, words) };
+        }),
+      }),
+    );
+    state.agents.auditor = name;
+    const errors = answer.errors.filter((e) => {
+      const old =
+        e.n > 0
+          ? sentences[e.n - 1]
+          : e.n < 0
+            ? reading.notes[-e.n - 1]
+            : { zh: reading.title, en: reading.english };
+      return (
+        e.zh !== old.zh ||
+        e.en !== old.en ||
+        (e.n > 0 && JSON.stringify(e.words) !== JSON.stringify(old.words))
+      );
+    });
+    let checkAgain = false;
+    for (const { n, reason, serious, zh, en, words } of errors) {
+      // Changed Chinese or pinyin always needs another check.
+      const old = n > 0 ? sentences[n - 1] : null;
+      if (
+        serious ||
+        (old &&
+          (old.zh !== zh || JSON.stringify(old.words) !== JSON.stringify(words)))
+      )
+        checkAgain = true;
+      state.log.push({ step: "audit", round, by: name, n, reason, zh, en });
+      if (n > 0) Object.assign(sentences[n - 1], { zh, en, words });
+      else if (n < 0) reading.notes[-n - 1] = { zh, en };
+      else Object.assign(reading, { title: zh, english: en });
+    }
+    if (!checkAgain) return;
+  }
+  throw new Rejected("The auditor still found errors after four rounds");
+}
+
+const steps = {
+  write,
+  edit,
+  annotate: async (state, tools) => {
+    await Promise.all([translate(state, tools), annotate(state, tools)]);
+  },
+  audit,
+};
+// tools: {ask, config, save}. save stores the state after each step.
+export async function produce(state, tools) {
+  state.agents ??= {};
+  state.names ??= [];
+  state.log ??= [];
+  state.done ??= [];
+  for (const [name, step] of Object.entries(steps)) {
+    if (state.done.includes(name)) continue;
+    await step(state, tools);
+    state.done.push(name);
+    tools.save(state);
+  }
+  const { paragraphs, notes, ...rest } = state.reading;
+  // Corrections can make a new reading harder than the version first written.
+  if (state.request) {
+    const { above, share } = wordsAboveLevel(
+      paragraphs.flat(),
+      rest.level,
+      state.names,
+    );
+    if (share > maxAbove[rest.level - 1] + 0.05)
+      throw new Rejected("Too hard after editing: " + above.join(" "));
+  }
+  return checkReading({
+    ...rest,
+    agents: state.agents,
+    paragraphs: paragraphs.map((p) =>
+      p.map(({ speaker, zh, en, words }) => ({
+        ...(speaker ? { speaker } : {}),
+        zh,
+        en,
+        words,
+      })),
+    ),
+    notes: notes.filter((note) => noteMatches(note, state.reading)),
+  });
+}

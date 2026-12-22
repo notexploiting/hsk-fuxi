@@ -1,0 +1,54 @@
+{
+  "id": "hsk1-b349f512",
+  "level": 1,
+  "style": "post",
+  "topic": "唱歌",
+  "title": "今天几点唱歌？",
+  "english": "What Time Are You Singing Today?",
+  "agents": {
+    "writer": "claude",
+    "editor": "codex",
+    "translator": "claude",
+    "pinyin": [
+      "claude",
+      "codex-personal"
+    ],
+    "pinyinJudge": "codex",
+    "auditor": "codex-personal"
+  },
+  "paragraphs": [
+    [
+      {"speaker":"我","zh":"昨天下午在家唱歌，唱了三个小时。","en":"Yesterday afternoon I was singing at home, and I sang for three hours.","words":[["昨天","zuó tiān"],["下午","xià wǔ"],["在家","zài jiā"],["唱歌","chàng gē"],["唱","chàng"],["了","le"],["三","sān"],["个","ge"],["小时","xiǎo shí"]]},
+      {"speaker":"我","zh":"今天上午回家，看见个字条：“你好，今天几点唱歌？”","en":"When I got home this morning, I found a note: \"Hi, what time are you singing today?\"","words":[["今天","jīn tiān"],["上午","shàng wǔ"],["回家","huí jiā"],["看见","kàn jiàn"],["个","ge"],["字","zì"],["条","tiáo"],["你","nǐ"],["好","hǎo"],["今天","jīn tiān"],["几","jǐ"],["点","diǎn"],["唱歌","chàng gē"]]},
+      {"speaker":"我","zh":"没写名字，会是谁呢？","en":"There was no name on it. Who could it be?","words":[["没","méi"],["写","xiě"],["名字","míng zi"],["会","huì"],["是","shì"],["谁","shéi"],["呢","ne"]]}
+    ],
+    [
+      {"speaker":"李月","zh":"你几点唱，人家就几点出去。","en":"Whatever time you start singing, that's what time they're going out.","words":[["你","nǐ"],["几","jǐ"],["点","diǎn"],["唱","chàng"],["人家","rén jia"],["就","jiù"],["几","jǐ"],["点","diǎn"],["出去","chū qù"]]},
+      {"speaker":"大朋","zh":"我都听你唱了四年了，这人太客气了。","en":"I've been listening to you sing for four whole years. This person is way too polite.","words":[["我","wǒ"],["都","dōu"],["听","tīng"],["你","nǐ"],["唱","chàng"],["了","le"],["四","sì"],["年","nián"],["了","le"],["这","zhè"],["人","rén"],["太","tài"],["客气","kè qi"],["了","le"]]},
+      {"speaker":"我","zh":"大朋，再见！","en":"Goodbye, Dapeng!","words":[["大朋","dà péng"],["再见","zài jiàn"]]}
+    ],
+    [
+      {"speaker":"妈妈","zh":"买点水果去看看人家，说声对不起。","en":"Buy some fruit, go and see them, and say you're sorry.","words":[["买","mǎi"],["点","diǎn"],["水果","shuǐ guǒ"],["去","qù"],["看","kàn"],["看","kan"],["人家","rén jia"],["说","shuō"],["声","shēng"],["对不起","duì bu qǐ"]]},
+      {"speaker":"我","zh":"妈，没写是哪家，我去哪儿找人啊？","en":"Mom, the note doesn't say which apartment. Where am I supposed to find them?","words":[["妈","mā"],["没","méi"],["写","xiě"],["是","shì"],["哪","nǎ"],["家","jiā"],["我","wǒ"],["去","qù"],["哪儿","nǎ r"],["找","zhǎo"],["人","rén"],["啊","a"]]}
+    ],
+    [
+      {"speaker":"我","zh":"人来了，是楼下的！","en":"They just came by. It's my downstairs neighbor!","words":[["人","rén"],["来","lái"],["了","le"],["是","shì"],["楼下","lóu xià"],["的","de"]]},
+      {"speaker":"我","zh":"她说女儿一岁，下午不爱睡觉。昨天听着我唱歌，睡了三个小时。","en":"She said her daughter is one and doesn't like to nap in the afternoon. Yesterday she slept for three hours to the sound of my singing.","words":[["她","tā"],["说","shuō"],["女儿","nǚ ér"],["一","yí"],["岁","suì"],["下午","xià wǔ"],["不","bú"],["爱","ài"],["睡觉","shuì jiào"],["昨天","zuó tiān"],["听","tīng"],["着","zhe"],["我","wǒ"],["唱歌","chàng gē"],["睡","shuì"],["了","le"],["三","sān"],["个","ge"],["小时","xiǎo shí"]]},
+      {"speaker":"大朋","zh":"我说呢，大学四年我怎么那么能睡。","en":"So that's why I could sleep so much all through four years of college.","words":[["我","wǒ"],["说","shuō"],["呢","ne"],["大学","dà xué"],["四","sì"],["年","nián"],["我","wǒ"],["怎么","zěn me"],["那么","nà me"],["能","néng"],["睡","shuì"]]},
+      {"speaker":"我","zh":"你那是不爱学习。","en":"No, you just didn't like studying.","words":[["你","nǐ"],["那","nà"],["是","shì"],["不","bú"],["爱","ài"],["学习","xué xí"]]}
+    ],
+    [
+      {"speaker":"妈妈","zh":"水果买了没有？","en":"Did you buy the fruit?","words":[["水果","shuǐ guǒ"],["买","mǎi"],["了","le"],["没有","méi yǒu"]]},
+      {"speaker":"我","zh":"没买，人家请我吃苹果了。","en":"No, she gave me an apple instead.","words":[["没","méi"],["买","mǎi"],["人家","rén jia"],["请","qǐng"],["我","wǒ"],["吃","chī"],["苹果","píng guǒ"],["了","le"]]},
+      {"speaker":"李月","zh":"那今天几点唱？","en":"So what time are you singing today?","words":[["那","nà"],["今天","jīn tiān"],["几","jǐ"],["点","diǎn"],["唱","chàng"]]},
+      {"speaker":"我","zh":"现在就唱。她打电话来了。","en":"Right now. She just called.","words":[["现在","xiàn zài"],["就","jiù"],["唱","chàng"],["她","tā"],["打电话","dǎ diàn huà"],["来","lái"],["了","le"]]}
+    ]
+  ],
+  "notes": [
+      {"zh":"几点……就几点","en":"Repeating the question word links the two halves, so the second time is the same as the first: whatever time you sing, that is when they go out."},
+      {"zh":"人家","en":"This word often means \"they\", \"he\" or \"she\", and here it refers to the neighbor who left the note."},
+      {"zh":"听你唱了四年了","en":"了 after the verb together with 了 at the end of the sentence shows how long something has gone on up to now."},
+      {"zh":"我说呢","en":"People say this when they suddenly learn the reason for something that had puzzled them, like \"so that's why\"."},
+      {"zh":"你那是","en":"那 points back to what the other person just described, and the speaker then gives the real explanation, often to tease."}
+  ]
+}

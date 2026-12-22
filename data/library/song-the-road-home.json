@@ -1,0 +1,59 @@
+{
+  "id": "song-the-road-home",
+  "level": 3,
+  "style": "song",
+  "topic": "song",
+  "title": "回家的路",
+  "english": "The road home",
+  "agents": {
+    "writer": "claude",
+    "editor": "codex",
+    "translator": "codex",
+    "pinyin": [
+      "local",
+      "codex-personal"
+    ],
+    "pinyinJudge": "codex",
+    "auditor": "codex-personal"
+  },
+  "paragraphs": [
+    [
+      {"zh":"离开家的那天","en":"The day I left home","words":[["离开","lí kāi"],["家","jiā"],["的","de"],["那","nà"],["天","tiān"]]},
+      {"zh":"妈妈站在门口","en":"Mom stood at the door","words":[["妈妈","mā ma"],["站","zhàn"],["在","zài"],["门口","mén kǒu"]]},
+      {"zh":"她说，走吧","en":"She said, go on,","words":[["她","tā"],["说","shuō"],["走","zǒu"],["吧","ba"]]},
+      {"zh":"别回头","en":"don't look back","words":[["别","bié"],["回头","huí tóu"]]}
+    ],
+    [
+      {"zh":"我坐上火车","en":"I got on the train","words":[["我","wǒ"],["坐","zuò"],["上","shàng"],["火车","huǒ chē"]]},
+      {"zh":"经过一个又一个城市","en":"and passed through one city after another","words":[["经过","jīng guò"],["一","yí"],["个","gè"],["又","yòu"],["一","yí"],["个","gè"],["城市","chéng shì"]]},
+      {"zh":"地图上的路","en":"The roads on the map","words":[["地图","dì tú"],["上","shang"],["的","de"],["路","lù"]]},
+      {"zh":"那么长","en":"so long","words":[["那么","nà me"],["长","cháng"]]}
+    ],
+    [
+      {"zh":"我走过东边的街道","en":"I've walked the streets of the east","words":[["我","wǒ"],["走","zǒu"],["过","guo"],["东边","dōng bian"],["的","de"],["街道","jiē dào"]]},
+      {"zh":"西边的小桥","en":"the little bridges of the west","words":[["西边","xī bian"],["的","de"],["小","xiǎo"],["桥","qiáo"]]},
+      {"zh":"也看过南方的船","en":"I've also seen the boats of the south","words":[["也","yě"],["看","kàn"],["过","guo"],["南方","nán fāng"],["的","de"],["船","chuán"]]},
+      {"zh":"北方的雪","en":"the snow of the north","words":[["北方","běi fāng"],["的","de"],["雪","xuě"]]},
+      {"zh":"遇到过很多人","en":"I've met so many people","words":[["遇到","yù dào"],["过","guo"],["很","hěn"],["多","duō"],["人","rén"]]},
+      {"zh":"听过很多歌","en":"heard so many songs","words":[["听","tīng"],["过","guo"],["很","hěn"],["多","duō"],["歌","gē"]]}
+    ],
+    [
+      {"zh":"可是最好听的","en":"But the sweetest sound of all","words":[["可是","kě shì"],["最","zuì"],["好听","hǎo tīng"],["的","de"]]},
+      {"zh":"还是妈妈那句“回家吃饭”","en":"is still Mom saying, “Come home and eat”","words":[["还是","hái shi"],["妈妈","mā ma"],["那","nà"],["句","jù"],["回家","huí jiā"],["吃饭","chī fàn"]]},
+      {"zh":"可是最好看的","en":"And the loveliest sight of all","words":[["可是","kě shì"],["最","zuì"],["好看","hǎo kàn"],["的","de"]]},
+      {"zh":"还是家门口那棵老树","en":"is still that old tree by our door","words":[["还是","hái shi"],["家","jiā"],["门口","mén kǒu"],["那","nà"],["棵","kē"],["老","lǎo"],["树","shù"]]}
+    ],
+    [
+      {"zh":"回家的路","en":"The road home","words":[["回家","huí jiā"],["的","de"],["路","lù"]]},
+      {"zh":"有多远","en":"how far is it?","words":[["有","yǒu"],["多","duō"],["远","yuǎn"]]},
+      {"zh":"不管多远","en":"However far","words":[["不管","bù guǎn"],["多","duō"],["远","yuǎn"]]},
+      {"zh":"我都要回去","en":"I'm going back","words":[["我","wǒ"],["都","dōu"],["要","yào"],["回去","huí qu"]]}
+    ]
+  ],
+  "notes": [
+      {"zh":"经过","en":"jīngguò — \"to pass through / by\"."},
+      {"zh":"遇到过","en":"V + 过 = \"have (ever) done V\" — \"have met\"."},
+      {"zh":"还是","en":"here: \"still (after all)\": the best is *still* Mom's voice."},
+      {"zh":"不管多远","en":"bùguǎn duō yuǎn — \"no matter how far\"."}
+  ]
+}

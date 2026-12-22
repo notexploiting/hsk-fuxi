@@ -1,0 +1,48 @@
+{
+  "id": "hsk3-d2cab9fb",
+  "level": 3,
+  "style": "drama",
+  "topic": "点外卖",
+  "title": "门口那袋外卖",
+  "english": "The Bag of Takeout by the Door",
+  "agents": {
+    "writer": "codex",
+    "editor": "claude",
+    "translator": "codex",
+    "pinyin": [
+      "local",
+      "codex-personal"
+    ],
+    "pinyinJudge": "codex",
+    "auditor": "claude"
+  },
+  "paragraphs": [
+    [
+      {"zh":"（中午，小林拿着一袋外卖进了办公室。）","en":"(At noon, Xiao Lin walks into the office carrying a bag of takeout.)","words":[["中午","zhōng wǔ"],["小林","xiǎo lín"],["拿","ná"],["着","zhe"],["一","yí"],["袋","dài"],["外卖","wài mài"],["进","jìn"],["了","le"],["办公室","bàn gōng shì"]]},
+      {"speaker":"小周","zh":"面到了？","en":"Are the noodles here?","words":[["面","miàn"],["到","dào"],["了","le"]]},
+      {"speaker":"小林","zh":"嗯，刚在门口拿的，还热着呢。","en":"Yeah, I just picked it up at the door. It's still hot.","words":[["嗯","ǹg"],["刚","gāng"],["在","zài"],["门口","mén kǒu"],["拿","ná"],["的","de"],["还","hái"],["热","rè"],["着","zhe"],["呢","ne"]]},
+      {"speaker":"小周","zh":"快打开吧，早上就喝了杯咖啡。","en":"Hurry up and open it. All I had this morning was a cup of coffee.","words":[["快","kuài"],["打开","dǎ kāi"],["吧","ba"],["早上","zǎo shang"],["就","jiù"],["喝","hē"],["了","le"],["杯","bēi"],["咖啡","kā fēi"]]}
+    ],
+    [
+      {"zh":"（小林打开袋子，先把筷子拿出来放在桌上，又往袋子里看了看。）","en":"(Xiao Lin opens the bag, takes out the chopsticks and sets them on the table, then takes a look inside the bag.)","words":[["小林","xiǎo lín"],["打开","dǎ kāi"],["袋","dài"],["子","zi"],["先","xiān"],["把","bǎ"],["筷子","kuài zi"],["拿","ná"],["出来","chū lai"],["放","fàng"],["在","zài"],["桌","zhuō"],["上","shang"],["又","yòu"],["往","wǎng"],["袋","dài"],["子","zi"],["里","li"],["看","kàn"],["了","le"],["看","kan"]]},
+      {"speaker":"小林","zh":"这怎么是米饭啊？","en":"How come it's rice?","words":[["这","zhè"],["怎么","zěn me"],["是","shì"],["米饭","mǐ fàn"],["啊","a"]]},
+      {"speaker":"小周","zh":"看看袋子上写的谁。","en":"See whose name is on the bag.","words":[["看","kàn"],["看","kan"],["袋","dài"],["子","zi"],["上","shang"],["写","xiě"],["的","de"],["谁","shéi"]]},
+      {"speaker":"小林","zh":"这儿写着个“王”。","en":"It says “Wang” here.","words":[["这儿","zhè r"],["写","xiě"],["着","zhe"],["个","ge"],["王","wáng"]]}
+    ],
+    [
+      {"zh":"（王姐提着一袋外卖走到门口。）","en":"(Ms. Wang walks up to the doorway carrying a bag of takeout.)","words":[["王姐","wáng jiě"],["提","tí"],["着","zhe"],["一","yí"],["袋","dài"],["外卖","wài mài"],["走","zǒu"],["到","dào"],["门口","mén kǒu"]]},
+      {"speaker":"王姐","zh":"小周，这两碗面是你们的吧？","en":"Xiao Zhou, these two bowls of noodles are yours, right?","words":[["小周","xiǎo zhōu"],["这","zhè"],["两","liǎng"],["碗","wǎn"],["面","miàn"],["是","shì"],["你们","nǐ men"],["的","de"],["吧","ba"]]},
+      {"speaker":"小林","zh":"对，王姐，你的饭在这儿呢。","en":"Yeah, Ms. Wang, your food's right here.","words":[["对","duì"],["王姐","wáng jiě"],["你","nǐ"],["的","de"],["饭","fàn"],["在","zài"],["这儿","zhè r"],["呢","ne"]]},
+      {"zh":"（王姐把面放下，拿起自己的饭就往外走。）","en":"(Ms. Wang sets down the noodles, picks up her own meal, and heads straight out.)","words":[["王姐","wáng jiě"],["把","bǎ"],["面","miàn"],["放下","fàng xià"],["拿","ná"],["起","qǐ"],["自己","zì jǐ"],["的","de"],["饭","fàn"],["就","jiù"],["往","wǎng"],["外","wài"],["走","zǒu"]]},
+      {"speaker":"小林","zh":"哎，王姐，筷子！","en":"Hey, Ms. Wang, your chopsticks!","words":[["哎","āi"],["王姐","wáng jiě"],["筷子","kuài zi"]]},
+      {"zh":"（王姐从门外伸了只手进来。）","en":"(Ms. Wang reaches one hand in through the doorway.)","words":[["王姐","wáng jiě"],["从","cóng"],["门","mén"],["外","wài"],["伸","shēn"],["了","le"],["只","zhī"],["手","shǒu"],["进来","jìn lai"]]}
+    ]
+  ],
+  "notes": [
+      {"zh":"刚在门口拿的","en":"The final 的 highlights when and where Xiao Lin picked up the order."},
+      {"zh":"还热着呢","en":"Here 着 shows that the food is still hot, and 呢 emphasizes that it is."},
+      {"zh":"早上就喝了杯咖啡","en":"Here 就 means “only,” so the speaker had nothing else that morning."},
+      {"zh":"王姐","en":"Putting 姐 after a surname is a friendly, respectful way to address a woman who is older than you."},
+      {"zh":"拿起自己的饭就往外走","en":"Here 就 shows that she heads out as soon as she picks up her food."}
+  ]
+}

@@ -1,0 +1,56 @@
+{
+  "id": "song-when-you-smile",
+  "level": 3,
+  "style": "song",
+  "topic": "song",
+  "title": "你笑起来",
+  "english": "When you smile",
+  "agents": {
+    "writer": "claude",
+    "editor": "codex-personal",
+    "translator": "codex-personal",
+    "pinyin": [
+      "local",
+      "codex-personal"
+    ],
+    "pinyinJudge": "codex",
+    "auditor": "codex"
+  },
+  "paragraphs": [
+    [
+      {"zh":"你笑起来","en":"When you smile","words":[["你","nǐ"],["笑","xiào"],["起来","qǐ lai"]]},
+      {"zh":"像夏天的太阳","en":"you're like the summer sun","words":[["像","xiàng"],["夏天","xià tiān"],["的","de"],["太阳","tài yáng"]]},
+      {"zh":"你笑起来","en":"When you smile","words":[["你","nǐ"],["笑","xiào"],["起来","qǐ lai"]]},
+      {"zh":"世界都变甜了","en":"the whole world turns sweet","words":[["世界","shì jiè"],["都","dōu"],["变","biàn"],["甜","tián"],["了","le"]]}
+    ],
+    [
+      {"zh":"你的眼睛","en":"Your eyes","words":[["你","nǐ"],["的","de"],["眼睛","yǎn jing"]]},
+      {"zh":"像天上的星星","en":"are like stars in the sky","words":[["像","xiàng"],["天上","tiān shàng"],["的","de"],["星星","xīng xing"]]},
+      {"zh":"你说一句话","en":"You say just one thing","words":[["你","nǐ"],["说","shuō"],["一句话","yí jù huà"]]},
+      {"zh":"我就快乐一整天","en":"and I'm happy the whole day","words":[["我","wǒ"],["就","jiù"],["快乐","kuài lè"],["一","yì"],["整天","zhěng tiān"]]}
+    ],
+    [
+      {"zh":"如果你难过","en":"If you're sad","words":[["如果","rú guǒ"],["你","nǐ"],["难过","nán guò"]]},
+      {"zh":"我就给你讲故事","en":"I'll tell you stories","words":[["我","wǒ"],["就","jiù"],["给","gěi"],["你","nǐ"],["讲","jiǎng"],["故事","gù shi"]]},
+      {"zh":"如果你生气","en":"If you're angry","words":[["如果","rú guǒ"],["你","nǐ"],["生气","shēng qì"]]},
+      {"zh":"我就做你喜欢的菜","en":"I'll cook the dishes you like","words":[["我","wǒ"],["就","jiù"],["做","zuò"],["你","nǐ"],["喜欢","xǐ huan"],["的","de"],["菜","cài"]]},
+      {"zh":"只有你开心","en":"Only when you're happy","words":[["只有","zhǐ yǒu"],["你","nǐ"],["开心","kāi xīn"]]},
+      {"zh":"我才开心","en":"am I happy","words":[["我","wǒ"],["才","cái"],["开心","kāi xīn"]]}
+    ],
+    [
+      {"zh":"你笑起来","en":"When you smile","words":[["你","nǐ"],["笑","xiào"],["起来","qǐ lai"]]},
+      {"zh":"真的很可爱","en":"you're truly adorable","words":[["真的","zhēn de"],["很","hěn"],["可爱","kě ài"]]},
+      {"zh":"你笑起来","en":"When you smile","words":[["你","nǐ"],["笑","xiào"],["起来","qǐ lai"]]},
+      {"zh":"我的心就跳得好快","en":"my heart beats so fast","words":[["我","wǒ"],["的","de"],["心","xīn"],["就","jiù"],["跳","tiào"],["得","de"],["好","hǎo"],["快","kuài"]]},
+      {"zh":"别问我为什么","en":"Don't ask me why","words":[["别","bié"],["问","wèn"],["我","wǒ"],["为什么","wèi shén me"]]},
+      {"zh":"我也不知道","en":"I don't know either","words":[["我","wǒ"],["也","yě"],["不","bù"],["知道","zhī dào"]]},
+      {"zh":"我只知道","en":"I only know","words":[["我","wǒ"],["只","zhǐ"],["知道","zhī dào"]]},
+      {"zh":"我喜欢你笑","en":"I love it when you smile","words":[["我","wǒ"],["喜欢","xǐ huan"],["你","nǐ"],["笑","xiào"]]}
+    ]
+  ],
+  "notes": [
+      {"zh":"笑起来","en":"V + 起来 can mean “start to V.” Here the following line describes what the person is like when they smile, so 你笑起来 means “when you smile.”"},
+      {"zh":"一整天","en":"yì zhěng tiān — \"a whole day\"."},
+      {"zh":"只有……才……","en":"只有 A，才 B means “B only if A.” 只有你开心，我才开心 means “I'm happy only when you're happy.”"}
+  ]
+}

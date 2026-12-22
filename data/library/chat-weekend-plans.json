@@ -1,0 +1,51 @@
+{
+  "id": "chat-weekend-plans",
+  "level": 3,
+  "style": "chat",
+  "topic": "friends",
+  "title": "周末去哪儿玩？",
+  "english": "Where should we go this weekend?",
+  "agents": {
+    "writer": "claude",
+    "editor": "codex",
+    "translator": "claude",
+    "pinyin": [
+      "local",
+      "codex-personal"
+    ],
+    "pinyinJudge": "codex",
+    "auditor": "codex-personal"
+  },
+  "paragraphs": [
+    [
+      {"speaker":"小马","zh":"周末有空吗？出去玩吧！","en":"Free this weekend? Let's go out!","words":[["周末","zhōu mò"],["有","yǒu"],["空","kòng"],["吗","ma"],["出去","chū qu"],["玩","wán"],["吧","ba"]]},
+      {"speaker":"我","zh":"好啊！去哪儿？","en":"Sure! Where to?","words":[["好","hǎo"],["啊","a"],["去","qù"],["哪儿","nǎ r"]]},
+      {"speaker":"小马","zh":"去爬山怎么样？天气预报说星期六是晴天。","en":"How about hiking? The forecast says Saturday will be sunny.","words":[["去","qù"],["爬山","pá shān"],["怎么样","zěn me yàng"],["天气","tiān qì"],["预报","yù bào"],["说","shuō"],["星期","xīng qī"],["六","liù"],["是","shì"],["晴天","qíng tiān"]]},
+      {"speaker":"我","zh":"爬山太累了 😩 我们去公园骑自行车吧。","en":"Hiking is so tiring 😩 Let's go cycle in the park instead.","words":[["爬山","pá shān"],["太","tài"],["累","lèi"],["了","le"],["我们","wǒ men"],["去","qù"],["公园","gōng yuán"],["骑","qí"],["自行车","zì xíng chē"],["吧","ba"]]},
+      {"speaker":"小马","zh":"你上次也这么说！你也该运动运动了。","en":"You said that last time too! It's about time you got some exercise.","words":[["你","nǐ"],["上次","shàng cì"],["也","yě"],["这么","zhè me"],["说","shuō"],["你","nǐ"],["也","yě"],["该","gāi"],["运动","yùn dòng"],["运动","yùn dòng"],["了","le"]]},
+      {"speaker":"我","zh":"我每天都走路上班，也算锻炼吧？","en":"I walk to work every day — that counts as exercise, right?","words":[["我","wǒ"],["每","měi"],["天","tiān"],["都","dōu"],["走路","zǒu lù"],["上班","shàng bān"],["也","yě"],["算","suàn"],["锻炼","duàn liàn"],["吧","ba"]]},
+      {"speaker":"小马","zh":"不算 😂","en":"It doesn't 😂","words":[["不算","bú suàn"]]},
+      {"speaker":"我","zh":"好吧好吧。那我们早上几点出发？","en":"Fine, fine. What time do we leave in the morning?","words":[["好","hǎo"],["吧","ba"],["好","hǎo"],["吧","ba"],["那","nà"],["我们","wǒ men"],["早上","zǎo shang"],["几","jǐ"],["点","diǎn"],["出发","chū fā"]]},
+      {"speaker":"小马","zh":"七点吧，早点去，山上人少。","en":"Let's say seven. If we go early, there'll be fewer people on the mountain.","words":[["七","qī"],["点","diǎn"],["吧","ba"],["早","zǎo"],["点","diǎn"],["去","qù"],["山","shān"],["上","shang"],["人","rén"],["少","shǎo"]]},
+      {"speaker":"我","zh":"七点？！我周末不到十点不起床。","en":"Seven?! I don't get up before ten on weekends.","words":[["七","qī"],["点","diǎn"],["我","wǒ"],["周末","zhōu mò"],["不","bú"],["到","dào"],["十","shí"],["点","diǎn"],["不","bù"],["起床","qǐ chuáng"]]},
+      {"speaker":"小马","zh":"那八点，不能再晚了。","en":"Eight, then. Can't be any later.","words":[["那","nà"],["八","bā"],["点","diǎn"],["不","bù"],["能","néng"],["再","zài"],["晚","wǎn"],["了","le"]]},
+      {"speaker":"我","zh":"好。要带什么？","en":"OK. What should I bring?","words":[["好","hǎo"],["要","yào"],["带","dài"],["什么","shén me"]]},
+      {"speaker":"小马","zh":"带点儿水和吃的。对了，也带一把伞，山上的天气变化很快。","en":"Some water and snacks. Oh, and bring an umbrella — the weather on the mountain changes fast.","words":[["带","dài"],["点","diǎn"],["儿","r"],["水","shuǐ"],["和","hé"],["吃","chī"],["的","de"],["对","duì"],["了","le"],["也","yě"],["带","dài"],["一","yì"],["把","bǎ"],["伞","sǎn"],["山","shān"],["上","shang"],["的","de"],["天气","tiān qì"],["变化","biàn huà"],["很","hěn"],["快","kuài"]]},
+      {"speaker":"我","zh":"你不是说是晴天吗？","en":"Didn't you say it'd be sunny?","words":[["你","nǐ"],["不","bú"],["是","shì"],["说","shuō"],["是","shì"],["晴天","qíng tiān"],["吗","ma"]]},
+      {"speaker":"小马","zh":"说不定下午会下雨呢。","en":"It might rain in the afternoon, you never know.","words":[["说不定","shuō bu dìng"],["下午","xià wǔ"],["会","huì"],["下雨","xià yǔ"],["呢","ne"]]},
+      {"speaker":"我","zh":"好。下山以后去游泳吗？我想去新开的游泳馆。","en":"OK. Want to go swimming after we come down? I want to try the new pool.","words":[["好","hǎo"],["下山","xià shān"],["以后","yǐ hòu"],["去","qù"],["游泳","yóu yǒng"],["吗","ma"],["我","wǒ"],["想","xiǎng"],["去","qù"],["新","xīn"],["开","kāi"],["的","de"],["游泳","yóu yǒng"],["馆","guǎn"]]},
+      {"speaker":"小马","zh":"你刚才还说爬山太累了 🙃","en":"Just now you were saying hiking was too tiring 🙃","words":[["你","nǐ"],["刚才","gāng cái"],["还","hái"],["说","shuō"],["爬山","pá shān"],["太","tài"],["累","lèi"],["了","le"]]},
+      {"speaker":"我","zh":"游泳不一样嘛！在水里不累。","en":"Swimming is different! You don't get tired in the water.","words":[["游泳","yóu yǒng"],["不","bù"],["一样","yí yàng"],["嘛","ma"],["在","zài"],["水","shuǐ"],["里","li"],["不","bú"],["累","lèi"]]},
+      {"speaker":"小马","zh":"哈哈，行。那就这样，星期六见！","en":"Haha, fine. It's settled then — see you Saturday!","words":[["哈哈","hā hā"],["行","xíng"],["那","nà"],["就","jiù"],["这样","zhè yàng"],["星期","xīng qī"],["六","liù"],["见","jiàn"]]},
+      {"speaker":"我","zh":"星期六见！别迟到啊。","en":"See you Saturday! Don't be late.","words":[["星期","xīng qī"],["六","liù"],["见","jiàn"],["别","bié"],["迟到","chí dào"],["啊","a"]]},
+      {"speaker":"小马","zh":"这句话应该我说吧 😂","en":"Shouldn't I be the one saying that 😂","words":[["这","zhè"],["句","jù"],["话","huà"],["应该","yīng gāi"],["我","wǒ"],["说","shuō"],["吧","ba"]]}
+    ]
+  ],
+  "notes": [
+      {"zh":"有空吗？","en":"yǒu kòng ma — \"are you free?\""},
+      {"zh":"运动运动","en":"Repeating a verb (AB-AB) makes it casual: \"get a bit of exercise\"."},
+      {"zh":"不能再晚了","en":"\"can't be any later than that\" — 再 + adjective + 了 with a negative."},
+      {"zh":"……嘛","en":"ma — a particle that makes a reason sound obvious: \"come on, it's different!\""},
+      {"zh":"这句话应该我说吧","en":"\"I should be the one saying that\" — a playful comeback."}
+  ]
+}
