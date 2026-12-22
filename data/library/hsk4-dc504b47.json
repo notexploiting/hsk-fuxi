@@ -1,0 +1,52 @@
+{
+  "id": "hsk4-dc504b47",
+  "level": 4,
+  "style": "diary",
+  "topic": "第一次坐飞机",
+  "title": "叔叔，那个是我的",
+  "english": "Mister, That One's Mine",
+  "agents": {
+    "writer": "claude",
+    "editor": "codex",
+    "translator": "claude",
+    "pinyin": [
+      "local",
+      "codex-personal"
+    ],
+    "pinyinJudge": "codex",
+    "auditor": "codex-personal"
+  },
+  "paragraphs": [
+    [
+      {"zh":"7月12日，星期日，晴。","en":"Sunday, July 12. Sunny.","words":[["月","yuè"],["日","rì"],["星期日","xīng qī rì"],["晴","qíng"]]},
+      {"zh":"公司让我去北京出差，二十三岁了，今天才第一次坐飞机，说出来有点儿丢人。","en":"My company is sending me to Beijing for work. I'm twenty-three, and today was my first time ever on a plane, which is a little embarrassing to admit.","words":[["公司","gōng sī"],["让","ràng"],["我","wǒ"],["去","qù"],["北京","běi jīng"],["出差","chū chāi"],["二","èr"],["十","shí"],["三","sān"],["岁","suì"],["了","le"],["今天","jīn tiān"],["才","cái"],["第一","dì yī"],["次","cì"],["坐","zuò"],["飞机","fēi jī"],["说","shuō"],["出来","chū lai"],["有点儿","yǒu diǎn r"],["丢人","diū rén"]]},
+      {"zh":"十点二十从昆明起飞，我怕误机，六点半就到机场了，早饭都没顾上吃。","en":"My flight left Kunming at 10:20, but I was so afraid of missing it that I got to the airport at 6:30, without even stopping to eat breakfast.","words":[["十","shí"],["点","diǎn"],["二","èr"],["十","shí"],["从","cóng"],["昆明","kūn míng"],["起飞","qǐ fēi"],["我","wǒ"],["怕","pà"],["误","wù"],["机","jī"],["六","liù"],["点","diǎn"],["半","bàn"],["就","jiù"],["到","dào"],["机场","jī chǎng"],["了","le"],["早饭","zǎo fàn"],["都","dōu"],["没","méi"],["顾","gù"],["上","shang"],["吃","chī"]]}
+    ],
+    [
+      {"zh":"我坐窗户边上，旁边是个七八岁的小女孩儿，再过去是她妈妈。","en":"I had the window seat. Next to me was a little girl of seven or eight, and on the other side of her was her mom.","words":[["我","wǒ"],["坐","zuò"],["窗户","chuāng hu"],["边","biān"],["上","shang"],["旁边","páng biān"],["是","shì"],["个","ge"],["七","qī"],["八","bā"],["岁","suì"],["的","de"],["小","xiǎo"],["女孩儿","nǚ hái r"],["再","zài"],["过去","guò qù"],["是","shì"],["她","tā"],["妈妈","mā ma"]]},
+      {"zh":"坐下以后，安全带怎么也系不上，又不好意思问人，急得我一头汗。","en":"After I sat down, I just couldn't get my seat belt to buckle, and I was too embarrassed to ask anyone. I got so flustered that my face was covered in sweat.","words":[["坐下","zuò xià"],["以后","yǐ hòu"],["安全","ān quán"],["带","dài"],["怎么","zěn me"],["也","yě"],["系","jì"],["不","bu"],["上","shàng"],["又","yòu"],["不好意思","bù hǎo yì si"],["问","wèn"],["人","rén"],["急","jí"],["得","de"],["我","wǒ"],["一","yì"],["头","tóu"],["汗","hàn"]]},
+      {"zh":"小女孩儿看了我半天，突然来了一句：“叔叔，你手里那个是我的。”","en":"The little girl watched me for ages, then suddenly came out with, \"Mister, that one you're holding is mine.\"","words":[["小","xiǎo"],["女孩儿","nǚ hái r"],["看","kàn"],["了","le"],["我","wǒ"],["半天","bàn tiān"],["突然","tū rán"],["来","lái"],["了","le"],["一","yí"],["句","jù"],["叔叔","shū shu"],["你","nǐ"],["手里","shǒu li"],["那","nà"],["个","ge"],["是","shì"],["我","wǒ"],["的","de"]]},
+      {"zh":"我脸一下子就红了，她妈妈在那边直笑。","en":"My face went red instantly, and over in her seat her mom couldn't stop laughing.","words":[["我","wǒ"],["脸","liǎn"],["一下子","yí xià zi"],["就","jiù"],["红","hóng"],["了","le"],["她","tā"],["妈妈","mā ma"],["在","zài"],["那边","nà biān"],["直","zhí"],["笑","xiào"]]}
+    ],
+    [
+      {"zh":"飞机起飞没多久，我耳朵就开始疼，越来越难受。","en":"Not long after takeoff, my ears started to hurt, and it kept getting worse.","words":[["飞机","fēi jī"],["起飞","qǐ fēi"],["没","méi"],["多久","duō jiǔ"],["我","wǒ"],["耳朵","ěr duo"],["就","jiù"],["开始","kāi shǐ"],["疼","téng"],["越来越","yuè lái yuè"],["难受","nán shòu"]]},
+      {"zh":"小女孩儿从包里拿出一块糖给我，说吃了耳朵就不疼了。","en":"The little girl took a piece of candy out of her bag and gave it to me, saying my ears would stop hurting if I ate it.","words":[["小","xiǎo"],["女孩儿","nǚ hái r"],["从","cóng"],["包","bāo"],["里","lǐ"],["拿出","ná chū"],["一","yí"],["块","kuài"],["糖","táng"],["给","gěi"],["我","wǒ"],["说","shuō"],["吃","chī"],["了","le"],["耳朵","ěr duo"],["就","jiù"],["不","bù"],["疼","téng"],["了","le"]]},
+      {"zh":"我问她坐过几次飞机，她想了想，说：“数不清了，你呢？”","en":"I asked her how many times she'd been on a plane. She thought for a moment and said, \"Too many to count. How about you?\"","words":[["我","wǒ"],["问","wèn"],["她","tā"],["坐","zuò"],["过","guo"],["几","jǐ"],["次","cì"],["飞机","fēi jī"],["她","tā"],["想","xiǎng"],["了","le"],["想","xiang"],["说","shuō"],["数","shǔ"],["不","bu"],["清","qīng"],["了","le"],["你","nǐ"],["呢","ne"]]},
+      {"zh":"我说：“也没几次吧。”","en":"I said, \"Not that many times, I guess.\"","words":[["我","wǒ"],["说","shuō"],["也","yě"],["没","méi"],["几","jǐ"],["次","cì"],["吧","ba"]]},
+      {"zh":"她看了看我，没说话，又给了我一块。","en":"She looked at me, said nothing, and gave me another piece.","words":[["她","tā"],["看","kàn"],["了","le"],["看","kan"],["我","wǒ"],["没","méi"],["说话","shuō huà"],["又","yòu"],["给","gěi"],["了","le"],["我","wǒ"],["一","yí"],["块","kuài"]]}
+    ],
+    [
+      {"zh":"后来我一直看窗户外面的云，照了四十多张照片，手机都快没电了。","en":"After that I kept looking at the clouds outside the window. I took more than forty photos, and my phone almost died.","words":[["后来","hòu lái"],["我","wǒ"],["一直","yì zhí"],["看","kàn"],["窗户","chuāng hu"],["外面","wài mian"],["的","de"],["云","yún"],["照","zhào"],["了","le"],["四","sì"],["十","shí"],["多","duō"],["张","zhāng"],["照片","zhào piàn"],["手机","shǒu jī"],["都","dōu"],["快","kuài"],["没","méi"],["电","diàn"],["了","le"]]},
+      {"zh":"下飞机的时候，小女孩儿回头冲我喊：“叔叔再见，下次别拿错啦！”","en":"As we were getting off the plane, the little girl turned around and shouted to me, \"Bye, mister! Don't grab the wrong one next time!\"","words":[["下","xià"],["飞机","fēi jī"],["的","de"],["时候","shí hou"],["小","xiǎo"],["女孩儿","nǚ hái r"],["回头","huí tóu"],["冲","chòng"],["我","wǒ"],["喊","hǎn"],["叔叔","shū shu"],["再见","zài jiàn"],["下次","xià cì"],["别","bié"],["拿","ná"],["错","cuò"],["啦","la"]]},
+      {"zh":"晚上给我妈打电话，她问我怕不怕，我说有什么好怕的，睡了一路。","en":"In the evening I called my mom. She asked if I'd been scared, and I said, \"What's there to be scared of? I slept the whole way.\"","words":[["晚上","wǎn shang"],["给","gěi"],["我","wǒ"],["妈","mā"],["打","dǎ"],["电话","diàn huà"],["她","tā"],["问","wèn"],["我","wǒ"],["怕","pà"],["不","bu"],["怕","pà"],["我","wǒ"],["说","shuō"],["有","yǒu"],["什么","shén me"],["好","hǎo"],["怕","pà"],["的","de"],["睡","shuì"],["了","le"],["一路","yí lù"]]},
+      {"zh":"第二块糖我没吃，留着回去的时候用。","en":"I didn't eat the second piece of candy. I'm saving it for the flight back.","words":[["第二","dì èr"],["块","kuài"],["糖","táng"],["我","wǒ"],["没","méi"],["吃","chī"],["留","liú"],["着","zhe"],["回去","huí qù"],["的","de"],["时候","shí hou"],["用","yòng"]]}
+    ]
+  ],
+  "notes": [
+      {"zh":"怎么也系不上","en":"怎么也 with a negative potential complement means that no matter how you try, you can't do something, and 上 here shows the belt fastening into place."},
+      {"zh":"来了一句","en":"来 here means to come out with a remark, often one that is sudden or unexpected."},
+      {"zh":"叔叔","en":"Children use this word for \"uncle\" to politely address any man around their parents' age, even a stranger."},
+      {"zh":"都没顾上吃","en":"没顾上 + verb means you were too busy or rushed to get around to doing something."},
+      {"zh":"有什么好怕的","en":"有什么好 + verb + 的 is a rhetorical question meaning there is no reason to do it, so here it means \"there's nothing to be afraid of.\""}
+  ]
+}

@@ -1,0 +1,48 @@
+{
+  "id": "dialogue-directions",
+  "level": 3,
+  "style": "dialogue",
+  "topic": "travel",
+  "title": "请问，宾馆怎么走？",
+  "english": "Excuse me, how do I get to the hotel?",
+  "agents": {
+    "writer": "claude",
+    "editor": "codex-personal",
+    "translator": "codex-personal",
+    "pinyin": [
+      "local",
+      "codex-personal"
+    ],
+    "pinyinJudge": "codex",
+    "auditor": "codex"
+  },
+  "paragraphs": [
+    [
+      {"speaker":"我","zh":"您好，请问长城宾馆怎么走？","en":"Hello, excuse me — how do I get to the Great Wall Hotel?","words":[["您","nín"],["好","hǎo"],["请问","qǐng wèn"],["长城","cháng chéng"],["宾馆","bīn guǎn"],["怎么","zěn me"],["走","zǒu"]]},
+      {"speaker":"阿姨","zh":"长城宾馆？离这儿不远。你往前走，到了第二个路口向右走。","en":"The Great Wall Hotel? It's not far from here. Go straight, then turn right at the second intersection.","words":[["长城","cháng chéng"],["宾馆","bīn guǎn"],["离","lí"],["这儿","zhè r"],["不","bù"],["远","yuǎn"],["你","nǐ"],["往","wǎng"],["前","qián"],["走","zǒu"],["到","dào"],["了","le"],["第二","dì èr"],["个","ge"],["路口","lù kǒu"],["向","xiàng"],["右","yòu"],["走","zǒu"]]},
+      {"speaker":"我","zh":"第二个路口向右……然后呢？","en":"Right at the second intersection… and then?","words":[["第二","dì èr"],["个","ge"],["路口","lù kǒu"],["向","xiàng"],["右","yòu"],["然后","rán hòu"],["呢","ne"]]},
+      {"speaker":"阿姨","zh":"然后一直走，大概走三百米，你会看到一个银行。","en":"Then keep going, about three hundred metres, and you'll see a bank.","words":[["然后","rán hòu"],["一直","yì zhí"],["走","zǒu"],["大概","dà gài"],["走","zǒu"],["三","sān"],["百","bǎi"],["米","mǐ"],["你","nǐ"],["会","huì"],["看到","kàn dào"],["一","yí"],["个","gè"],["银行","yín háng"]]},
+      {"speaker":"我","zh":"宾馆在银行旁边吗？","en":"Is the hotel next to the bank?","words":[["宾馆","bīn guǎn"],["在","zài"],["银行","yín háng"],["旁边","páng biān"],["吗","ma"]]},
+      {"speaker":"阿姨","zh":"就在银行和公园中间。楼很大，是白色的，你一看就知道。","en":"It's right between the bank and the park. It's a big white building — you'll recognize it as soon as you see it.","words":[["就","jiù"],["在","zài"],["银行","yín háng"],["和","hé"],["公园","gōng yuán"],["中间","zhōng jiān"],["楼","lóu"],["很","hěn"],["大","dà"],["是","shì"],["白色","bái sè"],["的","de"],["你","nǐ"],["一","yí"],["看","kàn"],["就","jiù"],["知道","zhī dào"]]},
+      {"speaker":"我","zh":"走路要多长时间？","en":"How long does it take on foot?","words":[["走路","zǒu lù"],["要","yào"],["多","duō"],["长","cháng"],["时间","shí jiān"]]},
+      {"speaker":"阿姨","zh":"十五分钟吧。你拿着那么大的行李箱，可以坐公共汽车，两站就到。","en":"About fifteen minutes. With that big suitcase, you could take the bus — it's just two stops.","words":[["十","shí"],["五","wǔ"],["分钟","fēn zhōng"],["吧","ba"],["你","nǐ"],["拿","ná"],["着","zhe"],["那么","nà me"],["大","dà"],["的","de"],["行李箱","xíng li xiāng"],["可以","kě yǐ"],["坐","zuò"],["公共汽车","gōng gòng qì chē"],["两","liǎng"],["站","zhàn"],["就","jiù"],["到","dào"]]},
+      {"speaker":"我","zh":"公共汽车站在哪儿？","en":"Where's the bus stop?","words":[["公共汽车","gōng gòng qì chē"],["站","zhàn"],["在","zài"],["哪儿","nǎ r"]]},
+      {"speaker":"阿姨","zh":"就在你后面。","en":"Right behind you.","words":[["就","jiù"],["在","zài"],["你","nǐ"],["后面","hòu mian"]]},
+      {"speaker":"我","zh":"啊，我没看见 😅","en":"Oh, I didn't see it 😅","words":[["啊","à"],["我","wǒ"],["没","méi"],["看见","kàn jiàn"]]},
+      {"speaker":"阿姨","zh":"不过现在下班时间，车上人多。还有一条近路，比大路短很多。","en":"But people are getting off work now, so the buses are crowded. There's also a shortcut — much shorter than the main road.","words":[["不过","bú guò"],["现在","xiàn zài"],["下班","xià bān"],["时间","shí jiān"],["车上","chē shang"],["人","rén"],["多","duō"],["还有","hái yǒu"],["一","yì"],["条","tiáo"],["近","jìn"],["路","lù"],["比","bǐ"],["大","dà"],["路","lù"],["短","duǎn"],["很","hěn"],["多","duō"]]},
+      {"speaker":"我","zh":"近路怎么走？","en":"How do I take the shortcut?","words":[["近","jìn"],["路","lù"],["怎么","zěn me"],["走","zǒu"]]},
+      {"speaker":"阿姨","zh":"从这个商店旁边的小路进去，经过一个学校，出来就是宾馆。","en":"Take the little lane next to this shop, go past a school, and you’ll come out right by the hotel.","words":[["从","cóng"],["这","zhè"],["个","ge"],["商店","shāng diàn"],["旁边","páng biān"],["的","de"],["小路","xiǎo lù"],["进去","jìn qu"],["经过","jīng guò"],["一","yí"],["个","gè"],["学校","xué xiào"],["出来","chū lai"],["就","jiù"],["是","shì"],["宾馆","bīn guǎn"]]},
+      {"speaker":"我","zh":"太谢谢您了！","en":"Thank you so much!","words":[["太","tài"],["谢谢","xiè xie"],["您","nín"],["了","le"]]},
+      {"speaker":"阿姨","zh":"不客气。你是来旅游的吧？","en":"You're welcome. You're here on holiday, right?","words":[["不客气","bú kè qi"],["你","nǐ"],["是","shì"],["来","lái"],["旅游","lǚ yóu"],["的","de"],["吧","ba"]]},
+      {"speaker":"我","zh":"是的，第一次来北京。","en":"Yes, it's my first time in Beijing.","words":[["是","shì"],["的","de"],["第一","dì yī"],["次","cì"],["来","lái"],["北京","běi jīng"]]},
+      {"speaker":"阿姨","zh":"欢迎欢迎！晚上可以去附近的小吃街，东西又多又便宜。","en":"Welcome! In the evening you can go to the snack street nearby. There’s plenty to choose from, and the food is cheap.","words":[["欢迎","huān yíng"],["欢迎","huān yíng"],["晚上","wǎn shang"],["可以","kě yǐ"],["去","qù"],["附近","fù jìn"],["的","de"],["小吃","xiǎo chī"],["街","jiē"],["东西","dōng xi"],["又","yòu"],["多","duō"],["又","yòu"],["便宜","pián yi"]]}
+    ]
+  ],
+  "notes": [
+      {"zh":"请问……怎么走？","en":"\"Excuse me, how do I get to…?\" — the standard way to ask directions."},
+      {"zh":"往前走 / 向右走","en":"\"go straight ahead / turn right\" — 往 and 向 both mean \"towards\"."},
+      {"zh":"一看就知道","en":"一 A 就 B = \"as soon as you A, you B\"."},
+      {"zh":"两站就到","en":"\"you're there in just two stops\"."},
+      {"zh":"近路","en":"jìn lù — \"a shortcut\" (literally \"a short route\")."}
+  ]
+}

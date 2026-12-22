@@ -19,7 +19,7 @@ import http from "node:http";
 
 const tmp = mkdtempSync(join(tmpdir(), "fuxi-tests-"));
 process.env.DATA_DIR = join(tmp, "unit");
-const { editions, membership, dictionary, tokenize, fold } =
+const { editions, membership, dictionary, tokenize, fold, align } =
   await import("../core.js");
 const adapters = await import("../providers.js");
 const article = {
@@ -72,6 +72,7 @@ before(async () => {
   mkdirSync(app);
   for (const f of [
     "core.js",
+    "language.js",
     "providers.js",
     "server.js",
     "data",
@@ -256,7 +257,9 @@ test("partial batch retry preserves completed IDs", async () => {
   assert.equal((await settled()).filter((j) => j.status === "Saved").length, 5);
   assert.equal(attempt, 6);
   assert.equal(
-    (await api("library", { level: 0, q: "早上", status: "" })).rows.length,
+    (await api("library", { level: 0, q: "早上", status: "" })).rows.filter(
+      (r) => r.title === "早上",
+    ).length,
     5,
   );
 });
@@ -365,4 +368,55 @@ test("indexed phrase search, short Hanzi search, invalid restore rolls back", as
   bad.readings.at(-1).body = "[[]]";
   await assert.rejects(api("restore", bad));
   assert.deepEqual(await api("backup"), previous);
+});
+test("a model stays with its provider and a voice with its engine", async () => {
+  await api("save", { provider: "Ollama", model: "qwen", voice: "device-id" });
+  let p = await api("save", { provider: "Claude" });
+  assert.equal(p.model, "");
+  await api("save", { model: "claude-model" });
+  p = await api("save", { provider: "Ollama" });
+  assert.equal(p.model, "qwen");
+  p = await api("save", { provider: "Claude" });
+  assert.equal(p.model, "claude-model");
+  p = await api("save", { engine: "Azure" });
+  assert.equal(p.voice, "");
+  await api("save", { voice: "zh-CN-XiaoxiaoNeural" });
+  p = await api("save", { engine: "Device" });
+  assert.equal(p.voice, "device-id");
+  p = await api("save", { provider: "Ollama", model: "chosen" });
+  assert.equal(p.model, "chosen");
+  const backup = await api("backup");
+  await api("restore", backup);
+  assert.deepEqual(await api("backup"), backup);
+});
+test("library readings use stored pinyin, speakers and notes", async () => {
+  const file = JSON.parse(
+    readFileSync("data/library/chat-mom-have-you-eaten.json"),
+  );
+  const r = await api("read", { id: file.id });
+  const sentences = r.body.flat();
+  assert.equal(sentences[0].speaker, "妈妈");
+  assert.deepEqual(r.notes, file.notes);
+  assert.deepEqual(
+    sentences.map((s) => s.tokens.filter((t) => t.word).map((t) => [t.w, t.py])),
+    file.paragraphs.flat().map((s) => s.words),
+  );
+  assert.throws(() => align("我还钱。", [["我", "wǒ"]]));
+});
+test("a corrected library file replaces the text and keeps the learner's place", async () => {
+  const path = join(tmp, "app/data/library/chat-mom-have-you-eaten.json");
+  const file = JSON.parse(readFileSync(path));
+  const position = file.id + ".3";
+  await api("position", { id: file.id, position });
+  await api("status", { id: file.id, status: "Read" });
+  file.paragraphs[0][0].en = "Corrected zebra translation";
+  child.kill();
+  await once(child, "exit");
+  writeFileSync(path, JSON.stringify(file));
+  await start();
+  const { rows } = await api("library", { level: 0, q: "zebra", status: "" });
+  assert.deepEqual(
+    rows.map((r) => [r.id, r.status, r.position]),
+    [[file.id, "Read", position]],
+  );
 });

@@ -139,3 +139,4 @@ Generation history|生成记录
 All readings and senses|所有读音和释义
 Last seen|上次遇见
 Recent ratings|最近的评分
+Notes|注释

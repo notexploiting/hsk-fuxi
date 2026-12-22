@@ -1,0 +1,50 @@
+{
+  "id": "chat-work-chat",
+  "level": 3,
+  "style": "chat",
+  "topic": "work",
+  "title": "经理的消息",
+  "english": "A message from the manager",
+  "agents": {
+    "writer": "claude",
+    "editor": "codex",
+    "translator": "codex",
+    "pinyin": [
+      "local",
+      "codex-personal"
+    ],
+    "pinyinJudge": "codex",
+    "auditor": "codex-personal"
+  },
+  "paragraphs": [
+    [
+      {"speaker":"李经理","zh":"在吗？明天上午的会议你能参加吗？","en":"Are you there? Can you join tomorrow morning's meeting?","words":[["在","zài"],["吗","ma"],["明天","míng tiān"],["上午","shàng wǔ"],["的","de"],["会议","huì yì"],["你","nǐ"],["能","néng"],["参加","cān jiā"],["吗","ma"]]},
+      {"speaker":"我","zh":"在的，李经理。几点开始？","en":"I'm here, Manager Li. What time does it start?","words":[["在","zài"],["的","de"],["李","lǐ"],["经理","jīng lǐ"],["几","jǐ"],["点","diǎn"],["开始","kāi shǐ"]]},
+      {"speaker":"李经理","zh":"九点半，在三楼的办公室。","en":"Nine thirty, in the office on the third floor.","words":[["九","jiǔ"],["点","diǎn"],["半","bàn"],["在","zài"],["三","sān"],["楼","lóu"],["的","de"],["办公室","bàn gōng shì"]]},
+      {"speaker":"我","zh":"好的。需要我准备什么吗？","en":"OK. Do you need me to prepare anything?","words":[["好","hǎo"],["的","de"],["需要","xū yào"],["我","wǒ"],["准备","zhǔn bèi"],["什么","shén me"],["吗","ma"]]},
+      {"speaker":"李经理","zh":"把上个月的问题和解决办法写一下，发邮件给我。","en":"Write up last month's problems and how to solve them, and email it to me.","words":[["把","bǎ"],["上个月","shàng gè yuè"],["的","de"],["问题","wèn tí"],["和","hé"],["解决","jiě jué"],["办法","bàn fǎ"],["写","xiě"],["一","yí"],["下","xià"],["发","fā"],["邮件","yóu jiàn"],["给","gěi"],["我","wǒ"]]},
+      {"speaker":"我","zh":"没问题，今天晚上发给您。","en":"No problem, I'll send it to you tonight.","words":[["没","méi"],["问题","wèn tí"],["今天","jīn tiān"],["晚上","wǎn shang"],["发","fā"],["给","gěi"],["您","nín"]]},
+      {"speaker":"李经理","zh":"谢谢。还有，新同事下星期一来上班，你帮我照顾一下。","en":"Thanks. Also, a new colleague starts next Monday — please look after them for me.","words":[["谢谢","xiè xie"],["还有","hái yǒu"],["新","xīn"],["同事","tóng shì"],["下","xià"],["星期","xīng qī"],["一","yī"],["来","lái"],["上班","shàng bān"],["你","nǐ"],["帮","bāng"],["我","wǒ"],["照顾","zhào gu"],["一","yí"],["下","xià"]]},
+      {"speaker":"我","zh":"好的。新同事以前是做什么的？","en":"OK. What did the new colleague do before?","words":[["好","hǎo"],["的","de"],["新","xīn"],["同事","tóng shì"],["以前","yǐ qián"],["是","shì"],["做","zuò"],["什么","shén me"],["的","de"]]},
+      {"speaker":"李经理","zh":"之前在国外读书，读了五年，刚回来。","en":"They studied abroad for five years and just got back.","words":[["之前","zhī qián"],["在","zài"],["国外","guó wài"],["读书","dú shū"],["读","dú"],["了","le"],["五","wǔ"],["年","nián"],["刚","gāng"],["回来","huí lái"]]},
+      {"speaker":"我","zh":"好，到时候我给新同事介绍一下公司。","en":"OK, I'll give the new colleague an overview of the company when they start.","words":[["好","hǎo"],["到","dào"],["时候","shí hou"],["我","wǒ"],["给","gěi"],["新","xīn"],["同事","tóng shì"],["介绍","jiè shào"],["一","yí"],["下","xià"],["公司","gōng sī"]]},
+      {"speaker":"李经理","zh":"好。对了，你上次说想请假？","en":"Good. Oh, you mentioned last time you wanted to take leave?","words":[["好","hǎo"],["对","duì"],["了","le"],["你","nǐ"],["上次","shàng cì"],["说","shuō"],["想","xiǎng"],["请假","qǐng jià"]]},
+      {"speaker":"我","zh":"是的，我想下个月请三天假，回家看看奶奶。","en":"Yes, I'd like to take three days off next month to go home and see my grandma.","words":[["是","shì"],["的","de"],["我","wǒ"],["想","xiǎng"],["下个月","xià gè yuè"],["请","qǐng"],["三","sān"],["天","tiān"],["假","jià"],["回家","huí jiā"],["看","kàn"],["看","kan"],["奶奶","nǎi nai"]]},
+      {"speaker":"李经理","zh":"可以。想好哪几天请假了，跟我说一声就行。","en":"Sure. Just let me know once you've decided which days you want to take off.","words":[["可以","kě yǐ"],["想","xiǎng"],["好","hǎo"],["哪","nǎ"],["几","jǐ"],["天","tiān"],["请假","qǐng jià"],["了","le"],["跟","gēn"],["我","wǒ"],["说","shuō"],["一","yì"],["声","shēng"],["就","jiù"],["行","xíng"]]},
+      {"speaker":"我","zh":"谢谢经理！","en":"Thank you, Manager Li!","words":[["谢谢","xiè xie"],["经理","jīng lǐ"]]},
+      {"speaker":"李经理","zh":"不客气。你最近工作很认真，大家都很满意。","en":"You're welcome. You've been very conscientious about your work lately, and everyone's very pleased with it.","words":[["不客气","bú kè qi"],["你","nǐ"],["最近","zuì jìn"],["工作","gōng zuò"],["很","hěn"],["认真","rèn zhēn"],["大家","dà jiā"],["都","dōu"],["很","hěn"],["满意","mǎn yì"]]},
+      {"speaker":"我","zh":"谢谢经理，我会继续努力的。","en":"Thank you, Manager Li. I'll keep working hard.","words":[["谢谢","xiè xie"],["经理","jīng lǐ"],["我","wǒ"],["会","huì"],["继续","jì xù"],["努力","nǔ lì"],["的","de"]]},
+      {"speaker":"李经理","zh":"下个季度有一个新的机会，我觉得你可以试试。","en":"There's a new opportunity next quarter. I think you could give it a try.","words":[["下","xià"],["个","gè"],["季度","jì dù"],["有","yǒu"],["一","yí"],["个","gè"],["新","xīn"],["的","de"],["机会","jī huì"],["我","wǒ"],["觉得","jué de"],["你","nǐ"],["可以","kě yǐ"],["试","shì"],["试","shi"]]},
+      {"speaker":"我","zh":"什么机会？","en":"What kind of opportunity?","words":[["什么","shén me"],["机会","jī huì"]]},
+      {"speaker":"李经理","zh":"明天会议上再讲。早点儿休息，别太晚。","en":"I'll explain at the meeting tomorrow. Go to bed early, and don't stay up too late.","words":[["明天","míng tiān"],["会议","huì yì"],["上","shàng"],["再","zài"],["讲","jiǎng"],["早","zǎo"],["点","diǎn"],["儿","r"],["休息","xiū xi"],["别","bié"],["太","tài"],["晚","wǎn"]]},
+      {"speaker":"我","zh":"好的，明天见！","en":"OK, see you tomorrow!","words":[["好","hǎo"],["的","de"],["明天","míng tiān"],["见","jiàn"]]}
+    ]
+  ],
+  "notes": [
+      {"zh":"在吗？","en":"\"Are you there?\" — a common way to check whether someone is available to chat. It is also used in workplace messages."},
+      {"zh":"在的","en":"\"I'm here\" — 的 makes it softer and friendlier than just 在."},
+      {"zh":"您","en":"nín — polite \"you\"; used with your boss, older people, customers."},
+      {"zh":"请三天假","en":"请假 (take leave) splits around the time: 请 + 三天 + 假."},
+      {"zh":"……就行","en":"\"…and that's fine / that'll do\"."}
+  ]
+}

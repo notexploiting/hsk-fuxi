@@ -1,0 +1,42 @@
+{
+  "id": "story-pandas",
+  "level": 3,
+  "style": "story",
+  "topic": "travel",
+  "title": "去成都看熊猫",
+  "english": "Going to Chengdu to see the pandas",
+  "agents": {
+    "writer": "claude",
+    "editor": "codex",
+    "translator": "codex-personal",
+    "pinyin": [
+      "local",
+      "codex-personal"
+    ],
+    "pinyinJudge": "codex",
+    "auditor": "codex-personal"
+  },
+  "paragraphs": [
+    [
+      {"zh":"我一直想去成都看熊猫。今年五一，我终于去了。","en":"I'd always wanted to go to Chengdu to see the pandas. This May Day holiday, I finally went.","words":[["我","wǒ"],["一直","yì zhí"],["想","xiǎng"],["去","qù"],["成","chéng"],["都","dū"],["看","kàn"],["熊猫","xióng māo"],["今年","jīn nián"],["五","wǔ"],["一","yī"],["我","wǒ"],["终于","zhōng yú"],["去","qù"],["了","le"]]},
+      {"zh":"飞机早上七点起飞，我五点就起床了。到了机场，人多极了。","en":"My flight took off at seven in the morning, so I got up at five. When I got to the airport, it was incredibly crowded.","words":[["飞机","fēi jī"],["早上","zǎo shang"],["七","qī"],["点","diǎn"],["起飞","qǐ fēi"],["我","wǒ"],["五","wǔ"],["点","diǎn"],["就","jiù"],["起床","qǐ chuáng"],["了","le"],["到","dào"],["了","le"],["机场","jī chǎng"],["人","rén"],["多","duō"],["极","jí"],["了","le"]]},
+      {"zh":"到成都的时候是中午。宾馆就在熊猫基地附近，我放下行李箱，马上就出发了。","en":"I got to Chengdu around noon. My hotel was right near the panda base, so I dropped off my suitcase and set off straight away.","words":[["到","dào"],["成","chéng"],["都","dū"],["的","de"],["时候","shí hou"],["是","shì"],["中午","zhōng wǔ"],["宾馆","bīn guǎn"],["就","jiù"],["在","zài"],["熊猫","xióng māo"],["基地","jī dì"],["附近","fù jìn"],["我","wǒ"],["放下","fàng xià"],["行李箱","xíng li xiāng"],["马上","mǎ shàng"],["就","jiù"],["出发","chū fā"],["了","le"]]},
+      {"zh":"门票不贵，一个人五十五元。走进去以后，到处都是树和竹子。来看熊猫的人真不少。","en":"Admission wasn't expensive, just fifty-five yuan per person. When I went inside, there were trees and bamboo everywhere. There were quite a lot of people there to see the pandas.","words":[["门票","mén piào"],["不","bú"],["贵","guì"],["一","yí"],["个","gè"],["人","rén"],["五","wǔ"],["十","shí"],["五","wǔ"],["元","yuán"],["走","zǒu"],["进去","jìn qu"],["以后","yǐ hòu"],["到处","dào chù"],["都","dōu"],["是","shì"],["树","shù"],["和","hé"],["竹子","zhú zi"],["来","lái"],["看","kàn"],["熊猫","xióng māo"],["的","de"],["人","rén"],["真","zhēn"],["不少","bù shǎo"]]},
+      {"zh":"我看见的第一只熊猫正在睡觉。它在两棵树中间，睡得特别香。","en":"The first panda I saw was asleep. It was between two trees, sleeping like a log.","words":[["我","wǒ"],["看见","kàn jiàn"],["的","de"],["第一","dì yī"],["只","zhī"],["熊猫","xióng māo"],["正在","zhèng zài"],["睡觉","shuì jiào"],["它","tā"],["在","zài"],["两","liǎng"],["棵","kē"],["树","shù"],["中间","zhōng jiān"],["睡","shuì"],["得","de"],["特别","tè bié"],["香","xiāng"]]},
+      {"zh":"旁边的小朋友问：“它怎么一直在睡呀？”妈妈说：“它也要睡午觉呀。”","en":"A little kid nearby asked, “How come it's been sleeping the whole time?” The child's mom said, “It needs an afternoon nap too.”","words":[["旁边","páng biān"],["的","de"],["小朋友","xiǎo péng you"],["问","wèn"],["它","tā"],["怎么","zěn me"],["一直","yì zhí"],["在","zài"],["睡","shuì"],["呀","ya"],["妈妈","mā ma"],["说","shuō"],["它","tā"],["也","yě"],["要","yào"],["睡","shuì"],["午","wǔ"],["觉","jiào"],["呀","ya"]]},
+      {"zh":"后来我又看到了几只大熊猫宝宝。它们一边吃竹子，一边玩，有一只还从树上掉下来了！","en":"Later I also saw a few giant panda cubs. They were eating bamboo and playing at the same time, and one even fell out of a tree!","words":[["后来","hòu lái"],["我","wǒ"],["又","yòu"],["看到","kàn dào"],["了","le"],["几","jǐ"],["只","zhī"],["大熊猫","dà xióng māo"],["宝宝","bǎo bao"],["它们","tā men"],["一边","yì biān"],["吃","chī"],["竹子","zhú zi"],["一边","yì biān"],["玩","wán"],["有","yǒu"],["一","yì"],["只","zhī"],["还","hái"],["从","cóng"],["树","shù"],["上","shang"],["掉","diào"],["下来","xià lai"],["了","le"]]},
+      {"zh":"太可爱了！我用照相机拍了几百张照片。","en":"They were so cute! I took hundreds of photos with my camera.","words":[["太","tài"],["可爱","kě ài"],["了","le"],["我","wǒ"],["用","yòng"],["照相机","zhào xiàng jī"],["拍","pāi"],["了","le"],["几","jǐ"],["百","bǎi"],["张","zhāng"],["照片","zhào piàn"]]},
+      {"zh":"那里还有小熊猫。它跟大熊猫长得不一样，身上的毛有点红，看着像猫。","en":"There were red pandas there too. They look different from giant pandas, with slightly reddish fur and a catlike appearance.","words":[["那里","nà li"],["还","hái"],["有","yǒu"],["小","xiǎo"],["熊猫","xióng māo"],["它","tā"],["跟","gēn"],["大熊猫","dà xióng māo"],["长","zhǎng"],["得","de"],["不","bù"],["一样","yí yàng"],["身上","shēn shang"],["的","de"],["毛","máo"],["有","yǒu"],["点","diǎn"],["红","hóng"],["看","kàn"],["着","zhe"],["像","xiàng"],["猫","māo"]]},
+      {"zh":"晚上我去吃了火锅。火锅太辣了，辣得我一边吃一边喝水。可实在太好吃了，根本停不下来。","en":"That evening I went out for hot pot. It was so spicy that I had to keep drinking water as I ate. But it was just so delicious that I couldn't stop eating.","words":[["晚上","wǎn shang"],["我","wǒ"],["去","qù"],["吃","chī"],["了","le"],["火锅","huǒ guō"],["火锅","huǒ guō"],["太","tài"],["辣","là"],["了","le"],["辣","là"],["得","de"],["我","wǒ"],["一边","yì biān"],["吃","chī"],["一边","yì biān"],["喝","hē"],["水","shuǐ"],["可","kě"],["实在","shí zài"],["太","tài"],["好吃","hǎo chī"],["了","le"],["根本","gēn běn"],["停","tíng"],["不","bu"],["下来","xià lai"]]},
+      {"zh":"这次旅游我花了三千多块钱，但是一点儿也不后悔。","en":"I spent over three thousand kuai on this trip, but I don't regret it one bit.","words":[["这","zhè"],["次","cì"],["旅游","lǚ yóu"],["我","wǒ"],["花","huā"],["了","le"],["三","sān"],["千","qiān"],["多","duō"],["块","kuài"],["钱","qián"],["但是","dàn shì"],["一点儿","yì diǎn r"],["也","yě"],["不","bú"],["后悔","hòu huǐ"]]},
+      {"zh":"下次我想带奶奶一起来。她说她这辈子还没见过真的熊猫呢。","en":"Next time I want to bring Grandma. She says she's never seen a real panda in her whole life.","words":[["下次","xià cì"],["我","wǒ"],["想","xiǎng"],["带","dài"],["奶奶","nǎi nai"],["一起","yì qǐ"],["来","lái"],["她","tā"],["说","shuō"],["她","tā"],["这","zhè"],["辈","bèi"],["子","zi"],["还","hái"],["没","méi"],["见","jiàn"],["过","guo"],["真","zhēn"],["的","de"],["熊猫","xióng māo"],["呢","ne"]]}
+    ]
+  ],
+  "notes": [
+      {"zh":"五一","en":"Wǔyī — May Day (May 1st) holiday, one of China's busiest travel weeks."},
+      {"zh":"人多极了","en":"adjective + 极了 = \"extremely…\"."},
+      {"zh":"睡得特别香","en":"\"sleeping very soundly\" — 香 (fragrant) also describes good sleep and tasty food."},
+      {"zh":"一边……一边……","en":"\"doing A while doing B\"."},
+      {"zh":"这辈子","en":"zhè bèizi — \"in this lifetime\"."}
+  ]
+}

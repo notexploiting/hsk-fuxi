@@ -1,0 +1,53 @@
+{
+  "id": "drama-hospital",
+  "level": 3,
+  "style": "drama",
+  "topic": "health",
+  "title": "篮球场上的意外",
+  "english": "An accident on the basketball court",
+  "agents": {
+    "writer": "claude",
+    "editor": "codex",
+    "translator": "codex",
+    "pinyin": [
+      "local",
+      "codex-personal"
+    ],
+    "pinyinJudge": "codex",
+    "auditor": "codex-personal"
+  },
+  "paragraphs": [
+    [
+      {"zh":"（医院里。大海坐在椅子上，脚上放着一袋冰。他的女朋友小月跑进来。）","en":"(At the hospital. Dahai sits in a chair with a bag of ice on his foot. His girlfriend, Xiaoyue, runs in.)","words":[["医院","yī yuàn"],["里","li"],["大海","dà hǎi"],["坐","zuò"],["在","zài"],["椅子","yǐ zi"],["上","shang"],["脚","jiǎo"],["上","shang"],["放","fàng"],["着","zhe"],["一","yí"],["袋","dài"],["冰","bīng"],["他","tā"],["的","de"],["女朋友","nǚ péng you"],["小月","xiǎo yuè"],["跑","pǎo"],["进来","jìn lai"]]},
+      {"speaker":"小月","zh":"大海！你怎么样？疼不疼？","en":"Dahai! Are you OK? Does it hurt?","words":[["大海","dà hǎi"],["你","nǐ"],["怎么样","zěn me yàng"],["疼","téng"],["不","bu"],["疼","téng"]]},
+      {"speaker":"大海","zh":"没事，没事。一点儿也不疼……啊！疼死了！","en":"It's fine, it's fine. Doesn't hurt at all… ow! It hurts like crazy!","words":[["没","méi"],["事","shì"],["没","méi"],["事","shì"],["一点儿","yì diǎn r"],["也","yě"],["不","bù"],["疼","téng"],["啊","ā"],["疼","téng"],["死","sǐ"],["了","le"]]},
+      {"speaker":"小月","zh":"到底怎么了？你不是去打篮球了吗？","en":"What on earth happened? Weren't you playing basketball?","words":[["到底","dào dǐ"],["怎么","zěn me"],["了","le"],["你","nǐ"],["不","bú"],["是","shì"],["去","qù"],["打","dǎ"],["篮球","lán qiú"],["了","le"],["吗","ma"]]},
+      {"speaker":"大海","zh":"是啊，我们班和三班比赛。最后一分钟，我跳起来……","en":"Yeah, my class was playing Class Three. In the last minute, I jumped up…","words":[["是","shì"],["啊","a"],["我们","wǒ men"],["班","bān"],["和","hé"],["三","sān"],["班","bān"],["比赛","bǐ sài"],["最后","zuì hòu"],["一","yì"],["分钟","fēn zhōng"],["我","wǒ"],["跳","tiào"],["起来","qǐ lai"]]},
+      {"speaker":"小月","zh":"然后呢？","en":"And then?","words":[["然后","rán hòu"],["呢","ne"]]},
+      {"speaker":"大海","zh":"下来的时候踩到别人的脚，没站稳，就把脚弄伤了。","en":"As I came down, I stepped on someone else's foot, lost my balance, and hurt my foot.","words":[["下来","xià lái"],["的","de"],["时候","shí hou"],["踩","cǎi"],["到","dào"],["别人","bié ren"],["的","de"],["脚","jiǎo"],["没","méi"],["站","zhàn"],["稳","wěn"],["就","jiù"],["把","bǎ"],["脚","jiǎo"],["弄","nòng"],["伤","shāng"],["了","le"]]},
+      {"speaker":"小月","zh":"你啊，上次踢足球的时候腿也受伤了，你就是不小心！","en":"Honestly — last time you played football you hurt your leg too. You're just never careful!","words":[["你","nǐ"],["啊","a"],["上次","shàng cì"],["踢","tī"],["足球","zú qiú"],["的","de"],["时候","shí hou"],["腿","tuǐ"],["也","yě"],["受伤","shòu shāng"],["了","le"],["你","nǐ"],["就是","jiù shì"],["不","bù"],["小心","xiǎo xīn"]]},
+      {"zh":"（医生进来了。）","en":"(The doctor comes in.)","words":[["医生","yī shēng"],["进来","jìn lái"],["了","le"]]},
+      {"speaker":"医生","zh":"你是他的家人吗？","en":"Are you family?","words":[["你","nǐ"],["是","shì"],["他","tā"],["的","de"],["家人","jiā rén"],["吗","ma"]]},
+      {"speaker":"小月","zh":"我是他女朋友。医生，他的脚没问题吧？","en":"I'm his girlfriend. Doctor, his foot's OK, right?","words":[["我","wǒ"],["是","shì"],["他","tā"],["女朋友","nǚ péng you"],["医生","yī shēng"],["他","tā"],["的","de"],["脚","jiǎo"],["没","méi"],["问题","wèn tí"],["吧","ba"]]},
+      {"speaker":"医生","zh":"别担心，刚给他看过了，问题不大。这几天多休息，别走太多路。","en":"Don't worry, I just examined him, and it's nothing serious. Get plenty of rest over the next few days and don't walk too much.","words":[["别","bié"],["担心","dān xīn"],["刚","gāng"],["给","gěi"],["他","tā"],["看","kàn"],["过","guo"],["了","le"],["问题","wèn tí"],["不","bú"],["大","dà"],["这","zhè"],["几","jǐ"],["天","tiān"],["多","duō"],["休息","xiū xi"],["别","bié"],["走","zǒu"],["太","tài"],["多","duō"],["路","lù"]]},
+      {"speaker":"大海","zh":"那下个星期的比赛呢？","en":"What about next week's game?","words":[["那","nà"],["下","xià"],["个","gè"],["星期","xīng qī"],["的","de"],["比赛","bǐ sài"],["呢","ne"]]},
+      {"speaker":"医生","zh":"比赛？至少一个月不能运动。","en":"A game? No exercise for at least a month.","words":[["比赛","bǐ sài"],["至少","zhì shǎo"],["一","yí"],["个","gè"],["月","yuè"],["不","bù"],["能","néng"],["运动","yùn dòng"]]},
+      {"speaker":"大海","zh":"一个月？！我几乎每天都要打球的……","en":"A month?! I play almost every day…","words":[["一","yí"],["个","gè"],["月","yuè"],["我","wǒ"],["几乎","jī hū"],["每","měi"],["天","tiān"],["都","dōu"],["要","yào"],["打球","dǎ qiú"],["的","de"]]},
+      {"speaker":"医生","zh":"先好好休息，比赛以后再说。对了，你有点儿发烧。什么时候开始不舒服的？","en":"For now, get some proper rest, and we'll talk about the game later. By the way, you have a slight fever. When did you start feeling unwell?","words":[["先","xiān"],["好好","hǎo hǎo"],["休息","xiū xi"],["比赛","bǐ sài"],["以后","yǐ hòu"],["再说","zài shuō"],["对","duì"],["了","le"],["你","nǐ"],["有点儿","yǒu diǎn r"],["发烧","fā shāo"],["什么","shén me"],["时候","shí hou"],["开始","kāi shǐ"],["不","bù"],["舒服","shū fu"],["的","de"]]},
+      {"speaker":"大海","zh":"昨天就有点儿不舒服了。","en":"I was already feeling a little off yesterday.","words":[["昨天","zuó tiān"],["就","jiù"],["有点儿","yǒu diǎn r"],["不","bù"],["舒服","shū fu"],["了","le"]]},
+      {"speaker":"医生","zh":"我给你开点儿药，一天吃三次，饭后吃。多喝水，早点儿睡。","en":"I'll prescribe some medicine for you. Take it three times a day after meals. Drink plenty of water and go to bed early.","words":[["我","wǒ"],["给","gěi"],["你","nǐ"],["开","kāi"],["点儿","diǎn r"],["药","yào"],["一","yì"],["天","tiān"],["吃","chī"],["三","sān"],["次","cì"],["饭","fàn"],["后","hòu"],["吃","chī"],["多","duō"],["喝","hē"],["水","shuǐ"],["早","zǎo"],["点","diǎn"],["儿","r"],["睡","shuì"]]},
+      {"speaker":"小月","zh":"我会照顾他的，谢谢医生。","en":"I'll take care of him. Thank you, doctor.","words":[["我","wǒ"],["会","huì"],["照顾","zhào gu"],["他","tā"],["的","de"],["谢谢","xiè xie"],["医生","yī shēng"]]},
+      {"zh":"（医生出去了。）","en":"(The doctor leaves.)","words":[["医生","yī shēng"],["出去","chū qù"],["了","le"]]},
+      {"speaker":"大海","zh":"小月，你的脸怎么这么红？你也发烧了？","en":"Xiaoyue, why is your face so red? Do you have a fever too?","words":[["小月","xiǎo yuè"],["你","nǐ"],["的","de"],["脸","liǎn"],["怎么","zěn me"],["这么","zhè me"],["红","hóng"],["你","nǐ"],["也","yě"],["发烧","fā shāo"],["了","le"]]},
+      {"speaker":"小月","zh":"我是被你气的！你以后再不注意，我就不管你了。","en":"I'm red because you make me so mad! If you're not more careful from now on, I'm not looking after you anymore.","words":[["我","wǒ"],["是","shì"],["被","bèi"],["你","nǐ"],["气","qì"],["的","de"],["你","nǐ"],["以后","yǐ hòu"],["再","zài"],["不","bú"],["注意","zhù yì"],["我","wǒ"],["就","jiù"],["不","bù"],["管","guǎn"],["你","nǐ"],["了","le"]]},
+      {"speaker":"大海","zh":"好好好，我听你的。你说什么都对。","en":"OK, OK, OK, I'll listen to you. Whatever you say is right.","words":[["好","hǎo"],["好","hǎo"],["好","hǎo"],["我","wǒ"],["听","tīng"],["你","nǐ"],["的","de"],["你","nǐ"],["说","shuō"],["什么","shén me"],["都","dōu"],["对","duì"]]}
+    ]
+  ],
+  "notes": [
+      {"zh":"疼死了","en":"\"it hurts to death\" — 死了 after an adjective = \"extremely\"."},
+      {"zh":"到底","en":"dàodǐ — \"…on earth?\", adds urgency to a question."},
+      {"zh":"你啊","en":"\"You, honestly…\" — 啊 after 你 starts a fond telling-off."},
+      {"zh":"被你气的","en":"\"made angry by you\" — 被 marks who caused it."},
+      {"zh":"我听你的","en":"\"I'll do as you say\" — very common way to give in."}
+  ]
+}

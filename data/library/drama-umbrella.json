@@ -1,0 +1,50 @@
+{
+  "id": "drama-umbrella",
+  "level": 3,
+  "style": "drama",
+  "topic": "romance",
+  "title": "雨天的伞",
+  "english": "An umbrella on a rainy day",
+  "agents": {
+    "writer": "claude",
+    "editor": "codex",
+    "translator": "codex-personal",
+    "pinyin": [
+      "claude",
+      "codex-personal"
+    ],
+    "pinyinJudge": "codex",
+    "auditor": "codex-personal"
+  },
+  "paragraphs": [
+    [
+      {"zh":"（下雨了。地铁站门口，很多人在等雨停。）","en":"(It's raining. At the entrance to the subway station, lots of people are waiting for the rain to stop.)","words":[["下雨","xià yǔ"],["了","le"],["地铁站","dì tiě zhàn"],["门口","mén kǒu"],["很","hěn"],["多","duō"],["人","rén"],["在","zài"],["等","děng"],["雨","yǔ"],["停","tíng"]]},
+      {"speaker":"白小雪","zh":"哎呀，这么大的雨……我没带伞。","en":"Oh no, it's pouring… and I didn't bring an umbrella.","words":[["哎呀","āi yā"],["这么","zhè me"],["大","dà"],["的","de"],["雨","yǔ"],["我","wǒ"],["没","méi"],["带","dài"],["伞","sǎn"]]},
+      {"speaker":"马天明","zh":"你好，你往哪边走啊？顺路的话，咱们一起走吧。","en":"Hi, which way are you headed? If we're going the same way, let's walk together.","words":[["你","nǐ"],["好","hǎo"],["你","nǐ"],["往","wǎng"],["哪","nǎ"],["边","biān"],["走","zǒu"],["啊","a"],["顺路","shùn lù"],["的话","de huà"],["咱们","zán men"],["一起","yì qǐ"],["走","zǒu"],["吧","ba"]]},
+      {"speaker":"白小雪","zh":"不用了，谢谢。我再等等，雨一会儿就小了。","en":"No, that's OK, thanks. I'll wait a bit longer. The rain will ease up soon.","words":[["不用","bú yòng"],["了","le"],["谢谢","xiè xie"],["我","wǒ"],["再","zài"],["等","děng"],["等","deng"],["雨","yǔ"],["一会儿","yí huì r"],["就","jiù"],["小","xiǎo"],["了","le"]]},
+      {"speaker":"马天明","zh":"天气预报说，今晚的雨会越下越大。","en":"The forecast says the rain's going to get heavier and heavier tonight.","words":[["天气","tiān qì"],["预报","yù bào"],["说","shuō"],["今","jīn"],["晚","wǎn"],["的","de"],["雨","yǔ"],["会","huì"],["越","yuè"],["下","xià"],["越","yuè"],["大","dà"]]},
+      {"speaker":"白小雪","zh":"……真的吗？","en":"…Really?","words":[["真的","zhēn de"],["吗","ma"]]},
+      {"speaker":"马天明","zh":"真的。你看，雨越来越大了。","en":"Really. Look, it's getting heavier and heavier.","words":[["真的","zhēn de"],["你","nǐ"],["看","kàn"],["雨","yǔ"],["越来越","yuè lái yuè"],["大","dà"],["了","le"]]},
+      {"zh":"（白小雪看了看手表。）","en":"(Bai Xiaoxue glances at her watch.)","words":[["白小雪","bái xiǎo xuě"],["看","kàn"],["了","le"],["看","kàn"],["手表","shǒu biǎo"]]},
+      {"speaker":"白小雪","zh":"那……我要去前面的火车站，远吗？","en":"Well… I need to get to the train station up ahead. Is it far?","words":[["那","nà"],["我","wǒ"],["要","yào"],["去","qù"],["前面","qián mian"],["的","de"],["火车站","huǒ chē zhàn"],["远","yuǎn"],["吗","ma"]]},
+      {"speaker":"马天明","zh":"不远，我也去火车站。走吧。","en":"Not far, I'm going there too. Let's go.","words":[["不","bù"],["远","yuǎn"],["我","wǒ"],["也","yě"],["去","qù"],["火车站","huǒ chē zhàn"],["走","zǒu"],["吧","ba"]]},
+      {"zh":"（两个人一起往前走。马天明把伞往白小雪那边移了移，自己的衬衫都湿了。）","en":"(The two of them walk on together. Ma Tianming shifts the umbrella over toward Bai Xiaoxue, and his own shirt gets soaked.)","words":[["两","liǎng"],["个","gè"],["人","rén"],["一起","yì qǐ"],["往","wǎng"],["前","qián"],["走","zǒu"],["马天明","mǎ tiān míng"],["把","bǎ"],["伞","sǎn"],["往","wǎng"],["白小雪","bái xiǎo xuě"],["那边","nà biān"],["移","yí"],["了","le"],["移","yí"],["自己","zì jǐ"],["的","de"],["衬衫","chèn shān"],["都","dōu"],["湿","shī"],["了","le"]]},
+      {"speaker":"白小雪","zh":"哎，你衣服都湿了，真不好意思。","en":"Oh, your clothes are all wet. I'm so sorry.","words":[["哎","āi"],["你","nǐ"],["衣服","yī fu"],["都","dōu"],["湿","shī"],["了","le"],["真","zhēn"],["不好意思","bù hǎo yì si"]]},
+      {"speaker":"马天明","zh":"没事儿，快到了。","en":"It's fine, we're almost there.","words":[["没事儿","méi shì r"],["快","kuài"],["到","dào"],["了","le"]]},
+      {"speaker":"白小雪","zh":"你叫什么名字？","en":"What's your name?","words":[["你","nǐ"],["叫","jiào"],["什么","shén me"],["名字","míng zi"]]},
+      {"speaker":"马天明","zh":"马天明。你呢？","en":"Ma Tianming. And you?","words":[["马天明","mǎ tiān míng"],["你","nǐ"],["呢","ne"]]},
+      {"speaker":"白小雪","zh":"白小雪。","en":"Bai Xiaoxue.","words":[["白小雪","bái xiǎo xuě"]]},
+      {"speaker":"马天明","zh":"白小雪……这名字真好听。","en":"Bai Xiaoxue… That's a really pretty name.","words":[["白小雪","bái xiǎo xuě"],["这","zhè"],["名字","míng zi"],["真","zhēn"],["好听","hǎo tīng"]]},
+      {"zh":"（到了火车站。）","en":"(They reach the train station.)","words":[["到","dào"],["了","le"],["火车站","huǒ chē zhàn"]]},
+      {"speaker":"白小雪","zh":"谢谢你。我下了火车还得走一段路，这把伞能借我用一下吗？我明天回来就还你。","en":"Thank you. I've still got a bit of a walk after I get off the train. Could I borrow this umbrella? I'll give it back as soon as I get back tomorrow.","words":[["谢谢","xiè xie"],["你","nǐ"],["我","wǒ"],["下","xià"],["了","le"],["火车","huǒ chē"],["还","hái"],["得","děi"],["走","zǒu"],["一","yí"],["段","duàn"],["路","lù"],["这","zhè"],["把","bǎ"],["伞","sǎn"],["能","néng"],["借","jiè"],["我","wǒ"],["用","yòng"],["一","yí"],["下","xià"],["吗","ma"],["我","wǒ"],["明天","míng tiān"],["回来","huí lái"],["就","jiù"],["还","huán"],["你","nǐ"]]},
+      {"speaker":"马天明","zh":"那你怎么还给我？","en":"Then how will you give it back?","words":[["那","nà"],["你","nǐ"],["怎么","zěn me"],["还","huán"],["给","gěi"],["我","wǒ"]]},
+      {"speaker":"白小雪","zh":"（笑）你的手机号是多少？","en":"(smiling) What's your phone number?","words":[["笑","xiào"],["你","nǐ"],["的","de"],["手机","shǒu jī"],["号","hào"],["是","shì"],["多少","duō shao"]]},
+      {"speaker":"马天明","zh":"（也笑了）一三八，零零……","en":"(smiling too) One-three-eight, zero-zero…","words":[["也","yě"],["笑","xiào"],["了","le"],["一","yī"],["三","sān"],["八","bā"],["零","líng"],["零","líng"]]}
+    ]
+  ],
+  "notes": [
+      {"zh":"这么大的雨","en":"\"such heavy rain\" — 这么 + adjective = \"so…\"."},
+      {"zh":"越来越大","en":"越来越 + adjective = \"more and more…\"."},
+      {"zh":"手机号","en":"shǒu jī hào — mobile phone number. Chinese mobile numbers often start with 13…."}
+  ]
+}

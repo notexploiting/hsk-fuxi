@@ -1,0 +1,49 @@
+{
+  "id": "dialogue-restaurant",
+  "level": 3,
+  "style": "dialogue",
+  "topic": "food",
+  "title": "在饭馆点菜",
+  "english": "Ordering at a restaurant",
+  "agents": {
+    "writer": "claude",
+    "editor": "codex",
+    "translator": "claude",
+    "pinyin": [
+      "local",
+      "codex-personal"
+    ],
+    "pinyinJudge": "codex",
+    "auditor": "codex-personal"
+  },
+  "paragraphs": [
+    [
+      {"speaker":"服务员","zh":"欢迎光临！几位？","en":"Welcome! How many of you?","words":[["欢迎","huān yíng"],["光临","guāng lín"],["几","jǐ"],["位","wèi"]]},
+      {"speaker":"小美","zh":"两位。","en":"Two.","words":[["两","liǎng"],["位","wèi"]]},
+      {"speaker":"服务员","zh":"这边请。这是菜单，你们先看看。","en":"This way, please. Here's the menu. Take a look first.","words":[["这边","zhè biān"],["请","qǐng"],["这","zhè"],["是","shì"],["菜单","cài dān"],["你们","nǐ men"],["先","xiān"],["看","kàn"],["看","kan"]]},
+      {"speaker":"小美","zh":"你想吃什么？我请客。","en":"What do you want to eat? My treat.","words":[["你","nǐ"],["想","xiǎng"],["吃","chī"],["什么","shén me"],["我","wǒ"],["请客","qǐng kè"]]},
+      {"speaker":"我","zh":"都可以，我除了羊肉以外，什么都吃。","en":"Anything's fine. I eat everything except lamb.","words":[["都","dōu"],["可以","kě yǐ"],["我","wǒ"],["除了","chú le"],["羊肉","yáng ròu"],["以外","yǐ wài"],["什么","shén me"],["都","dōu"],["吃","chī"]]},
+      {"speaker":"小美","zh":"那我们要一条鱼、一份西红柿炒鸡蛋，再来一份青菜。","en":"Then we'll have a fish and an order of scrambled eggs with tomatoes, plus an order of green vegetables.","words":[["那","nà"],["我们","wǒ men"],["要","yào"],["一","yì"],["条","tiáo"],["鱼","yú"],["一","yí"],["份","fèn"],["西红柿","xī hóng shì"],["炒","chǎo"],["鸡蛋","jī dàn"],["再","zài"],["来","lái"],["一","yí"],["份","fèn"],["青","qīng"],["菜","cài"]]},
+      {"speaker":"服务员","zh":"好的。鱼要辣的还是不辣的？","en":"OK. Do you want the fish spicy or not spicy?","words":[["好","hǎo"],["的","de"],["鱼","yú"],["要","yào"],["辣","là"],["的","de"],["还是","hái shi"],["不","bú"],["辣","là"],["的","de"]]},
+      {"speaker":"我","zh":"放一点儿辣椒就行，我不太能吃辣。","en":"Just a little chili is fine. I can't handle spicy food very well.","words":[["放","fàng"],["一点儿","yì diǎn r"],["辣椒","là jiāo"],["就","jiù"],["行","xíng"],["我","wǒ"],["不太","bú tài"],["能","néng"],["吃","chī"],["辣","là"]]},
+      {"speaker":"服务员","zh":"没问题。米饭要几碗？","en":"No problem. How many bowls of rice?","words":[["没","méi"],["问题","wèn tí"],["米饭","mǐ fàn"],["要","yào"],["几","jǐ"],["碗","wǎn"]]},
+      {"speaker":"小美","zh":"两碗。喝的有什么？","en":"Two. What do you have to drink?","words":[["两","liǎng"],["碗","wǎn"],["喝","hē"],["的","de"],["有","yǒu"],["什么","shén me"]]},
+      {"speaker":"服务员","zh":"有茶、果汁、啤酒，还有我们自己做的酸梅汤。要不要尝尝？","en":"We have tea, juice, beer, and our own homemade sour plum drink. Would you like to try it?","words":[["有","yǒu"],["茶","chá"],["果汁","guǒ zhī"],["啤酒","pí jiǔ"],["还有","hái yǒu"],["我们","wǒ men"],["自己","zì jǐ"],["做","zuò"],["的","de"],["酸","suān"],["梅","méi"],["汤","tāng"],["要不","yào bu"],["要","yào"],["尝","cháng"],["尝","chang"]]},
+      {"speaker":"小美","zh":"那来两杯酸梅汤。","en":"Then two sour plum drinks.","words":[["那","nà"],["来","lái"],["两","liǎng"],["杯","bēi"],["酸梅","suān méi"],["汤","tāng"]]},
+      {"speaker":"服务员","zh":"好的，菜大概二十分钟就好。","en":"Great, the food will be ready in about twenty minutes.","words":[["好","hǎo"],["的","de"],["菜","cài"],["大概","dà gài"],["二","èr"],["十","shí"],["分钟","fēn zhōng"],["就","jiù"],["好","hǎo"]]},
+      {"zh":"（二十分钟以后）","en":"(Twenty minutes later)","words":[["二","èr"],["十","shí"],["分钟","fēn zhōng"],["以后","yǐ hòu"]]},
+      {"speaker":"我","zh":"哇，这个鱼太好吃了！一点儿也不辣，刚刚好。","en":"Wow, this fish is amazing! Not spicy at all — just right.","words":[["哇","wā"],["这","zhè"],["个","ge"],["鱼","yú"],["太","tài"],["好吃","hǎo chī"],["了","le"],["一点儿","yì diǎn r"],["也","yě"],["不","bú"],["辣","là"],["刚刚","gāng gāng"],["好","hǎo"]]},
+      {"speaker":"小美","zh":"是吧？我经常来这儿。他们的菜又便宜又好吃。","en":"Right? I come here all the time. Their food's cheap and tasty.","words":[["是","shì"],["吧","ba"],["我","wǒ"],["经常","jīng cháng"],["来","lái"],["这儿","zhè r"],["他们","tā men"],["的","de"],["菜","cài"],["又","yòu"],["便宜","pián yi"],["又","yòu"],["好吃","hǎo chī"]]},
+      {"speaker":"我","zh":"服务员，买单！","en":"Excuse me, the bill please!","words":[["服务员","fú wù yuán"],["买","mǎi"],["单","dān"]]},
+      {"speaker":"服务员","zh":"一共一百二十八元。","en":"That's one hundred twenty-eight yuan altogether.","words":[["一共","yí gòng"],["一","yī"],["百","bǎi"],["二","èr"],["十","shí"],["八","bā"],["元","yuán"]]},
+      {"speaker":"小美","zh":"我来吧，说好了我请客。","en":"Let me get it. We agreed it was my treat.","words":[["我","wǒ"],["来","lái"],["吧","ba"],["说","shuō"],["好","hǎo"],["了","le"],["我","wǒ"],["请客","qǐng kè"]]},
+      {"speaker":"我","zh":"好吧，那下次我请你。","en":"OK, then next time's on me.","words":[["好","hǎo"],["吧","ba"],["那","nà"],["下次","xià cì"],["我","wǒ"],["请","qǐng"],["你","nǐ"]]}
+    ]
+  ],
+  "notes": [
+      {"zh":"欢迎光临","en":"huānyíng guānglín — \"Welcome!\" — what staff call out when you walk in."},
+      {"zh":"几位？","en":"\"How many (people)?\" — 位 is the polite measure word for people."},
+      {"zh":"除了……以外，什么都……","en":"\"apart from…, (I) … everything\"."},
+      {"zh":"买单","en":"mǎidān — \"the bill, please!\""}
+  ]
+}

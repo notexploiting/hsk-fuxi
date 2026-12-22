@@ -74,6 +74,21 @@ const { chromium } = require("playwright-core"),
     }
     await button("Open reading").waitFor();
     await sel("Level").selectOption("3");
+    await page
+      .locator(".card.spread", { hasText: "Have you eaten?" })
+      .getByRole("button", { name: "Open reading" })
+      .click();
+    await page.locator(".sentence small", { hasText: "妈妈" }).first().waitFor();
+    await page.getByText("Notes", { exact: true }).click();
+    await page.locator("details p").first().waitFor();
+    await button("Back to library").click();
+    await page
+      .getByRole("textbox", { name: "Search title or text" })
+      .fill("borrowed bicycle");
+    await button("Search").click();
+    await page.waitForFunction(
+      () => document.querySelectorAll("main .card.spread").length === 1,
+    );
     await page.getByText("The borrowed bicycle").first().waitFor();
     await button("Open reading").click();
     for (const v of ["All", "Off", "Unfamiliar"]) {

@@ -1,0 +1,50 @@
+{
+  "id": "chat-moving-apartments",
+  "level": 3,
+  "style": "chat",
+  "topic": "home",
+  "title": "搬家",
+  "english": "Moving house",
+  "agents": {
+    "writer": "claude",
+    "editor": "codex",
+    "translator": "claude",
+    "pinyin": [
+      "local",
+      "codex-personal"
+    ],
+    "pinyinJudge": "codex",
+    "auditor": "codex-personal"
+  },
+  "paragraphs": [
+    [
+      {"speaker":"我","zh":"妈，我下个月要搬家了。","en":"Mom, I'm moving next month.","words":[["妈","mā"],["我","wǒ"],["下个月","xià gè yuè"],["要","yào"],["搬家","bān jiā"],["了","le"]]},
+      {"speaker":"妈妈","zh":"啊？为什么？现在的房间不是很好吗？","en":"Huh? Why? Isn't your current place nice?","words":[["啊","á"],["为什么","wèi shén me"],["现在","xiàn zài"],["的","de"],["房间","fáng jiān"],["不","bú"],["是","shì"],["很","hěn"],["好","hǎo"],["吗","ma"]]},
+      {"speaker":"我","zh":"太远了。每天坐地铁要一个半小时。","en":"It's too far. The subway takes an hour and a half every day.","words":[["太","tài"],["远","yuǎn"],["了","le"],["每","měi"],["天","tiān"],["坐","zuò"],["地铁","dì tiě"],["要","yào"],["一","yí"],["个","gè"],["半","bàn"],["小时","xiǎo shí"]]},
+      {"speaker":"妈妈","zh":"那新的地方离公司近吗？","en":"Is the new place close to your company?","words":[["那","nà"],["新","xīn"],["的","de"],["地方","dì fang"],["离","lí"],["公司","gōng sī"],["近","jìn"],["吗","ma"]]},
+      {"speaker":"我","zh":"很近，走路十分钟就到了。","en":"Very close — it's a ten-minute walk.","words":[["很","hěn"],["近","jìn"],["走路","zǒu lù"],["十","shí"],["分钟","fēn zhōng"],["就","jiù"],["到","dào"],["了","le"]]},
+      {"speaker":"妈妈","zh":"太好了。附近有超市吗？","en":"Great. Is there a supermarket nearby?","words":[["太","tài"],["好","hǎo"],["了","le"],["附近","fù jìn"],["有","yǒu"],["超市","chāo shì"],["吗","ma"]]},
+      {"speaker":"我","zh":"有，楼下就有一个，旁边还有银行和公园。很方便！","en":"Yes, there's one right downstairs, and a bank and a park next to it. Super convenient!","words":[["有","yǒu"],["楼下","lóu xià"],["就","jiù"],["有","yǒu"],["一","yí"],["个","gè"],["旁边","páng biān"],["还","hái"],["有","yǒu"],["银行","yín háng"],["和","hé"],["公园","gōng yuán"],["很","hěn"],["方便","fāng biàn"]]},
+      {"speaker":"妈妈","zh":"几楼？有没有电梯？","en":"Which floor? Is there an elevator?","words":[["几","jǐ"],["楼","lóu"],["有","yǒu"],["没有","méi yǒu"],["电梯","diàn tī"]]},
+      {"speaker":"我","zh":"十二层，有电梯。","en":"Twelfth floor, and there's an elevator.","words":[["十","shí"],["二","èr"],["层","céng"],["有","yǒu"],["电梯","diàn tī"]]},
+      {"speaker":"妈妈","zh":"房间干净吗？","en":"Is the place clean?","words":[["房间","fáng jiān"],["干净","gān jing"],["吗","ma"]]},
+      {"speaker":"我","zh":"有点儿旧，也不太干净。我打算周末好好打扫一下。","en":"It's a bit old, and not very clean either. I'm planning to give it a good cleaning this weekend.","words":[["有点儿","yǒu diǎn r"],["旧","jiù"],["也","yě"],["不","bú"],["太","tài"],["干净","gān jing"],["我","wǒ"],["打算","dǎ suan"],["周末","zhōu mò"],["好好","hǎo hǎo"],["打扫","dǎ sǎo"],["一","yí"],["下","xià"]]},
+      {"speaker":"妈妈","zh":"空调和灯都试了吗？坏了要早点儿换。","en":"Did you test the AC and the lights? If anything's broken, get it replaced soon.","words":[["空调","kōng tiáo"],["和","hé"],["灯","dēng"],["都","dōu"],["试","shì"],["了","le"],["吗","ma"],["坏","huài"],["了","le"],["要","yào"],["早","zǎo"],["点","diǎn"],["儿","r"],["换","huàn"]]},
+      {"speaker":"我","zh":"试了，空调有点儿声音，别的都没问题。","en":"I did. The AC is a little noisy, but everything else is fine.","words":[["试","shì"],["了","le"],["空调","kōng tiáo"],["有点儿","yǒu diǎn r"],["声音","shēng yīn"],["别的","bié de"],["都","dōu"],["没","méi"],["问题","wèn tí"]]},
+      {"speaker":"妈妈","zh":"邻居怎么样？","en":"What are the neighbors like?","words":[["邻居","lín jū"],["怎么样","zěn me yàng"]]},
+      {"speaker":"我","zh":"对面住了一位阿姨，很热情，还送了我一个西瓜。","en":"An auntie lives across the hall. She's really friendly — she even gave me a watermelon.","words":[["对面","duì miàn"],["住","zhù"],["了","le"],["一","yí"],["位","wèi"],["阿姨","ā yí"],["很","hěn"],["热情","rè qíng"],["还","hái"],["送","sòng"],["了","le"],["我","wǒ"],["一","yí"],["个","gè"],["西瓜","xī guā"]]},
+      {"speaker":"妈妈","zh":"这么好啊！那下次你也给阿姨带点儿水果吧。","en":"Wow, that's so nice! Then next time, bring her some fruit too.","words":[["这么","zhè me"],["好","hǎo"],["啊","a"],["那","nà"],["下次","xià cì"],["你","nǐ"],["也","yě"],["给","gěi"],["阿姨","ā yí"],["带","dài"],["点","diǎn"],["儿","r"],["水果","shuǐ guǒ"],["吧","ba"]]},
+      {"speaker":"我","zh":"知道啦。那边也挺安静的，晚上能睡个好觉了。","en":"Got it. It's pretty quiet there too, so I'll finally be able to get a good night's sleep.","words":[["知道","zhī dào"],["啦","la"],["那边","nà biān"],["也","yě"],["挺","tǐng"],["安静","ān jìng"],["的","de"],["晚上","wǎn shang"],["能","néng"],["睡","shuì"],["个","gè"],["好","hǎo"],["觉","jiào"],["了","le"]]},
+      {"speaker":"妈妈","zh":"搬家要不要帮忙？我让你表哥去帮你。","en":"Do you need help moving? I'll have your older male cousin go help you.","words":[["搬家","bān jiā"],["要","yào"],["不","bu"],["要","yào"],["帮忙","bāng máng"],["我","wǒ"],["让","ràng"],["你","nǐ"],["表","biǎo"],["哥","gē"],["去","qù"],["帮","bāng"],["你","nǐ"]]},
+      {"speaker":"我","zh":"不用不用，东西不多，我自己可以。","en":"No need, no need. I don't have much stuff — I can do it myself.","words":[["不用","bú yòng"],["不用","bú yòng"],["东西","dōng xi"],["不","bù"],["多","duō"],["我","wǒ"],["自己","zì jǐ"],["可以","kě yǐ"]]},
+      {"speaker":"妈妈","zh":"好吧，搬好了给我看看照片！","en":"Alright, show me some photos once you've moved in!","words":[["好","hǎo"],["吧","ba"],["搬","bān"],["好","hǎo"],["了","le"],["给","gěi"],["我","wǒ"],["看","kàn"],["看","kan"],["照片","zhào piàn"]]}
+    ]
+  ],
+  "notes": [
+      {"zh":"搬家","en":"bānjiā — \"to move (house)\"."},
+      {"zh":"走路十分钟就到了","en":"就 emphasizes how little time it takes. Just ten minutes on foot and you're there."},
+      {"zh":"打扫一下","en":"V + 一下 makes a verb sound lighter: \"give it a clean\"."},
+      {"zh":"不用不用","en":"Repeating 不用 (\"no need\") is polite and very natural."},
+      {"zh":"表哥","en":"biǎogē — an older male cousin who is the son of one's father's sister or mother's sibling."}
+  ]
+}

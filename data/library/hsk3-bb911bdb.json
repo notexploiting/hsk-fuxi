@@ -1,0 +1,52 @@
+{
+  "id": "hsk3-bb911bdb",
+  "level": 3,
+  "style": "post",
+  "topic": "生病去看医生",
+  "title": "一天看几个小时手机？",
+  "english": "How Many Hours a Day Are You on Your Phone?",
+  "agents": {
+    "writer": "claude",
+    "editor": "codex",
+    "translator": "claude",
+    "pinyin": [
+      "local",
+      "codex-personal"
+    ],
+    "auditor": "codex-personal"
+  },
+  "paragraphs": [
+    [
+      {"speaker":"我","zh":"眼睛又红又疼，今天早上请了半天假，去了趟医院。","en":"My eyes were red and sore, so I took the morning off today and went to the hospital.","words":[["眼睛","yǎn jing"],["又","yòu"],["红","hóng"],["又","yòu"],["疼","téng"],["今天","jīn tiān"],["早上","zǎo shang"],["请","qǐng"],["了","le"],["半天","bàn tiān"],["假","jià"],["去","qù"],["了","le"],["趟","tàng"],["医院","yī yuàn"]]},
+      {"speaker":"我","zh":"医生问我一天看多长时间手机，我说也就两三个小时吧。","en":"The doctor asked how much time I spend on my phone a day, and I said, \"Oh, just two or three hours.\"","words":[["医生","yī shēng"],["问","wèn"],["我","wǒ"],["一","yì"],["天","tiān"],["看","kàn"],["多","duō"],["长","cháng"],["时间","shí jiān"],["手机","shǒu jī"],["我","wǒ"],["说","shuō"],["也","yě"],["就","jiù"],["两","liǎng"],["三","sān"],["个","gè"],["小时","xiǎo shí"],["吧","ba"]]},
+      {"speaker":"我","zh":"刚说完，手机上就跳出一条消息：“上星期平均每天九小时四十分钟。”","en":"I'd barely finished saying it when a notification popped up on my phone: \"Last week you averaged 9 hours and 40 minutes a day.\"","words":[["刚","gāng"],["说","shuō"],["完","wán"],["手机","shǒu jī"],["上","shàng"],["就","jiù"],["跳","tiào"],["出","chū"],["一","yì"],["条","tiáo"],["消息","xiāo xi"],["上","shàng"],["星期","xīng qī"],["平均","píng jūn"],["每","měi"],["天","tiān"],["九","jiǔ"],["小时","xiǎo shí"],["四","sì"],["十","shí"],["分钟","fēn zhōng"]]},
+      {"speaker":"我","zh":"医生看了一眼，没说话，低头接着写字。","en":"The doctor glanced at it, said nothing, then looked down and went on writing.","words":[["医生","yī shēng"],["看","kàn"],["了","le"],["一眼","yì yǎn"],["没","méi"],["说话","shuō huà"],["低头","dī tóu"],["接着","jiē zhe"],["写","xiě"],["字","zì"]]}
+    ],
+    [
+      {"speaker":"小雨","zh":"医生没让你少看手机吗？怎么还发消息呢？","en":"Didn't the doctor tell you to cut down on your phone time? Why are you still posting?","words":[["医生","yī shēng"],["没","méi"],["让","ràng"],["你","nǐ"],["少","shǎo"],["看","kàn"],["手机","shǒu jī"],["吗","ma"],["怎么","zěn me"],["还","hái"],["发","fā"],["消息","xiāo xi"],["呢","ne"]]},
+      {"speaker":"我","zh":"最后一条，发完就放下。","en":"Last one. I'll put it down as soon as I've sent this.","words":[["最后","zuì hòu"],["一","yì"],["条","tiáo"],["发","fā"],["完","wán"],["就","jiù"],["放下","fàng xià"]]}
+    ],
+    [
+      {"speaker":"大刘","zh":"昨天打游戏打到两点，眼睛能不疼吗，今晚还来不来？","en":"You were gaming until two last night. Of course your eyes hurt! So, are you on again tonight or not?","words":[["昨天","zuó tiān"],["打","dǎ"],["游戏","yóu xì"],["打","dǎ"],["到","dào"],["两","liǎng"],["点","diǎn"],["眼睛","yǎn jing"],["能","néng"],["不","bù"],["疼","téng"],["吗","ma"],["今","jīn"],["晚","wǎn"],["还","hái"],["来","lái"],["不","bu"],["来","lái"]]},
+      {"speaker":"我","zh":"你小点儿声，我姐能看见！","en":"Keep your voice down, my sister can see this!","words":[["你","nǐ"],["小","xiǎo"],["点","diǎn"],["儿","r"],["声","shēng"],["我","wǒ"],["姐","jiě"],["能","néng"],["看见","kàn jiàn"]]}
+    ],
+    [
+      {"speaker":"姐姐","zh":"已经看见了。","en":"Already seen it.","words":[["已经","yǐ jīng"],["看见","kàn jiàn"],["了","le"]]},
+      {"speaker":"姐姐","zh":"昨晚十点给你打电话，你不接，发微信说睡了。","en":"I called you at ten last night. You didn't pick up, and you messaged me on WeChat saying you were asleep.","words":[["昨","zuó"],["晚","wǎn"],["十","shí"],["点","diǎn"],["给","gěi"],["你","nǐ"],["打电话","dǎ diàn huà"],["你","nǐ"],["不","bù"],["接","jiē"],["发","fā"],["微信","wēi xìn"],["说","shuō"],["睡","shuì"],["了","le"]]},
+      {"speaker":"我","zh":"姐，我错了，千万别告诉妈。","en":"Sis, I'm sorry. Whatever you do, don't tell Mom.","words":[["姐","jiě"],["我","wǒ"],["错","cuò"],["了","le"],["千万","qiān wàn"],["别","bié"],["告诉","gào su"],["妈","mā"]]}
+    ],
+    [
+      {"speaker":"妈妈","zh":"别告诉我什么？","en":"Don't tell me what?","words":[["别","bié"],["告诉","gào su"],["我","wǒ"],["什么","shén me"]]},
+      {"speaker":"妈妈","zh":"眼药水开了没有，一天几次？","en":"Did they prescribe you eye drops? How many times a day?","words":[["眼","yǎn"],["药水","yào shuǐ"],["开","kāi"],["了","le"],["没有","méi yǒu"],["一","yì"],["天","tiān"],["几","jǐ"],["次","cì"]]},
+      {"speaker":"我","zh":"开了，一天四次。","en":"Yes, four times a day.","words":[["开","kāi"],["了","le"],["一","yì"],["天","tiān"],["四","sì"],["次","cì"]]},
+      {"speaker":"妈妈","zh":"那还不快把手机放下！","en":"Then hurry up and put that phone down!","words":[["那","nà"],["还","hái"],["不","bú"],["快","kuài"],["把","bǎ"],["手机","shǒu jī"],["放下","fàng xià"]]}
+    ]
+  ],
+  "notes": [
+      {"zh":"也就两三个小时吧","en":"Here 也就 means \"only about\" and plays the number down, while 吧 makes the answer sound like a casual guess."},
+      {"zh":"眼睛能不疼吗","en":"能不……吗 is a rhetorical question meaning \"how could it not\", so this says that of course your eyes hurt."},
+      {"zh":"你小点儿声","en":"This is a casual way to say \"keep your voice down\", used jokingly here because the chat is in writing."},
+      {"zh":"眼药水开了没有","en":"With medicine, 开 means \"prescribe\", and 了没有 at the end asks whether it has been done."},
+      {"zh":"那还不快把手机放下","en":"还不快 looks like a negative question, but it is a scolding way to tell someone to do something right now."}
+  ]
+}

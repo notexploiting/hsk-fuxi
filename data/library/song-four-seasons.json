@@ -1,0 +1,66 @@
+{
+  "id": "song-four-seasons",
+  "level": 3,
+  "style": "song",
+  "topic": "song",
+  "title": "四个季节",
+  "english": "Four seasons",
+  "agents": {
+    "writer": "claude",
+    "editor": "codex",
+    "translator": "codex-personal",
+    "pinyin": [
+      "local",
+      "codex-personal"
+    ],
+    "pinyinJudge": "codex",
+    "auditor": "codex-personal"
+  },
+  "paragraphs": [
+    [
+      {"zh":"春天的花开了","en":"In spring the flowers bloomed","words":[["春天","chūn tiān"],["的","de"],["花","huā"],["开","kāi"],["了","le"]]},
+      {"zh":"草也绿了","en":"and the grass turned green","words":[["草","cǎo"],["也","yě"],["绿","lǜ"],["了","le"]]},
+      {"zh":"你说等到树上的鸟","en":"You said once the birds in the trees","words":[["你","nǐ"],["说","shuō"],["等到","děng dào"],["树","shù"],["上","shang"],["的","de"],["鸟","niǎo"]]},
+      {"zh":"都唱起了歌","en":"all started singing","words":[["都","dōu"],["唱","chàng"],["起","qǐ"],["了","le"],["歌","gē"]]},
+      {"zh":"你就回来","en":"you'd come back","words":[["你","nǐ"],["就","jiù"],["回来","huí lái"]]}
+    ],
+    [
+      {"zh":"夏天的雨来了","en":"In summer the rain arrived","words":[["夏天","xià tiān"],["的","de"],["雨","yǔ"],["来","lái"],["了","le"]]},
+      {"zh":"天还是很热","en":"it was still very hot","words":[["天","tiān"],["还是","hái shì"],["很","hěn"],["热","rè"]]},
+      {"zh":"我一个人站在路口","en":"I stood alone at the crossroads","words":[["我","wǒ"],["一","yí"],["个","ge"],["人","rén"],["站","zhàn"],["在","zài"],["路口","lù kǒu"]]},
+      {"zh":"看着车","en":"watching the cars","words":[["看","kàn"],["着","zhe"],["车","chē"]]},
+      {"zh":"一辆一辆开过去","en":"go by one by one","words":[["一","yí"],["辆","liàng"],["一","yí"],["辆","liàng"],["开","kāi"],["过去","guò qu"]]}
+    ],
+    [
+      {"zh":"春 夏 秋 冬","en":"Spring, summer, autumn, winter","words":[["春","chūn"],["夏","xià"],["秋","qiū"],["冬","dōng"]]},
+      {"zh":"一年四个季节","en":"four seasons in a year","words":[["一","yì"],["年","nián"],["四","sì"],["个","ge"],["季节","jì jié"]]},
+      {"zh":"我每天都在想你","en":"I think of you every day","words":[["我","wǒ"],["每","měi"],["天","tiān"],["都","dōu"],["在","zài"],["想","xiǎng"],["你","nǐ"]]},
+      {"zh":"从来没有忘记","en":"I have never once forgotten","words":[["从来","cóng lái"],["没有","méi yǒu"],["忘记","wàng jì"]]},
+      {"zh":"春 夏 秋 冬","en":"Spring, summer, autumn, winter","words":[["春","chūn"],["夏","xià"],["秋","qiū"],["冬","dōng"]]},
+      {"zh":"时间过得太快","en":"time goes by too fast","words":[["时间","shí jiān"],["过","guò"],["得","de"],["太","tài"],["快","kuài"]]},
+      {"zh":"你在哪里","en":"Where are you?","words":[["你","nǐ"],["在","zài"],["哪里","nǎ lǐ"]]},
+      {"zh":"你记得我吗","en":"Do you remember me?","words":[["你","nǐ"],["记得","jì de"],["我","wǒ"],["吗","ma"]]}
+    ],
+    [
+      {"zh":"秋天的月亮","en":"The autumn moon","words":[["秋天","qiū tiān"],["的","de"],["月亮","yuè liang"]]},
+      {"zh":"又圆又亮","en":"so round and bright","words":[["又","yòu"],["圆","yuán"],["又","yòu"],["亮","liàng"]]},
+      {"zh":"它说你在很远的地方","en":"It says you're somewhere far away","words":[["它","tā"],["说","shuō"],["你","nǐ"],["在","zài"],["很","hěn"],["远","yuǎn"],["的","de"],["地方","dì fang"]]},
+      {"zh":"也在看着它","en":"looking at it too","words":[["也","yě"],["在","zài"],["看","kàn"],["着","zhe"],["它","tā"]]}
+    ],
+    [
+      {"zh":"冬天刮风了","en":"In winter the wind began to blow","words":[["冬天","dōng tiān"],["刮风","guā fēng"],["了","le"]]},
+      {"zh":"下雪了","en":"the snow came down","words":[["下雪","xià xuě"],["了","le"]]},
+      {"zh":"我穿上你送的衣服","en":"I put on the clothes you gave me","words":[["我","wǒ"],["穿上","chuān shàng"],["你","nǐ"],["送","sòng"],["的","de"],["衣服","yī fu"]]},
+      {"zh":"一点儿也不冷","en":"and I'm not cold at all","words":[["一点儿","yì diǎn r"],["也","yě"],["不","bù"],["冷","lěng"]]},
+      {"zh":"因为我知道","en":"because I know","words":[["因为","yīn wèi"],["我","wǒ"],["知道","zhī dào"]]},
+      {"zh":"你一定会回来","en":"you'll surely come back","words":[["你","nǐ"],["一定","yí dìng"],["会","huì"],["回来","huí lái"]]}
+    ]
+  ],
+  "notes": [
+      {"zh":"花开了","en":"\"the flowers have opened\" — 了 shows a change: the flowers are now open."},
+      {"zh":"一辆一辆","en":"Repeating 一 + measure word = \"one by one\"."},
+      {"zh":"又圆又亮","en":"又 A 又 B = \"both A and B\"."},
+      {"zh":"刮风了，下雪了","en":"Weather verbs + 了 = \"it's started to…\"."},
+      {"zh":"季节","en":"jìjié — season; 四季 sìjì = the four seasons."}
+  ]
+}
