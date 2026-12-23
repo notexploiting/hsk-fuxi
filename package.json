@@ -1,6 +1,6 @@
 {
   "name": "hsk-fuxi-reader",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "Self-hosted Mandarin guided reader",
   "scripts": {
     "test": "node --test tests/*.test.js",
