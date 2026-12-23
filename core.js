@@ -20,6 +20,10 @@ export const defaults = {
   immersion: "English",
   pinyin: "Unfamiliar",
   translation: "On demand",
+  // Page looks like a printed article. Study shows one sentence at a time.
+  view: "Page",
+  theme: "Light",
+  textSize: "Medium",
   provider: "Ollama",
   model: "",
   ollama: "http://host.docker.internal:11434",

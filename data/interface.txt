@@ -169,3 +169,16 @@ That username is taken|这个用户名已经有人用了
 Owner only|只有管理员可以操作
 AI use is not allowed|无法使用 AI 功能
 Use at most 200 characters|密码最多两百个字符
+Page view|文章模式
+Study view|学习模式
+Text and view|版式
+Text size|字号
+Small|小
+Large|大
+Extra large|特大
+Background|背景
+Light|白色
+Paper|米色
+Dark|深色
+Finish|读完
+Word details|词语详情

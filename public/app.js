@@ -172,6 +172,7 @@ function shell() {
 }
 async function go(s) {
   stop();
+  leavePage();
   page = s;
   r = null;
   pageNo = 0;
@@ -407,7 +408,8 @@ async function openRead(id) {
   active = r.position;
   reveals = new Set();
   drawReader();
-  scrollActive();
+  window.scrollTo(0, 0);
+  if (active !== r.body[0][0].id) scrollActive();
 }
 function scrollActive() {
   requestAnimationFrame(() =>
@@ -425,9 +427,22 @@ async function pref(k, v) {
   await save({ [k]: v });
   drawReader();
 }
+function leavePage() {
+  clearTimeout(scrollTimer);
+  closeGloss();
+  document.body.className = "";
+  document.title = siteTitle;
+}
+const siteTitle = document.title;
+let scrollTimer;
 function drawReader() {
+  if (p.view === "Page") return drawPage();
+  leavePage();
   main.replaceChildren(
-    btn("Back to library", () => go("Library")),
+    row(
+      btn("Back to library", () => go("Library")),
+      btn("Page view", () => pref("view", "Page")),
+    ),
     el(
       "div",
       "card",
@@ -573,6 +588,186 @@ function drawReader() {
     ),
   );
 }
+// Page view. Nothing on the page shows that it is study material. Its few
+// controls have Chinese text, with labels for screen readers in the chosen
+// language.
+function quiet(zh, label, fn) {
+  const b = btn("", fn, "quiet");
+  b.textContent = zh;
+  b.setAttribute("aria-label", t(label));
+  return b;
+}
+function drawPage() {
+  const top = window.scrollY;
+  document.body.className =
+    "page theme-" +
+    p.theme.toLowerCase() +
+    " text-" +
+    p.textSize.toLowerCase().replace(" ", "-");
+  document.title = r.title;
+  const sentences = r.body.flat();
+  const length = sentences
+    .map((s) => s.zh.match(/\p{Script=Han}/gu)?.length ?? 0)
+    .reduce((a, b) => a + b, 0);
+  const article = el(
+    "article",
+    "",
+    el("h1", "", r.title),
+    // Native adults read about 300 to 500 characters a minute.
+    el(
+      "p",
+      "byline",
+      "全文约 " + length + " 字 · " + Math.ceil(length / 400) + " 分钟",
+    ),
+  );
+  article.lang = "zh-CN";
+  for (const para of r.body) {
+    let block = null,
+      open = false;
+    // Some texts have straight quotes. Print them as Chinese ones.
+    const quotes = (text) =>
+      text.replaceAll('"', () => ((open = !open) ? "“" : "”"));
+    for (const s of para) {
+      // Each spoken line and the text after it start a paragraph. Other
+      // sentences run together.
+      if (!block || s.speaker || block.className === "speech") {
+        block = el("p", s.speaker ? "speech" : "");
+        article.append(block);
+      }
+      if (s.speaker) block.append(el("span", "speaker", s.speaker + "："));
+      const sentence = el("span", "line");
+      sentence.id = s.id;
+      for (const token of s.tokens) {
+        if (!token.word) {
+          sentence.append(quotes(token.w));
+          continue;
+        }
+        // A button cannot sit inside a line of justified text.
+        const w = el("span", "word", token.w);
+        w.tabIndex = 0;
+        w.setAttribute("role", "button");
+        w.onclick = () => gloss(w, token, s).catch((e) => notice(e.message));
+        w.onkeydown = (e) => {
+          if (e.key !== "Enter" && e.key !== " ") return;
+          e.preventDefault();
+          w.click();
+        };
+        sentence.append(w);
+      }
+      block.append(sentence);
+    }
+  }
+  main.replaceChildren(
+    row(
+      quiet("返回", "Back to library", () => go("Library")),
+      quiet("版式", "Text and view", pageMenu),
+    ),
+    article,
+    row(quiet(r.status === "Read" ? "下一篇" : "读完", "Finish", finish)),
+  );
+  main.firstChild.classList.add("spread");
+  main.lastChild.classList.add("ending");
+  window.scrollTo(0, top);
+}
+async function finish() {
+  if (r.status !== "Read") await api("status", { id: r.id, status: "Read" });
+  const { rows } = await api("library", {
+    q: "",
+    level: r.level,
+    status: "Unread",
+    page: 0,
+  });
+  if (!rows.length) return go("Library");
+  await openRead(rows[0].id);
+}
+function pageMenu() {
+  closeGloss();
+  const option = (k, values, name) =>
+    field(
+      name,
+      select(values, p[k], (v) => pref(k, v), name),
+    );
+  modal(
+    head("h2", "Text and view"),
+    option(
+      "textSize",
+      ["Small", "Medium", "Large", "Extra large"],
+      "Text size",
+    ),
+    option("theme", ["Light", "Paper", "Dark"], "Background"),
+    row(
+      btn("Play reading", () => play(r.body.flat(), 0)),
+      btn("Pause", pause),
+      btn("Resume", resumeAudio),
+      btn("Stop", stop),
+    ),
+    btn("Study view", async () => {
+      dialog.close();
+      await pref("view", "Study");
+      scrollActive();
+    }),
+  );
+}
+// A small note at the bottom of the screen for the selected word.
+async function gloss(target, token, s) {
+  if (target.classList.contains("selected")) return closeGloss();
+  closeGloss();
+  target.classList.add("selected");
+  const [x] = await Promise.all([
+    api("word", { w: token.w, context: s.zh, exposure: true }),
+    position(s),
+  ]);
+  if (!target.classList.contains("selected")) return;
+  const [form] = likelyFirst(x.forms, token.py);
+  const box = $("#gloss");
+  const translation = quiet("译", "Show translation", () =>
+    translation.replaceWith(el("p", "", s.en)),
+  );
+  box.replaceChildren(
+    el(
+      "p",
+      "",
+      el("strong", "", token.w),
+      " " + (token.py || form?.[0] || "") + " ",
+      form ? form[1].slice(0, 2).join("; ") : t("No dictionary entry"),
+    ),
+    row(
+      quiet("听", "Play word", () => play([{ zh: token.w }], 0)),
+      translation,
+      quiet("更多", "Word details", () => {
+        closeGloss();
+        return word(token.w, s.zh, token.py, false);
+      }),
+    ),
+  );
+  box.hidden = false;
+}
+function closeGloss() {
+  $("#gloss").hidden = true;
+  document.querySelector(".word.selected")?.classList.remove("selected");
+}
+document.addEventListener("click", (e) => {
+  // The path still includes a button that has just been replaced.
+  const inside = e
+    .composedPath()
+    .some((n) => n.id === "gloss" || n.classList?.contains("word"));
+  if (!inside) closeGloss();
+});
+document.addEventListener("keydown", (e) => {
+  if (e.key === "Escape") closeGloss();
+});
+// Remember the first sentence still on screen, so the reading opens there.
+window.addEventListener("scroll", () => {
+  clearTimeout(scrollTimer);
+  if (!document.body.classList.contains("page")) return;
+  scrollTimer = setTimeout(() => {
+    const line = [...document.querySelectorAll(".line")].find(
+      (e) => e.getBoundingClientRect().bottom > 60,
+    );
+    const s = r?.body.flat().find((s) => s.id === line?.id);
+    if (s && s.id !== active) position(s).catch((e) => notice(e.message));
+  }, 800);
+});
 const descriptions = {
   New: "No reviews yet",
   Learning: "Practising for the first time",
@@ -580,12 +775,21 @@ const descriptions = {
   Relearning: "Practising after a lapse",
   Known: "Marked familiar by you",
 };
+// Several dictionary entries can share a pronunciation. Put the likely one
+// first: 只 zhī is far more often a measure word than "grain".
+function likelyFirst(forms, py) {
+  const rare = /^(\w+ )?variant of|^surname |^\(?(old|archaic|literary)/i;
+  const score = ([pron, senses]) =>
+    (pron === py ? 1000 : 0) -
+    (rare.test(senses[0]) ? 500 : 0) +
+    (/^classifier/.test(senses[0]) ? 1.5 : 0) +
+    senses.length;
+  return [...forms].sort((a, b) => score(b) - score(a));
+}
 async function word(w, context = "", py = "", exposure = true) {
   const x = await api("word", { w, context, exposure }),
     s = x.familiarity || "New";
-  const forms = [...x.forms].sort(
-    (a, b) => Number(b[0] === py) - Number(a[0] === py),
-  );
+  const forms = likelyFirst(x.forms, py);
   async function refresh() {
     if (r) {
       const known = await api("word", { w });
@@ -780,6 +984,7 @@ const deviceVoices = () =>
 function stop() {
   epoch++;
   paused = false;
+  document.querySelector(".playing")?.classList.remove("playing");
   window.speechSynthesis?.cancel();
   utterance = null;
   if (audio) {
@@ -828,6 +1033,9 @@ async function play(sentences, start) {
       next = () => at(i + 1).catch((e) => notice(e.message));
     if (s.id) {
       await position(s);
+      if (token !== epoch) return;
+      document.querySelector(".playing")?.classList.remove("playing");
+      document.getElementById(s.id)?.classList.add("playing");
       scrollActive();
     }
     if (token !== epoch) return;

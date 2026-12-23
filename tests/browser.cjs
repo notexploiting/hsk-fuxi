@@ -135,6 +135,40 @@ const { chromium } = require("playwright-core"),
     }
     await button("Open reading").waitFor();
     await sel("Level").selectOption("3");
+    await page.getByText("HSK 3 · Unread").first().waitFor();
+    await page
+      .getByRole("textbox", { name: "Search title or text" })
+      .fill("library cat");
+    await button("Search").click();
+    await page.waitForFunction(
+      () => document.querySelectorAll("main .card.spread").length === 1,
+    );
+    await button("Open reading").click();
+    await page.locator("article .word").first().waitFor();
+    // The page itself has no pinyin, English or study labels.
+    assert.doesNotMatch(await page.locator("main").innerText(), /[a-zāáǎà]/i);
+    assert.equal(await page.locator("header").isVisible(), false);
+    await page.locator("article .word").nth(3).click();
+    await page.locator("#gloss strong").waitFor();
+    await page
+      .locator("#gloss")
+      .getByRole("button", { name: "Show translation" })
+      .click();
+    await page
+      .locator("#gloss")
+      .getByRole("button", { name: "Word details" })
+      .click();
+    await button("Good").waitFor();
+    await button("Close").click();
+    await button("Text and view").click();
+    await sel("Background").selectOption("Dark");
+    await page.locator("body.theme-dark").waitFor();
+    await button("Study view").click();
+    await button("Page view").waitFor();
+    assert.equal(await page.locator("body.page").count(), 0);
+    await button("Back to library").click();
+    await page.getByRole("textbox", { name: "Search title or text" }).fill("");
+    await button("Search").click();
     await page
       .locator(".card.spread", { hasText: "Have you eaten?" })
       .getByRole("button", { name: "Open reading" })
