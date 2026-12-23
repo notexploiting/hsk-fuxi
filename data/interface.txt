@@ -168,3 +168,4 @@ Choose a username|请填写用户名
 That username is taken|这个用户名已经有人用了
 Owner only|只有管理员可以操作
 AI use is not allowed|无法使用 AI 功能
+Use at most 200 characters|密码最多两百个字符

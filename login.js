@@ -24,8 +24,10 @@ function load() {
   return saved.users ?? [{ id: "owner", name: "", ai: true, ...saved }];
 }
 function store(users) {
-  writeFileSync(file + ".tmp", JSON.stringify({ users }), { mode: 0o600 });
-  renameSync(file + ".tmp", file);
+  // password.js may write at the same time, so each process has its own copy.
+  const copy = file + "." + process.pid + ".tmp";
+  writeFileSync(copy, JSON.stringify({ users }), { mode: 0o600 });
+  renameSync(copy, file);
 }
 // Changes one account. Read the file at the last moment, because another
 // request may have changed it.
@@ -40,24 +42,26 @@ function change(id, edit) {
 // Hashing uses about 128 MB, so requests take turns. A flood is refused.
 let turn = Promise.resolve(),
   waiting = 0;
-async function derive(password, salt) {
+async function inTurn(task) {
   if (waiting >= 5) throw Error("Too many attempts. Try again later.");
   waiting++;
-  const hash = turn.then(() =>
-    promisify(scrypt)(password, Buffer.from(salt, "hex"), 64, cost),
-  );
-  turn = hash.catch(() => {});
+  const result = turn.then(task);
+  turn = result.catch(() => {});
   try {
-    return await hash;
+    return await result;
   } finally {
     waiting--;
   }
 }
+const derive = (password, salt) =>
+  promisify(scrypt)(password, Buffer.from(salt, "hex"), 64, cost);
 async function newPassword(password) {
   if (typeof password !== "string" || password.length < 8)
     throw Error("Use at least 8 characters");
+  // The server limits the size of a sign-in request.
+  if (password.length > 200) throw Error("Use at most 200 characters");
   const salt = randomBytes(16).toString("hex");
-  const hash = (await derive(password, salt)).toString("hex");
+  const hash = (await inTurn(() => derive(password, salt))).toString("hex");
   return { salt, hash };
 }
 
@@ -143,7 +147,10 @@ const address = (req) =>
 const failures = new Map();
 // Runs a password check. Five failures block one name from one address, so
 // that others in the household can still sign in. Twenty block the address.
-async function limited(req, name, verify) {
+// Counting takes turns too, so requests sent together cannot pass the limit.
+const limited = (req, name, verify) =>
+  inTurn(() => countFailures(req, name, verify));
+async function countFailures(req, name, verify) {
   const now = Date.now(),
     from = address(req);
   for (const [key, value] of failures)
@@ -210,7 +217,12 @@ export async function changePassword(req, id, current, password) {
   const secret = await newPassword(password);
   let result;
   change(id, (u) => {
-    if (u.hash !== user.hash) throw Error("Wrong username or password");
+    // This device may have signed out during the check.
+    if (
+      u.hash !== user.hash ||
+      !Object.hasOwn(u.sessions, tokenHash(sessionToken(req) ?? ""))
+    )
+      throw Error("Wrong username or password");
     Object.assign(u, secret, { sessions: {} });
     result = addSession(req, u);
   });

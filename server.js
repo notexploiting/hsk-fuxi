@@ -2,6 +2,7 @@ import http from "node:http";
 import { readFileSync } from "node:fs";
 import {
   storeOf,
+  stores,
   deleteStore,
   editions,
   dictionary,
@@ -154,14 +155,21 @@ function prefsOf(user) {
   if (!user.owner) {
     const owner = storeOf("owner").prefs();
     for (const k of ownerSettings) p[k] = owner[k];
-    if (!user.ai || !hasKey("Azure")) p.engine = "Device";
+    // Keep the Azure choice stored in case it becomes available again.
+    if (p.engine === "Azure" && !(user.ai && hasKey("Azure"))) {
+      p.engine = "Device";
+      p.voice = p.voices.Device ?? "";
+      p.azureUnavailable = true;
+    }
   }
   return p;
 }
 function visible(user, p) {
   if (user.owner) return p;
   return Object.fromEntries(
-    Object.entries(p).filter(([k]) => !ownerSettings.includes(k)),
+    Object.entries(p).filter(
+      ([k]) => k !== "azureUnavailable" && !ownerSettings.includes(k),
+    ),
   );
 }
 async function api(action, b, user) {
@@ -179,7 +187,7 @@ async function api(action, b, user) {
         p: visible(user, p),
         editions: Object.keys(editions),
         login: accounts.loginEnabled(),
-        user: { name: user.name, owner: user.owner },
+        user: { id: user.id, name: user.name, owner: user.owner },
         generation: user.ai && !!p.model,
         azure: user.ai && hasKey("Azure"),
       };
@@ -188,6 +196,11 @@ async function api(action, b, user) {
         user.owner || !Object.keys(b).some((k) => ownerSettings.includes(k)),
         "Owner only",
       );
+      if (p.azureUnavailable && b.voice !== undefined) {
+        // The stored voice is still the Azure one.
+        b.voices = { ...p.voices, Device: b.voice };
+        delete b.voice;
+      }
       tx(() =>
         Object.entries(withMatchingChoices(p, b)).forEach(([k, v]) =>
           setting(store, k, v),
@@ -206,14 +219,16 @@ async function api(action, b, user) {
         await accounts.resetPassword(b.id, b.password);
       if (b.ai !== undefined) {
         accounts.allowAi(b.id, b.ai === true);
-        if (b.ai !== true) cancelAll(storeOf(b.id));
+        if (b.ai !== true && stores.has(b.id)) cancelAll(stores.get(b.id));
       }
       break;
     case "removeUser":
-      // This also checks that the ID belongs to someone.
-      accounts.removeUser(b.id);
-      cancelAll(storeOf(b.id));
+      check(accounts.listUsers().some((u) => u.id === b.id));
+      // Remove the account last, so that a failure can be tried again. Only an
+      // open database can have a running job.
+      if (stores.has(b.id)) cancelAll(stores.get(b.id));
       deleteStore(b.id);
+      accounts.removeUser(b.id);
       break;
     case "rename":
       accounts.rename(user.id, b.name);
@@ -430,7 +445,7 @@ async function api(action, b, user) {
           }),
           b.id,
         );
-        void drain();
+        drain();
       }
       break;
     }
@@ -462,6 +477,17 @@ const files = {
   "/lang.js": ["lang.js", "text/javascript"],
   "/style.css": ["style.css", "text/css"],
 };
+// A page opened by one person must not act for another who has since signed in
+// with the same browser, so the page says whose it is.
+function personOf(req) {
+  const user = accounts.userOf(req),
+    page = req.headers["x-fuxi-user"];
+  return user && (!page || page === user.id) ? user : null;
+}
+function refuse(res) {
+  res.writeHead(401, { "Content-Type": "application/json" });
+  res.end(JSON.stringify({ error: "Sign in" }));
+}
 storeOf("owner");
 const server = http
   .createServer(async (req, res) => {
@@ -493,17 +519,13 @@ const server = http
         "Origin rejected",
       );
       const action = req.url.slice(5);
-      if (action !== "login" && !accounts.userOf(req)) {
-        res.writeHead(401, { "Content-Type": "application/json" });
-        res.end(JSON.stringify({ error: "Sign in" }));
-        return;
-      }
+      if (action !== "login" && !personOf(req)) return refuse(res);
       const chunks = [];
       let size = 0;
       for await (const chunk of req) {
         size += chunk.length;
         // Anyone can send a sign-in request, so keep it small.
-        check(size <= (action === "login" ? 2000 : 50_000_000));
+        check(size <= (action === "login" ? 4000 : 200_000_000));
         chunks.push(chunk);
       }
       const body = JSON.parse(Buffer.concat(chunks));
@@ -515,8 +537,8 @@ const server = http
         );
       else {
         // Look again, because the person may have been removed meanwhile.
-        const user = accounts.userOf(req);
-        check(user);
+        const user = personOf(req);
+        if (!user) return refuse(res);
         if (action === "logout")
           res.setHeader("Set-Cookie", accounts.signOut(req));
         else if (action === "password")

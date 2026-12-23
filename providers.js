@@ -212,7 +212,10 @@ export function cancelAll(store) {
 let working = false;
 // Runs one job at a time and takes one from each person in turn, so a large
 // batch does not hold up everyone else.
-export async function drain() {
+export function drain() {
+  work().catch((e) => console.error("Generation stopped: " + e.message));
+}
+async function work() {
   if (working) return;
   working = true;
   try {
@@ -236,8 +239,8 @@ export async function drain() {
 async function generate({ all, run, tx, addReading }, j) {
   const c = new AbortController();
   live.set(j.id, c);
-  run("update jobs set status='Generating' where id=?", j.id);
   try {
+    run("update jobs set status='Generating' where id=?", j.id);
     const p = JSON.parse(j.request);
     const targets = all(
       `select m.w from members m left join learning l on l.w=m.w where edition=? and level<=? and coalesce(known,0)=0 and (coalesce(state,'New')!='Review' or due<=?) order by (due<=?) desc, random() limit 8`,
@@ -304,7 +307,7 @@ export function batch({ run, tx }, p, n) {
         "",
       );
   });
-  void drain();
+  drain();
   return id;
 }
 const xml = (s) =>

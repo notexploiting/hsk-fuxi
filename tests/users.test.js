@@ -111,7 +111,7 @@ test("a 0.3.0 installation keeps its data, password and session", async () => {
   await refused("login", { name: "", password: ownerPassword }, "", /username/);
   owner = await signIn("Chris", ownerPassword);
   const settings = await ok("settings", {}, owner);
-  assert.deepEqual(settings.user, { name: "Chris", owner: true });
+  assert.deepEqual(settings.user, { id: "owner", name: "Chris", owner: true });
   assert.equal(settings.p.level, 4);
   assert.equal((await ok("word", { w: "学生" }, owner)).known, 1);
   // Later the username must match, in any case or width.
@@ -235,6 +235,83 @@ test("removing a person during generation deletes everything and keeps the serve
   assert.deepEqual(readdirSync(join(data, "users")), []);
   assert.deepEqual(await ok("users", {}, owner), []);
   assert.equal((await ok("settings", {}, owner)).p.level, 4);
+});
+
+test("a page opened by one person cannot act for another", async () => {
+  const res = await fetch(url + "/api/save", {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+      "X-Fuxi-User": annaId,
+      Cookie: owner,
+    },
+    body: JSON.stringify({ level: 6 }),
+  });
+  assert.equal(res.status, 401);
+  assert.equal((await ok("settings", {}, owner)).p.level, 4);
+});
+
+test("signing out during a password change does not sign the device back in", async () => {
+  const here = await signIn("Chris", ownerPassword);
+  const pending = post(
+    "password",
+    { current: ownerPassword, password: "another password" },
+    here,
+  );
+  await delay(50);
+  await ok("logout", {}, here);
+  assert.equal((await pending).status, 400);
+  owner = await signIn("Chris", ownerPassword);
+});
+
+test("a saved Azure voice survives while Azure is unavailable", async () => {
+  await ok("addUser", { name: "Cai", password: "cai password" }, owner);
+  const { id } = (await ok("users", {}, owner)).find((u) => u.name === "Cai");
+  const cai = await signIn("Cai", "cai password");
+  await ok("key", { provider: "Azure", key: "fixture" }, owner);
+  await ok("changeUser", { id, ai: true }, owner);
+  await ok("save", { engine: "Azure" }, cai);
+  await ok("save", { voice: "zh-CN-XiaoxiaoNeural" }, cai);
+  await ok("changeUser", { id, ai: false }, owner);
+  const p = await ok("save", { voice: "device-id" }, cai);
+  assert.deepEqual([p.engine, p.voice], ["Device", "device-id"]);
+  await ok("changeUser", { id, ai: true }, owner);
+  const back = (await ok("settings", {}, cai)).p;
+  assert.deepEqual(
+    [back.engine, back.voice],
+    ["Azure", "zh-CN-XiaoxiaoNeural"],
+  );
+});
+
+test("a damaged database does not stop the owner removing someone", async () => {
+  await ok("addUser", { name: "Dan", password: "dan password" }, owner);
+  const { id } = (await ok("users", {}, owner)).find((u) => u.name === "Dan");
+  writeFileSync(join(data, "users", id + ".sqlite"), "not a database");
+  await ok("removeUser", { id }, owner);
+  assert.ok(!existsSync(join(data, "users", id + ".sqlite")));
+  await refused("removeUser", { id }, owner, /./);
+});
+
+test("the longest allowed password can sign in", async () => {
+  const long = "密".repeat(200);
+  await refused(
+    "addUser",
+    { name: "Eve", password: long + "密" },
+    owner,
+    /200/,
+  );
+  await ok("addUser", { name: "Eve", password: long }, owner);
+  await signIn("Eve", long);
+});
+
+test("wrong passwords sent together cannot pass the limit", async () => {
+  await ok("addUser", { name: "Fay", password: "fay password" }, owner);
+  const wrong = () => post("login", { name: "Fay", password: "wrong" });
+  for (let i = 0; i < 3; i++) await wrong();
+  const errors = await Promise.all(
+    [1, 2, 3, 4, 5].map(async () => (await (await wrong()).json()).error),
+  );
+  assert.equal(errors.filter((e) => /Wrong/.test(e)).length, 2);
 });
 
 test("one person's wrong passwords do not block another", async () => {

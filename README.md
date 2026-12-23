@@ -143,7 +143,7 @@ docker compose pull
 docker compose up -d --wait
 ```
 
-For a compatible rollback, restore the previous Compose file and repeat pull and up. If the previous release cannot read the migrated database, restore the **matching pre-upgrade volume backup** into a fresh named volume. Keep the upgraded volume for recovery. In a POSIX shell, choose a previously unused volume name and retain it in the project's .env file for subsequent Compose commands.
+For a compatible rollback, restore the previous Compose file and repeat pull and up. If the previous release cannot read the migrated database, restore the **matching pre-upgrade volume backup** into a fresh named volume. Keep the upgraded volume for recovery. Going back from 0.4.0 to 0.3.0 always needs that backup, because 0.3.0 cannot read the list of users. In a POSIX shell, choose a previously unused volume name and retain it in the project's .env file for subsequent Compose commands.
 
 ```sh
 docker compose stop

@@ -57,6 +57,15 @@ const { chromium } = require("playwright-core"),
       await page.reload();
       await button("Settings").click();
       await page.getByText("AI and speech services").waitFor();
+      const account = page.locator("fieldset", { hasText: "Change password" });
+      await account.getByRole("textbox", { name: "Username" }).fill("Boss");
+      await account.getByRole("button", { name: "Save", exact: true }).click();
+      await page.getByText("Saved", { exact: true }).waitFor();
+      await page.getByText("AI and speech services").click();
+      await page.locator('input[aria-label="Model ID"]').fill("test-model");
+      await button("Save model").click();
+      await sel("Provider").selectOption("OpenAI");
+      await button("Save key").waitFor();
       const users = page.locator("fieldset", { hasText: "Add user" });
       await users
         .getByRole("textbox", { name: "Username", exact: true })
@@ -77,7 +86,7 @@ const { chromium } = require("playwright-core"),
       assert.equal(await button("Add user").count(), 0);
       await button("Sign out").click();
 
-      await signIn("owner", owner);
+      await signIn("boss", owner);
       await button("Settings").click();
       await button("Remove").click();
       await page

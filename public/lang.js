@@ -678,5 +678,9 @@ export const strings={
   "AI use is not allowed": [
     "无法使用 AI 功能",
     7
+  ],
+  "Use at most 200 characters": [
+    "密码最多两百个字符",
+    7
   ]
 };

@@ -93,24 +93,30 @@ function input(value, label, type = "text") {
   e.setAttribute("aria-label", t(label));
   return e;
 }
-const field = (s, e) => el("label", "", t(s), e);
+// Controls after the labelled one go beside the label.
+const field = (s, e, ...rest) => {
+  const label = el("label", "", t(s), e);
+  return rest.length ? row(label, ...rest) : label;
+};
 async function api(a, b = {}) {
   const res = await fetch("/api/" + a, {
     method: "POST",
-    headers: { "Content-Type": "application/json" },
+    headers: {
+      "Content-Type": "application/json",
+      ...(user ? { "X-Fuxi-User": user.id } : {}),
+    },
     body: JSON.stringify(b),
   });
-  if (res.status === 401) signIn();
+  if (res.status === 401) {
+    // Reload after a session ends, so nothing still running can show or change
+    // the last person's data.
+    if (user) location.reload();
+    else signIn();
+  }
   if (!res.ok) throw Error((await res.json()).error);
   return a === "speech" ? res.blob() : res.json();
 }
 function signIn() {
-  // Several requests can fail together. Keep a password already being typed.
-  if ($("#signin")) return;
-  stop();
-  clearTimeout(jobTimer);
-  if (dialog.open) dialog.close();
-  $("nav").replaceChildren();
   $("#lang").replaceChildren();
   const name = input("", "Username"),
     password = input("", "Password", "password");
@@ -1105,7 +1111,7 @@ function account(group) {
     }),
     btn("Sign out", async () => {
       await api("logout");
-      signIn();
+      location.reload();
     }),
   );
 }
