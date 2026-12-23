@@ -73,6 +73,7 @@ before(async () => {
   for (const f of [
     "core.js",
     "language.js",
+    "login.js",
     "providers.js",
     "server.js",
     "data",

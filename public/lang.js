@@ -566,5 +566,29 @@ export const strings={
   "Notes": [
     "注释",
     6
+  ],
+  "Sign in": [
+    "登录",
+    6
+  ],
+  "Sign out": [
+    "退出登录",
+    7
+  ],
+  "Password": [
+    "密码",
+    4
+  ],
+  "Wrong password": [
+    "密码不对",
+    7
+  ],
+  "Too many attempts. Try again later.": [
+    "尝试次数太多，请稍后再试。",
+    7
+  ],
+  "Set a password on the server first": [
+    "请先在服务器上设置密码",
+    7
   ]
 };

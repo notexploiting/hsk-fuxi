@@ -41,6 +41,24 @@ const { chromium } = require("playwright-core"),
     const button = (s) =>
         page.getByRole("button", { name: s, exact: true }).first(),
       sel = (s) => page.getByRole("combobox", { name: s, exact: true }).first();
+    if (process.argv.includes("--login")) {
+      const password = page.getByLabel("Password").first();
+      await password.fill("not the password");
+      await button("Sign in").click();
+      await page.getByText("Wrong password").waitFor();
+      await password.fill(process.env.READER_PASSWORD);
+      await button("Sign in").click();
+      await button("Open reading").waitFor();
+      await page.reload();
+      await button("Settings").click();
+      await button("Sign out").click();
+      await password.waitFor();
+      await page.reload();
+      await password.waitFor();
+      assert.deepEqual(errors, []);
+      console.log("Sign-in UI passed.");
+      return;
+    }
     if (process.argv.includes("--after-restart")) {
       await page.getByText("The borrowed bicycle").first().waitFor();
       await button("Open reading").click();

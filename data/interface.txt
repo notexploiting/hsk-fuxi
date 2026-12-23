@@ -140,3 +140,9 @@ All readings and senses|所有读音和释义
 Last seen|上次遇见
 Recent ratings|最近的评分
 Notes|注释
+Sign in|登录
+Sign out|退出登录
+Password|密码
+Wrong password|密码不对
+Too many attempts. Try again later.|尝试次数太多，请稍后再试。
+Set a password on the server first|请先在服务器上设置密码

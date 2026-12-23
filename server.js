@@ -15,6 +15,7 @@ import {
   library,
 } from "./core.js";
 import { saveKey, batch, cancel, drain, provider, azure } from "./providers.js";
+import { loginEnabled, signedIn, signIn, signOut } from "./login.js";
 const statuses = ["Unread", "In progress", "Read"];
 const choices = {
   status: statuses,
@@ -133,7 +134,11 @@ async function api(action, b) {
   const state = "case when known=1 then 'Known' else coalesce(state,'New') end";
   switch (action) {
     case "settings":
-      return { p, editions: Object.keys(editions) };
+      return {
+        p,
+        editions: Object.keys(editions),
+        login: loginEnabled(),
+      };
     case "save":
       tx(() =>
         Object.entries(withMatchingChoices(p, b)).forEach(([k, v]) =>
@@ -413,12 +418,26 @@ const server = http
             new URL(req.headers.origin).host === req.headers.host),
         "Origin rejected",
       );
-      let chunks = [];
-      for await (const chunk of req) chunks.push(chunk);
-      const result = await api(
-        req.url.slice(5),
-        JSON.parse(Buffer.concat(chunks)),
-      );
+      const action = req.url.slice(5);
+      if (action !== "login" && !signedIn(req)) {
+        res.writeHead(401, { "Content-Type": "application/json" });
+        res.end(JSON.stringify({ error: "Sign in" }));
+        return;
+      }
+      const chunks = [];
+      let size = 0;
+      for await (const chunk of req) {
+        size += chunk.length;
+        // Anyone can send a sign-in request, so keep it small.
+        check(action !== "login" || size <= 2000);
+        chunks.push(chunk);
+      }
+      const body = JSON.parse(Buffer.concat(chunks));
+      let result = { ok: true };
+      if (action === "login")
+        res.setHeader("Set-Cookie", await signIn(req, body.password));
+      else if (action === "logout") res.setHeader("Set-Cookie", signOut(req));
+      else result = await api(action, body);
       res.setHeader(
         "Content-Type",
         Buffer.isBuffer(result) ? "audio/mpeg" : "application/json",
@@ -429,7 +448,7 @@ const server = http
       res.end(
         JSON.stringify({
           error:
-            /^(Invalid |Configure |Select |Rate limit|Endpoint |Provider HTTP|Save an |Choose |Reading unavailable|Origin rejected|Finish or cancel)/.test(
+            /^(Invalid |Configure |Select |Rate limit|Endpoint |Provider HTTP|Save an |Choose |Reading unavailable|Origin rejected|Finish or cancel|Set a password|Too many attempts|Wrong password)/.test(
               e.message,
             )
               ? e.message

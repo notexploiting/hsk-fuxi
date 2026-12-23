@@ -5,6 +5,7 @@ const $ = (s) => document.querySelector(s),
   panel = $("#panel");
 let p,
   editions,
+  login,
   page = "Library",
   r = null,
   active = "",
@@ -95,8 +96,39 @@ async function api(a, b = {}) {
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify(b),
   });
+  if (res.status === 401) signIn();
   if (!res.ok) throw Error((await res.json()).error);
   return a === "speech" ? res.blob() : res.json();
+}
+function signIn() {
+  // Several requests can fail together. Keep a password already being typed.
+  if ($("#signin")) return;
+  stop();
+  clearTimeout(jobTimer);
+  if (dialog.open) dialog.close();
+  $("nav").replaceChildren();
+  $("#lang").replaceChildren();
+  const password = input("", "Password", "password");
+  password.autocomplete = "current-password";
+  const form = el(
+    "form",
+    "",
+    head("h1", "Sign in"),
+    field("Password", password),
+    el("button", "", t("Sign in")),
+  );
+  form.id = "signin";
+  form.onsubmit = async (e) => {
+    e.preventDefault();
+    try {
+      await api("login", { password: password.value });
+      await init();
+    } catch (err) {
+      notice(err.message);
+    }
+  };
+  main.replaceChildren(form);
+  password.focus();
 }
 async function save(v) {
   p = await api("save", v);
@@ -1025,10 +1057,16 @@ async function settings() {
         );
       }),
     ),
+    login
+      ? btn("Sign out", async () => {
+          await api("logout");
+          signIn();
+        })
+      : "",
   );
 }
 async function init() {
-  ({ p, editions } = await api("settings"));
+  ({ p, editions, login } = await api("settings"));
   await go("Library");
 }
 init().catch((e) => notice(e.message));
