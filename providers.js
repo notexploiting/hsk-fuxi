@@ -7,9 +7,10 @@ import {
 } from "node:fs";
 import { createHash, randomUUID } from "node:crypto";
 import { join } from "node:path";
-import { all, one, run, tx, dir, addReading } from "./core.js";
+import { dir, stores } from "./core.js";
 const file = join(dir, "credentials.json");
 const secrets = () => (existsSync(file) ? JSON.parse(readFileSync(file)) : {});
+export const hasKey = (provider) => !!secrets()[provider];
 export function saveKey(provider, key) {
   if (!["Azure", "OpenAI", "Gemini", "Claude"].includes(provider))
     throw Error("Invalid provider");
@@ -191,10 +192,7 @@ export function validate(raw) {
   };
 }
 const live = new Map();
-run(
-  "update jobs set status='Failed',error='Interrupted before completion' where status in ('Queued','Generating')",
-);
-export function cancel(batch) {
+export function cancel({ all, run }, batch) {
   for (const { id } of all(
     "select id from jobs where batch=? and status in ('Queued','Generating')",
     batch,
@@ -205,69 +203,78 @@ export function cancel(batch) {
     batch,
   );
 }
+export function cancelAll(store) {
+  for (const { batch } of store.all(
+    "select distinct batch from jobs where status in ('Queued','Generating')",
+  ))
+    cancel(store, batch);
+}
 let working = false;
+// Runs one job at a time and takes one from each person in turn, so a large
+// batch does not hold up everyone else.
 export async function drain() {
   if (working) return;
   working = true;
   try {
-    let j;
-    while (
-      (j = one(
-        "select * from jobs where status='Queued' order by rowid limit 1",
-      ))
-    ) {
-      const c = new AbortController();
-      live.set(j.id, c);
-      run("update jobs set status='Generating' where id=?", j.id);
-      try {
-        const p = JSON.parse(j.request);
-        const targets = all(
-          `select m.w from members m left join learning l on l.w=m.w where edition=? and level<=? and coalesce(known,0)=0 and (coalesce(state,'New')!='Review' or due<=?) order by (due<=?) desc, random() limit 8`,
-          p.edition,
-          p.level,
-          new Date().toISOString(),
-          new Date().toISOString(),
-        ).map((x) => x.w);
-        const prompt =
-          "Write an original self-contained " +
-          p.style +
-          " in simplified Mandarin for HSK " +
-          p.edition +
-          " level " +
-          p.level +
-          ". Aim for " +
-          p.length +
-          " sentences. Topic: " +
-          (p.topic || "choose an everyday situation") +
-          ". Prefer level vocabulary, naturally practice some of " +
-          targets.join("、") +
-          ". Return a JSON object with keys title (an original title in Hanzi), english (its idiomatic English translation), and paragraphs. Each paragraph is an array. Each paragraph contains sentence objects with two fields: zh (one complete sentence in simplified Chinese) and en (the English translation of that sentence). Tell a connected story with an ending. Translate every sentence individually.";
-        const r = validate(await provider(p, prompt, c.signal));
-        if (!c.signal.aborted)
-          tx(() => {
-            addReading(
-              j.id,
-              r.title,
-              r.english,
-              p.level,
-              p.edition,
-              r.paragraphs,
-            );
-            run("update jobs set status='Saved',error='' where id=?", j.id);
-          });
-      } catch (e) {
-        if (!c.signal.aborted)
-          run(
-            "update jobs set status='Failed',error=? where id=?",
-            safeError(e),
-            j.id,
-          );
-      } finally {
-        live.delete(j.id);
+    let found = true;
+    while (found) {
+      found = false;
+      for (const store of stores.values()) {
+        const job = store.one(
+          "select * from jobs where status='Queued' order by rowid limit 1",
+        );
+        if (!job) continue;
+        found = true;
+        await generate(store, job);
       }
     }
   } finally {
     working = false;
+  }
+}
+// After a cancellation this must not use the store. It may have been deleted.
+async function generate({ all, run, tx, addReading }, j) {
+  const c = new AbortController();
+  live.set(j.id, c);
+  run("update jobs set status='Generating' where id=?", j.id);
+  try {
+    const p = JSON.parse(j.request);
+    const targets = all(
+      `select m.w from members m left join learning l on l.w=m.w where edition=? and level<=? and coalesce(known,0)=0 and (coalesce(state,'New')!='Review' or due<=?) order by (due<=?) desc, random() limit 8`,
+      p.edition,
+      p.level,
+      new Date().toISOString(),
+      new Date().toISOString(),
+    ).map((x) => x.w);
+    const prompt =
+      "Write an original self-contained " +
+      p.style +
+      " in simplified Mandarin for HSK " +
+      p.edition +
+      " level " +
+      p.level +
+      ". Aim for " +
+      p.length +
+      " sentences. Topic: " +
+      (p.topic || "choose an everyday situation") +
+      ". Prefer level vocabulary, naturally practice some of " +
+      targets.join("、") +
+      ". Return a JSON object with keys title (an original title in Hanzi), english (its idiomatic English translation), and paragraphs. Each paragraph is an array. Each paragraph contains sentence objects with two fields: zh (one complete sentence in simplified Chinese) and en (the English translation of that sentence). Tell a connected story with an ending. Translate every sentence individually.";
+    const r = validate(await provider(p, prompt, c.signal));
+    if (!c.signal.aborted)
+      tx(() => {
+        addReading(j.id, r.title, r.english, p.level, p.edition, r.paragraphs);
+        run("update jobs set status='Saved',error='' where id=?", j.id);
+      });
+  } catch (e) {
+    if (!c.signal.aborted)
+      run(
+        "update jobs set status='Failed',error=? where id=?",
+        safeError(e),
+        j.id,
+      );
+  } finally {
+    live.delete(j.id);
   }
 }
 export function safeError(e) {
@@ -277,7 +284,7 @@ export function safeError(e) {
     ? e.message
     : "Request failed";
 }
-export function batch(p, n) {
+export function batch({ run, tx }, p, n) {
   if (!Number.isInteger(n) || n < 1 || n > 50)
     throw Error("Choose 1–50 readings");
   const id = randomUUID();

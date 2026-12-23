@@ -6,6 +6,9 @@ const $ = (s) => document.querySelector(s),
 let p,
   editions,
   login,
+  user,
+  generation,
+  azure,
   page = "Library",
   r = null,
   active = "",
@@ -15,6 +18,7 @@ let p,
   filter = "",
   reveals = new Set(),
   jobTimer,
+  servicesOpen = false,
   noticeTimer;
 function t(s) {
   if (p?.immersion === "中文" && /^Provider HTTP [0-9]+$/.test(s))
@@ -108,12 +112,16 @@ function signIn() {
   if (dialog.open) dialog.close();
   $("nav").replaceChildren();
   $("#lang").replaceChildren();
-  const password = input("", "Password", "password");
+  const name = input("", "Username"),
+    password = input("", "Password", "password");
+  name.autocomplete = "username";
+  name.autocapitalize = "none";
   password.autocomplete = "current-password";
   const form = el(
     "form",
     "",
     head("h1", "Sign in"),
+    field("Username", name),
     field("Password", password),
     el("button", "", t("Sign in")),
   );
@@ -121,17 +129,18 @@ function signIn() {
   form.onsubmit = async (e) => {
     e.preventDefault();
     try {
-      await api("login", { password: password.value });
+      await api("login", { name: name.value, password: password.value });
       await init();
     } catch (err) {
       notice(err.message);
     }
   };
   main.replaceChildren(form);
-  password.focus();
+  name.focus();
 }
 async function save(v) {
   p = await api("save", v);
+  if (user.owner) generation = !!p.model;
 }
 const levels = [1, 2, 3, 4, 5, 6].map((n) => [n, "HSK " + n]);
 function language() {
@@ -244,7 +253,7 @@ async function library() {
       "div",
       "row spread",
       head("h1", "Library"),
-      btn("Generate readings", generate, "primary"),
+      generation ? btn("Generate readings", generate, "primary") : null,
     ),
   );
   const first = resume ?? rows[0];
@@ -369,30 +378,20 @@ function generate() {
       field("Quantity", qty),
       field("Length", length),
       field("Optional topic", topic),
-      el(
-        "p",
-        "muted",
-        p.provider + " · " + (p.model || t("Choose a model in Settings")),
+      btn(
+        "Generate",
+        async () => {
+          await api("generate", {
+            level: +level.value,
+            quantity: +qty.value,
+            topic: topic.value,
+            length: +length.value,
+          });
+          dialog.close();
+          await library();
+        },
+        "primary",
       ),
-      !p.model
-        ? btn("Settings", () => {
-            dialog.close();
-            return go("Settings");
-          })
-        : btn(
-            "Generate",
-            async () => {
-              await api("generate", {
-                level: +level.value,
-                quantity: +qty.value,
-                topic: topic.value,
-                length: +length.value,
-              });
-              dialog.close();
-              await library();
-            },
-            "primary",
-          ),
     ),
   );
 }
@@ -800,9 +799,7 @@ function speakDevice(text, selected, next) {
   const voices = deviceVoices(),
     voice = voices.find((v) => v.voiceURI === selected) || voices[0];
   if (!voice) {
-    notice(
-      "Install a Mandarin speech voice in device settings or choose Azure in Settings.",
-    );
+    notice("Install a Mandarin speech voice in device settings.");
     return;
   }
   utterance = new SpeechSynthesisUtterance(text);
@@ -939,10 +936,7 @@ async function settings() {
     );
     if (!list.length)
       voices.append(
-        head(
-          "small",
-          "Install a Mandarin speech voice in device settings or choose Azure in Settings.",
-        ),
+        head("small", "Install a Mandarin speech voice in device settings."),
       );
   }
   const devices = () =>
@@ -988,13 +982,14 @@ async function settings() {
     a.click();
     setTimeout(() => URL.revokeObjectURL(url), 1000);
   });
-  main.replaceChildren(
-    head("h1", "Settings"),
-    group(
-      "Reading preferences",
-      choose("level", levels, "Reading level"),
-      choose("edition", editions, "HSK edition"),
-      field("English / 中文", language()),
+  const engine = () => choose("engine", ["Device", "Azure"], "Speech engine");
+  const services = el(
+    "details",
+    "",
+    el("summary", "", t("AI and speech services")),
+    head(
+      "p",
+      "Optional. The library, reviews and device voices work without these.",
     ),
     group(
       "Reading generation",
@@ -1027,13 +1022,28 @@ async function settings() {
       discovery,
     ),
     group(
+      "Speech engine",
+      engine(),
+      p.engine === "Azure" ? persist("region", "Azure region") : null,
+      p.engine === "Azure" ? key("Azure") : null,
+    ),
+  );
+  services.open = servicesOpen;
+  services.ontoggle = () => (servicesOpen = services.open);
+  const sections = [
+    head("h1", "Settings"),
+    group(
+      "Reading preferences",
+      choose("level", levels, "Reading level"),
+      choose("edition", editions, "HSK edition"),
+      field("English / 中文", language()),
+    ),
+    group(
       "Mandarin audio",
-      choose("engine", ["Device", "Azure"], "Speech engine"),
+      azure && !user.owner ? engine() : null,
       p.engine === "Azure"
         ? head("p", "Azure receives the text you play.")
         : null,
-      p.engine === "Azure" ? persist("region", "Azure region") : null,
-      p.engine === "Azure" ? key("Azure") : null,
       voices,
       field("Speed", speed),
       row(
@@ -1057,16 +1067,109 @@ async function settings() {
         );
       }),
     ),
-    login
-      ? btn("Sign out", async () => {
-          await api("logout");
-          signIn();
-        })
-      : "",
+    login ? account(group) : null,
+    login && user.owner ? await users(group) : null,
+    user.owner ? services : null,
+  ];
+  if (page !== "Settings") return;
+  main.replaceChildren(...sections.filter(Boolean));
+}
+// Shows a message only after the server accepts the change.
+function account(group) {
+  const name = input(user.name, "Username"),
+    current = input("", "Current password", "password"),
+    password = input("", "New password", "password");
+  name.autocomplete = "username";
+  current.autocomplete = "current-password";
+  password.autocomplete = "new-password";
+  return group(
+    "Account",
+    field(
+      "Username",
+      name,
+      btn("Save", async () => {
+        await api("rename", { name: name.value });
+        user.name = name.value.trim();
+        notice("Saved");
+      }),
+    ),
+    field("Current password", current),
+    field("New password", password),
+    btn("Change password", async () => {
+      await api("password", {
+        current: current.value,
+        password: password.value,
+      });
+      current.value = password.value = "";
+      notice("Password changed. Your other devices are signed out.");
+    }),
+    btn("Sign out", async () => {
+      await api("logout");
+      signIn();
+    }),
+  );
+}
+async function users(group) {
+  const people = await api("users");
+  const name = input("", "Username"),
+    password = input("", "Password", "password");
+  name.autocomplete = "off";
+  password.autocomplete = "new-password";
+  const list = people.map((person) => {
+    const ai = el("input");
+    ai.type = "checkbox";
+    ai.checked = person.ai;
+    ai.setAttribute("aria-label", t("Can use AI") + " " + person.name);
+    ai.onchange = () =>
+      api("changeUser", { id: person.id, ai: ai.checked }).catch((e) => {
+        ai.checked = !ai.checked;
+        notice(e.message);
+      });
+    return row(
+      el("span", "", person.name),
+      field("Can use AI", ai),
+      btn("Reset password", () => resetPassword(person)),
+      btn("Remove", () =>
+        modal(
+          el("h2", "", t("Remove this person?") + " " + person.name),
+          head("p", "Their progress and readings will be deleted."),
+          btn("Remove", async () => {
+            await api("removeUser", { id: person.id });
+            dialog.close();
+            await settings();
+          }),
+        ),
+      ),
+    );
+  });
+  return group(
+    "Users",
+    head("p", "Each person has their own settings, progress and reviews."),
+    ...list,
+    field("Username", name),
+    field("Password", password),
+    btn("Add user", async () => {
+      await api("addUser", { name: name.value, password: password.value });
+      await settings();
+      notice("Saved");
+    }),
+  );
+}
+function resetPassword(person) {
+  const password = input("", "New password", "password");
+  password.autocomplete = "new-password";
+  modal(
+    el("h2", "", t("Reset password") + " · " + person.name),
+    field("New password", password),
+    btn("Save", async () => {
+      await api("changeUser", { id: person.id, password: password.value });
+      dialog.close();
+      notice("Password changed. Their devices are signed out.");
+    }),
   );
 }
 async function init() {
-  ({ p, editions, login } = await api("settings"));
+  ({ p, editions, login, user, generation, azure } = await api("settings"));
   await go("Library");
 }
 init().catch((e) => notice(e.message));

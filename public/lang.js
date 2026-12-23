@@ -439,8 +439,8 @@ export const strings={
     "恢复",
     5
   ],
-  "Install a Mandarin speech voice in device settings or choose Azure in Settings.": [
-    "请在设备设置中安装普通话语音，或在本应用设置中选择 Azure。",
+  "Install a Mandarin speech voice in device settings.": [
+    "请在设备设置中安装普通话语音。",
     7
   ],
   "Azure unavailable. Playing a device voice.": [
@@ -579,16 +579,104 @@ export const strings={
     "密码",
     4
   ],
-  "Wrong password": [
-    "密码不对",
-    7
-  ],
   "Too many attempts. Try again later.": [
     "尝试次数太多，请稍后再试。",
     7
   ],
   "Set a password on the server first": [
     "请先在服务器上设置密码",
+    7
+  ],
+  "Username": [
+    "用户名",
+    7
+  ],
+  "Wrong username or password": [
+    "用户名或密码不对",
+    7
+  ],
+  "Account": [
+    "账号",
+    7
+  ],
+  "Current password": [
+    "现在的密码",
+    4
+  ],
+  "New password": [
+    "新密码",
+    4
+  ],
+  "Change password": [
+    "修改密码",
+    5
+  ],
+  "Password changed. Your other devices are signed out.": [
+    "密码已修改，其他设备已退出登录。",
+    7
+  ],
+  "Password changed. Their devices are signed out.": [
+    "密码已修改，对方的设备已退出登录。",
+    7
+  ],
+  "Users": [
+    "用户",
+    6
+  ],
+  "Each person has their own settings, progress and reviews.": [
+    "每个人都有自己的设置、学习进度和复习记录。",
+    7
+  ],
+  "Can use AI": [
+    "可以使用人工智能",
+    7
+  ],
+  "Reset password": [
+    "重设密码",
+    7
+  ],
+  "Remove": [
+    "删除",
+    5
+  ],
+  "Remove this person?": [
+    "删除这个用户吗？",
+    6
+  ],
+  "Their progress and readings will be deleted.": [
+    "对方的学习进度和文章会被删除。",
+    7
+  ],
+  "Add user": [
+    "添加用户",
+    7
+  ],
+  "AI and speech services": [
+    "人工智能和语音服务",
+    7
+  ],
+  "Optional. The library, reviews and device voices work without these.": [
+    "可以不设置。不用这些服务，也可以阅读、复习和使用设备语音。",
+    7
+  ],
+  "Use at least 8 characters": [
+    "密码至少要有八个字符",
+    7
+  ],
+  "Choose a username": [
+    "请填写用户名",
+    7
+  ],
+  "That username is taken": [
+    "这个用户名已经有人用了",
+    7
+  ],
+  "Owner only": [
+    "只有管理员可以这样做",
+    7
+  ],
+  "AI use is not allowed": [
+    "你还不能使用人工智能",
     7
   ]
 };

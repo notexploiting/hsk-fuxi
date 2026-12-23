@@ -1,6 +1,6 @@
 # HSK Fuxi Reader · 复习
 
-A single-user Mandarin guided reader for simplified Chinese. It starts with a library of original bilingual readings, an offline dictionary and 5,000 HSK 2.0 vocabulary entries. Choose HSK 3 in Library and open **吃饭了吗？**. Tap any word to see its pronunciation and meanings. The default interface is English.
+A self-hosted Mandarin guided reader for simplified Chinese. It starts with a library of original bilingual readings, an offline dictionary and 5,000 HSK 2.0 vocabulary entries. Choose HSK 3 in Library and open **吃饭了吗？**. Tap any word to see its pronunciation and meanings. The default interface is English.
 
 ## Install v0.3.0
 
@@ -88,7 +88,17 @@ There is no password by default. Anyone who can open the app can then change lea
 docker compose exec reader node password.js
 ```
 
-Run the same command to change the password, which signs out every device. The server stores a scrypt hash of the password and hashes of the session tokens in /data/login.json. A sign-in lasts 30 days. Five wrong passwords from one address block that address for 15 minutes.
+This is the owner's password. The username typed at the first correct sign-in becomes the owner's username, so sign in before sharing the address. Run the same command to reset a forgotten password. Add a username to reset another person's.
+
+The server stores scrypt hashes of passwords and hashes of session tokens in /data/login.json. A sign-in lasts 30 days. Five wrong passwords for one username block it from that address for 15 minutes. Twenty block the address.
+
+### More people
+
+The owner adds people under Settings → Users. Each person has their own settings, progress, reviews, generated readings and backups, stored in a separate database under /data/users. The library is the same for everyone. Removing a person deletes their database.
+
+People you add need no keys or setup. AI use is off until the owner allows it for that person. They then generate readings and use Azure speech with the owner's provider and keys, which they cannot see or change. The owner can read everyone's data in the volume.
+
+### Public access
 
 To open the app to the internet, put a reverse proxy with HTTPS in front of it, such as Caddy, and forward only the proxy's HTTPS port on the router. The proxy must pass the Host header and set X-Forwarded-For and X-Forwarded-Proto. Caddy does this by default:
 

@@ -1,21 +1,25 @@
 import http from "node:http";
 import { readFileSync } from "node:fs";
 import {
-  all,
-  one,
-  run,
-  tx,
+  storeOf,
+  deleteStore,
   editions,
   dictionary,
   defaults,
-  prefs,
-  rate,
-  expose,
   fold,
   library,
 } from "./core.js";
-import { saveKey, batch, cancel, drain, provider, azure } from "./providers.js";
-import { loginEnabled, signedIn, signIn, signOut } from "./login.js";
+import {
+  saveKey,
+  hasKey,
+  batch,
+  cancel,
+  cancelAll,
+  drain,
+  provider,
+  azure,
+} from "./providers.js";
+import * as accounts from "./login.js";
 const statuses = ["Unread", "In progress", "Read"];
 const choices = {
   status: statuses,
@@ -27,10 +31,22 @@ const choices = {
   provider: ["Ollama", "OpenAI", "Gemini", "Claude"],
   engine: ["Device", "Azure"],
 };
+// Only the owner chooses these. They decide where the server connects and what
+// it costs. Everyone else uses the owner's choices.
+const ownerSettings = ["provider", "model", "models", "ollama", "region"];
+const ownerActions = [
+  "key",
+  "models",
+  "users",
+  "addUser",
+  "changeUser",
+  "removeUser",
+];
+const aiActions = ["generate", "retry", "speech", "voices"];
 function check(ok, msg = "Invalid request") {
   if (!ok) throw Error(msg);
 }
-function setting(k, v) {
+function setting({ run }, k, v) {
   check(Object.hasOwn(defaults, k));
   if (choices[k]) check(choices[k].includes(v));
   else if (k === "models" || k === "voices")
@@ -78,7 +94,10 @@ function withMatchingChoices(current, changes) {
   return result;
 }
 const tables = ["readings", "learning", "history", "characters", "settings"];
-function restore(data) {
+// Settings a person may not change are skipped, so that a backup from another
+// installation can still be restored.
+function restore(store, user, data) {
+  const { all, run, tx } = store;
   check(data?.version === 1);
   tx(() => {
     for (const table of tables) {
@@ -87,8 +106,10 @@ function restore(data) {
       const cols = all("pragma table_info(" + table + ")").map((x) => x.name);
       for (const row of data[table]) {
         check(cols.every((k) => Object.hasOwn(row, k)));
-        if (table === "settings") setting(row.k, JSON.parse(row.v));
-        else {
+        if (table === "settings") {
+          if (user.owner || !ownerSettings.includes(row.k))
+            setting(store, row.k, JSON.parse(row.v));
+        } else {
           if (table === "readings") {
             check(
               statuses.includes(row.status) &&
@@ -127,25 +148,76 @@ function restore(data) {
     }
   });
 }
-async function api(action, b) {
-  const p = prefs(),
+// The person's own settings with the owner's provider choices.
+function prefsOf(user) {
+  const p = storeOf(user.id).prefs();
+  if (!user.owner) {
+    const owner = storeOf("owner").prefs();
+    for (const k of ownerSettings) p[k] = owner[k];
+    if (!user.ai || !hasKey("Azure")) p.engine = "Device";
+  }
+  return p;
+}
+function visible(user, p) {
+  if (user.owner) return p;
+  return Object.fromEntries(
+    Object.entries(p).filter(([k]) => !ownerSettings.includes(k)),
+  );
+}
+async function api(action, b, user) {
+  check(user.owner || !ownerActions.includes(action), "Owner only");
+  check(user.ai || !aiActions.includes(action), "AI use is not allowed");
+  const store = storeOf(user.id),
+    { all, one, run, tx, rate, expose } = store;
+  const p = prefsOf(user),
     ed = p.edition,
     offset = Math.max(0, Math.floor(+b.page || 0)) * 25;
   const state = "case when known=1 then 'Known' else coalesce(state,'New') end";
   switch (action) {
     case "settings":
       return {
-        p,
+        p: visible(user, p),
         editions: Object.keys(editions),
-        login: loginEnabled(),
+        login: accounts.loginEnabled(),
+        user: { name: user.name, owner: user.owner },
+        generation: user.ai && !!p.model,
+        azure: user.ai && hasKey("Azure"),
       };
-    case "save":
+    case "save": {
+      check(
+        user.owner || !Object.keys(b).some((k) => ownerSettings.includes(k)),
+        "Owner only",
+      );
       tx(() =>
         Object.entries(withMatchingChoices(p, b)).forEach(([k, v]) =>
-          setting(k, v),
+          setting(store, k, v),
         ),
       );
-      return prefs();
+      return visible(user, prefsOf(user));
+    }
+    case "users":
+      return accounts.listUsers();
+    case "addUser":
+      await accounts.addUser(b.name, b.password);
+      break;
+    case "changeUser":
+      check(typeof b.id === "string" && b.id !== "owner");
+      if (b.password !== undefined)
+        await accounts.resetPassword(b.id, b.password);
+      if (b.ai !== undefined) {
+        accounts.allowAi(b.id, b.ai === true);
+        if (b.ai !== true) cancelAll(storeOf(b.id));
+      }
+      break;
+    case "removeUser":
+      // This also checks that the ID belongs to someone.
+      accounts.removeUser(b.id);
+      cancelAll(storeOf(b.id));
+      deleteStore(b.id);
+      break;
+    case "rename":
+      accounts.rename(user.id, b.name);
+      break;
     case "key":
       saveKey(b.provider, b.key);
       break;
@@ -328,6 +400,7 @@ async function api(action, b) {
     case "generate":
       check(choices.level.includes(b.level) && [3, 6, 12].includes(b.length));
       return batch(
+        store,
         {
           ...p,
           level: b.level,
@@ -362,7 +435,7 @@ async function api(action, b) {
       break;
     }
     case "cancel":
-      cancel(b.batch);
+      cancel(store, b.batch);
       break;
     case "backup":
       return {
@@ -376,7 +449,7 @@ async function api(action, b) {
         !one("select 1 from jobs where status in ('Queued','Generating')"),
         "Finish or cancel generation first",
       );
-      restore(b);
+      restore(store, user, b);
       break;
     default:
       throw Error("Unknown action");
@@ -389,6 +462,7 @@ const files = {
   "/lang.js": ["lang.js", "text/javascript"],
   "/style.css": ["style.css", "text/css"],
 };
+storeOf("owner");
 const server = http
   .createServer(async (req, res) => {
     try {
@@ -419,7 +493,7 @@ const server = http
         "Origin rejected",
       );
       const action = req.url.slice(5);
-      if (action !== "login" && !signedIn(req)) {
+      if (action !== "login" && !accounts.userOf(req)) {
         res.writeHead(401, { "Content-Type": "application/json" });
         res.end(JSON.stringify({ error: "Sign in" }));
         return;
@@ -429,15 +503,34 @@ const server = http
       for await (const chunk of req) {
         size += chunk.length;
         // Anyone can send a sign-in request, so keep it small.
-        check(action !== "login" || size <= 2000);
+        check(size <= (action === "login" ? 2000 : 50_000_000));
         chunks.push(chunk);
       }
       const body = JSON.parse(Buffer.concat(chunks));
       let result = { ok: true };
       if (action === "login")
-        res.setHeader("Set-Cookie", await signIn(req, body.password));
-      else if (action === "logout") res.setHeader("Set-Cookie", signOut(req));
-      else result = await api(action, body);
+        res.setHeader(
+          "Set-Cookie",
+          await accounts.signIn(req, body.name, body.password),
+        );
+      else {
+        // Look again, because the person may have been removed meanwhile.
+        const user = accounts.userOf(req);
+        check(user);
+        if (action === "logout")
+          res.setHeader("Set-Cookie", accounts.signOut(req));
+        else if (action === "password")
+          res.setHeader(
+            "Set-Cookie",
+            await accounts.changePassword(
+              req,
+              user.id,
+              body.current,
+              body.password,
+            ),
+          );
+        else result = await api(action, body, user);
+      }
       res.setHeader(
         "Content-Type",
         Buffer.isBuffer(result) ? "audio/mpeg" : "application/json",
@@ -448,7 +541,7 @@ const server = http
       res.end(
         JSON.stringify({
           error:
-            /^(Invalid |Configure |Select |Rate limit|Endpoint |Provider HTTP|Save an |Choose |Reading unavailable|Origin rejected|Finish or cancel|Set a password|Too many attempts|Wrong password)/.test(
+            /^(Invalid |Configure |Select |Rate limit|Endpoint |Provider HTTP|Save an |Choose |Reading unavailable|Origin rejected|Finish or cancel|Set a password|Too many attempts|Wrong |Use |Choose |That username|Owner only|AI use)/.test(
               e.message,
             )
               ? e.message

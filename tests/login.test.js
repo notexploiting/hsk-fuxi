@@ -74,7 +74,7 @@ test("a password protects every action and is stored only as a hash", async () =
 });
 
 test("sign in, survive a restart, sign out and change the password", async () => {
-  const res = await post("login", { password });
+  const res = await post("login", { name: "chris", password });
   assert.equal(res.status, 200);
   assert.match(res.headers.get("set-cookie"), /HttpOnly; SameSite=Strict/);
   assert.doesNotMatch(res.headers.get("set-cookie"), /Secure/);
@@ -96,7 +96,7 @@ test("sign in, survive a restart, sign out and change the password", async () =>
 
   assert.equal((await post("logout", {}, { Cookie })).status, 200);
   assert.equal((await post("settings", {}, { Cookie })).status, 401);
-  const second = cookieFrom(await post("login", { password }));
+  const second = cookieFrom(await post("login", { name: "chris", password }));
   assert.equal(savePassword(password + "!").status, 0);
   assert.equal((await post("settings", {}, { Cookie: second })).status, 401);
   assert.equal(savePassword(password).status, 0);
@@ -104,25 +104,26 @@ test("sign in, survive a restart, sign out and change the password", async () =>
 
 test("HTTPS through a proxy uses a secure cookie", async () => {
   const proxy = { "X-Forwarded-Proto": "https" };
-  const res = await post("login", { password }, proxy);
+  const res = await post("login", { name: "chris", password }, proxy);
   assert.match(res.headers.get("set-cookie"), /^__Host-.*; Secure$/);
   const Cookie = cookieFrom(res);
-  assert.equal(
-    (await post("settings", {}, { ...proxy, Cookie })).status,
-    200,
-  );
+  assert.equal((await post("settings", {}, { ...proxy, Cookie })).status, 200);
 });
 
 test("failed attempts are limited by address and large requests refused", async () => {
   // The proxy adds the last address. Earlier ones come from the client.
   const from = (n) => ({ "X-Forwarded-For": n + ", 203.0.113.1" });
   for (let i = 0; i < 5; i++) {
-    const res = await post("login", { password: "wrong" }, from(i));
-    assert.equal((await res.json()).error, "Wrong password");
+    const res = await post(
+      "login",
+      { name: "chris", password: "wrong" },
+      from(i),
+    );
+    assert.equal((await res.json()).error, "Wrong username or password");
   }
-  const blocked = await post("login", { password }, from(9));
+  const blocked = await post("login", { name: "chris", password }, from(9));
   assert.match((await blocked.json()).error, /Too many attempts/);
-  assert.equal((await post("login", { password })).status, 200);
+  assert.equal((await post("login", { name: "chris", password })).status, 200);
   assert.equal(
     (await post("login", { password: "x".repeat(5000) })).status,
     400,
