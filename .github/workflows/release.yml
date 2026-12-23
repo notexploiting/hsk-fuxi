@@ -53,9 +53,7 @@ jobs:
           labels: |
             org.opencontainers.image.revision=${{ github.sha }}
             org.opencontainers.image.source=https://github.com/${{ github.repository }}
-      - run: gh release create "$GITHUB_REF_NAME" compose.yaml --verify-tag --notes-file RELEASE.md
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      # Verify first. If the package is private, make it public and re-run this job.
       - name: Verify anonymous distribution
         run: |
           export DOCKER_CONFIG="$(mktemp -d)"
@@ -63,3 +61,6 @@ jobs:
           docker compose up -d --wait
           curl --fail http://127.0.0.1:3000/health
           test "$(docker inspect --format '{{ index .Config.Labels "org.opencontainers.image.revision" }}' "$IMAGE")" = "$GITHUB_SHA"
+      - run: gh release create "$GITHUB_REF_NAME" compose.yaml --verify-tag --notes-file RELEASE.md
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
