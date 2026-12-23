@@ -121,7 +121,7 @@ services:
 
 ## Persistence and backup
 
-The named volume contains /data/reader.sqlite, /data/audio, /data/credentials.json and /data/login.json if a password is set. Keys are stored server-side in an owner-only file (0600). The host and volume administrators can read them. Settings never returns saved keys to the browser. Saving an empty key removes it. Use Settings → Learner backup to export or restore a JSON snapshot of readings, positions, settings, exposures, cards, ratings and characters. A restore replaces learner data in a single SQLite transaction. Keys, cached audio and generation jobs are excluded.
+The named volume contains the owner's data in /data/reader.sqlite, other people's in /data/users, /data/audio, /data/credentials.json and /data/login.json if a password is set. Keys are stored server-side in an owner-only file (0600). The host and volume administrators can read them. Settings never returns saved keys to the browser. Saving an empty key removes it. Use Settings → Learner backup to export or restore a JSON snapshot of readings, positions, settings, exposures, cards, ratings and characters. A restore replaces learner data in a single SQLite transaction. Keys, cached audio and generation jobs are excluded.
 
 For a complete volume backup, stop the app first. **This archive contains credentials**. Store it privately.
 
