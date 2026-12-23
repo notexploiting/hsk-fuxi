@@ -24,7 +24,7 @@ const { values: options } = parseArgs({
     style: { type: "string" },
     length: { type: "string", default: "medium" },
     count: { type: "string", default: "1" },
-    jobs: { type: "string", default: "3" },
+    jobs: { type: "string", default: "1" },
     audit: { type: "string", multiple: true },
     resume: { type: "boolean", default: false },
   },
