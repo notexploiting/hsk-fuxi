@@ -68,7 +68,7 @@ npm run generate -- --audit READING-ID
 | Audit | A different model family than the writer | Checks Chinese, pinyin, English and notes. Corrected Chinese, pinyin or meaning is checked again |
 | Check | Code | Vocabulary level, one valid syllable for each character, no missing translation |
 
-Topics come from scripts/topics.txt, least used first. Styles are chat, dialogue, story, diary, drama and post. Lengths are short, medium and long. `--jobs` sets how many readings run at once.
+Topics come from scripts/topics.txt, least used first. Styles are chat, dialogue, story, diary, drama and post. Lengths are short, medium and long. `--jobs` sets how many readings run at once. The default is 1, which suits a computer with 8 GB of memory, because each reading starts up to two Claude or Codex processes.
 
 A run can be stopped at any time. `--resume` continues from the last finished step. When an account fails or reaches its limit, another agent takes over for 15 minutes. If no suitable agent is left, the reading waits for `--resume`. Finished states in var/finished list every correction and its reason. Rejected readings are in var/rejected.
 
