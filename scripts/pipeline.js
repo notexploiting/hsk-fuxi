@@ -36,6 +36,8 @@ export const styles = {
   diary: "A personal diary entry in a casual voice. speaker is empty.",
   drama:
     "A scene from a modern TV drama. Spoken lines have a speaker. Stage directions are in （） with an empty speaker.",
+  article:
+    "A short magazine column or feature for ordinary Chinese readers, with a natural headline and connected paragraphs of several sentences. Use concrete everyday detail. Do not invent statistics, studies, news events or quotes from real people. speaker is empty.",
   post: "A 朋友圈 post by 我 followed by comments and replies. Every line has a speaker.",
 };
 export const lengths = {
