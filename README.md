@@ -1,14 +1,14 @@
 # HSK Fuxi Reader · 复习
 
-A single-user Mandarin guided reader for simplified Chinese. It starts with a library of original bilingual readings, an offline dictionary and 5,000 HSK 2.0 vocabulary entries. Choose HSK 3 in Library and open **吃饭了吗？**. Tap any word to see its pronunciation and meanings. The default interface is English.
+A self-hosted Mandarin guided reader for simplified Chinese. It starts with a library of original bilingual readings, an offline dictionary and 5,000 HSK 2.0 vocabulary entries. Choose HSK 3 in Library and open **吃饭了吗？**. Tap any word to see its pronunciation and meanings. The default interface is English.
 
-## Install v0.3.0
+## Install v0.4.0
 
 After the image is published and made public, Docker can retrieve the release Compose file directly from it. For a locally delivered image archive, use the offline installation below.
 
 ```sh
 mkdir -p hsk-fuxi-reader && cd hsk-fuxi-reader
-docker run --rm --entrypoint cat ghcr.io/notexploiting/hsk-fuxi-reader:0.3.0 /app/compose.yaml > compose.yaml
+docker run --rm --entrypoint cat ghcr.io/notexploiting/hsk-fuxi-reader:0.4.0 /app/compose.yaml > compose.yaml
 docker compose pull
 docker compose up -d --wait
 ```
@@ -20,7 +20,7 @@ Open <http://localhost:3000>. From a terminal use `open http://localhost:3000` o
 Place the matching architecture's image archive and release compose.yaml in the same directory. Run these commands there, substituting arm64 for amd64 on Apple Silicon or ARM Linux.
 
 ```sh
-docker load -i hsk-fuxi-reader-0.3.0-amd64.tar.gz
+docker load -i hsk-fuxi-reader-0.4.0-amd64.tar.gz
 docker compose up --pull never -d --wait
 ```
 
@@ -88,7 +88,17 @@ There is no password by default. Anyone who can open the app can then change lea
 docker compose exec reader node password.js
 ```
 
-Run the same command to change the password, which signs out every device. The server stores a scrypt hash of the password and hashes of the session tokens in /data/login.json. A sign-in lasts 30 days. Five wrong passwords from one address block that address for 15 minutes.
+This is the owner's password. The username typed at the first correct sign-in becomes the owner's username, so sign in before sharing the address. Run the same command to reset a forgotten password. Add a username to reset another person's.
+
+The server stores scrypt hashes of passwords and hashes of session tokens in /data/login.json. A sign-in lasts 30 days. Five wrong passwords for one username block it from that address for 15 minutes. Twenty block the address.
+
+### More people
+
+The owner adds people under Settings → Users. Each person has their own settings, progress, reviews, generated readings and backups, stored in a separate database under /data/users. The library is the same for everyone. Removing a person deletes their database.
+
+People you add need no keys or setup. AI use is off until the owner allows it for that person. They then generate readings and use Azure speech with the owner's provider and keys, which they cannot see or change. The owner can read everyone's data in the volume.
+
+### Public access
 
 To open the app to the internet, put a reverse proxy with HTTPS in front of it, such as Caddy, and forward only the proxy's HTTPS port on the router. The proxy must pass the Host header and set X-Forwarded-For and X-Forwarded-Proto. Caddy does this by default:
 
@@ -111,7 +121,7 @@ services:
 
 ## Persistence and backup
 
-The named volume contains /data/reader.sqlite, /data/audio, /data/credentials.json and /data/login.json if a password is set. Keys are stored server-side in an owner-only file (0600). The host and volume administrators can read them. Settings never returns saved keys to the browser. Saving an empty key removes it. Use Settings → Learner backup to export or restore a JSON snapshot of readings, positions, settings, exposures, cards, ratings and characters. A restore replaces learner data in a single SQLite transaction. Keys, cached audio and generation jobs are excluded.
+The named volume contains the owner's data in /data/reader.sqlite, other people's in /data/users, /data/audio, /data/credentials.json and /data/login.json if a password is set. Keys are stored server-side in an owner-only file (0600). The host and volume administrators can read them. Settings never returns saved keys to the browser. Saving an empty key removes it. Use Settings → Learner backup to export or restore a JSON snapshot of readings, positions, settings, exposures, cards, ratings and characters. A restore replaces learner data in a single SQLite transaction. Keys, cached audio and generation jobs are excluded.
 
 For a complete volume backup, stop the app first. **This archive contains credentials**. Store it privately.
 
@@ -133,7 +143,7 @@ docker compose pull
 docker compose up -d --wait
 ```
 
-For a compatible rollback, restore the previous Compose file and repeat pull and up. If the previous release cannot read the migrated database, restore the **matching pre-upgrade volume backup** into a fresh named volume. Keep the upgraded volume for recovery. In a POSIX shell, choose a previously unused volume name and retain it in the project's .env file for subsequent Compose commands.
+For a compatible rollback, restore the previous Compose file and repeat pull and up. If the previous release cannot read the migrated database, restore the **matching pre-upgrade volume backup** into a fresh named volume. Keep the upgraded volume for recovery. Going back from 0.4.0 to 0.3.0 always needs that backup, because 0.3.0 cannot read the list of users. In a POSIX shell, choose a previously unused volume name and retain it in the project's .env file for subsequent Compose commands.
 
 ```sh
 docker compose stop
@@ -168,7 +178,7 @@ Pull requests run the backend and browser suites. A semantic version tag runs th
 ```sh
 export DOCKER_CONFIG="$(mktemp -d)"
 export FUXI_VOLUME="hsk-fuxi-release-check-$(date +%s)"
-docker pull ghcr.io/notexploiting/hsk-fuxi-reader:0.3.0
+docker pull ghcr.io/notexploiting/hsk-fuxi-reader:0.4.0
 docker compose up -d --wait
 curl --fail http://127.0.0.1:3000/health
 ```

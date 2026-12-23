@@ -1,4 +1,5 @@
-// Sets the sign-in password: node password.js
+// Sets the owner's password: node password.js
+// Sets another person's password: node password.js USERNAME
 import { createInterface } from "node:readline";
 import { Writable } from "node:stream";
 import { setPassword } from "./login.js";
@@ -20,8 +21,12 @@ for await (const line of lines) {
 lines.close();
 if (terminal) console.log();
 try {
-  await setPassword(password);
-  console.log("Password saved. All devices are signed out.");
+  const name = await setPassword(password, process.argv[2]);
+  console.log(
+    "Password saved" +
+      (name ? " for " + name : "") +
+      ". Their devices are signed out.",
+  );
 } catch (e) {
   console.error(e.message);
   process.exitCode = 1;

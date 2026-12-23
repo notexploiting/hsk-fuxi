@@ -42,19 +42,62 @@ const { chromium } = require("playwright-core"),
         page.getByRole("button", { name: s, exact: true }).first(),
       sel = (s) => page.getByRole("combobox", { name: s, exact: true }).first();
     if (process.argv.includes("--login")) {
-      const password = page.getByLabel("Password").first();
-      await password.fill("not the password");
-      await button("Sign in").click();
-      await page.getByText("Wrong password").waitFor();
-      await password.fill(process.env.READER_PASSWORD);
-      await button("Sign in").click();
+      const text = (s) =>
+        page.locator("#signin").getByRole("textbox", { name: s, exact: true });
+      const signIn = async (name, password) => {
+        await text("Username").fill(name);
+        await text("Password").fill(password);
+        await button("Sign in").click();
+      };
+      const owner = process.env.READER_PASSWORD;
+      await signIn("Owner", "not the password");
+      await page.getByText("Wrong username or password").waitFor();
+      await signIn("Owner", owner);
       await button("Open reading").waitFor();
       await page.reload();
       await button("Settings").click();
+      await page.getByText("AI and speech services").waitFor();
+      const account = page.locator("fieldset", { hasText: "Change password" });
+      await account.getByRole("textbox", { name: "Username" }).fill("Boss");
+      await account.getByRole("button", { name: "Save", exact: true }).click();
+      await page.getByText("Saved", { exact: true }).waitFor();
+      await page.getByText("AI and speech services").click();
+      await page.locator('input[aria-label="Model ID"]').fill("test-model");
+      await button("Save model").click();
+      await sel("Provider").selectOption("OpenAI");
+      await button("Save key").waitFor();
+      const users = page.locator("fieldset", { hasText: "Add user" });
+      await users
+        .getByRole("textbox", { name: "Username", exact: true })
+        .fill("Friend");
+      await users
+        .getByRole("textbox", { name: "Password", exact: true })
+        .fill("friend password");
+      await button("Add user").click();
+      await button("Reset password").waitFor();
       await button("Sign out").click();
-      await password.waitFor();
+
+      await signIn("friend", "friend password");
+      await button("Open reading").waitFor();
+      assert.equal(await button("Generate readings").count(), 0);
+      await button("Settings").click();
+      await button("Change password").waitFor();
+      assert.equal(await page.getByText("AI and speech services").count(), 0);
+      assert.equal(await button("Add user").count(), 0);
+      await button("Sign out").click();
+
+      await signIn("boss", owner);
+      await button("Settings").click();
+      await button("Remove").click();
+      await page
+        .getByRole("dialog")
+        .getByRole("button", { name: "Remove", exact: true })
+        .click();
+      await button("Reset password").waitFor({ state: "detached" });
+      await button("Sign out").click();
+      await text("Password").waitFor();
       await page.reload();
-      await password.waitFor();
+      await text("Password").waitFor();
       assert.deepEqual(errors, []);
       console.log("Sign-in UI passed.");
       return;
@@ -96,7 +139,10 @@ const { chromium } = require("playwright-core"),
       .locator(".card.spread", { hasText: "Have you eaten?" })
       .getByRole("button", { name: "Open reading" })
       .click();
-    await page.locator(".sentence small", { hasText: "妈妈" }).first().waitFor();
+    await page
+      .locator(".sentence small", { hasText: "妈妈" })
+      .first()
+      .waitFor();
     await page.getByText("Notes", { exact: true }).click();
     await page.locator("details p").first().waitFor();
     await button("Back to library").click();
@@ -147,6 +193,7 @@ const { chromium } = require("playwright-core"),
     await sel("Voice").selectOption("other");
     await button("Preview voice").click();
     await page.waitForFunction(() => window.selected.at(-1) === "other");
+    await page.getByText("AI and speech services").click();
     await sel("Speech engine").selectOption("Azure");
     await button("Preview voice").click();
     await page.waitForFunction(() => window.selected.at(-1) === "fixture");
@@ -160,9 +207,7 @@ const { chromium } = require("playwright-core"),
       speechSynthesis.onvoiceschanged();
     });
     await page
-      .getByText(
-        "Install a Mandarin speech voice in device settings or choose Azure in Settings.",
-      )
+      .getByText("Install a Mandarin speech voice in device settings.")
       .first()
       .waitFor();
     await sel("English / 中文").selectOption("2");

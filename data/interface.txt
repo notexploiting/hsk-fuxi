@@ -108,7 +108,7 @@ Restore backup|恢复备份
 Choose a backup file|请先选择备份文件
 Replace readings and progress with this backup?|用此备份替换文章和学习进度吗？
 Restore|恢复
-Install a Mandarin speech voice in device settings or choose Azure in Settings.|请在设备设置中安装普通话语音，或在本应用设置中选择 Azure。
+Install a Mandarin speech voice in device settings.|请在设备设置中安装普通话语音。
 Azure unavailable. Playing a device voice.|Azure 暂不可用，正在使用设备语音。
 Azure unavailable. Install a Mandarin device voice for fallback.|Azure 暂不可用。请安装普通话设备语音以便离线播放。
 Playback failed|播放失败
@@ -143,6 +143,29 @@ Notes|注释
 Sign in|登录
 Sign out|退出登录
 Password|密码
-Wrong password|密码不对
 Too many attempts. Try again later.|尝试次数太多，请稍后再试。
 Set a password on the server first|请先在服务器上设置密码
+Username|用户名
+Wrong username or password|用户名或密码不对
+Account|账号
+Current password|当前密码
+New password|新密码
+Change password|修改密码
+Password changed. Your other devices are signed out.|密码已修改，其他设备已退出登录。
+Password changed. Their devices are signed out.|密码已修改，对方的设备已退出登录。
+Users|用户
+Each person has their own settings, progress and reviews.|每个人都有自己的设置、学习进度和复习记录。
+Can use AI|可以使用 AI
+Reset password|重设密码
+Remove|删除
+Remove this person?|删除这个用户吗？
+Their progress and readings will be deleted.|对方的学习进度和文章会被删除。
+Add user|添加用户
+AI and speech services|AI 和语音服务
+Optional. The library, reviews and device voices work without these.|可以不设置。不用这些服务，也可以阅读、复习和使用设备语音。
+Use at least 8 characters|密码至少要有八个字符
+Choose a username|请填写用户名
+That username is taken|这个用户名已经有人用了
+Owner only|只有管理员可以操作
+AI use is not allowed|无法使用 AI 功能
+Use at most 200 characters|密码最多两百个字符
