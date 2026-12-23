@@ -1,0 +1,50 @@
+{
+  "id": "hsk4-7549a0a8",
+  "level": 4,
+  "style": "article",
+  "topic": "为什么越来越多年轻人喜欢去菜市场",
+  "title": "“今天吃还是明天吃？”——年轻人为什么爱上了菜市场",
+  "english": "\"Eating Them Today or Tomorrow?\": Why Young People Have Fallen in Love with Food Markets",
+  "agents": {
+    "writer": "claude",
+    "editor": "codex",
+    "translator": "claude",
+    "pinyin": [
+      "local",
+      "codex-personal"
+    ],
+    "pinyinJudge": "codex",
+    "auditor": "codex-personal"
+  },
+  "paragraphs": [
+    [
+      {"zh":"同事小林二十七岁，以前周末不到中午不起床，最近一到星期六，七点多就出门了，去的是家附近的菜市场。","en":"My coworker Xiao Lin is twenty-seven. She never used to get up before noon on weekends, but lately, every Saturday, she's out the door soon after seven, heading for the food market near her home.","words":[["同事","tóng shì"],["小林","xiǎo lín"],["二","èr"],["十","shí"],["七","qī"],["岁","suì"],["以前","yǐ qián"],["周末","zhōu mò"],["不","bú"],["到","dào"],["中午","zhōng wǔ"],["不","bù"],["起床","qǐ chuáng"],["最近","zuì jìn"],["一","yí"],["到","dào"],["星期","xīng qī"],["六","liù"],["七","qī"],["点","diǎn"],["多","duō"],["就","jiù"],["出门","chū mén"],["了","le"],["去","qù"],["的","de"],["是","shì"],["家","jiā"],["附近","fù jìn"],["的","de"],["菜市场","cài shì chǎng"]]},
+      {"zh":"第一次去，是因为手机上买菜要满三十九块才送，可她那天只想要两个西红柿。","en":"The first time she went, it was because ordering groceries on her phone meant spending at least 39 yuan to get delivery, and all she wanted that day was two tomatoes.","words":[["第一","dì yī"],["次","cì"],["去","qù"],["是","shì"],["因为","yīn wèi"],["手机","shǒu jī"],["上","shàng"],["买","mǎi"],["菜","cài"],["要","yào"],["满","mǎn"],["三","sān"],["十","shí"],["九","jiǔ"],["块","kuài"],["才","cái"],["送","sòng"],["可","kě"],["她","tā"],["那","nà"],["天","tiān"],["只","zhǐ"],["想","xiǎng"],["要","yào"],["两","liǎng"],["个","gè"],["西红柿","xī hóng shì"]]},
+      {"zh":"卖菜的阿姨没急着拿，先问了一句：“今天吃还是明天吃？”","en":"The woman selling vegetables didn't rush to grab them. First she asked, \"Are you eating them today or tomorrow?\"","words":[["卖","mài"],["菜","cài"],["的","de"],["阿姨","ā yí"],["没","méi"],["急","jí"],["着","zhe"],["拿","ná"],["先","xiān"],["问","wèn"],["了","le"],["一","yí"],["句","jù"],["今天","jīn tiān"],["吃","chī"],["还是","hái shi"],["明天","míng tiān"],["吃","chī"]]},
+      {"zh":"小林一下子没答上来，在超市买了这么多年菜，还真没人问过她这个。","en":"For a moment Xiao Lin didn't know what to say. In all her years of buying groceries at the supermarket, nobody had ever actually asked her that.","words":[["小林","xiǎo lín"],["一下子","yí xià zi"],["没","méi"],["答","dá"],["上来","shàng lai"],["在","zài"],["超市","chāo shì"],["买","mǎi"],["了","le"],["这么","zhè me"],["多","duō"],["年","nián"],["菜","cài"],["还","hái"],["真","zhēn"],["没","méi"],["人","rén"],["问","wèn"],["过","guo"],["她","tā"],["这","zhè"],["个","ge"]]}
+    ],
+    [
+      {"zh":"今天吃，就挑软一点儿的，回家正好炒鸡蛋；明天吃，就拿硬一点儿的，能多放两天。","en":"If you're eating them today, you pick softer ones, just right for stir-frying with eggs when you get home; if it's tomorrow, you take firmer ones, which will keep a couple of days longer.","words":[["今天","jīn tiān"],["吃","chī"],["就","jiù"],["挑","tiāo"],["软","ruǎn"],["一点儿","yì diǎn r"],["的","de"],["回家","huí jiā"],["正好","zhèng hǎo"],["炒","chǎo"],["鸡蛋","jī dàn"],["明天","míng tiān"],["吃","chī"],["就","jiù"],["拿","ná"],["硬","yìng"],["一点儿","yì diǎn r"],["的","de"],["能","néng"],["多","duō"],["放","fàng"],["两","liǎng"],["天","tiān"]]},
+      {"zh":"两个西红柿三块二，阿姨只收了三块，还往袋子里放了一小把葱。","en":"The two tomatoes came to 3.20 yuan, but the woman only charged her three, and even put a small handful of scallions in the bag.","words":[["两","liǎng"],["个","gè"],["西红柿","xī hóng shì"],["三","sān"],["块","kuài"],["二","èr"],["阿姨","ā yí"],["只","zhǐ"],["收","shōu"],["了","le"],["三","sān"],["块","kuài"],["还","hái"],["往","wǎng"],["袋","dài"],["子","zi"],["里","lǐ"],["放","fàng"],["了","le"],["一","yì"],["小","xiǎo"],["把","bǎ"],["葱","cōng"]]},
+      {"zh":"小林一个人住，超市里一大盒一大盒的菜，她总是吃一半扔一半，在这儿哪怕只买一个鸡蛋，也没人笑话她。","en":"Xiao Lin lives alone, and with the big boxes of vegetables at the supermarket, she always ends up eating half and throwing half away. Here, even if she buys just one egg, nobody laughs at her.","words":[["小林","xiǎo lín"],["一","yí"],["个","gè"],["人","rén"],["住","zhù"],["超市","chāo shì"],["里","lǐ"],["一","yí"],["大","dà"],["盒","hé"],["一","yí"],["大","dà"],["盒","hé"],["的","de"],["菜","cài"],["她","tā"],["总是","zǒng shì"],["吃","chī"],["一半","yí bàn"],["扔","rēng"],["一半","yí bàn"],["在","zài"],["这儿","zhè r"],["哪怕","nǎ pà"],["只","zhǐ"],["买","mǎi"],["一","yí"],["个","gè"],["鸡蛋","jī dàn"],["也","yě"],["没","méi"],["人","rén"],["笑话","xiào hua"],["她","tā"]]}
+    ],
+    [
+      {"zh":"去的次数多了，她也懂了点儿买菜的学问。","en":"After going a number of times, she also picked up a bit of the art of buying groceries.","words":[["去","qù"],["的","de"],["次数","cì shù"],["多","duō"],["了","le"],["她","tā"],["也","yě"],["懂","dǒng"],["了","le"],["点","diǎn"],["儿","r"],["买","mǎi"],["菜","cài"],["的","de"],["学问","xué wen"]]},
+      {"zh":"七点多菜最新鲜，就是人多，门口那条路老堵车，得骑自行车去；快中午再去，便宜是便宜，好的也早让人拿光了。","en":"Just after seven, the vegetables are at their freshest, but it's crowded, and the road out front is always jammed, so you have to go by bike. Go close to noon and it's cheaper, sure, but all the good stuff has long since been snapped up.","words":[["七","qī"],["点","diǎn"],["多","duō"],["菜","cài"],["最","zuì"],["新鲜","xīn xiān"],["就是","jiù shì"],["人","rén"],["多","duō"],["门口","mén kǒu"],["那","nà"],["条","tiáo"],["路","lù"],["老","lǎo"],["堵车","dǔ chē"],["得","děi"],["骑","qí"],["自行车","zì xíng chē"],["去","qù"],["快","kuài"],["中午","zhōng wǔ"],["再","zài"],["去","qù"],["便宜","pián yi"],["是","shì"],["便宜","pián yi"],["好","hǎo"],["的","de"],["也","yě"],["早","zǎo"],["让","ràng"],["人","rén"],["拿","ná"],["光","guāng"],["了","le"]]},
+      {"zh":"市场里吵得要命，这边有人讲价，那边一条鱼跳到了地上，她倒觉得挺舒服，说对着电脑坐了一个星期，就想听听这种声音。","en":"The market is insanely noisy, with people haggling over here and a fish flopping onto the ground over there, but she actually finds it quite relaxing. She says that after sitting in front of a computer all week, this is exactly the kind of sound she wants to hear.","words":[["市场","shì chǎng"],["里","lǐ"],["吵","chǎo"],["得","de"],["要命","yào mìng"],["这边","zhè biān"],["有","yǒu"],["人","rén"],["讲","jiǎng"],["价","jià"],["那边","nà biān"],["一","yì"],["条","tiáo"],["鱼","yú"],["跳","tiào"],["到","dào"],["了","le"],["地上","dì shang"],["她","tā"],["倒","dào"],["觉得","jué de"],["挺","tǐng"],["舒服","shū fu"],["说","shuō"],["对","duì"],["着","zhe"],["电脑","diàn nǎo"],["坐","zuò"],["了","le"],["一","yí"],["个","gè"],["星期","xīng qī"],["就","jiù"],["想","xiǎng"],["听","tīng"],["听","ting"],["这","zhè"],["种","zhǒng"],["声音","shēng yīn"]]}
+    ],
+    [
+      {"zh":"这两年，菜市场里像她这样的年轻人越来越多，有的认真买菜，有的在里面逛一圈，出来就去门口那家店买个刚做好的牛肉饼。","en":"Over the past couple of years, there have been more and more young people like her at food markets. Some are there to do some serious grocery shopping; others take a stroll around inside, then come out and buy a freshly made beef pancake from the shop by the entrance.","words":[["这","zhè"],["两","liǎng"],["年","nián"],["菜市场","cài shì chǎng"],["里","lǐ"],["像","xiàng"],["她","tā"],["这样","zhè yàng"],["的","de"],["年轻","nián qīng"],["人","rén"],["越来越","yuè lái yuè"],["多","duō"],["有的","yǒu de"],["认真","rèn zhēn"],["买","mǎi"],["菜","cài"],["有的","yǒu de"],["在","zài"],["里面","lǐ mian"],["逛","guàng"],["一","yì"],["圈","quān"],["出来","chū lái"],["就","jiù"],["去","qù"],["门口","mén kǒu"],["那","nà"],["家","jiā"],["店","diàn"],["买","mǎi"],["个","ge"],["刚","gāng"],["做","zuò"],["好","hǎo"],["的","de"],["牛","niú"],["肉","ròu"],["饼","bǐng"]]},
+      {"zh":"上星期六我也去了一趟，可惜起晚了，到那儿都快十一点了。","en":"Last Saturday I went too, but unfortunately I got up late, and it was almost eleven by the time I got there.","words":[["上","shàng"],["星期","xīng qī"],["六","liù"],["我","wǒ"],["也","yě"],["去","qù"],["了","le"],["一","yí"],["趟","tàng"],["可惜","kě xī"],["起","qǐ"],["晚","wǎn"],["了","le"],["到","dào"],["那儿","nà r"],["都","dōu"],["快","kuài"],["十","shí"],["一","yī"],["点","diǎn"],["了","le"]]},
+      {"zh":"我想起小林说的那件事，没等阿姨开口就先说：“来两个西红柿，今天吃！”","en":"I remembered what Xiao Lin had told me, so before the woman could open her mouth, I said, \"Two tomatoes, please. I'm eating them today!\"","words":[["我","wǒ"],["想起","xiǎng qǐ"],["小林","xiǎo lín"],["说","shuō"],["的","de"],["那","nà"],["件","jiàn"],["事","shì"],["没","méi"],["等","děng"],["阿姨","ā yí"],["开口","kāi kǒu"],["就","jiù"],["先","xiān"],["说","shuō"],["来","lái"],["两","liǎng"],["个","gè"],["西红柿","xī hóng shì"],["今天","jīn tiān"],["吃","chī"]]},
+      {"zh":"阿姨看了看剩下的那几个，笑了：“软的早卖完了，你还是明天吃吧。”","en":"The woman looked at the few that were left and smiled. \"The soft ones sold out ages ago. You'd better eat them tomorrow.\"","words":[["阿姨","ā yí"],["看","kàn"],["了","le"],["看","kan"],["剩下","shèng xià"],["的","de"],["那","nà"],["几","jǐ"],["个","ge"],["笑","xiào"],["了","le"],["软","ruǎn"],["的","de"],["早","zǎo"],["卖","mài"],["完","wán"],["了","le"],["你","nǐ"],["还是","hái shi"],["明天","míng tiān"],["吃","chī"],["吧","ba"]]}
+    ]
+  ],
+  "notes": [
+      {"zh":"一大盒一大盒的","en":"Repeating the number and measure word shows that the vegetables come in one big box after another, not that there are exactly two boxes."},
+      {"zh":"便宜是便宜","en":"Saying the same word on both sides of 是 admits that something is true before the speaker points out a drawback."},
+      {"zh":"早让人拿光了","en":"Here 让 means \"by\", as in a passive sentence, and 光 after the verb means nothing is left."},
+      {"zh":"没等……就","en":"This pattern means that the second action happens before the first one has a chance to happen."},
+      {"zh":"来两个西红柿","en":"When you are buying or ordering something, 来 means \"I'll have\" or \"give me\", not \"come\"."}
+  ]
+}

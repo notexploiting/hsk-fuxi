@@ -1,0 +1,52 @@
+{
+  "id": "hsk1-701c79e6",
+  "level": 1,
+  "style": "dialogue",
+  "topic": "在水果店买苹果",
+  "title": "老板的女儿",
+  "english": "The Shopkeeper's Daughter",
+  "agents": {
+    "writer": "claude",
+    "editor": "codex",
+    "translator": "claude",
+    "pinyin": [
+      "local",
+      "codex-personal"
+    ],
+    "pinyinJudge": "codex",
+    "auditor": "codex-personal"
+  },
+  "paragraphs": [
+    [
+      {"speaker":"客人","zh":"老板，苹果多少钱一斤？","en":"Hi, how much are the apples per jin?","words":[["老板","lǎo bǎn"],["苹果","píng guǒ"],["多少","duō shao"],["钱","qián"],["一","yì"],["斤","jīn"]]},
+      {"speaker":"老板","zh":"大的八块，小的五块。","en":"Eight yuan for the big ones, five for the small ones.","words":[["大","dà"],["的","de"],["八","bā"],["块","kuài"],["小","xiǎo"],["的","de"],["五","wǔ"],["块","kuài"]]},
+      {"speaker":"客人","zh":"小的甜吗？","en":"Are the small ones sweet?","words":[["小","xiǎo"],["的","de"],["甜","tián"],["吗","ma"]]},
+      {"speaker":"老板","zh":"甜，我女儿天天吃小的。","en":"They are. My daughter eats the small ones every day.","words":[["甜","tián"],["我","wǒ"],["女儿","nǚ ér"],["天","tiān"],["天","tiān"],["吃","chī"],["小","xiǎo"],["的","de"]]}
+    ],
+    [
+      {"speaker":"女儿","zh":"爸爸，我昨天吃的是大的呀。","en":"Dad, the one I had yesterday was a big one.","words":[["爸爸","bà ba"],["我","wǒ"],["昨天","zuó tiān"],["吃","chī"],["的","de"],["是","shì"],["大","dà"],["的","de"],["呀","ya"]]},
+      {"speaker":"老板","zh":"你不是在后面写字吗？","en":"Aren't you supposed to be in the back doing your writing?","words":[["你","nǐ"],["不","bú"],["是","shì"],["在","zài"],["后面","hòu mian"],["写","xiě"],["字","zì"],["吗","ma"]]},
+      {"speaker":"女儿","zh":"写好了。","en":"I've finished.","words":[["写","xiě"],["好","hǎo"],["了","le"]]},
+      {"speaker":"客人","zh":"小朋友，那你说，哪个好吃？","en":"So you tell me, sweetie, which ones taste better?","words":[["小朋友","xiǎo péng you"],["那","nà"],["你","nǐ"],["说","shuō"],["哪","nǎ"],["个","ge"],["好吃","hǎo chī"]]},
+      {"speaker":"女儿","zh":"都好吃，大的水多。","en":"They're both good. The big ones are juicier.","words":[["都","dōu"],["好吃","hǎo chī"],["大","dà"],["的","de"],["水","shuǐ"],["多","duō"]]}
+    ],
+    [
+      {"speaker":"客人","zh":"好，听你的，来五个大的。","en":"OK, I'll take your word for it. Five big ones, please.","words":[["好","hǎo"],["听","tīng"],["你","nǐ"],["的","de"],["来","lái"],["五","wǔ"],["个","gè"],["大","dà"],["的","de"]]},
+      {"speaker":"老板","zh":"三斤，二十四块。","en":"That's three jin, so twenty-four yuan.","words":[["三","sān"],["斤","jīn"],["二","èr"],["十","shí"],["四","sì"],["块","kuài"]]},
+      {"speaker":"客人","zh":"好了，你看一下。","en":"Done. Have a look.","words":[["好","hǎo"],["了","le"],["你","nǐ"],["看","kàn"],["一","yí"],["下","xià"]]},
+      {"speaker":"老板","zh":"看见了，谢谢啊。","en":"Yep, I see it. Thanks!","words":[["看见","kàn jiàn"],["了","le"],["谢谢","xiè xie"],["啊","a"]]}
+    ],
+    [
+      {"speaker":"女儿","zh":"爸爸，我现在能吃一个吗？","en":"Dad, can I have an apple now?","words":[["爸爸","bà ba"],["我","wǒ"],["现在","xiàn zài"],["能","néng"],["吃","chī"],["一","yí"],["个","gè"],["吗","ma"]]},
+      {"speaker":"老板","zh":"吃吧，吃小的。","en":"Go ahead. Have a small one.","words":[["吃","chī"],["吧","ba"],["吃","chī"],["小","xiǎo"],["的","de"]]},
+      {"speaker":"女儿","zh":"那我不吃了。","en":"Then I don't want one anymore.","words":[["那","nà"],["我","wǒ"],["不","bù"],["吃","chī"],["了","le"]]}
+    ]
+  ],
+  "notes": [
+      {"zh":"我昨天吃的是大的","en":"Putting 的是 after the verb singles out what comes next, so she stresses that it was a big one she ate."},
+      {"zh":"不是……吗","en":"This frames something the speaker believes is true as a question, often to show surprise that things look otherwise."},
+      {"zh":"来五个大的","en":"When you are buying or ordering, 来 means \"I'll have\" or \"give me\", not \"come\"."},
+      {"zh":"好了，你看一下","en":"Here the customer means the payment has gone through and asks the shopkeeper to check it."},
+      {"zh":"不吃了","en":"不 with 了 at the end shows a change of mind: she wanted an apple before, but now she doesn't."}
+  ]
+}

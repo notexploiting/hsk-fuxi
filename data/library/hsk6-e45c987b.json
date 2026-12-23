@@ -1,0 +1,61 @@
+{
+  "id": "hsk6-e45c987b",
+  "level": 6,
+  "style": "story",
+  "topic": "外婆的缝纫机",
+  "title": "等我弄完这条裤子",
+  "english": "Wait Till I Finish These Pants",
+  "agents": {
+    "writer": "claude",
+    "editor": "codex",
+    "translator": "claude",
+    "pinyin": [
+      "local",
+      "claude"
+    ],
+    "pinyinJudge": "codex",
+    "auditor": "codex"
+  },
+  "paragraphs": [
+    [
+      {"zh":"国庆放假，我回外婆家，正赶上舅舅要卖她那台缝纫机。","en":"I went back to my grandma's for the National Day holiday, just as my uncle was about to sell her sewing machine.","words":[["国庆","guó qìng"],["放假","fàng jià"],["我","wǒ"],["回","huí"],["外婆","wài pó"],["家","jiā"],["正","zhèng"],["赶上","gǎn shàng"],["舅舅","jiù jiu"],["要","yào"],["卖","mài"],["她","tā"],["那","nà"],["台","tái"],["缝","féng"],["纫","rèn"],["机","jī"]]},
+      {"zh":"机器是蝴蝶牌的，在窗户底下放了四十多年，舅舅想腾出地方摆个按摩椅。","en":"It was a Butterfly, and it had stood under the window for over forty years. My uncle wanted to clear the space for a massage chair.","words":[["机器","jī qì"],["是","shì"],["蝴蝶","hú dié"],["牌","pái"],["的","de"],["在","zài"],["窗户","chuāng hu"],["底下","dǐ xia"],["放","fàng"],["了","le"],["四","sì"],["十","shí"],["多","duō"],["年","nián"],["舅舅","jiù jiu"],["想","xiǎng"],["腾","téng"],["出","chū"],["地方","dì fang"],["摆","bǎi"],["个","gè"],["按摩","àn mó"],["椅","yǐ"]]},
+      {"zh":"收旧货的老马已经到了，围着机器转了两圈，开价一百二。","en":"Old Ma, the junk dealer, was already there. He circled the machine a couple of times and offered a hundred and twenty yuan.","words":[["收","shōu"],["旧","jiù"],["货","huò"],["的","de"],["老马","lǎo mǎ"],["已经","yǐ jīng"],["到","dào"],["了","le"],["围","wéi"],["着","zhe"],["机器","jī qì"],["转","zhuàn"],["了","le"],["两","liǎng"],["圈","quān"],["开","kāi"],["价","jià"],["一","yī"],["百","bǎi"],["二","èr"]]},
+      {"zh":"“行，拉走吧。”舅舅说。","en":"\"Fine, take it away,\" my uncle said.","words":[["行","xíng"],["拉","lā"],["走","zǒu"],["吧","ba"],["舅舅","jiù jiu"],["说","shuō"]]}
+    ],
+    [
+      {"zh":"外婆没说不行，只说：“等会儿，我还有条裤子没弄完。”","en":"Grandma didn't say no. She just said, \"Hang on, I've still got a pair of pants to finish.\"","words":[["外婆","wài pó"],["没","méi"],["说","shuō"],["不行","bù xíng"],["只","zhǐ"],["说","shuō"],["等","děng"],["会","huì"],["儿","r"],["我","wǒ"],["还","hái"],["有","yǒu"],["条","tiáo"],["裤子","kù zi"],["没","méi"],["弄","nòng"],["完","wán"]]},
+      {"zh":"她从柜子里翻出一条舅舅的裤子，戴上老花镜，坐下就踩。","en":"She dug a pair of my uncle's pants out of the wardrobe, put on her reading glasses, sat down and started pedaling.","words":[["她","tā"],["从","cóng"],["柜子","guì zi"],["里","li"],["翻","fān"],["出","chū"],["一","yì"],["条","tiáo"],["舅舅","jiù jiu"],["的","de"],["裤子","kù zi"],["戴","dài"],["上","shàng"],["老","lǎo"],["花","huā"],["镜","jìng"],["坐下","zuò xià"],["就","jiù"],["踩","cǎi"]]},
+      {"zh":"老马只好搬了个凳子，坐到门口抽烟。","en":"Old Ma had no choice but to grab a stool and sit in the doorway, smoking.","words":[["老马","lǎo mǎ"],["只好","zhǐ hǎo"],["搬","bān"],["了","le"],["个","gè"],["凳子","dèng zi"],["坐","zuò"],["到","dào"],["门口","mén kǒu"],["抽烟","chōu yān"]]},
+      {"zh":"裤脚缝完了，她又拿出一个枕套。","en":"When the hems were done, she brought out a pillowcase.","words":[["裤","kù"],["脚","jiǎo"],["缝","féng"],["完","wán"],["了","le"],["她","tā"],["又","yòu"],["拿出","ná chū"],["一","yí"],["个","gè"],["枕","zhěn"],["套","tào"]]},
+      {"zh":"枕套缝完了，又是两块抹布。","en":"Once she’d finished sewing the pillowcase, she moved on to two cleaning rags.","words":[["枕套","zhěn tào"],["缝","féng"],["完了","wán le"],["又","yòu"],["是","shì"],["两","liǎng"],["块","kuài"],["抹","mā"],["布","bù"]]},
+      {"zh":"“妈，抹布还用缝边啊？”舅舅急了。","en":"\"Mom, since when do rags need hemming?\" My uncle was losing his patience.","words":[["妈","mā"],["抹","mā"],["布","bù"],["还","hái"],["用","yòng"],["缝","féng"],["边","biān"],["啊","a"],["舅舅","jiù jiu"],["急","jí"],["了","le"]]},
+      {"zh":"“不缝边，一洗就散了。”外婆头都没抬。","en":"\"If you don't hem them, they fall apart the minute you wash them,\" said Grandma, without even looking up.","words":[["不","bù"],["缝","féng"],["边","biān"],["一","yì"],["洗","xǐ"],["就","jiù"],["散","sàn"],["了","le"],["外婆","wài pó"],["头","tóu"],["都","dōu"],["没","méi"],["抬","tái"]]},
+      {"zh":"我在旁边差点笑出声来。","en":"I was nearby and almost laughed out loud.","words":[["我","wǒ"],["在","zài"],["旁边","páng biān"],["差","chà"],["点","diǎn"],["笑","xiào"],["出","chū"],["声","shēng"],["来","lái"]]}
+    ],
+    [
+      {"zh":"老马看了看手机，站起来说，下午还得去镇上拉个冰箱。","en":"Old Ma checked his phone, stood up and said he still had to go into town that afternoon to pick up a fridge.","words":[["老马","lǎo mǎ"],["看","kàn"],["了","le"],["看","kan"],["手机","shǒu jī"],["站","zhàn"],["起来","qǐ lai"],["说","shuō"],["下午","xià wǔ"],["还","hái"],["得","děi"],["去","qù"],["镇","zhèn"],["上","shang"],["拉","lā"],["个","gè"],["冰箱","bīng xiāng"]]},
+      {"zh":"他一转身，外婆看见他腰包的带子快断了，只用一个别针别着。","en":"As he turned around, Grandma saw that the strap of his waist pack was about to snap, held together by just a safety pin.","words":[["他","tā"],["一","yì"],["转身","zhuǎn shēn"],["外婆","wài pó"],["看见","kàn jiàn"],["他","tā"],["腰","yāo"],["包","bāo"],["的","de"],["带","dài"],["子","zi"],["快","kuài"],["断","duàn"],["了","le"],["只","zhǐ"],["用","yòng"],["一","yí"],["个","gè"],["别","bié"],["针","zhēn"],["别","bié"],["着","zhe"]]},
+      {"zh":"“拿来。”外婆伸出手。","en":"\"Give it here.\" Grandma held out her hand.","words":[["拿","ná"],["来","lái"],["外婆","wài pó"],["伸","shēn"],["出","chū"],["手","shǒu"]]},
+      {"zh":"老马愣了一下，把里面的零钱和钥匙掏出来，这才把包递过去。","en":"Old Ma was taken aback for a second. He fished out his change and keys, and only then handed the bag over.","words":[["老马","lǎo mǎ"],["愣","lèng"],["了","le"],["一","yí"],["下","xià"],["把","bǎ"],["里面","lǐ mian"],["的","de"],["零钱","líng qián"],["和","hé"],["钥匙","yào shi"],["掏","tāo"],["出来","chū lai"],["这","zhè"],["才","cái"],["把","bǎ"],["包","bāo"],["递","dì"],["过去","guò qu"]]},
+      {"zh":"带子厚，外婆换了根粗针，脚也不踩了，用手慢慢转着轮子，一针一针地缝。","en":"The strap was thick, so Grandma switched to a thicker needle. She stopped pedaling, too, and turned the wheel slowly by hand, sewing one stitch at a time.","words":[["带","dài"],["子","zi"],["厚","hòu"],["外婆","wài pó"],["换","huàn"],["了","le"],["根","gēn"],["粗","cū"],["针","zhēn"],["脚","jiǎo"],["也","yě"],["不","bù"],["踩","cǎi"],["了","le"],["用","yòng"],["手","shǒu"],["慢慢","màn màn"],["转","zhuàn"],["着","zhe"],["轮子","lún zi"],["一","yì"],["针","zhēn"],["一","yì"],["针","zhēn"],["地","de"],["缝","féng"]]},
+      {"zh":"老马也不催了，弯着腰看得聚精会神，烟灰掉在鞋上都不知道。","en":"Old Ma stopped rushing her, too. He bent over, watching so intently that he didn't even notice the cigarette ash falling on his shoes.","words":[["老马","lǎo mǎ"],["也","yě"],["不","bù"],["催","cuī"],["了","le"],["弯","wān"],["着","zhe"],["腰","yāo"],["看","kàn"],["得","de"],["聚精会神","jù jīng huì shén"],["烟","yān"],["灰","huī"],["掉","diào"],["在","zài"],["鞋","xié"],["上","shang"],["都","dōu"],["不","bù"],["知道","zhī dào"]]},
+      {"zh":"“大姨，您以前是干这行的吧？”","en":"\"Ma'am, you used to do this for a living, didn't you?\"","words":[["大","dà"],["姨","yí"],["您","nín"],["以前","yǐ qián"],["是","shì"],["干","gàn"],["这","zhè"],["行","háng"],["的","de"],["吧","ba"]]},
+      {"zh":"“给服装厂加工过领子，一个两分钱。”","en":"\"I used to do collars for a garment factory. Two fen apiece.\"","words":[["给","gěi"],["服装","fú zhuāng"],["厂","chǎng"],["加工","jiā gōng"],["过","guo"],["领","lǐng"],["子","zi"],["一","yí"],["个","gè"],["两","liǎng"],["分","fēn"],["钱","qián"]]}
+    ],
+    [
+      {"zh":"老马接过包，使劲拽了拽带子，又系在腰上试了试。","en":"Old Ma took the bag, gave the strap a few hard tugs, then fastened it around his waist to try it out.","words":[["老马","lǎo mǎ"],["接","jiē"],["过","guò"],["包","bāo"],["使劲","shǐ jìn"],["拽","zhuài"],["了","le"],["拽","zhuai"],["带","dài"],["子","zi"],["又","yòu"],["系","jì"],["在","zài"],["腰","yāo"],["上","shang"],["试","shì"],["了","le"],["试","shi"]]},
+      {"zh":"“机器今天先不拉了，”他对舅舅说，“车上还得放冰箱呢。”","en":"“I won't take the machine today after all,” he told my uncle. “I've still got a fridge to load.”","words":[["机器","jī qì"],["今天","jīn tiān"],["先","xiān"],["不","bù"],["拉","lā"],["了","le"],["他","tā"],["对","duì"],["舅舅","jiù jiu"],["说","shuō"],["车","chē"],["上","shang"],["还","hái"],["得","děi"],["放","fàng"],["冰箱","bīng xiāng"],["呢","ne"]]},
+      {"zh":"舅舅把他送到门口，回来看着那台缝纫机直叹气：“那按摩椅放哪儿啊，我钱都付了！”","en":"My uncle saw him to the door, then came back, looked at the sewing machine and sighed and sighed. \"So where's the massage chair supposed to go? I've already paid for it!\"","words":[["舅舅","jiù jiu"],["把","bǎ"],["他","tā"],["送","sòng"],["到","dào"],["门口","mén kǒu"],["回来","huí lai"],["看","kàn"],["着","zhe"],["那","nà"],["台","tái"],["缝","féng"],["纫","rèn"],["机","jī"],["直","zhí"],["叹气","tàn qì"],["那","nà"],["按摩","àn mó"],["椅","yǐ"],["放","fàng"],["哪儿","nǎ r"],["啊","a"],["我","wǒ"],["钱","qián"],["都","dōu"],["付","fù"],["了","le"]]},
+      {"zh":"“放你屋里。”外婆说着，把那条裤子扔给他。","en":"\"Put it in your room,\" said Grandma, tossing him the pants.","words":[["放","fàng"],["你","nǐ"],["屋","wū"],["里","li"],["外婆","wài pó"],["说","shuō"],["着","zhe"],["把","bǎ"],["那","nà"],["条","tiáo"],["裤子","kù zi"],["扔","rēng"],["给","gěi"],["他","tā"]]},
+      {"zh":"舅舅拿起来往腿上一比，短了一大截。","en":"My uncle picked them up and held them against his legs. They were way too short.","words":[["舅舅","jiù jiu"],["拿","ná"],["起来","qǐ lai"],["往","wǎng"],["腿","tuǐ"],["上","shang"],["一","yì"],["比","bǐ"],["短","duǎn"],["了","le"],["一","yí"],["大","dà"],["截","jié"]]}
+    ]
+  ],
+  "notes": [
+      {"zh":"坐下就踩","en":"Here 就 shows that the second action follows the first right away: she sits down and immediately starts working the pedal."},
+      {"zh":"一洗就散了","en":"The pattern 一……就…… means that as soon as the first thing happens, the second follows."},
+      {"zh":"头都没抬","en":"Here 都没 gives the sense of “didn’t even,” emphasizing how little Grandma reacted. She didn’t even lift her head."},
+      {"zh":"这才把包递过去","en":"这才 means “only then.” He handed over the bag only after taking out the change and keys."},
+      {"zh":"大姨","en":"Literally \"mother's older sister\", this is also a warm, polite way to address an older woman who is not a relative."}
+  ]
+}

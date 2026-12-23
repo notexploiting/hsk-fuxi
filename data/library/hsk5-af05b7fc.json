@@ -1,0 +1,65 @@
+{
+  "id": "hsk5-af05b7fc",
+  "level": 5,
+  "style": "story",
+  "topic": "父亲学会用智能手机以后",
+  "title": "花生已签收",
+  "english": "Peanuts: Signed For",
+  "agents": {
+    "writer": "claude",
+    "editor": "codex",
+    "translator": "claude",
+    "pinyin": [
+      "local",
+      "claude"
+    ],
+    "pinyinJudge": "codex",
+    "auditor": "codex-personal"
+  },
+  "paragraphs": [
+    [
+      {"zh":"周三晚上，我还在公司加班，我爸发来一条语音：“花生吃完没有？吃完我再寄。”","en":"On Wednesday night I was still at the office working late when my dad sent me a voice message: \"Have you finished the peanuts yet? I'll send more when you have.\"","words":[["周","zhōu"],["三","sān"],["晚上","wǎn shang"],["我","wǒ"],["还","hái"],["在","zài"],["公司","gōng sī"],["加班","jiā bān"],["我","wǒ"],["爸","bà"],["发","fā"],["来","lái"],["一","yì"],["条","tiáo"],["语音","yǔ yīn"],["花生","huā shēng"],["吃","chī"],["完","wán"],["没有","méi yǒu"],["吃","chī"],["完","wán"],["我","wǒ"],["再","zài"],["寄","jì"]]},
+      {"zh":"我听得一愣，什么花生？","en":"That threw me. What peanuts?","words":[["我","wǒ"],["听","tīng"],["得","de"],["一","yí"],["愣","lèng"],["什么","shén me"],["花生","huā shēng"]]},
+      {"zh":"我打电话过去一问，他比我还纳闷：“今年都寄三回了，你一回也没收到？”","en":"I called him to ask, and he was even more puzzled than I was. \"I've sent them three times this year. You didn't get any of them?\"","words":[["我","wǒ"],["打电话","dǎ diàn huà"],["过去","guò qu"],["一","yí"],["问","wèn"],["他","tā"],["比","bǐ"],["我","wǒ"],["还","hái"],["纳","nà"],["闷","mèn"],["今年","jīn nián"],["都","dōu"],["寄","jì"],["三","sān"],["回","huí"],["了","le"],["你","nǐ"],["一","yì"],["回","huí"],["也","yě"],["没","méi"],["收到","shōu dào"]]}
+    ],
+    [
+      {"zh":"我爸是前年春节学会用智能手机的，进步特别快，没几个月就能自己在手机上叫快递了。","en":"My dad learned to use a smartphone over Chinese New Year the year before last. He picked it up really fast, and within a few months he could book courier pickups on his phone all by himself.","words":[["我","wǒ"],["爸","bà"],["是","shì"],["前年","qián nián"],["春节","chūn jié"],["学会","xué huì"],["用","yòng"],["智能","zhì néng"],["手机","shǒu jī"],["的","de"],["进步","jìn bù"],["特别","tè bié"],["快","kuài"],["没","méi"],["几","jǐ"],["个","gè"],["月","yuè"],["就","jiù"],["能","néng"],["自己","zì jǐ"],["在","zài"],["手机","shǒu jī"],["上","shang"],["叫","jiào"],["快递","kuài dì"],["了","le"]]},
+      {"zh":"电话还没挂，他已经把截图发了过来，三个单子，全是“已签收”。","en":"Before we'd even hung up, he'd sent me the screenshots: three orders, all marked \"Signed for.\"","words":[["电话","diàn huà"],["还","hái"],["没","méi"],["挂","guà"],["他","tā"],["已经","yǐ jīng"],["把","bǎ"],["截","jié"],["图","tú"],["发","fā"],["了","le"],["过来","guò lai"],["三","sān"],["个","gè"],["单","dān"],["子","zi"],["全","quán"],["是","shì"],["已","yǐ"],["签","qiān"],["收","shōu"]]},
+      {"zh":"我点开一看，收件人是我，可填的是旧地址。我去年十月就从那儿搬走了。","en":"I opened them up and took a look. I was the recipient, but the address was my old one. I moved out of there last October.","words":[["我","wǒ"],["点","diǎn"],["开","kāi"],["一","yí"],["看","kàn"],["收","shōu"],["件","jiàn"],["人","rén"],["是","shì"],["我","wǒ"],["可","kě"],["填","tián"],["的","de"],["是","shì"],["旧","jiù"],["地址","dì zhǐ"],["我","wǒ"],["去年","qù nián"],["十","shí"],["月","yuè"],["就","jiù"],["从","cóng"],["那儿","nà r"],["搬","bān"],["走","zǒu"],["了","le"]]},
+      {"zh":"再看电话，留的是他自己的号，难怪我一条短信都没收到。","en":"Then I looked at the phone number. It was his own, so no wonder I hadn't gotten a single text.","words":[["再","zài"],["看","kàn"],["电话","diàn huà"],["留","liú"],["的","de"],["是","shì"],["他","tā"],["自己","zì jǐ"],["的","de"],["号","hào"],["难怪","nán guài"],["我","wǒ"],["一","yì"],["条","tiáo"],["短信","duǎn xìn"],["都","dōu"],["没","méi"],["收到","shōu dào"]]}
+    ],
+    [
+      {"zh":"这事还真不能怪他。","en":"I really couldn't blame him for this one.","words":[["这","zhè"],["事","shì"],["还","hái"],["真","zhēn"],["不","bù"],["能","néng"],["怪","guài"],["他","tā"]]},
+      {"zh":"地址是当初我帮他存的，电话顺手填成了他的，后来搬家也忘了改。","en":"I was the one who'd saved the address for him in the first place. I'd put in his phone number without thinking, and then when I moved, I forgot to change it.","words":[["地址","dì zhǐ"],["是","shì"],["当初","dāng chū"],["我","wǒ"],["帮","bāng"],["他","tā"],["存","cún"],["的","de"],["电话","diàn huà"],["顺手","shùn shǒu"],["填","tián"],["成","chéng"],["了","le"],["他","tā"],["的","de"],["后来","hòu lái"],["搬家","bān jiā"],["也","yě"],["忘","wàng"],["了","le"],["改","gǎi"]]},
+      {"zh":"他每次一点“寄快递”，老地址就自动跳出来。","en":"Every time he tapped \"Send a Package,\" the old address popped up automatically.","words":[["他","tā"],["每","měi"],["次","cì"],["一","yì"],["点","diǎn"],["寄","jì"],["快递","kuài dì"],["老","lǎo"],["地址","dì zhǐ"],["就","jiù"],["自动","zì dòng"],["跳","tiào"],["出来","chū lai"]]},
+      {"zh":"“你搬家我知道啊，”他说，“我以为手机会跟着改呢。”","en":"\"I knew you'd moved,\" he said. \"I just figured the phone would change it too.\"","words":[["你","nǐ"],["搬家","bān jiā"],["我","wǒ"],["知道","zhī dào"],["啊","a"],["他","tā"],["说","shuō"],["我","wǒ"],["以为","yǐ wéi"],["手机","shǒu jī"],["会","huì"],["跟","gēn"],["着","zhe"],["改","gǎi"],["呢","ne"]]}
+    ],
+    [
+      {"zh":"“那快递员没给你打电话？”","en":"\"Didn't the courier call you, then?\"","words":[["那","nà"],["快递","kuài dì"],["员","yuán"],["没","méi"],["给","gěi"],["你","nǐ"],["打电话","dǎ diàn huà"]]},
+      {"zh":"“打了，我说家里没人就放门口。”","en":"\"He did. I told him if nobody was home, just leave it at the door.\"","words":[["打","dǎ"],["了","le"],["我","wǒ"],["说","shuō"],["家里","jiā li"],["没","méi"],["人","rén"],["就","jiù"],["放","fàng"],["门口","mén kǒu"]]},
+      {"zh":"他停了一下，又想起来一件事：“对了，有个小伙子也打过，问花生是不是寄错了。”","en":"He paused, then remembered something else. \"Oh, right, some young guy called too, asking if the peanuts had been sent to the wrong place.\"","words":[["他","tā"],["停","tíng"],["了","le"],["一","yí"],["下","xià"],["又","yòu"],["想","xiǎng"],["起来","qǐ lai"],["一","yí"],["件","jiàn"],["事","shì"],["对","duì"],["了","le"],["有","yǒu"],["个","gè"],["小伙子","xiǎo huǒ zi"],["也","yě"],["打","dǎ"],["过","guo"],["问","wèn"],["花生","huā shēng"],["是不是","shì bu shì"],["寄","jì"],["错","cuò"],["了","le"]]},
+      {"zh":"“你怎么说的？”","en":"\"What did you tell him?\"","words":[["你","nǐ"],["怎么","zěn me"],["说","shuō"],["的","de"]]},
+      {"zh":"“我当是跟你合租的，让他别客气，随便吃。”","en":"\"I thought he was your roommate, so I told him not to be shy and to eat all he wanted.\"","words":[["我","wǒ"],["当","dàng"],["是","shì"],["跟","gēn"],["你","nǐ"],["合","hé"],["租","zū"],["的","de"],["让","ràng"],["他","tā"],["别","bié"],["客气","kè qi"],["随便","suí biàn"],["吃","chī"]]}
+    ],
+    [
+      {"zh":"老房子离我现在住的地方就四站地铁，周六上午，我提了一袋橘子去敲门。","en":"My old place is only four subway stops from where I live now, so on Saturday morning I took a bag of tangerines and went and knocked on the door.","words":[["老","lǎo"],["房子","fáng zi"],["离","lí"],["我","wǒ"],["现在","xiàn zài"],["住","zhù"],["的","de"],["地方","dì fang"],["就","jiù"],["四","sì"],["站","zhàn"],["地铁","dì tiě"],["周","zhōu"],["六","liù"],["上午","shàng wǔ"],["我","wǒ"],["提","tí"],["了","le"],["一","yí"],["袋","dài"],["橘子","jú zi"],["去","qù"],["敲门","qiāo mén"]]},
+      {"zh":"开门的是个戴眼镜的小伙子，我刚说到“花生”，他脸就红了。","en":"A young guy in glasses opened the door. I'd barely gotten the word \"peanuts\" out when his face went red.","words":[["开","kāi"],["门","mén"],["的","de"],["是","shì"],["个","gè"],["戴","dài"],["眼镜","yǎn jìng"],["的","de"],["小伙子","xiǎo huǒ zi"],["我","wǒ"],["刚","gāng"],["说","shuō"],["到","dào"],["花生","huā shēng"],["他","tā"],["脸","liǎn"],["就","jiù"],["红","hóng"],["了","le"]]},
+      {"zh":"“哎呀，前两袋都让我吃了，第三袋刚打开。”","en":"\"Oh no, I ate the first two bags, and I just opened the third.\"","words":[["哎呀","āi yā"],["前","qián"],["两","liǎng"],["袋","dài"],["都","dōu"],["让","ràng"],["我","wǒ"],["吃","chī"],["了","le"],["第","dì"],["三","sān"],["袋","dài"],["刚","gāng"],["打开","dǎ kāi"]]},
+      {"zh":"他跑进厨房，把花生提了出来，又塞给我一瓶辣椒酱，说是他妈做的，让叔叔也尝尝。","en":"He ran into the kitchen and brought out the peanuts, then pushed a jar of chili sauce into my hands too, saying his mom had made it and my dad should try some.","words":[["他","tā"],["跑","pǎo"],["进","jìn"],["厨房","chú fáng"],["把","bǎ"],["花生","huā shēng"],["提","tí"],["了","le"],["出来","chū lai"],["又","yòu"],["塞","sāi"],["给","gěi"],["我","wǒ"],["一","yì"],["瓶","píng"],["辣椒","là jiāo"],["酱","jiàng"],["说","shuō"],["是","shì"],["他","tā"],["妈","mā"],["做","zuò"],["的","de"],["让","ràng"],["叔叔","shū shu"],["也","yě"],["尝","cháng"],["尝","chang"]]},
+      {"zh":"我让他把花生留下，他不肯，两个人在门口推了半天，最后一人一半。","en":"I told him to keep the peanuts, but he wouldn't. We went back and forth in the doorway for ages, and in the end we each took half.","words":[["我","wǒ"],["让","ràng"],["他","tā"],["把","bǎ"],["花生","huā shēng"],["留下","liú xià"],["他","tā"],["不","bù"],["肯","kěn"],["两","liǎng"],["个","gè"],["人","rén"],["在","zài"],["门口","mén kǒu"],["推","tuī"],["了","le"],["半天","bàn tiān"],["最后","zuì hòu"],["一","yì"],["人","rén"],["一半","yí bàn"]]}
+    ],
+    [
+      {"zh":"回去的地铁上，我正想着怎么教我爸改地址，他的消息先到了。","en":"On the subway home, I was just thinking about how to teach my dad to change the address when a message from him beat me to it.","words":[["回去","huí qu"],["的","de"],["地铁","dì tiě"],["上","shang"],["我","wǒ"],["正","zhèng"],["想","xiǎng"],["着","zhe"],["怎么","zěn me"],["教","jiāo"],["我","wǒ"],["爸","bà"],["改","gǎi"],["地址","dì zhǐ"],["他","tā"],["的","de"],["消息","xiāo xi"],["先","xiān"],["到","dào"],["了","le"]]},
+      {"zh":"“小周说你把花生拿走了？”","en":"\"Xiao Zhou says you took the peanuts?\"","words":[["小周","xiǎo zhōu"],["说","shuō"],["你","nǐ"],["把","bǎ"],["花生","huā shēng"],["拿","ná"],["走","zǒu"],["了","le"]]},
+      {"zh":"“给人家多留点嘛，他爱吃。”","en":"\"You should've left him more. He loves them.\"","words":[["给","gěi"],["人家","rén jia"],["多","duō"],["留","liú"],["点","diǎn"],["嘛","ma"],["他","tā"],["爱","ài"],["吃","chī"]]},
+      {"zh":"我抱着半袋花生，看了两遍才反应过来：他俩什么时候加的微信？","en":"With my arms around half a bag of peanuts, I had to read it twice before it hit me: when did those two add each other on WeChat?","words":[["我","wǒ"],["抱","bào"],["着","zhe"],["半","bàn"],["袋","dài"],["花生","huā shēng"],["看","kàn"],["了","le"],["两","liǎng"],["遍","biàn"],["才","cái"],["反应","fǎn yìng"],["过来","guò lai"],["他","tā"],["俩","liǎ"],["什么","shén me"],["时候","shí hou"],["加","jiā"],["的","de"],["微信","wēi xìn"]]}
+    ]
+  ],
+  "notes": [
+      {"zh":"一回也没收到","en":"The pattern 一 + measure word + 也没 + verb means “not even one.” Here 回 counts occasions, and the father is asking, “You didn’t get any of the three shipments?”"},
+      {"zh":"我当是跟你合租的","en":"Here 当 is pronounced dàng and means “to assume” or “to think.” 我当是跟你合租的 means “I thought he was your roommate.”"},
+      {"zh":"都让我吃了","en":"Here 让 marks who did the action, like 被, so it means \"I ate them all\", not \"they let me eat\"."},
+      {"zh":"让叔叔也尝尝","en":"叔叔 is a polite way to refer to a friend's or peer's father, so here it means the narrator's dad, not an uncle."},
+      {"zh":"推了半天","en":"推 here means each person politely refusing to take something, and 半天 means \"a long time\", not literally half a day."}
+  ]
+}

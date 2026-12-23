@@ -1,0 +1,62 @@
+{
+  "id": "hsk5-bdb250c8",
+  "level": 5,
+  "style": "article",
+  "topic": "一家开了三十年的小面馆",
+  "title": "换碗以后，面咸了",
+  "english": "New Bowls, Saltier Noodles",
+  "agents": {
+    "writer": "claude",
+    "editor": "codex",
+    "translator": "claude",
+    "pinyin": [
+      "claude",
+      "codex-personal"
+    ],
+    "pinyinJudge": "codex",
+    "auditor": "codex-personal"
+  },
+  "paragraphs": [
+    [
+      {"zh":"槐树街的秦家面馆开了三十年，菜单上一直只有牛肉面和素面两种。","en":"The Qin family's noodle shop on Huaishu Street has been open for thirty years, and there have only ever been two things on the menu: beef noodles and vegetarian noodles.","words":[["槐树街","huái shù jiē"],["的","de"],["秦","qín"],["家","jiā"],["面","miàn"],["馆","guǎn"],["开","kāi"],["了","le"],["三","sān"],["十","shí"],["年","nián"],["菜单","cài dān"],["上","shang"],["一直","yì zhí"],["只","zhǐ"],["有","yǒu"],["牛","niú"],["肉","ròu"],["面","miàn"],["和","hé"],["素","sù"],["面","miàn"],["两","liǎng"],["种","zhǒng"]]},
+      {"zh":"今年秋天，店里换了一批新碗，麻烦就来了。","en":"This fall, the shop switched to a new set of bowls, and that's when the trouble started.","words":[["今年","jīn nián"],["秋天","qiū tiān"],["店","diàn"],["里","li"],["换","huàn"],["了","le"],["一","yì"],["批","pī"],["新","xīn"],["碗","wǎn"],["麻烦","má fan"],["就","jiù"],["来","lái"],["了","le"]]},
+      {"zh":"先开口的是老周，他以前跑长途，每次出车前都来吃一碗，退休以后干脆天天来。","en":"The first to speak up was Lao Zhou, who used to be a long-haul driver and would come in for a bowl before every trip; once he retired, he just started coming every day.","words":[["先","xiān"],["开口","kāi kǒu"],["的","de"],["是","shì"],["老周","lǎo zhōu"],["他","tā"],["以前","yǐ qián"],["跑","pǎo"],["长途","cháng tú"],["每","měi"],["次","cì"],["出","chū"],["车","chē"],["前","qián"],["都","dōu"],["来","lái"],["吃","chī"],["一","yì"],["碗","wǎn"],["退休","tuì xiū"],["以后","yǐ hòu"],["干脆","gān cuì"],["天","tiān"],["天","tiān"],["来","lái"]]},
+      {"zh":"那天他吃了两口，放下筷子，冲厨房喊：“老秦，今天这面咸了啊！”","en":"That day he took a couple of bites, put down his chopsticks, and shouted toward the kitchen, \"Lao Qin, the noodles are salty today!\"","words":[["那","nà"],["天","tiān"],["他","tā"],["吃","chī"],["了","le"],["两","liǎng"],["口","kǒu"],["放下","fàng xià"],["筷子","kuài zi"],["冲","chòng"],["厨房","chú fáng"],["喊","hǎn"],["老秦","lǎo qín"],["今天","jīn tiān"],["这","zhè"],["面","miàn"],["咸","xián"],["了","le"],["啊","a"]]}
+    ],
+    [
+      {"zh":"老秦不信。","en":"Lao Qin didn't believe it.","words":[["老秦","lǎo qín"],["不","bú"],["信","xìn"]]},
+      {"zh":"盐、酱油、牛油，每碗放多少，他闭着眼睛都不会错。","en":"Salt, soy sauce, beef fat: he could get the amounts for each bowl right with his eyes closed.","words":[["盐","yán"],["酱油","jiàng yóu"],["牛","niú"],["油","yóu"],["每","měi"],["碗","wǎn"],["放","fàng"],["多少","duō shao"],["他","tā"],["闭","bì"],["着","zhe"],["眼睛","yǎn jing"],["都","dōu"],["不","bú"],["会","huì"],["错","cuò"]]},
+      {"zh":"可接下来几天，又有三四个老顾客说咸，还有人小声问，是不是换厨师了。","en":"But over the next few days, three or four other regulars said the noodles were salty too, and someone even asked quietly whether there was a new cook.","words":[["可","kě"],["接下来","jiē xià lái"],["几","jǐ"],["天","tiān"],["又","yòu"],["有","yǒu"],["三","sān"],["四","sì"],["个","gè"],["老","lǎo"],["顾客","gù kè"],["说","shuō"],["咸","xián"],["还","hái"],["有","yǒu"],["人","rén"],["小声","xiǎo shēng"],["问","wèn"],["是","shì"],["不","bu"],["是","shì"],["换","huàn"],["厨师","chú shī"],["了","le"]]},
+      {"zh":"老秦的脸有点儿挂不住：“厨房里就我一个人，换谁去？”","en":"Lao Qin was a little embarrassed. \"I'm the only one in the kitchen. Who would I be replaced with?\"","words":[["老秦","lǎo qín"],["的","de"],["脸","liǎn"],["有点儿","yǒu diǎn r"],["挂","guà"],["不","bu"],["住","zhù"],["厨房","chú fáng"],["里","li"],["就","jiù"],["我","wǒ"],["一","yí"],["个","gè"],["人","rén"],["换","huàn"],["谁","shéi"],["去","qù"]]}
+    ],
+    [
+      {"zh":"碗是女儿秦雨买的。","en":"It was his daughter, Qin Yu, who had bought the bowls.","words":[["碗","wǎn"],["是","shì"],["女儿","nǚ ér"],["秦雨","qín yǔ"],["买","mǎi"],["的","de"]]},
+      {"zh":"旧碗用了十几年，老秦再爱惜，碗边也磕出了不少小口子，她怕客人划着嘴，就在网上订了一百个白碗。","en":"The old ones had been in use for more than ten years, and as careful as Lao Qin was with them, the rims had picked up quite a few little chips. Worried that customers would cut their mouths, she had ordered a hundred white bowls online.","words":[["旧","jiù"],["碗","wǎn"],["用","yòng"],["了","le"],["十","shí"],["几","jǐ"],["年","nián"],["老秦","lǎo qín"],["再","zài"],["爱惜","ài xī"],["碗","wǎn"],["边","biān"],["也","yě"],["磕","kē"],["出","chū"],["了","le"],["不少","bù shǎo"],["小","xiǎo"],["口子","kǒu zi"],["她","tā"],["怕","pà"],["客人","kè rén"],["划","huá"],["着","zháo"],["嘴","zuǐ"],["就","jiù"],["在","zài"],["网上","wǎng shàng"],["订","dìng"],["了","le"],["一","yī"],["百","bǎi"],["个","gè"],["白","bái"],["碗","wǎn"]]},
+      {"zh":"听说面咸了，她觉得是大家看新碗不顺眼，过几天就好了。","en":"When she heard the noodles were salty, she figured people just didn't like the look of the new bowls and would get over it in a few days.","words":[["听说","tīng shuō"],["面","miàn"],["咸","xián"],["了","le"],["她","tā"],["觉得","jué de"],["是","shì"],["大家","dà jiā"],["看","kàn"],["新","xīn"],["碗","wǎn"],["不","bú"],["顺","shùn"],["眼","yǎn"],["过","guò"],["几","jǐ"],["天","tiān"],["就","jiù"],["好","hǎo"],["了","le"]]},
+      {"zh":"老秦嘴上说“别理他们”，晚上关了门，却自己煮了一碗，坐在那儿慢慢尝。","en":"Lao Qin said, \"Don't pay any attention to them,\" but that night after closing, he cooked himself a bowl and sat there tasting it slowly.","words":[["老秦","lǎo qín"],["嘴","zuǐ"],["上","shang"],["说","shuō"],["别","bié"],["理","lǐ"],["他们","tā men"],["晚上","wǎn shang"],["关","guān"],["了","le"],["门","mén"],["却","què"],["自己","zì jǐ"],["煮","zhǔ"],["了","le"],["一","yì"],["碗","wǎn"],["坐","zuò"],["在","zài"],["那儿","nà r"],["慢慢","màn màn"],["尝","cháng"]]},
+      {"zh":"尝完他不说话了，还真有点儿咸。","en":"When he finished tasting it, he went quiet. It really was a little salty.","words":[["尝","cháng"],["完","wán"],["他","tā"],["不","bù"],["说话","shuō huà"],["了","le"],["还","hái"],["真","zhēn"],["有点儿","yǒu diǎn r"],["咸","xián"]]}
+    ],
+    [
+      {"zh":"秦雨从柜子里翻出一个旧碗，放在白碗旁边比了比，想看看新碗是不是小了些。","en":"Qin Yu dug an old bowl out of the cupboard and placed it next to a white one to see if the new bowls were a bit smaller.","words":[["秦雨","qín yǔ"],["从","cóng"],["柜子","guì zi"],["里","li"],["翻","fān"],["出","chū"],["一","yí"],["个","gè"],["旧","jiù"],["碗","wǎn"],["放","fàng"],["在","zài"],["白","bái"],["碗","wǎn"],["旁边","páng biān"],["比","bǐ"],["了","le"],["比","bi"],["想","xiǎng"],["看","kàn"],["看","kan"],["新","xīn"],["碗","wǎn"],["是","shì"],["不","bu"],["是","shì"],["小","xiǎo"],["了","le"],["些","xiē"]]},
+      {"zh":"老秦照平时的做法用新碗盛了碗面，一口没动，直接倒进了旧碗里。","en":"Lao Qin filled a new bowl with noodles the way he always did and, without taking a bite, poured it straight into the old bowl.","words":[["老秦","lǎo qín"],["照","zhào"],["平时","píng shí"],["的","de"],["做法","zuò fǎ"],["用","yòng"],["新","xīn"],["碗","wǎn"],["盛","chéng"],["了","le"],["碗","wǎn"],["面","miàn"],["一","yì"],["口","kǒu"],["没","méi"],["动","dòng"],["直接","zhí jiē"],["倒","dào"],["进","jìn"],["了","le"],["旧","jiù"],["碗","wǎn"],["里","li"]]},
+      {"zh":"两个碗其实一样大，可汤倒进旧碗，离里面那圈蓝线还差一指宽。","en":"The two bowls were actually the same size, but in the old bowl, the soup came up a finger's width short of the blue line around the inside.","words":[["两","liǎng"],["个","gè"],["碗","wǎn"],["其实","qí shí"],["一样","yí yàng"],["大","dà"],["可","kě"],["汤","tāng"],["倒","dào"],["进","jìn"],["旧","jiù"],["碗","wǎn"],["离","lí"],["里面","lǐ mian"],["那","nà"],["圈","quān"],["蓝","lán"],["线","xiàn"],["还","hái"],["差","chà"],["一","yì"],["指","zhǐ"],["宽","kuān"]]},
+      {"zh":"老秦一拍腿，明白了。","en":"Lao Qin slapped his thigh. Now he got it.","words":[["老秦","lǎo qín"],["一","yì"],["拍","pāi"],["腿","tuǐ"],["明白","míng bai"],["了","le"]]},
+      {"zh":"他家的调料是先放在碗底的，再用热汤冲开，这么多年，他盛汤从来不看勺子，只看那圈蓝线。","en":"At his shop, the seasonings go into the bottom of the bowl first, and then hot broth is poured in to mix them. In all those years, he had never looked at the ladle when he served the broth, only at that blue line.","words":[["他","tā"],["家","jiā"],["的","de"],["调料","tiáo liào"],["是","shì"],["先","xiān"],["放","fàng"],["在","zài"],["碗","wǎn"],["底","dǐ"],["的","de"],["再","zài"],["用","yòng"],["热","rè"],["汤","tāng"],["冲","chōng"],["开","kāi"],["这么","zhè me"],["多","duō"],["年","nián"],["他","tā"],["盛","chéng"],["汤","tāng"],["从来","cóng lái"],["不","bú"],["看","kàn"],["勺子","sháo zi"],["只","zhǐ"],["看","kàn"],["那","nà"],["圈","quān"],["蓝","lán"],["线","xiàn"]]},
+      {"zh":"新碗里外全白，他怕汤洒出来，每次都少倒了小半勺。","en":"The new bowls were plain white inside and out, and since he was afraid of the broth spilling over, he had been adding just under half a ladle less broth each time.","words":[["新","xīn"],["碗","wǎn"],["里","lǐ"],["外","wài"],["全","quán"],["白","bái"],["他","tā"],["怕","pà"],["汤","tāng"],["洒","sǎ"],["出来","chū lai"],["每","měi"],["次","cì"],["都","dōu"],["少","shǎo"],["倒","dào"],["了","le"],["小","xiǎo"],["半","bàn"],["勺","sháo"]]}
+    ],
+    [
+      {"zh":"第二天一早，秦雨买了个带刻度的大汤勺，照着旧碗里的蓝线试了试，记下了一碗面要舀到哪一格。","en":"First thing the next morning, Qin Yu bought a big soup ladle with measurement marks, tested it against the blue line in the old bowl, and wrote down which mark to fill it to for one bowl of noodles.","words":[["第二","dì èr"],["天","tiān"],["一早","yì zǎo"],["秦雨","qín yǔ"],["买","mǎi"],["了","le"],["个","gè"],["带","dài"],["刻","kè"],["度","dù"],["的","de"],["大","dà"],["汤","tāng"],["勺","sháo"],["照","zhào"],["着","zhe"],["旧","jiù"],["碗","wǎn"],["里","li"],["的","de"],["蓝","lán"],["线","xiàn"],["试","shì"],["了","le"],["试","shi"],["记","jì"],["下","xià"],["了","le"],["一","yì"],["碗","wǎn"],["面","miàn"],["要","yào"],["舀","yǎo"],["到","dào"],["哪","nǎ"],["一","yì"],["格","gé"]]},
+      {"zh":"老秦嫌它难看，不过还是用了。","en":"Lao Qin thought it was ugly, but he used it anyway.","words":[["老秦","lǎo qín"],["嫌","xián"],["它","tā"],["难看","nán kàn"],["不过","bú guò"],["还是","hái shi"],["用","yòng"],["了","le"]]},
+      {"zh":"中午老周来了，面端上桌，他先喝了口汤，又喝了一口，点点头：“这就对了嘛，还是旧碗好。”","en":"At noon Lao Zhou came in. When his noodles were served, he took a sip of the broth first, then another, and nodded. \"Now that's more like it. The old bowls really are better.\"","words":[["中午","zhōng wǔ"],["老周","lǎo zhōu"],["来","lái"],["了","le"],["面","miàn"],["端","duān"],["上","shàng"],["桌","zhuō"],["他","tā"],["先","xiān"],["喝","hē"],["了","le"],["口","kǒu"],["汤","tāng"],["又","yòu"],["喝","hē"],["了","le"],["一","yì"],["口","kǒu"],["点","diǎn"],["点头","dian tóu"],["这","zhè"],["就","jiù"],["对","duì"],["了","le"],["嘛","ma"],["还是","hái shi"],["旧","jiù"],["碗","wǎn"],["好","hǎo"]]},
+      {"zh":"秦雨看了看他手里的白碗，刚要张嘴，老秦在厨房里咳了一声。","en":"Qin Yu looked at the white bowl in his hands and was just about to say something when Lao Qin coughed in the kitchen.","words":[["秦雨","qín yǔ"],["看","kàn"],["了","le"],["看","kan"],["他","tā"],["手里","shǒu li"],["的","de"],["白","bái"],["碗","wǎn"],["刚","gāng"],["要","yào"],["张","zhāng"],["嘴","zuǐ"],["老秦","lǎo qín"],["在","zài"],["厨房","chú fáng"],["里","li"],["咳","ké"],["了","le"],["一","yì"],["声","shēng"]]},
+      {"zh":"“对，旧碗好，”他说，“要不要再加点儿香菜？”","en":"\"Right, the old bowls are better,\" he said. \"Want some more cilantro?\"","words":[["对","duì"],["旧","jiù"],["碗","wǎn"],["好","hǎo"],["他","tā"],["说","shuō"],["要不","yào bu"],["要","yào"],["再","zài"],["加","jiā"],["点","diǎn"],["儿","r"],["香","xiāng"],["菜","cài"]]}
+    ]
+  ],
+  "notes": [
+      {"zh":"脸有点儿挂不住","en":"When someone's face \"can't stay hung up,\" they feel embarrassed or lose face in front of others."},
+      {"zh":"换谁去？","en":"This is a rhetorical question, and 去 adds no sense of going anywhere; it just strengthens the point that there is nobody to switch to."},
+      {"zh":"再爱惜，碗边也","en":"Here 再……也 means \"no matter how,\" not \"again,\" so however careful he was, the bowls still got chipped."},
+      {"zh":"嘴上说……却","en":"嘴上说 hints that a person's words don't match what they think or do, and 却 introduces what they really do."},
+      {"zh":"这就对了嘛","en":"People say this when something is finally the way it should be, and 嘛 makes it sound obvious."}
+  ]
+}

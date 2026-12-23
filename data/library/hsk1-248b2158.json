@@ -1,0 +1,52 @@
+{
+  "id": "hsk1-248b2158",
+  "level": 1,
+  "style": "story",
+  "topic": "下雨天坐出租车去学校",
+  "title": "车上的本子",
+  "english": "The Notebook in the Taxi",
+  "agents": {
+    "writer": "claude",
+    "editor": "codex",
+    "translator": "claude",
+    "pinyin": [
+      "local",
+      "claude"
+    ],
+    "pinyinJudge": "codex",
+    "auditor": "codex"
+  },
+  "paragraphs": [
+    [
+      {"zh":"今天早上七点半，下着大雨，我和爸爸坐出租车去学校。","en":"At seven thirty this morning, in the pouring rain, my dad and I took a taxi to school.","words":[["今天","jīn tiān"],["早上","zǎo shang"],["七","qī"],["点","diǎn"],["半","bàn"],["下","xià"],["着","zhe"],["大","dà"],["雨","yǔ"],["我","wǒ"],["和","hé"],["爸爸","bà ba"],["坐","zuò"],["出租车","chū zū chē"],["去","qù"],["学校","xué xiào"]]},
+      {"zh":"我坐在后面，看见脚下有个本子。","en":"I was sitting in the back when I saw a notebook by my feet.","words":[["我","wǒ"],["坐","zuò"],["在","zài"],["后面","hòu mian"],["看见","kàn jiàn"],["脚","jiǎo"],["下","xià"],["有","yǒu"],["个","gè"],["本子","běn zi"]]},
+      {"zh":"本子上有三个字：王小雨。","en":"There were three characters on it: 王小雨 (Wang Xiaoyu).","words":[["本子","běn zi"],["上","shang"],["有","yǒu"],["三","sān"],["个","gè"],["字","zì"],["王小雨","wáng xiǎo yǔ"]]}
+    ],
+    [
+      {"zh":"“爸爸，王小雨是我同学！”","en":"\"Dad, Wang Xiaoyu is my classmate!\"","words":[["爸爸","bà ba"],["王小雨","wáng xiǎo yǔ"],["是","shì"],["我","wǒ"],["同学","tóng xué"]]},
+      {"zh":"开车的师傅听见了，说：“刚才有个小女孩就坐在那儿。","en":"The driver heard me and said, \"A little girl was sitting right there just a while ago.","words":[["开车","kāi chē"],["的","de"],["师傅","shī fu"],["听见","tīng jiàn"],["了","le"],["说","shuō"],["刚才","gāng cái"],["有","yǒu"],["个","gè"],["小","xiǎo"],["女","nǚ"],["孩","hái"],["就","jiù"],["坐","zuò"],["在","zài"],["那儿","nà r"]]},
+      {"zh":"她和她妈妈也是去你们学校的。”","en":"She and her mom were going to your school too.\"","words":[["她","tā"],["和","hé"],["她","tā"],["妈妈","mā ma"],["也","yě"],["是","shì"],["去","qù"],["你们","nǐ men"],["学校","xué xiào"],["的","de"]]}
+    ],
+    [
+      {"zh":"雨太大了，车开了二十分钟才到学校，已经七点五十了。","en":"The rain was so heavy that it took us twenty minutes to get to school, and by then it was already seven fifty.","words":[["雨","yǔ"],["太","tài"],["大","dà"],["了","le"],["车","chē"],["开","kāi"],["了","le"],["二","èr"],["十","shí"],["分钟","fēn zhōng"],["才","cái"],["到","dào"],["学校","xué xiào"],["已经","yǐ jīng"],["七","qī"],["点","diǎn"],["五","wǔ"],["十","shí"],["了","le"]]},
+      {"zh":"小雨在和老师说话呢：“老师，字我写了，可是本子找不到了……”","en":"Xiaoyu was talking to the teacher: \"Teacher, I did write the characters, but I can't find my notebook...\"","words":[["小","xiǎo"],["雨","yǔ"],["在","zài"],["和","hé"],["老师","lǎo shī"],["说话","shuō huà"],["呢","ne"],["老师","lǎo shī"],["字","zì"],["我","wǒ"],["写","xiě"],["了","le"],["可是","kě shì"],["本子","běn zi"],["找","zhǎo"],["不","bu"],["到","dào"],["了","le"]]}
+    ],
+    [
+      {"zh":"我叫她：“王小雨，你看这是什么？”","en":"I called to her, \"Wang Xiaoyu, look. What's this?\"","words":[["我","wǒ"],["叫","jiào"],["她","tā"],["王小雨","wáng xiǎo yǔ"],["你","nǐ"],["看","kàn"],["这","zhè"],["是","shì"],["什么","shén me"]]},
+      {"zh":"“我的本子！怎么在你那儿呢？”","en":"\"My notebook! How come you have it?\"","words":[["我","wǒ"],["的","de"],["本子","běn zi"],["怎么","zěn me"],["在","zài"],["你","nǐ"],["那儿","nà r"],["呢","ne"]]},
+      {"zh":"“我在出租车上捡的。”","en":"\"I picked it up in the taxi.\"","words":[["我","wǒ"],["在","zài"],["出租车","chū zū chē"],["上","shang"],["捡","jiǎn"],["的","de"]]}
+    ],
+    [
+      {"zh":"小雨高兴了，老师也高兴了。","en":"Xiaoyu was happy, and so was the teacher.","words":[["小","xiǎo"],["雨","yǔ"],["高兴","gāo xìng"],["了","le"],["老师","lǎo shī"],["也","yě"],["高兴","gāo xìng"],["了","le"]]},
+      {"zh":"老师看了看本子，说：“小雨，怎么就写了四个字？后面的呢？”","en":"The teacher took a look at the notebook and said, \"Xiaoyu, how come you only wrote four characters? Where's the rest?\"","words":[["老师","lǎo shī"],["看","kàn"],["了","le"],["看","kan"],["本子","běn zi"],["说","shuō"],["小","xiǎo"],["雨","yǔ"],["怎么","zěn me"],["就","jiù"],["写","xiě"],["了","le"],["四","sì"],["个","gè"],["字","zì"],["后面","hòu mian"],["的","de"],["呢","ne"]]},
+      {"zh":"小雨看看我，不说话了。","en":"Xiaoyu looked at me and didn't say another word.","words":[["小","xiǎo"],["雨","yǔ"],["看","kàn"],["看","kan"],["我","wǒ"],["不","bù"],["说话","shuō huà"],["了","le"]]}
+    ]
+  ],
+  "notes": [
+      {"zh":"开车的师傅","en":"师傅 is a polite way to refer to or address a driver or other skilled worker, not just a \"master\"."},
+      {"zh":"开了二十分钟才到","en":"Here 才 emphasizes that the taxi only arrived after twenty minutes of driving. It presents the twenty minutes as a long time to wait for the arrival."},
+      {"zh":"字我写了","en":"The object 字 comes first as the topic. Xiaoyu says she did write some characters and then explains that she cannot find the notebook."},
+      {"zh":"怎么在你那儿呢","en":"你那儿 can mean “your place” or “with you,” depending on the context. Here 在你那儿 means “you have it.”"},
+      {"zh":"后面的呢","en":"A noun phrase plus 呢 can ask where something is or what happened to it, without a verb."}
+  ]
+}

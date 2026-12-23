@@ -1,0 +1,64 @@
+{
+  "id": "hsk5-a8db2a61",
+  "level": 5,
+  "style": "drama",
+  "topic": "一家人商量过年去哪儿",
+  "title": "泳衣带不带",
+  "english": "Are You Packing the Swimsuit or Not?",
+  "agents": {
+    "writer": "claude",
+    "editor": "codex",
+    "translator": "claude",
+    "pinyin": [
+      "local",
+      "claude"
+    ],
+    "pinyinJudge": "codex",
+    "auditor": "codex"
+  },
+  "paragraphs": [
+    [
+      {"zh":"（晚上九点多，杭州，孩子刚睡着，陈浩和林悦坐在沙发上，中间放着一部手机。）","en":"(A little after nine at night, Hangzhou. Their child has just fallen asleep. Chen Hao and Lin Yue are sitting on the sofa with a cell phone between them.)","words":[["晚上","wǎn shang"],["九","jiǔ"],["点","diǎn"],["多","duō"],["杭州","háng zhōu"],["孩子","hái zi"],["刚","gāng"],["睡着","shuì zháo"],["陈浩","chén hào"],["和","hé"],["林悦","lín yuè"],["坐","zuò"],["在","zài"],["沙发","shā fā"],["上","shang"],["中间","zhōng jiān"],["放","fàng"],["着","zhe"],["一","yí"],["部","bù"],["手机","shǒu jī"]]},
+      {"speaker":"林悦","zh":"你打还是我打？","en":"Are you calling, or am I?","words":[["你","nǐ"],["打","dǎ"],["还是","hái shi"],["我","wǒ"],["打","dǎ"]]},
+      {"speaker":"陈浩","zh":"要不石头剪刀布？","en":"How about rock, paper, scissors?","words":[["要不","yào bù"],["石头","shí tou"],["剪刀","jiǎn dāo"],["布","bù"]]},
+      {"speaker":"林悦","zh":"那是你亲妈！","en":"She's your own mother!","words":[["那","nà"],["是","shì"],["你","nǐ"],["亲","qīn"],["妈","mā"]]},
+      {"speaker":"陈浩","zh":"去年就没回去，今年又不回，我怎么开口啊？","en":"We didn't go home last year, and now we're not going this year either. How am I supposed to bring it up?","words":[["去年","qù nián"],["就","jiù"],["没","méi"],["回去","huí qu"],["今年","jīn nián"],["又","yòu"],["不","bù"],["回","huí"],["我","wǒ"],["怎么","zěn me"],["开口","kāi kǒu"],["啊","a"]]},
+      {"speaker":"林悦","zh":"照实说呗，我妈那脚还下不了地，我爸又只会煮面条。","en":"Just tell her the truth. My mom still can't walk on that foot, and all my dad can cook is noodles.","words":[["照","zhào"],["实","shí"],["说","shuō"],["呗","bei"],["我","wǒ"],["妈","mā"],["那","nà"],["脚","jiǎo"],["还","hái"],["下","xià"],["不","bu"],["了","liǎo"],["地","dì"],["我","wǒ"],["爸","bà"],["又","yòu"],["只","zhǐ"],["会","huì"],["煮","zhǔ"],["面条","miàn tiáo"]]}
+    ],
+    [
+      {"zh":"（手机突然响了，是“老妈”打来的视频电话。）","en":"(Suddenly the phone rings. It's a video call from \"Mom.\")","words":[["手机","shǒu jī"],["突然","tū rán"],["响","xiǎng"],["了","le"],["是","shì"],["老","lǎo"],["妈","mā"],["打","dǎ"],["来","lái"],["的","de"],["视频","shì pín"],["电话","diàn huà"]]},
+      {"speaker":"陈浩","zh":"妈，还没睡呢？","en":"Mom, still up?","words":[["妈","mā"],["还","hái"],["没","méi"],["睡","shuì"],["呢","ne"]]},
+      {"speaker":"陈浩妈","zh":"没呢，那个……你们票买了没有？","en":"Yeah, still up. Um... have you two bought your tickets yet?","words":[["没","méi"],["呢","ne"],["那","nà"],["个","ge"],["你们","nǐ men"],["票","piào"],["买","mǎi"],["了","le"],["没有","méi yǒu"]]},
+      {"speaker":"陈浩","zh":"还没，正想跟您说这事儿呢。","en":"Not yet. I was just about to talk to you about that.","words":[["还","hái"],["没","méi"],["正","zhèng"],["想","xiǎng"],["跟","gēn"],["您","nín"],["说","shuō"],["这","zhè"],["事儿","shì r"],["呢","ne"]]},
+      {"speaker":"陈浩妈","zh":"没买就好，先别急着买！","en":"Good, you haven't bought them yet. Hold off on buying them for now!","words":[["没","méi"],["买","mǎi"],["就","jiù"],["好","hǎo"],["先","xiān"],["别","bié"],["急","jí"],["着","zhe"],["买","mǎi"]]},
+      {"speaker":"陈浩妈","zh":"过年路上人那么多，何况孩子还小，来回多折腾啊。","en":"There are so many people traveling at Chinese New Year, and besides, the little one's still so young. It's such a hassle going back and forth.","words":[["过年","guò nián"],["路上","lù shang"],["人","rén"],["那么","nà me"],["多","duō"],["何况","hé kuàng"],["孩子","hái zi"],["还","hái"],["小","xiǎo"],["来回","lái huí"],["多","duō"],["折腾","zhē teng"],["啊","a"]]},
+      {"zh":"（林悦觉得不对，赶紧凑到镜头前。）","en":"(Lin Yue senses something is off and quickly leans toward the camera.)","words":[["林悦","lín yuè"],["觉得","jué de"],["不对","bú duì"],["赶紧","gǎn jǐn"],["凑","còu"],["到","dào"],["镜头","jìng tóu"],["前","qián"]]},
+      {"speaker":"林悦","zh":"妈，您是不是哪儿不舒服啊？","en":"Mom, are you feeling unwell or something?","words":[["妈","mā"],["您","nín"],["是不是","shì bu shì"],["哪儿","nǎ r"],["不","bù"],["舒服","shū fu"],["啊","a"]]},
+      {"speaker":"陈浩妈","zh":"没有没有，我能有什么毛病！","en":"No, no, what could be wrong with me!","words":[["没有","méi yǒu"],["没有","méi yǒu"],["我","wǒ"],["能","néng"],["有","yǒu"],["什么","shén me"],["毛病","máo bing"]]}
+    ],
+    [
+      {"speaker":"陈浩爸","zh":"桂芬，你那件泳衣到底带不带？","en":"Guifen, are you taking that swimsuit of yours or not?","words":[["桂芬","guì fēn"],["你","nǐ"],["那","nà"],["件","jiàn"],["泳","yǒng"],["衣","yī"],["到底","dào dǐ"],["带","dài"],["不","bu"],["带","dài"]]},
+      {"zh":"（两边都不说话了。）","en":"(Both ends of the call go silent.)","words":[["两边","liǎng biān"],["都","dōu"],["不","bù"],["说话","shuō huà"],["了","le"]]},
+      {"speaker":"陈浩","zh":"妈，大冬天的，带泳衣去哪儿啊？","en":"Mom, it's the middle of winter. Where are you going with a swimsuit?","words":[["妈","mā"],["大","dà"],["冬天","dōng tiān"],["的","de"],["带","dài"],["泳","yǒng"],["衣","yī"],["去","qù"],["哪儿","nǎ r"],["啊","a"]]},
+      {"speaker":"陈浩妈","zh":"……三亚，跟你张阿姨她们几家一块儿报的团，年二十八走。","en":"...Sanya. We signed up for a group tour with a few other families, including Auntie Zhang's. We leave on the twenty-eighth of the last lunar month.","words":[["三亚","sān yà"],["跟","gēn"],["你","nǐ"],["张","zhāng"],["阿姨","ā yí"],["她们","tā men"],["几","jǐ"],["家","jiā"],["一块儿","yí kuài r"],["报","bào"],["的","de"],["团","tuán"],["年","nián"],["二","èr"],["十","shí"],["八","bā"],["走","zǒu"]]},
+      {"speaker":"陈浩妈","zh":"钱都交了，退不了。","en":"It's all paid for, and we can't get a refund.","words":[["钱","qián"],["都","dōu"],["交","jiāo"],["了","le"],["退","tuì"],["不","bu"],["了","liǎo"]]},
+      {"speaker":"陈浩","zh":"您怎么不早说啊！","en":"Why didn't you say so earlier!","words":[["您","nín"],["怎么","zěn me"],["不","bù"],["早","zǎo"],["说","shuō"],["啊","a"]]},
+      {"speaker":"陈浩妈","zh":"我这不是怕你们不高兴嘛。","en":"Well, I was afraid you'd be upset.","words":[["我","wǒ"],["这","zhè"],["不","bú"],["是","shì"],["怕","pà"],["你们","nǐ men"],["不","bù"],["高兴","gāo xìng"],["嘛","ma"]]}
+    ],
+    [
+      {"speaker":"陈浩","zh":"不高兴倒不至于……那我们就只好去成都了。","en":"I wouldn't say upset... Well, I guess we'll just have to go to Chengdu, then.","words":[["不","bù"],["高兴","gāo xìng"],["倒","dào"],["不至于","bú zhì yú"],["那","nà"],["我们","wǒ men"],["就","jiù"],["只好","zhǐ hǎo"],["去","qù"],["成都","chéng dū"],["了","le"]]},
+      {"zh":"（林悦捂着嘴，差点儿笑出声来。）","en":"(Lin Yue covers her mouth and almost laughs out loud.)","words":[["林悦","lín yuè"],["捂","wǔ"],["着","zhe"],["嘴","zuǐ"],["差点儿","chà diǎn r"],["笑","xiào"],["出","chū"],["声","shēng"],["来","lai"]]},
+      {"speaker":"陈浩妈","zh":"去吧去吧，你丈母娘脚不方便，家里正缺人呢。","en":"Go, go. Your mother-in-law's having trouble with her foot, and they could really use the help at home.","words":[["去","qù"],["吧","ba"],["去","qù"],["吧","ba"],["你","nǐ"],["丈","zhàng"],["母","mu"],["娘","niáng"],["脚","jiǎo"],["不","bù"],["方便","fāng biàn"],["家里","jiā li"],["正","zhèng"],["缺","quē"],["人","rén"],["呢","ne"]]},
+      {"speaker":"陈浩妈","zh":"香肠我都做好了，明天直接给你们寄成都去。","en":"I've already made the sausages. I'll send them straight to you in Chengdu tomorrow.","words":[["香肠","xiāng cháng"],["我","wǒ"],["都","dōu"],["做","zuò"],["好","hǎo"],["了","le"],["明天","míng tiān"],["直接","zhí jiē"],["给","gěi"],["你们","nǐ men"],["寄","jì"],["成都","chéng dū"],["去","qù"]]},
+      {"speaker":"陈浩爸","zh":"问你呢，泳衣带不带？","en":"I'm asking you, are you taking the swimsuit or not?","words":[["问","wèn"],["你","nǐ"],["呢","ne"],["泳衣","yǒng yī"],["带","dài"],["不","bu"],["带","dài"]]},
+      {"speaker":"陈浩妈","zh":"带！","en":"I'm taking it!","words":[["带","dài"]]}
+    ]
+  ],
+  "notes": [
+      {"zh":"照实说呗","en":"呗 at the end of a sentence makes the suggestion sound obvious and simple, like \"just tell the truth, what else?\""},
+      {"zh":"下不了地","en":"地 (dì) means the ground or floor. 下不了地 can mean being unable to get up and walk around after an illness or injury. Here, Lin Yue’s mother still can’t put weight on her injured foot."},
+      {"zh":"年二十八","en":"This is a lunar calendar date, the 28th of the last lunar month, just before Chinese New Year, not the 28th of a regular month."},
+      {"zh":"我这不是怕你们不高兴嘛","en":"这不是……嘛 is not a real negative; it gives a reason the speaker thinks the listener should understand, like \"I was only afraid you'd be upset.\""},
+      {"zh":"不高兴倒不至于","en":"倒不至于 softly rejects what was just said as going too far, while hinting that there may still be some feeling about it."}
+  ]
+}

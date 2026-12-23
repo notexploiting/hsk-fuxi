@@ -1,0 +1,51 @@
+{
+  "id": "hsk2-7d841a7f",
+  "level": 2,
+  "style": "article",
+  "topic": "我家附近的小书店",
+  "title": "有人看，别卖",
+  "english": "Someone's Reading This, Don't Sell",
+  "agents": {
+    "writer": "claude",
+    "editor": "codex",
+    "translator": "claude",
+    "pinyin": [
+      "local",
+      "claude"
+    ],
+    "pinyinJudge": "codex",
+    "auditor": "codex"
+  },
+  "paragraphs": [
+    [
+      {"zh":"从我家出来，走两分钟就有一家小书店，左边卖水果，右边卖药。","en":"Two minutes' walk from my home there's a little bookshop, with a fruit shop on its left and a pharmacy on its right.","words":[["从","cóng"],["我","wǒ"],["家","jiā"],["出来","chū lái"],["走","zǒu"],["两","liǎng"],["分钟","fēn zhōng"],["就","jiù"],["有","yǒu"],["一","yì"],["家","jiā"],["小","xiǎo"],["书店","shū diàn"],["左边","zuǒ bian"],["卖","mài"],["水果","shuǐ guǒ"],["右边","yòu bian"],["卖","mài"],["药","yào"]]},
+      {"zh":"店里就三把椅子，有一把还是猫的。","en":"There are only three chairs in the place, and one of those belongs to the cat.","words":[["店","diàn"],["里","lǐ"],["就","jiù"],["三","sān"],["把","bǎ"],["椅子","yǐ zi"],["有","yǒu"],["一","yì"],["把","bǎ"],["还","hái"],["是","shì"],["猫","māo"],["的","de"]]},
+      {"zh":"老板姓周，五十多岁，话少。有人进门，他就看一眼，接着看书。","en":"The owner, Mr. Zhou, is in his fifties and doesn't talk much. When someone comes in, he just glances up and goes back to his book.","words":[["老板","lǎo bǎn"],["姓","xìng"],["周","zhōu"],["五","wǔ"],["十","shí"],["多","duō"],["岁","suì"],["话","huà"],["少","shǎo"],["有","yǒu"],["人","rén"],["进","jìn"],["门","mén"],["他","tā"],["就","jiù"],["看","kàn"],["一","yì"],["眼","yǎn"],["接着","jiē zhe"],["看","kàn"],["书","shū"]]}
+    ],
+    [
+      {"zh":"上个月有几天一到晚上就下雨，我下了班不想回家，就去店里坐着，看一本写船的书。","en":"On a few days last month, it started raining as soon as evening came. I didn't feel like going home after work, so I'd go and sit in the shop, reading a book about boats.","words":[["上","shàng"],["个","gè"],["月","yuè"],["有","yǒu"],["几","jǐ"],["天","tiān"],["一","yí"],["到","dào"],["晚上","wǎn shang"],["就","jiù"],["下雨","xià yǔ"],["我","wǒ"],["下","xià"],["了","le"],["班","bān"],["不","bù"],["想","xiǎng"],["回家","huí jiā"],["就","jiù"],["去","qù"],["店","diàn"],["里","lǐ"],["坐","zuò"],["着","zhe"],["看","kàn"],["一","yì"],["本","běn"],["写","xiě"],["船","chuán"],["的","de"],["书","shū"]]},
+      {"zh":"书卖六十八块，不便宜，我想先看看再说。","en":"The book was 68 yuan, which isn't cheap, so I thought I'd read some of it first and then decide.","words":[["书","shū"],["卖","mài"],["六","liù"],["十","shí"],["八","bā"],["块","kuài"],["不","bù"],["便宜","pián yi"],["我","wǒ"],["想","xiǎng"],["先","xiān"],["看","kàn"],["看","kan"],["再说","zài shuō"]]},
+      {"zh":"第四天再去，书里多了一张纸，上面写着五个字：有人看，别卖。","en":"When I went back on the fourth day, there was a slip of paper in the book that hadn't been there before. In five Chinese characters, it said, “Someone's reading this, don't sell.”","words":[["第","dì"],["四","sì"],["天","tiān"],["再","zài"],["去","qù"],["书","shū"],["里","lǐ"],["多","duō"],["了","le"],["一","yì"],["张","zhāng"],["纸","zhǐ"],["上面","shàng mian"],["写","xiě"],["着","zhe"],["五","wǔ"],["个","gè"],["字","zì"],["有","yǒu"],["人","rén"],["看","kàn"],["别","bié"],["卖","mài"]]},
+      {"zh":"我一下子不好意思了，天天来看，一块钱没给过，人家还想着我呢。","en":"All of a sudden I felt embarrassed. I'd been coming in to read every day and had never paid a single yuan, and here he was, still looking out for me.","words":[["我","wǒ"],["一下子","yí xià zi"],["不好意思","bù hǎo yì si"],["了","le"],["天","tiān"],["天","tiān"],["来","lái"],["看","kàn"],["一","yí"],["块","kuài"],["钱","qián"],["没","méi"],["给","gěi"],["过","guo"],["人家","rén jia"],["还","hái"],["想","xiǎng"],["着","zhe"],["我","wǒ"],["呢","ne"]]}
+    ],
+    [
+      {"zh":"我去找老周，说这本书我买了，没想到他不卖。","en":"I went to find Old Zhou and told him I'd take the book, but to my surprise, he wouldn't sell it.","words":[["我","wǒ"],["去","qù"],["找","zhǎo"],["老周","lǎo zhōu"],["说","shuō"],["这","zhè"],["本","běn"],["书","shū"],["我","wǒ"],["买","mǎi"],["了","le"],["没想到","méi xiǎng dào"],["他","tā"],["不","bú"],["卖","mài"]]},
+      {"zh":"“那张纸不是给你写的，”他说，“有个孩子每个星期六都来看这本，昨天有人要买，我就写了一张。”","en":"\"That note wasn't for you,\" he said. \"There's a kid who comes in every Saturday to read this one. Yesterday someone wanted to buy it, so I wrote a note.\"","words":[["那","nà"],["张","zhāng"],["纸","zhǐ"],["不","bú"],["是","shì"],["给","gěi"],["你","nǐ"],["写","xiě"],["的","de"],["他","tā"],["说","shuō"],["有","yǒu"],["个","gè"],["孩子","hái zi"],["每","měi"],["个","gè"],["星期","xīng qī"],["六","liù"],["都","dōu"],["来","lái"],["看","kàn"],["这","zhè"],["本","běn"],["昨天","zuó tiān"],["有人","yǒu rén"],["要","yào"],["买","mǎi"],["我","wǒ"],["就","jiù"],["写","xiě"],["了","le"],["一","yì"],["张","zhāng"]]},
+      {"zh":"我听完，脸比刚才还红。","en":"When I heard that, my face went even redder than before.","words":[["我","wǒ"],["听","tīng"],["完","wán"],["脸","liǎn"],["比","bǐ"],["刚才","gāng cái"],["还","hái"],["红","hóng"]]},
+      {"zh":"老周笑了，说可以再进一本，让我星期六来。","en":"Old Zhou laughed and said he could order another copy, and told me to come on Saturday.","words":[["老周","lǎo zhōu"],["笑","xiào"],["了","le"],["说","shuō"],["可以","kě yǐ"],["再","zài"],["进","jìn"],["一","yì"],["本","běn"],["让","ràng"],["我","wǒ"],["星期","xīng qī"],["六","liù"],["来","lái"]]}
+    ],
+    [
+      {"zh":"星期六下午我到店里的时候，那孩子正坐在猫旁边看书，八九岁的样子。","en":"When I got to the shop on Saturday afternoon, the kid was sitting next to the cat, reading. He looked about eight or nine.","words":[["星期","xīng qī"],["六","liù"],["下午","xià wǔ"],["我","wǒ"],["到","dào"],["店","diàn"],["里","lǐ"],["的","de"],["时候","shí hou"],["那","nà"],["孩子","hái zi"],["正","zhèng"],["坐","zuò"],["在","zài"],["猫","māo"],["旁边","páng biān"],["看","kàn"],["书","shū"],["八","bā"],["九","jiǔ"],["岁","suì"],["的","de"],["样子","yàng zi"]]},
+      {"zh":"他看见我买的书，小声问：“你看完了吗？”","en":"He saw the book I'd bought and asked in a low voice, \"Have you finished it?\"","words":[["他","tā"],["看见","kàn jiàn"],["我","wǒ"],["买","mǎi"],["的","de"],["书","shū"],["小声","xiǎo shēng"],["问","wèn"],["你","nǐ"],["看","kàn"],["完","wán"],["了","le"],["吗","ma"]]},
+      {"zh":"我说快了。","en":"I said, \"Almost.\"","words":[["我","wǒ"],["说","shuō"],["快","kuài"],["了","le"]]},
+      {"zh":"“那你别告诉我啊，”他说，“我才看到船开出去。”","en":"\"Then don't tell me what happens, okay?\" he said. \"I've only got to the part where the boat sets out.\"","words":[["那","nà"],["你","nǐ"],["别","bié"],["告诉","gào su"],["我","wǒ"],["啊","a"],["他","tā"],["说","shuō"],["我","wǒ"],["才","cái"],["看到","kàn dào"],["船","chuán"],["开","kāi"],["出去","chū qu"]]}
+    ]
+  ],
+  "notes": [
+      {"zh":"先看看再说","en":"Here 再说 does not mean \"say again\"; it means putting off a decision until you have done something else first."},
+      {"zh":"一到……就","en":"This pattern means that something happens as soon as a certain time or place is reached. Here it describes what happened on several evenings."},
+      {"zh":"人家","en":"人家 often means \"other people\", but here it refers to one particular person, the shop owner, with a touch of appreciation."},
+      {"zh":"快了","en":"Here 快了 means “Almost.” The narrator is saying that they'll finish the book soon."},
+      {"zh":"才看到","en":"Here 才 means “only,” and 看到 describes reaching a point in the book. The child has only read up to the part where the boat sets out."}
+  ]
+}

@@ -1,0 +1,64 @@
+{
+  "id": "hsk6-43137c23",
+  "level": 6,
+  "style": "story",
+  "topic": "回老家参加一场葬礼",
+  "title": "照片换不换",
+  "english": "Should We Change the Photo?",
+  "agents": {
+    "writer": "claude",
+    "editor": "codex-personal",
+    "translator": "claude",
+    "pinyin": [
+      "local",
+      "codex-personal"
+    ],
+    "pinyinJudge": "claude",
+    "auditor": "codex-personal"
+  },
+  "paragraphs": [
+    [
+      {"zh":"接到我爸电话的时候是夜里十一点多，他就说了一句：“你爷爷走了，明天回来吧。”","en":"It was past eleven at night when I got the call from my dad. All he said was, \"Your grandpa's gone. Come home tomorrow.\"","words":[["接到","jiē dào"],["我","wǒ"],["爸","bà"],["电话","diàn huà"],["的","de"],["时候","shí hou"],["是","shì"],["夜里","yè li"],["十","shí"],["一","yī"],["点","diǎn"],["多","duō"],["他","tā"],["就","jiù"],["说","shuō"],["了","le"],["一","yí"],["句","jù"],["你","nǐ"],["爷爷","yé ye"],["走","zǒu"],["了","le"],["明天","míng tiān"],["回来","huí lái"],["吧","ba"]]},
+      {"zh":"我买了最早一班高铁，到县城又坐堂哥的车，进村已经快中午了。","en":"I bought a ticket for the earliest high-speed train, then got a ride from the county town in my cousin's car, and it was almost noon by the time we reached the village.","words":[["我","wǒ"],["买","mǎi"],["了","le"],["最","zuì"],["早","zǎo"],["一","yì"],["班","bān"],["高铁","gāo tiě"],["到","dào"],["县","xiàn"],["城","chéng"],["又","yòu"],["坐","zuò"],["堂","táng"],["哥","gē"],["的","de"],["车","chē"],["进","jìn"],["村","cūn"],["已经","yǐ jīng"],["快","kuài"],["中午","zhōng wǔ"],["了","le"]]},
+      {"zh":"院子里搭好了棚子，做饭的、借桌椅的、打电话通知亲戚的，进进出出都是人。","en":"A canopy had been set up in the courtyard, and people were constantly coming and going: some cooking, some borrowing tables and chairs, some phoning relatives with the news.","words":[["院子","yuàn zi"],["里","li"],["搭","dā"],["好","hǎo"],["了","le"],["棚","péng"],["子","zi"],["做饭","zuò fàn"],["的","de"],["借","jiè"],["桌","zhuō"],["椅","yǐ"],["的","de"],["打电话","dǎ diàn huà"],["通知","tōng zhī"],["亲戚","qīn qi"],["的","de"],["进","jìn"],["进出","jìn chū"],["出","chū"],["都","dōu"],["是","shì"],["人","rén"]]},
+      {"zh":"我给爷爷磕了三个头，一抬头，愣住了。","en":"I knelt and bowed my head to the ground three times for Grandpa. Then I looked up and froze.","words":[["我","wǒ"],["给","gěi"],["爷爷","yé ye"],["磕","kē"],["了","le"],["三","sān"],["个","gè"],["头","tóu"],["一","yì"],["抬头","tái tóu"],["愣","lèng"],["住","zhù"],["了","le"]]}
+    ],
+    [
+      {"zh":"遗像上的爷爷穿着那件棕色毛衣，笑得特别灿烂，一眼就能看出他缺了颗门牙。","en":"In the funeral portrait, Grandpa was wearing that brown sweater of his and beaming, and you could see at a glance that he was missing a front tooth.","words":[["遗","yí"],["像","xiàng"],["上","shang"],["的","de"],["爷爷","yé ye"],["穿","chuān"],["着","zhe"],["那","nà"],["件","jiàn"],["棕色","zōng sè"],["毛衣","máo yī"],["笑","xiào"],["得","de"],["特别","tè bié"],["灿烂","càn làn"],["一眼","yì yǎn"],["就","jiù"],["能","néng"],["看出","kàn chū"],["他","tā"],["缺","quē"],["了","le"],["颗","kē"],["门","mén"],["牙","yá"]]},
+      {"zh":"那是今年过年我用手机拍的，没想到我爸挑了这张。","en":"I'd taken that picture on my phone this past Chinese New Year. I never expected my dad to pick that one.","words":[["那","nà"],["是","shì"],["今年","jīn nián"],["过年","guò nián"],["我","wǒ"],["用","yòng"],["手机","shǒu jī"],["拍","pāi"],["的","de"],["没想到","méi xiǎng dào"],["我","wǒ"],["爸","bà"],["挑","tiāo"],["了","le"],["这","zhè"],["张","zhāng"]]},
+      {"zh":"姑姑比我早到一个小时，正为这事跟我爸生气。","en":"My aunt had arrived an hour before me and was angry with my dad about it.","words":[["姑姑","gū gu"],["比","bǐ"],["我","wǒ"],["早","zǎo"],["到","dào"],["一","yí"],["个","gè"],["小时","xiǎo shí"],["正","zhèng"],["为","wèi"],["这","zhè"],["事","shì"],["跟","gēn"],["我","wǒ"],["爸","bà"],["生气","shēng qì"]]},
+      {"zh":"“哪有遗像笑成这样的，太不像话了！”","en":"\"Who has a funeral portrait with a grin like that? It's just not proper!\"","words":[["哪","nǎ"],["有","yǒu"],["遗","yí"],["像","xiàng"],["笑","xiào"],["成","chéng"],["这样","zhè yàng"],["的","de"],["太","tài"],["不像话","bú xiàng huà"],["了","le"]]},
+      {"zh":"我爸蹲在门口抽烟，半天才说：“身份证上那张倒是不笑，你看像咱爸吗？”","en":"My dad was squatting in the doorway, smoking. It was a long while before he said, \"He's not smiling in the one on his ID card, sure. But does that look like our dad to you?\"","words":[["我","wǒ"],["爸","bà"],["蹲","dūn"],["在","zài"],["门口","mén kǒu"],["抽烟","chōu yān"],["半天","bàn tiān"],["才","cái"],["说","shuō"],["身份证","shēn fèn zhèng"],["上","shang"],["那","nà"],["张","zhāng"],["倒是","dào shì"],["不","bú"],["笑","xiào"],["你","nǐ"],["看","kàn"],["像","xiàng"],["咱","zán"],["爸","bà"],["吗","ma"]]},
+      {"zh":"姑姑翻出身份证看了看，不说话了。","en":"My aunt dug out the ID card, took a look at it, and went quiet.","words":[["姑姑","gū gu"],["翻","fān"],["出","chū"],["身份证","shēn fèn zhèng"],["看","kàn"],["了","le"],["看","kan"],["不","bù"],["说话","shuō huà"],["了","le"]]},
+      {"zh":"过了一会儿，她还是让堂哥去趟镇上，看看照相馆开没开门。","en":"A little while later, she still had my cousin go into town to see whether the photo studio was open.","words":[["过","guò"],["了","le"],["一会儿","yí huì r"],["她","tā"],["还是","hái shi"],["让","ràng"],["堂","táng"],["哥","gē"],["去","qù"],["趟","tàng"],["镇","zhèn"],["上","shang"],["看","kàn"],["看","kan"],["照相","zhào xiàng"],["馆","guǎn"],["开","kāi"],["没","méi"],["开","kāi"],["门","mén"]]}
+    ],
+    [
+      {"zh":"吃过午饭，我被安排在门口记账。","en":"After lunch, I was put at the door to keep a record of the money people gave.","words":[["吃","chī"],["过","guo"],["午饭","wǔ fàn"],["我","wǒ"],["被","bèi"],["安排","ān pái"],["在","zài"],["门口","mén kǒu"],["记","jì"],["账","zhàng"]]},
+      {"zh":"来的人我多半不认识，只好一个一个问名字，收了钱，再写到本子上。","en":"I didn't know most of the people who came, so I had to ask their names one by one, take the money, and then write it down in the book.","words":[["来","lái"],["的","de"],["人","rén"],["我","wǒ"],["多半","duō bàn"],["不","bú"],["认识","rèn shi"],["只好","zhǐ hǎo"],["一","yí"],["个","gè"],["一","yí"],["个","gè"],["问","wèn"],["名字","míng zi"],["收","shōu"],["了","le"],["钱","qián"],["再","zài"],["写","xiě"],["到","dào"],["本子","běn zi"],["上","shang"]]},
+      {"zh":"三点来钟，住村东头的老周拄着拐杖来了。","en":"Around three o'clock, Old Zhou, who lived at the east end of the village, came along leaning on his walking stick.","words":[["三","sān"],["点","diǎn"],["来","lái"],["钟","zhōng"],["住","zhù"],["村","cūn"],["东","dōng"],["头","tóu"],["的","de"],["老周","lǎo zhōu"],["拄","zhǔ"],["着","zhe"],["拐杖","guǎi zhàng"],["来","lái"],["了","le"]]},
+      {"zh":"他进屋上了香，站在遗像前看了好一会儿，忽然说：“这不是赢我钱那天嘛！”","en":"He went inside and offered incense, then stood in front of the portrait looking at it for a good while. Suddenly he said, \"Hey, that's the day he won my money!\"","words":[["他","tā"],["进","jìn"],["屋","wū"],["上","shàng"],["了","le"],["香","xiāng"],["站","zhàn"],["在","zài"],["遗","yí"],["像","xiàng"],["前","qián"],["看","kàn"],["了","le"],["好","hǎo"],["一会儿","yí huì r"],["忽然","hū rán"],["说","shuō"],["这","zhè"],["不","bú"],["是","shì"],["赢","yíng"],["我","wǒ"],["钱","qián"],["那","nà"],["天","tiān"],["嘛","ma"]]},
+      {"zh":"姑姑问他赢什么钱。","en":"My aunt asked him what money he meant.","words":[["姑姑","gū gu"],["问","wèn"],["他","tā"],["赢","yíng"],["什么","shén me"],["钱","qián"]]},
+      {"zh":"“打牌啊，今年初三，就在这屋，一下午赢了我四十，你看把他美的。”","en":"\"At cards! The third day of the New Year, right here in this room. He won forty yuan off me in one afternoon. Just look how pleased with himself he is.\"","words":[["打牌","dǎ pái"],["啊","a"],["今年","jīn nián"],["初","chū"],["三","sān"],["就","jiù"],["在","zài"],["这","zhè"],["屋","wū"],["一","yí"],["下午","xià wǔ"],["赢","yíng"],["了","le"],["我","wǒ"],["四","sì"],["十","shí"],["你","nǐ"],["看","kàn"],["把","bǎ"],["他","tā"],["美","měi"],["的","de"]]},
+      {"zh":"旁边几个老人都笑了，姑姑也跟着笑，笑着笑着，转过身去擦眼泪。","en":"The few old folks nearby all laughed, and my aunt laughed along with them. Then, still laughing, she turned away to wipe her tears.","words":[["旁边","páng biān"],["几","jǐ"],["个","gè"],["老人","lǎo rén"],["都","dōu"],["笑","xiào"],["了","le"],["姑姑","gū gu"],["也","yě"],["跟","gēn"],["着","zhe"],["笑","xiào"],["笑","xiào"],["着","zhe"],["笑","xiào"],["着","zhe"],["转","zhuǎn"],["过","guò"],["身","shēn"],["去","qù"],["擦","cā"],["眼泪","yǎn lèi"]]}
+    ],
+    [
+      {"zh":"老周从屋里出来，掏出三百块钱放在我桌上，又数出四十，放在另一边。","en":"Old Zhou came out of the room, took out three hundred yuan and put it on my table, then counted out another forty and set it to one side.","words":[["老周","lǎo zhōu"],["从","cóng"],["屋","wū"],["里","li"],["出来","chū lái"],["掏","tāo"],["出","chū"],["三","sān"],["百","bǎi"],["块","kuài"],["钱","qián"],["放","fàng"],["在","zài"],["我","wǒ"],["桌","zhuō"],["上","shang"],["又","yòu"],["数","shǔ"],["出","chū"],["四","sì"],["十","shí"],["放","fàng"],["在","zài"],["另","lìng"],["一边","yì biān"]]},
+      {"zh":"“三百是礼，这四十是欠他的，别记混了。”","en":"\"The three hundred is my gift to the family. This forty is what I owe him. Don't mix them up.\"","words":[["三","sān"],["百","bǎi"],["是","shì"],["礼","lǐ"],["这","zhè"],["四","sì"],["十","shí"],["是","shì"],["欠","qiàn"],["他","tā"],["的","de"],["别","bié"],["记","jì"],["混","hùn"],["了","le"]]},
+      {"zh":"我不知道这四十该怎么记，就把奶奶喊了出来。","en":"I didn't know how to write down the forty, so I called Grandma out.","words":[["我","wǒ"],["不","bù"],["知道","zhī dào"],["这","zhè"],["四","sì"],["十","shí"],["该","gāi"],["怎么","zěn me"],["记","jì"],["就","jiù"],["把","bǎ"],["奶奶","nǎi nai"],["喊","hǎn"],["了","le"],["出来","chū lái"]]},
+      {"zh":"奶奶看了看桌上的钱，说：“不对吧，他跟我说的是五十。”","en":"Grandma looked at the money on the table and said, \"That's not right, is it? He told me it was fifty.\"","words":[["奶奶","nǎi nai"],["看","kàn"],["了","le"],["看","kan"],["桌","zhuō"],["上","shang"],["的","de"],["钱","qián"],["说","shuō"],["不对","bú duì"],["吧","ba"],["他","tā"],["跟","gēn"],["我","wǒ"],["说","shuō"],["的","de"],["是","shì"],["五","wǔ"],["十","shí"]]},
+      {"zh":"老周一下子急了：“四十就是四十，这老东西，人都走了还要多算我十块！”","en":"Old Zhou got worked up at once. \"Forty is forty! That old rascal, he's dead and gone and he's still trying to get an extra ten out of me!\"","words":[["老周","lǎo zhōu"],["一下子","yí xià zi"],["急","jí"],["了","le"],["四","sì"],["十","shí"],["就是","jiù shì"],["四","sì"],["十","shí"],["这","zhè"],["老","lǎo"],["东西","dōng xi"],["人","rén"],["都","dōu"],["走","zǒu"],["了","le"],["还","hái"],["要","yào"],["多","duō"],["算","suàn"],["我","wǒ"],["十","shí"],["块","kuài"]]},
+      {"zh":"说完，他回头朝屋里那张照片看了一眼，到底还是又摸出了十块钱。","en":"With that, he looked back at the photo in the room, and in the end he fished out another ten yuan after all.","words":[["说","shuō"],["完","wán"],["他","tā"],["回头","huí tóu"],["朝","cháo"],["屋","wū"],["里","li"],["那","nà"],["张","zhāng"],["照片","zhào piàn"],["看","kàn"],["了","le"],["一眼","yì yǎn"],["到底","dào dǐ"],["还是","hái shi"],["又","yòu"],["摸","mō"],["出","chū"],["了","le"],["十","shí"],["块","kuài"],["钱","qián"]]}
+    ],
+    [
+      {"zh":"这时候堂哥打来电话，说照相馆开着呢，问照片到底换不换。","en":"Just then my cousin called to say the photo studio was open, and asked whether we were changing the photo or not.","words":[["这","zhè"],["时候","shí hou"],["堂","táng"],["哥","gē"],["打","dǎ"],["来","lái"],["电话","diàn huà"],["说","shuō"],["照相","zhào xiàng"],["馆","guǎn"],["开","kāi"],["着","zhe"],["呢","ne"],["问","wèn"],["照片","zhào piàn"],["到底","dào dǐ"],["换","huàn"],["不","bu"],["换","huàn"]]},
+      {"zh":"姑姑接过手机说：“不换了，你带两条烟回来吧，晚上守夜的人多。”","en":"My aunt took the phone and said, \"We're not changing it. Just bring back two cartons of cigarettes. There'll be a lot of people keeping vigil tonight.\"","words":[["姑姑","gū gu"],["接","jiē"],["过","guò"],["手机","shǒu jī"],["说","shuō"],["不","bú"],["换","huàn"],["了","le"],["你","nǐ"],["带","dài"],["两","liǎng"],["条","tiáo"],["烟","yān"],["回来","huí lái"],["吧","ba"],["晚上","wǎn shang"],["守","shǒu"],["夜","yè"],["的","de"],["人","rén"],["多","duō"]]}
+    ]
+  ],
+  "notes": [
+      {"zh":"走了","en":"When said of a person in a context like this, it is a gentle way to say that they have died."},
+      {"zh":"倒是","en":"Here it admits one point (he isn't smiling in the ID photo) before raising a bigger objection."},
+      {"zh":"看把他美的","en":"This pattern, \"看把 + person + adjective + 的\", draws attention to the extent of someone's state or feeling. Here the tone is teasing, and 美 means \"pleased with himself\", not \"beautiful\"."},
+      {"zh":"笑着笑着","en":"Repeating \"verb + 着\" shows that while an action is going on, something else happens, often without the person meaning it to."},
+      {"zh":"四十就是四十","en":"The pattern \"A 就是 A\" insists that something is a fact and not open to argument."}
+  ]
+}

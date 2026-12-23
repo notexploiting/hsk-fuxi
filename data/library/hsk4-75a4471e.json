@@ -1,0 +1,52 @@
+{
+  "id": "hsk4-75a4471e",
+  "level": 4,
+  "style": "story",
+  "topic": "邻居家的钢琴声",
+  "title": "邻居家的钢琴声",
+  "english": "The Sound of the Neighbor's Piano",
+  "agents": {
+    "writer": "claude",
+    "editor": "codex",
+    "translator": "claude",
+    "pinyin": [
+      "local",
+      "claude"
+    ],
+    "pinyinJudge": "codex",
+    "auditor": "codex"
+  },
+  "paragraphs": [
+    [
+      {"zh":"那天晚上，楼上又弹起了钢琴，还是那首《月亮代表我的心》。","en":"That evening, someone upstairs started playing the piano again, and it was still the same song, \"The Moon Represents My Heart.\"","words":[["那","nà"],["天","tiān"],["晚上","wǎn shang"],["楼上","lóu shàng"],["又","yòu"],["弹","tán"],["起","qǐ"],["了","le"],["钢琴","gāng qín"],["还是","hái shì"],["那","nà"],["首","shǒu"],["月亮","yuè liang"],["代表","dài biǎo"],["我","wǒ"],["的","de"],["心","xīn"]]},
+      {"zh":"半个多月了，每天七点半准时开始，弹到中间那句肯定错，错了就从头再来。","en":"It had been going on for more than two weeks: starting at seven thirty on the dot every day, always going wrong at that one phrase in the middle, then starting over from the top.","words":[["半","bàn"],["个","ge"],["多","duō"],["月","yuè"],["了","le"],["每","měi"],["天","tiān"],["七","qī"],["点","diǎn"],["半","bàn"],["准时","zhǔn shí"],["开始","kāi shǐ"],["弹","tán"],["到","dào"],["中间","zhōng jiān"],["那","nà"],["句","jù"],["肯定","kěn dìng"],["错","cuò"],["错","cuò"],["了","le"],["就","jiù"],["从头","cóng tóu"],["再","zài"],["来","lái"]]},
+      {"zh":"平时也就算了，可我刚出差回来，头疼，躺在沙发上越听越难受。","en":"Normally I would have let it go, but I'd just gotten back from a business trip and had a headache, and the longer I lay on the sofa listening, the worse I felt.","words":[["平时","píng shí"],["也","yě"],["就","jiù"],["算了","suàn le"],["可","kě"],["我","wǒ"],["刚","gāng"],["出差","chū chāi"],["回来","huí lái"],["头疼","tóu téng"],["躺","tǎng"],["在","zài"],["沙发","shā fā"],["上","shang"],["越","yuè"],["听","tīng"],["越","yuè"],["难受","nán shòu"]]},
+      {"zh":"第五遍又错在老地方，我实在受不了，穿着拖鞋就上楼了。","en":"When the fifth try went wrong in the same old spot, I really couldn't take it anymore, and I went upstairs in my slippers.","words":[["第","dì"],["五","wǔ"],["遍","biàn"],["又","yòu"],["错","cuò"],["在","zài"],["老","lǎo"],["地方","dì fang"],["我","wǒ"],["实在","shí zài"],["受不了","shòu bu liǎo"],["穿","chuān"],["着","zhe"],["拖鞋","tuō xié"],["就","jiù"],["上楼","shàng lóu"],["了","le"]]}
+    ],
+    [
+      {"zh":"门开了，出来的是位六十来岁的叔叔，戴着老花镜，手里还拿着支铅笔。","en":"The door opened, and out came a man of about sixty, wearing reading glasses and holding a pencil.","words":[["门","mén"],["开","kāi"],["了","le"],["出来","chū lái"],["的","de"],["是","shì"],["位","wèi"],["六","liù"],["十","shí"],["来","lái"],["岁","suì"],["的","de"],["叔叔","shū shu"],["戴","dài"],["着","zhe"],["老","lǎo"],["花","huā"],["镜","jìng"],["手里","shǒu li"],["还","hái"],["拿","ná"],["着","zhe"],["支","zhī"],["铅笔","qiān bǐ"]]},
+      {"zh":"“叔叔您好，我住楼下，您家孩子练琴……”","en":"\"Hello, sir. I live downstairs. Your child's piano practice...\"","words":[["叔叔","shū shu"],["您","nín"],["好","hǎo"],["我","wǒ"],["住","zhù"],["楼下","lóu xià"],["您","nín"],["家","jiā"],["孩子","hái zi"],["练","liàn"],["琴","qín"]]},
+      {"zh":"“孩子？”他回头看了看，屋里一个人也没有。","en":"\"Child?\" He looked back over his shoulder. There was no one in the apartment.","words":[["孩子","hái zi"],["他","tā"],["回头","huí tóu"],["看","kàn"],["了","le"],["看","kan"],["屋","wū"],["里","li"],["一","yí"],["个","gè"],["人","rén"],["也","yě"],["没有","méi yǒu"]]},
+      {"zh":"“女儿在外地上班呢，琴放着也是放着，我就自己随便弹弹。”","en":"\"My daughter works out of town. The piano's just sitting there anyway, so I play around on it a bit myself.\"","words":[["女儿","nǚ ér"],["在","zài"],["外地","wài dì"],["上班","shàng bān"],["呢","ne"],["琴","qín"],["放","fàng"],["着","zhe"],["也","yě"],["是","shì"],["放","fàng"],["着","zhe"],["我","wǒ"],["就","jiù"],["自己","zì jǐ"],["随便","suí biàn"],["弹","tán"],["弹","tan"]]},
+      {"zh":"说着，他脸有点儿红了：“吵着你了吧？”","en":"As he spoke, his face turned a little red. \"I've been disturbing you, haven't I?\"","words":[["说","shuō"],["着","zhe"],["他","tā"],["脸","liǎn"],["有点儿","yǒu diǎn r"],["红","hóng"],["了","le"],["吵","chǎo"],["着","zháo"],["你","nǐ"],["了","le"],["吧","ba"]]}
+    ],
+    [
+      {"zh":"上楼前想好的那些话，我一句也说不出来了。","en":"Of everything I'd planned to say before I came upstairs, I couldn't get out a single word.","words":[["上楼","shàng lóu"],["前","qián"],["想","xiǎng"],["好","hǎo"],["的","de"],["那些","nà xiē"],["话","huà"],["我","wǒ"],["一","yí"],["句","jù"],["也","yě"],["说","shuō"],["不","bu"],["出来","chū lai"],["了","le"]]},
+      {"zh":"“也没有，就是……中间那句，您老弹错。”","en":"\"Not really, it's just... that phrase in the middle, you always get it wrong.\"","words":[["也","yě"],["没有","méi yǒu"],["就是","jiù shì"],["中间","zhōng jiān"],["那","nà"],["句","jù"],["您","nín"],["老","lǎo"],["弹","tán"],["错","cuò"]]},
+      {"zh":"“你也听出来了？”他一下子来了精神，“我这手啊，一到那儿就乱！”","en":"\"You noticed it too?\" He perked up at once. \"As soon as I get to that part, my fingers won't do what I want them to!\"","words":[["你","nǐ"],["也","yě"],["听","tīng"],["出来","chū lai"],["了","le"],["他","tā"],["一下子","yí xià zi"],["来","lái"],["了","le"],["精神","jīng shen"],["我","wǒ"],["这","zhè"],["手","shǒu"],["啊","a"],["一","yí"],["到","dào"],["那儿","nà r"],["就","jiù"],["乱","luàn"]]}
+    ],
+    [
+      {"zh":"第二天七点半，琴声又响了，我正在吃面条。","en":"At seven thirty the next day, the piano started up again while I was eating noodles.","words":[["第二","dì èr"],["天","tiān"],["七","qī"],["点","diǎn"],["半","bàn"],["琴","qín"],["声","shēng"],["又","yòu"],["响","xiǎng"],["了","le"],["我","wǒ"],["正在","zhèng zài"],["吃","chī"],["面条","miàn tiáo"]]},
+      {"zh":"快到那一句的时候，我筷子停在碗边，没敢动。","en":"When he was about to reach that phrase, I froze with my chopsticks at the edge of the bowl, afraid to move.","words":[["快","kuài"],["到","dào"],["那","nà"],["一","yí"],["句","jù"],["的","de"],["时候","shí hou"],["我","wǒ"],["筷子","kuài zi"],["停","tíng"],["在","zài"],["碗","wǎn"],["边","biān"],["没","méi"],["敢","gǎn"],["动","dòng"]]},
+      {"zh":"过去了，没错。","en":"He got through it. No mistakes.","words":[["过去","guò qù"],["了","le"],["没错","méi cuò"]]},
+      {"zh":"楼上安静了一会儿，接着，地板“咚咚”响了两下。","en":"It was quiet upstairs for a moment, and then there were two thumps on the floor.","words":[["楼上","lóu shàng"],["安静","ān jìng"],["了","le"],["一会儿","yí huì r"],["接着","jiē zhe"],["地板","dì bǎn"],["咚","dōng"],["咚","dōng"],["响","xiǎng"],["了","le"],["两","liǎng"],["下","xià"]]}
+    ]
+  ],
+  "notes": [
+      {"zh":"平时也就算了，可","en":"This pattern means \"normally I could let it go, but\" and introduces the reason why this time is different."},
+      {"zh":"放着也是放着","en":"放着 means \"to be left sitting there.\" Here 放着也是放着 means \"it's just sitting there anyway,\" so he might as well play it."},
+      {"zh":"您老弹错","en":"Here 老 is an adverb meaning \"always\" or \"keep doing\", and it does not mean \"old\"."},
+      {"zh":"一……就","en":"This pattern means \"as soon as one thing happens, another follows,\" so he fumbles the moment he reaches that part."},
+      {"zh":"没敢动","en":"没敢动 means \"didn't dare move\" and describes what happened in this situation. 不敢动 means \"be afraid to move\" and can describe how someone feels now, generally, or at a particular time in the past."}
+  ]
+}

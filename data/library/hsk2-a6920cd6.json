@@ -1,0 +1,50 @@
+{
+  "id": "hsk2-a6920cd6",
+  "level": 2,
+  "style": "story",
+  "topic": "第一次一个人坐火车",
+  "title": "五车10F",
+  "english": "Car 5, Seat 10F",
+  "agents": {
+    "writer": "claude",
+    "editor": "codex",
+    "translator": "claude",
+    "pinyin": [
+      "local",
+      "codex-personal"
+    ],
+    "pinyinJudge": "codex",
+    "auditor": "codex-personal"
+  },
+  "paragraphs": [
+    [
+      {"zh":"去年十月，我第一次一个人坐火车，从苏州去南京看姐姐。","en":"Last October, I took a train by myself for the first time, going from Suzhou to Nanjing to see my older sister.","words":[["去年","qù nián"],["十","shí"],["月","yuè"],["我","wǒ"],["第一","dì yī"],["次","cì"],["一","yí"],["个","gè"],["人","rén"],["坐","zuò"],["火车","huǒ chē"],["从","cóng"],["苏州","sū zhōu"],["去","qù"],["南京","nán jīng"],["看","kàn"],["姐姐","jiě jie"]]},
+      {"zh":"上车前，妈妈打了三次电话，让我看好手机，别坐错车。","en":"Before I got on, my mom called three times, telling me to keep an eye on my phone and not get on the wrong train.","words":[["上车","shàng chē"],["前","qián"],["妈妈","mā ma"],["打","dǎ"],["了","le"],["三","sān"],["次","cì"],["电话","diàn huà"],["让","ràng"],["我","wǒ"],["看好","kàn hǎo"],["手机","shǒu jī"],["别","bié"],["坐","zuò"],["错","cuò"],["车","chē"]]},
+      {"zh":"车没坐错。","en":"I did get on the right train.","words":[["车","chē"],["没","méi"],["坐","zuò"],["错","cuò"]]}
+    ],
+    [
+      {"zh":"但是找到10F一看，已经有人了，是个穿红衣服的大哥，正睡觉呢。","en":"But when I found 10F, there was already someone in it: a guy in red, a bit older than me, who was asleep.","words":[["但是","dàn shì"],["找到","zhǎo dào"],["一","yí"],["看","kàn"],["已经","yǐ jīng"],["有","yǒu"],["人","rén"],["了","le"],["是","shì"],["个","ge"],["穿","chuān"],["红","hóng"],["衣服","yī fu"],["的","de"],["大哥","dà gē"],["正","zhèng"],["睡觉","shuì jiào"],["呢","ne"]]},
+      {"zh":"我又看了看手机上的票：五车10F，没错啊。","en":"I checked the ticket on my phone again: Car 5, Seat 10F. That was right.","words":[["我","wǒ"],["又","yòu"],["看","kàn"],["了","le"],["看","kan"],["手机","shǒu jī"],["上","shàng"],["的","de"],["票","piào"],["五","wǔ"],["车","chē"],["没错","méi cuò"],["啊","a"]]},
+      {"zh":"想叫他，又不好意思，就在旁边站着。","en":"I wanted to wake him, but I felt awkward about it, so I just stood there next to him.","words":[["想","xiǎng"],["叫","jiào"],["他","tā"],["又","yòu"],["不好意思","bù hǎo yì si"],["就","jiù"],["在","zài"],["旁边","páng biān"],["站","zhàn"],["着","zhe"]]},
+      {"zh":"站了二十多分钟，无锡都过了，他还在睡。","en":"I stood there for more than twenty minutes. We'd even passed Wuxi, and he was still asleep.","words":[["站","zhàn"],["了","le"],["二","èr"],["十","shí"],["多","duō"],["分钟","fēn zhōng"],["无锡","wú xī"],["都","dōu"],["过","guò"],["了","le"],["他","tā"],["还","hái"],["在","zài"],["睡","shuì"]]}
+    ],
+    [
+      {"zh":"快到常州的时候，他手机来电话了，人也醒了。","en":"When we were almost at Changzhou, his phone rang, and he woke up.","words":[["快","kuài"],["到","dào"],["常州","cháng zhōu"],["的","de"],["时候","shí hou"],["他","tā"],["手机","shǒu jī"],["来","lái"],["电话","diàn huà"],["了","le"],["人","rén"],["也","yě"],["醒","xǐng"],["了","le"]]},
+      {"zh":"等他打完电话，我小声问：“您好，您是不是坐错了？”","en":"I waited for him to finish his call, then asked quietly, \"Excuse me, are you maybe in the wrong seat?\"","words":[["等","děng"],["他","tā"],["打","dǎ"],["完","wán"],["电话","diàn huà"],["我","wǒ"],["小声","xiǎo shēng"],["问","wèn"],["您","nín"],["好","hǎo"],["您","nín"],["是不是","shì bu shì"],["坐","zuò"],["错","cuò"],["了","le"]]},
+      {"zh":"他看了看我的票，笑了：“你是五车，这儿是六车。”","en":"He took a look at my ticket and smiled. \"You're in Car 5. This is Car 6.\"","words":[["他","tā"],["看","kàn"],["了","le"],["看","kan"],["我","wǒ"],["的","de"],["票","piào"],["笑","xiào"],["了","le"],["你","nǐ"],["是","shì"],["五","wǔ"],["车","chē"],["这儿","zhè r"],["是","shì"],["六","liù"],["车","chē"]]},
+      {"zh":"我脸一下就红了，说了好几声“对不起”，拿上东西就走。","en":"My face immediately went red. I said \"sorry\" several times, grabbed my things, and left.","words":[["我","wǒ"],["脸","liǎn"],["一","yí"],["下","xià"],["就","jiù"],["红","hóng"],["了","le"],["说","shuō"],["了","le"],["好","hǎo"],["几","jǐ"],["声","shēng"],["对不起","duì bu qǐ"],["拿","ná"],["上","shàng"],["东西","dōng xi"],["就","jiù"],["走","zǒu"]]}
+    ],
+    [
+      {"zh":"五车的10F还真没人。","en":"And sure enough, 10F in Car 5 was empty.","words":[["五","wǔ"],["车","chē"],["的","de"],["还","hái"],["真","zhēn"],["没","méi"],["人","rén"]]},
+      {"zh":"我一坐下，妈妈的电话又来了：“怎么样，坐下了吗？”","en":"As soon as I sat down, my mom called again: \"So, how's it going? Have you sat down?\"","words":[["我","wǒ"],["一","yí"],["坐下","zuò xià"],["妈妈","mā ma"],["的","de"],["电话","diàn huà"],["又","yòu"],["来","lái"],["了","le"],["怎么样","zěn me yàng"],["坐下","zuò xià"],["了","le"],["吗","ma"]]},
+      {"zh":"“早坐下了，”我说，“常州都快到了。”","en":"\"I sat down ages ago,\" I said. \"We're almost at Changzhou.\"","words":[["早","zǎo"],["坐下","zuò xià"],["了","le"],["我","wǒ"],["说","shuō"],["常州","cháng zhōu"],["都","dōu"],["快","kuài"],["到","dào"],["了","le"]]}
+    ]
+  ],
+  "notes": [
+      {"zh":"大哥","en":"Although it literally means \"eldest brother\", it is also a friendly way to refer to a male stranger who seems somewhat older than you."},
+      {"zh":"无锡都过了","en":"都 here does not mean \"all\"; with 了 it means \"already\" or \"even\" and stresses how late or far along things are."},
+      {"zh":"您是不是坐错了","en":"Asking with 是不是 makes this a polite suggestion that something may be wrong, not a direct accusation."},
+      {"zh":"还真没人","en":"还真 shows that something really turns out to be true, often with a little surprise, like \"sure enough\"."},
+      {"zh":"一……又……","en":"一 before a verb means \"as soon as\", and here 又 in the second part shows that the mother's call is happening yet again."}
+  ]
+}
