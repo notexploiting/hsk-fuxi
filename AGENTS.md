@@ -9,6 +9,8 @@ Use functionality over aesthetics until the project owner changes this direction
 - Keep text at regular weight by default. Use bold, italics, or special formatting only when they serve a specific instructional, scientific, or technical purpose, such as a notation convention or a meaningful distinction in study material. Avoid decorative quote boxes.
 - Use short, literal labels and messages. Include explanations only when users need them to take the next step, understand a result, or understand consequences such as data loss. Omit taglines, rhetorical questions, promotional language, filler, and motivational copy. Keep errors, accessibility labels, and relevant status messages.
 
+- Page view is the exception. It follows the typography of printed Chinese articles and shows nothing that marks it as study material until the reader selects a word or opens the menu.
+
 ## Code and documentation
 
 - Use direct names, simple control flow and existing patterns. Add abstractions, dependencies, comments, and formatting only when they make the code easier to understand, verify, or maintain.

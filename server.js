@@ -29,6 +29,9 @@ const choices = {
   immersion: ["English", "1", "2", "3", "4", "5", "6", "中文"],
   translation: ["Hidden", "On demand", "Shown"],
   pinyin: ["All", "Unfamiliar", "Off"],
+  view: ["Page", "Study"],
+  theme: ["Light", "Paper", "Dark"],
+  textSize: ["Small", "Medium", "Large", "Extra large"],
   provider: ["Ollama", "OpenAI", "Gemini", "Claude"],
   engine: ["Device", "Azure"],
 };

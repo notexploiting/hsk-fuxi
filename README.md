@@ -26,6 +26,8 @@ docker compose up --pull never -d --wait
 
 ## Reading and reviewing
 
+- Readings open in Page view, set like a printed Chinese article without pinyin, English or study labels. Select a word for its pinyin and meaning at the bottom of the screen. 译 translates the sentence and 更多 opens the full entry and review ratings. 版式 changes the text size, background and audio, and switches to Study view.
+- Study view shows one sentence at a time with pinyin and translation options. The points below about pinyin and translation apply to it. The app remembers the view.
 - Open a reading to start it. Selecting a word, revealing a translation, selecting a sentence, or playing a sentence saves your place. **Mark as read** records exposure to the words in the reading. Reopening a finished reading preserves its status. The Library state dropdown also changes status.
 - Pinyin can appear over all words, unfamiliar words, or no words. Each definition shows contextual pinyin and available dictionary senses. Some pronunciation choices depend on context, and automatic analysis can make mistakes. Punctuation retains its original position.
 - **New** means no ratings yet. **Learning** means initial practice. **Review** means scheduled recall following initial practice. **Relearning** means practice after a lapse. **I know this word** temporarily overrides the schedule and is reversible. Review and explicitly known words count as familiar. All other states receive ruby in unfamiliar mode regardless of selected level.

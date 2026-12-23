@@ -682,5 +682,57 @@ export const strings={
   "Use at most 200 characters": [
     "密码最多两百个字符",
     7
+  ],
+  "Page view": [
+    "文章模式",
+    6
+  ],
+  "Study view": [
+    "学习模式",
+    6
+  ],
+  "Text and view": [
+    "版式",
+    7
+  ],
+  "Text size": [
+    "字号",
+    2
+  ],
+  "Small": [
+    "小",
+    1
+  ],
+  "Large": [
+    "大",
+    1
+  ],
+  "Extra large": [
+    "特大",
+    7
+  ],
+  "Background": [
+    "背景",
+    5
+  ],
+  "Light": [
+    "白色",
+    7
+  ],
+  "Paper": [
+    "米色",
+    7
+  ],
+  "Dark": [
+    "深色",
+    7
+  ],
+  "Finish": [
+    "读完",
+    2
+  ],
+  "Word details": [
+    "词语详情",
+    7
   ]
 };

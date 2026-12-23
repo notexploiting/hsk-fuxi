@@ -224,3 +224,130 @@ hr {
 }
 
 nav .active { text-decoration: underline; }
+
+/* Page view: a reading set like a printed article. */
+.page {
+  --paper: #fff;
+  --ink: #1f1f1f;
+  --faint: #767676;
+  --mark: #e9e9e9;
+  --size: 20px;
+  background: var(--paper);
+  color: var(--ink);
+}
+.theme-paper {
+  --paper: #f6f0e2;
+  --ink: #33291c;
+  --faint: #7a6a50;
+  --mark: #e6dac0;
+}
+.theme-dark {
+  --paper: #181818;
+  --ink: #cfcfcf;
+  --faint: #8f8f8f;
+  --mark: #3a3a3a;
+  color-scheme: dark;
+}
+.text-small {
+  --size: 17px;
+}
+.text-large {
+  --size: 24px;
+}
+.text-extra-large {
+  --size: 29px;
+}
+.page > header {
+  display: none;
+}
+.page main {
+  max-width: 760px;
+  padding: 12px 24px 160px;
+}
+.page article,
+.page h1 {
+  font-family:
+    "Songti SC", "Noto Serif CJK SC", "Noto Serif SC", "Source Han Serif SC",
+    STSong, SimSun, serif;
+}
+.page article {
+  background: none;
+  border: 0;
+  padding: 0;
+  margin: 28px 0 40px;
+  font-size: var(--size);
+  line-height: 1.95;
+}
+.page article h1 {
+  font-size: 1.65em;
+  font-weight: 700;
+  line-height: 1.4;
+  margin: 0 0 10px;
+}
+.page article p {
+  margin: 0 0 0.75em;
+  text-indent: 2em;
+  text-align: justify;
+  line-break: strict;
+}
+.page article .speech {
+  text-indent: 0;
+}
+.page article .byline {
+  text-indent: 0;
+  font:
+    14px system-ui,
+    sans-serif;
+  color: var(--faint);
+  margin-bottom: 32px;
+}
+.speaker {
+  color: var(--faint);
+}
+.word {
+  cursor: pointer;
+}
+.word:focus-visible {
+  outline: 2px solid var(--faint);
+}
+.page .current {
+  background: none;
+}
+.page .word.selected,
+.page .playing {
+  background: var(--mark);
+}
+.line {
+  scroll-margin: 30vh;
+}
+.quiet {
+  border: 0;
+  background: none;
+  color: var(--faint, inherit);
+  padding: 8px;
+}
+.quiet:hover {
+  background: var(--mark);
+}
+.ending {
+  justify-content: center;
+}
+#gloss {
+  position: fixed;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(760px, 100%);
+  max-height: 40vh;
+  overflow: auto;
+  padding: 12px 24px calc(12px + env(safe-area-inset-bottom));
+  background: var(--paper);
+  color: var(--ink);
+  border-top: 1px solid var(--faint);
+}
+#gloss p {
+  margin: 0 0 4px;
+}
+#gloss strong {
+  font-size: 20px;
+}
