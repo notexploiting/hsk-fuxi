@@ -1,15 +1,11 @@
-# HSK Fuxi Reader v0.6.0
+# HSK Fuxi Reader v0.7.0
 
 ## Changes
 
-- The Library has three tabs. Reading holds prose, Dialogues holds conversations and chats, and Songs holds lyrics. Each tab shows how many readings match the current search, level and state.
-- The Library shows the number of characters in each reading.
-- Finish in Page view opens the next unread reading of the same kind.
-- Six HSK 3 stories and diaries are divided into paragraphs. Their words are unchanged.
-- The reading pipeline has an essay style and a full length, which produces a page of prose sized for the level.
+- The library has 30 more readings in full paragraphs, five for each HSK level, for a total of 112. They are stories, personal essays, features and a diary entry, from about 200 characters at HSK 1 to about 1,600 at HSK 6. They are in the Reading tab. AI models wrote and checked them. A native speaker has not reviewed them.
 
 ## Install or upgrade
 
-Back up the volume before upgrading. Download compose.yaml, then run `docker compose pull` and `docker compose up -d --wait`. Open http://localhost:3000. Existing people, passwords, readings, progress and settings are kept, and existing readings are sorted into the tabs. Backups made with earlier releases can be restored.
+Back up the volume before upgrading. Download compose.yaml, then run `docker compose pull` and `docker compose up -d --wait`. Open http://localhost:3000. Existing people, passwords, readings, progress and settings are kept. The new readings are added at startup.
 
-The Compose file pins 0.6.0, binds to loopback and mounts a persistent volume. See the README for backups and rollback.
+The Compose file pins 0.7.0, binds to loopback and mounts a persistent volume. See the README for backups and rollback.
