@@ -4,6 +4,7 @@ import {
   align,
   dictionary,
   editions,
+  findPhrase,
   membership,
   tokenize,
 } from "../language.js";
@@ -92,6 +93,20 @@ export function checkWords(zh, words) {
   }
   return words;
 }
+// Every sense the dictionary lists for a word, in one numbered list.
+export const sensesOf = (w) => [
+  ...new Set((dictionary[w] ?? []).flatMap(([, senses]) => senses)),
+];
+export function checkMeanings({ zh, words, phrases = [] }) {
+  for (const [w, , en, sense] of words) {
+    if (!en?.trim()) throw Error(w + " has no meaning in: " + zh);
+    if (sense && !sensesOf(w).includes(sense))
+      throw Error("The dictionary has no such sense of " + w + ": " + sense);
+  }
+  for (const [w, en] of phrases)
+    if (!en?.trim() || !findPhrase(zh, align(zh, words), w).length)
+      throw Error("A phrase does not match the sentence: " + w);
+}
 const charsByLevel = [1, 2, 3, 4, 5, 6].map(
   (level) =>
     new Set(
@@ -139,9 +154,13 @@ export function checkReading(reading) {
   if (!/^[a-z0-9-]+$/.test(reading.id)) throw Error("Invalid reading ID");
   if (!(reading.level >= 1 && reading.level <= 6)) throw Error("Invalid level");
   if (!reading.english?.trim()) throw Error("The title has no translation");
-  for (const { zh, en, words } of reading.paragraphs.flat()) {
+  const sentences = reading.paragraphs.flat();
+  // Meanings are added to a whole reading at once.
+  const explained = sentences.some((s) => s.words.some((word) => word[2]));
+  for (const { zh, en, words, phrases } of sentences) {
     if (!/[a-z0-9]/i.test(en ?? "")) throw Error("No translation: " + zh);
     checkWords(zh, words);
+    if (explained) checkMeanings({ zh, words, phrases });
   }
   for (const note of reading.notes) {
     if (!note.en?.trim()) throw Error("Incomplete note");

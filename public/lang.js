@@ -750,5 +750,13 @@ export const strings={
   "characters": [
     "字",
     1
+  ],
+  "In this sentence": [
+    "在这句话里",
+    7
+  ],
+  "Common meanings": [
+    "常用意思",
+    7
   ]
 };

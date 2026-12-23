@@ -19,7 +19,7 @@ import http from "node:http";
 
 const tmp = mkdtempSync(join(tmpdir(), "fuxi-tests-"));
 process.env.DATA_DIR = join(tmp, "unit");
-const { editions, membership, dictionary, tokenize, fold, align } =
+const { editions, membership, dictionary, tokenize, fold, align, prepare } =
   await import("../core.js");
 const adapters = await import("../providers.js");
 const article = {
@@ -144,6 +144,40 @@ test("offsets, punctuation, repeated words and contextual readings", () => {
   );
   assert.ok(tokens.some((t) => t.w === "银行"));
   assert.ok(tokens.some((t) => !t.word));
+});
+test("a word and a phrase keep their meaning in the sentence", () => {
+  const zh = "闻起来很香，看起来也香。";
+  const { body } = prepare(
+    "x",
+    [
+      [
+        {
+          zh,
+          en: "It smells good and looks good too.",
+          words: [
+            ["闻", "wén", "to smell", "to smell"],
+            ["起来", "qǐ lai", "seems, when sensed"],
+            ["很", "hěn", "very", "very"],
+            ["香", "xiāng", "fragrant", "fragrant"],
+            ["看", "kàn", "to look"],
+            ["起来", "qǐ lai", "seems, when sensed"],
+            ["也", "yě", "also"],
+            ["香", "xiāng", "appetizing"],
+          ],
+          phrases: [["闻起来", "smells (a certain way)"]],
+        },
+      ],
+    ],
+    membership(editions["2.0"]),
+    3,
+  );
+  const [s] = body[0];
+  assert.equal(s.tokens[0].en, "to smell");
+  assert.equal(s.tokens[0].sense, "to smell");
+  assert.equal(s.tokens[1].sense, undefined);
+  assert.deepEqual(s.phrases, [
+    { w: "闻起来", en: "smells (a certain way)", at: 0, end: 3 },
+  ]);
 });
 test("schema rejects missing or unaligned sentences", () => {
   assert.deepEqual(adapters.validate(JSON.stringify(article)), {
@@ -400,7 +434,7 @@ test("library readings use stored pinyin, speakers and notes", async () => {
   assert.deepEqual(r.notes, file.notes);
   assert.deepEqual(
     sentences.map((s) => s.tokens.filter((t) => t.word).map((t) => [t.w, t.py])),
-    file.paragraphs.flat().map((s) => s.words),
+    file.paragraphs.flat().map((s) => s.words.map(([w, py]) => [w, py])),
   );
   assert.throws(() => align("我还钱。", [["我", "wǒ"]]));
 });

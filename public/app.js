@@ -544,7 +544,7 @@ function drawReader() {
           async () => {
             tokenFocus = { id: s.id, at: token.at };
             await position(s);
-            await word(token.w, s.zh, token.py, true);
+            await word(token.w, s.zh, token.py, true, inSentence(token, s));
           },
           "token",
         );
@@ -748,6 +748,8 @@ async function gloss(target, token, s) {
   ]);
   if (!target.classList.contains("selected")) return;
   const [form] = likelyFirst(x.forms, token.py);
+  const found = inSentence(token, s);
+  const common = form && t("Common meanings") + ": " + form[1].slice(0, 2).join("; ");
   const box = $("#gloss");
   const translation = quiet("译", "Show translation", () =>
     translation.replaceWith(el("p", "", s.en)),
@@ -758,18 +760,23 @@ async function gloss(target, token, s) {
       "",
       el("strong", "", token.w),
       " " + (token.py || form?.[0] || "") + " ",
-      form ? form[1].slice(0, 2).join("; ") : t("No dictionary entry"),
+      found.en ?? common ?? t("No dictionary entry"),
     ),
+    ...phraseLines(found),
     row(
       quiet("听", "Play word", () => play([{ zh: token.w }], 0)),
       translation,
       quiet("更多", "Word details", () => {
         closeGloss();
-        return word(token.w, s.zh, token.py, false);
+        return word(token.w, s.zh, token.py, false, found);
       }),
     ),
   );
   box.hidden = false;
+  // Keep the selected word above the note.
+  const covered =
+    target.getBoundingClientRect().bottom - box.getBoundingClientRect().top;
+  if (covered > 0) window.scrollBy(0, covered + 16);
 }
 function closeGloss() {
   $("#gloss").hidden = true;
@@ -815,7 +822,29 @@ function likelyFirst(forms, py) {
     senses.length;
   return [...forms].sort((a, b) => score(b) - score(a));
 }
-async function word(w, context = "", py = "", exposure = true) {
+// What a library reading says about a word in its sentence.
+const inSentence = (token, s) => ({
+  en: token.en,
+  sense: token.sense,
+  phrases: (s.phrases ?? []).filter((x) => x.at <= token.at && x.end >= token.end),
+});
+const phraseLines = ({ phrases = [] }) =>
+  phrases.map((x) => el("p", "", x.w + " = " + x.en));
+// All dictionary entries, with the sense used in the sentence marked.
+function senseList(forms, sense) {
+  const used = forms.find(([, senses]) => senses.includes(sense));
+  return [...forms]
+    .sort((a, b) => (b === used) - (a === used))
+    .map((form) => {
+      const line = el("p", "", form[0] + " · ");
+      form[1].forEach((s, i) => {
+        if (i) line.append(" / ");
+        line.append(form === used && s === sense ? el("mark", "", s) : s);
+      });
+      return line;
+    });
+}
+async function word(w, context = "", py = "", exposure = true, found = {}) {
   const x = await api("word", { w, context, exposure }),
     s = x.familiarity || "New";
   const forms = likelyFirst(x.forms, py);
@@ -827,11 +856,18 @@ async function word(w, context = "", py = "", exposure = true) {
       drawReader();
     } else if (page === "Vocabulary") await vocabulary();
     else if (page === "Review") await review();
-    await word(w, context, py, false);
+    await word(w, context, py, false, found);
   }
+  const senses = el(
+    "details",
+    "",
+    head("summary", "All readings and senses"),
+    ...senseList(forms, found.sense),
+  );
+  senses.open = !!found.en;
   modal(
     head("h2", w),
-    py ? el("b", "", py) : null,
+    py ? el("b", "", py + " ") : null,
     el(
       "small",
       "",
@@ -839,30 +875,24 @@ async function word(w, context = "", py = "", exposure = true) {
         ? "HSK " + p.edition + " · " + x.level
         : t("Outside this edition"),
     ),
-    forms.length
+    found.en ? el("p", "", t("In this sentence") + ": " + found.en) : null,
+    ...phraseLines(found),
+    forms.length && !found.en
       ? el(
           "p",
           "",
+          t("Common meanings") + ": ",
           el("b", "", forms[0][0]),
           " · " + forms[0][1].slice(0, 3).join(" / "),
         )
       : null,
-    forms.length > 1 || forms[0]?.[1].length > 3
-      ? el(
-          "details",
-          "",
-          head("summary", "All readings and senses"),
-          ...forms.map(([pron, g]) =>
-            el("p", "", pron + " · " + g.join(" / ")),
-          ),
-        )
-      : null,
+    forms.length > 1 || forms[0]?.[1].length > (found.en ? 0 : 3) ? senses : null,
     !forms.length ? head("p", "No dictionary entry") : null,
     el("p", "", context || x.context || ""),
     btn("Play word", () => play([{ zh: w }], 0)),
     row(
       ...[...new Set(w)].map((c) =>
-        btn(c, () => character(c, () => word(w, context, py))),
+        btn(c, () => character(c, () => word(w, context, py, true, found))),
       ),
     ),
     el("hr"),

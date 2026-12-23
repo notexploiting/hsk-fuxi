@@ -26,6 +26,7 @@ const { values: options } = parseArgs({
     count: { type: "string", default: "1" },
     jobs: { type: "string", default: "1" },
     audit: { type: "string", multiple: true },
+    explain: { type: "string", multiple: true },
     resume: { type: "boolean", default: false },
   },
 });
@@ -104,7 +105,10 @@ function newState(turn) {
 // An existing reading skips the writing step and gets new pinyin.
 function auditState(id, turn) {
   const { agents, ...reading } = readJson(libraryDir + id + ".json");
-  for (const s of reading.paragraphs.flat()) delete s.words;
+  for (const s of reading.paragraphs.flat()) {
+    delete s.words;
+    delete s.phrases;
+  }
   return {
     turn,
     reading,
@@ -114,6 +118,16 @@ function auditState(id, turn) {
     ].filter(Boolean),
     done: ["write"],
   };
+}
+// An existing reading keeps its text and pinyin and gets new meanings.
+function explainState(id, turn) {
+  const { agents = {}, ...reading } = readJson(libraryDir + id + ".json");
+  delete agents.meanings;
+  for (const s of reading.paragraphs.flat()) {
+    s.words = s.words.map(([w, py]) => [w, py]);
+    delete s.phrases;
+  }
+  return { turn, reading, agents, done: ["write", "edit", "annotate", "audit"] };
 }
 // Start at a random writer, so that separate runs of one reading use them all.
 const firstTurn = Math.floor(Math.random() * config.writers.length);
@@ -128,6 +142,13 @@ else if (options.audit) {
         .map((r) => r.id)
     : options.audit;
   ids.forEach((id, i) => queue.push(() => auditState(id, i)));
+} else if (options.explain) {
+  const ids = options.explain.includes("all")
+    ? readLibrary()
+        .filter((r) => !r.agents?.meanings)
+        .map((r) => r.id)
+    : options.explain;
+  ids.forEach((id, i) => queue.push(() => explainState(id, i)));
 } else for (let i = 0; i < count; i++) queue.push(() => newState(firstTurn + i));
 
 const total = queue.length;
@@ -139,12 +160,15 @@ async function worker() {
     const id = state.reading.id;
     const log = (message) => console.log(id + ": " + message);
     save(state);
+    let finished = state.done?.length ?? 0;
     try {
       const reading = await produce(state, {
         config,
         save: (s) => {
           save(s);
-          log(s.done.at(-1) + " done");
+          // A long step also saves its progress.
+          if (s.done.length > finished) log(s.done.at(-1) + " done");
+          finished = s.done.length;
         },
         ask: createAsk(config.agents, log),
       });
