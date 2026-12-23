@@ -148,23 +148,23 @@ Set a password on the server first|请先在服务器上设置密码
 Username|用户名
 Wrong username or password|用户名或密码不对
 Account|账号
-Current password|现在的密码
+Current password|当前密码
 New password|新密码
 Change password|修改密码
 Password changed. Your other devices are signed out.|密码已修改，其他设备已退出登录。
 Password changed. Their devices are signed out.|密码已修改，对方的设备已退出登录。
 Users|用户
 Each person has their own settings, progress and reviews.|每个人都有自己的设置、学习进度和复习记录。
-Can use AI|可以使用人工智能
+Can use AI|可以使用 AI
 Reset password|重设密码
 Remove|删除
 Remove this person?|删除这个用户吗？
 Their progress and readings will be deleted.|对方的学习进度和文章会被删除。
 Add user|添加用户
-AI and speech services|人工智能和语音服务
+AI and speech services|AI 和语音服务
 Optional. The library, reviews and device voices work without these.|可以不设置。不用这些服务，也可以阅读、复习和使用设备语音。
 Use at least 8 characters|密码至少要有八个字符
 Choose a username|请填写用户名
 That username is taken|这个用户名已经有人用了
-Owner only|只有管理员可以这样做
-AI use is not allowed|你还不能使用人工智能
+Owner only|只有管理员可以操作
+AI use is not allowed|无法使用 AI 功能

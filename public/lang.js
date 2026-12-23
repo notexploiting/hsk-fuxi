@@ -600,8 +600,8 @@ export const strings={
     7
   ],
   "Current password": [
-    "现在的密码",
-    4
+    "当前密码",
+    6
   ],
   "New password": [
     "新密码",
@@ -628,8 +628,8 @@ export const strings={
     7
   ],
   "Can use AI": [
-    "可以使用人工智能",
-    7
+    "可以使用 AI",
+    4
   ],
   "Reset password": [
     "重设密码",
@@ -652,7 +652,7 @@ export const strings={
     7
   ],
   "AI and speech services": [
-    "人工智能和语音服务",
+    "AI 和语音服务",
     7
   ],
   "Optional. The library, reviews and device voices work without these.": [
@@ -672,11 +672,11 @@ export const strings={
     7
   ],
   "Owner only": [
-    "只有管理员可以这样做",
+    "只有管理员可以操作",
     7
   ],
   "AI use is not allowed": [
-    "你还不能使用人工智能",
+    "无法使用 AI 功能",
     7
   ]
 };

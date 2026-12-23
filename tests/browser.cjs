@@ -43,7 +43,7 @@ const { chromium } = require("playwright-core"),
       sel = (s) => page.getByRole("combobox", { name: s, exact: true }).first();
     if (process.argv.includes("--login")) {
       const text = (s) =>
-        page.getByRole("textbox", { name: s, exact: true }).first();
+        page.locator("#signin").getByRole("textbox", { name: s, exact: true });
       const signIn = async (name, password) => {
         await text("Username").fill(name);
         await text("Password").fill(password);
@@ -69,7 +69,7 @@ const { chromium } = require("playwright-core"),
       await button("Sign out").click();
 
       await signIn("friend", "friend password");
-      await button("Start reading").or(button("Open reading")).waitFor();
+      await button("Open reading").waitFor();
       assert.equal(await button("Generate readings").count(), 0);
       await button("Settings").click();
       await button("Change password").waitFor();
