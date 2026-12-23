@@ -59,7 +59,7 @@ test("the app stays open until a password is set, unless login is required", asy
 });
 
 test("a password protects every action and is stored only as a hash", async () => {
-  assert.equal(savePassword("too short").status, 1);
+  assert.equal(savePassword("7 chars").status, 1);
   assert.equal(savePassword(password).status, 0);
   const file = join(data, "login.json");
   assert.equal(statSync(file).mode & 0o777, 0o600);

@@ -6,7 +6,7 @@ import { setPassword } from "./login.js";
 // Discard the terminal echo so the password is not shown.
 const hidden = new Writable({ write: (chunk, encoding, done) => done() });
 const terminal = process.stdin.isTTY === true;
-if (terminal) process.stdout.write("New password (12 characters or more): ");
+if (terminal) process.stdout.write("New password (8 characters or more): ");
 const lines = createInterface({
   input: process.stdin,
   output: hidden,
