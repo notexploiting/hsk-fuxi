@@ -38,13 +38,45 @@ export const styles = {
     "A scene from a modern TV drama. Spoken lines have a speaker. Stage directions are in （） with an empty speaker.",
   article:
     "A short magazine column or feature for ordinary Chinese readers, with a natural headline and connected paragraphs of several sentences. Use concrete everyday detail. Do not invent statistics, studies, news events or quotes from real people. speaker is empty.",
+  essay:
+    "A personal essay (随笔) in the first person about one small thing in the writer's own life, moving from a concrete scene to what the writer noticed. Restrained, with no moral. speaker is empty.",
   post: "A 朋友圈 post by 我 followed by comments and replies. Every line has a speaker.",
 };
 export const lengths = {
   short: "6 to 9 sentences",
   medium: "12 to 16 sentences",
   long: "20 to 28 sentences",
+  full: "a full page of prose",
 };
+// Chinese characters in a full reading, by level.
+const fullLength = [
+  [200, 300],
+  [300, 450],
+  [500, 700],
+  [800, 1000],
+  [1000, 1500],
+  [1500, 2000],
+];
+const countCharacters = (paragraphs) =>
+  (paragraphs.flat().map((s) => s.zh).join("").match(/\p{Script=Han}/gu) ?? [])
+    .length;
+function describeLength(level, length) {
+  if (length !== "full") return lengths[length];
+  const [least, most] = fullLength[level - 1];
+  return `${least} to ${most} Chinese characters in total, in connected paragraphs of 3 to 7 sentences, as in a magazine. Count before answering. Let events or ideas develop from paragraph to paragraph, and do not pad. People may speak inside a paragraph, in “ ”, but the text is mainly narration. speaker is always empty.`;
+}
+// Models miscount, so a full reading may be a little outside its range.
+function checkLength(level, { paragraphs }) {
+  const [least, most] = fullLength[level - 1];
+  const n = countCharacters(paragraphs);
+  if (n < least * 0.9 || n > most * 1.2)
+    throw Error(
+      `The text has ${n} Chinese characters and needs ${least} to ${most}`,
+    );
+  if (paragraphs.flat().some((s) => s.speaker))
+    throw Error("speaker must be empty in every sentence");
+  if (paragraphs.length < 3) throw Error("Use at least three paragraphs");
+}
 const nativeStandard = `Standard: a native speaker from mainland China would believe another native wrote this for natives, using simple words.
 - Use what people actually say in this situation today, including natural particles (吧, 呢, 啊, 嘛), dropped subjects, and set phrases.
 - Avoid translated English, textbook drills, stacked 很 + adjective, needless 我/你/他 and 的, needless linking words, neat moral endings, and lines where characters explain what both already know.
@@ -101,11 +133,12 @@ async function write(state, { ask, config }) {
 
 Topic: ${topic}
 Form: ${styles[style]}
-Length: ${lengths[length]}
+Length: ${describeLength(level, length)}
 
 ${nativeStandard}
 
 Build it on one small, specific situation with a reason to keep reading. Do not reuse these titles or their plots: ${avoid.join("；") || "none"}
+Names already used too often: 小雨, 林悦, 老周, 小林, 老李, 小王. Choose other names.
 
 ${allowed}
 
@@ -120,6 +153,7 @@ Return title (Chinese), names (every person or place name used), and paragraphs.
       (draft) => {
         draft.paragraphs = draft.paragraphs.filter((p) => p.length);
         checkChinese(draft);
+        if (length === "full") checkLength(level, draft);
         return draft;
       },
     );
@@ -247,13 +281,19 @@ ${JSON.stringify(
   sentences.forEach((s, i) => (s.en ||= answer.byNumber.get(i + 1).trim()));
 }
 
+// A long text is annotated in parts, because the local model cannot return the
+// words of a whole page in one answer.
+const annotateAtOnce = 28;
+async function annotate(state, tools) {
+  const todo = () => state.reading.paragraphs.flat().filter((s) => !s.words);
+  while (todo().length)
+    await annotatePart(state, tools, todo().slice(0, annotateAtOnce));
+}
 // Two agents read each sentence separately. If they agree, their answer is used.
 // A third agent settles the rest.
-async function annotate(state, { ask, config }) {
+async function annotatePart(state, { ask, config }, todo) {
   const { reading, names } = state;
   const sentences = reading.paragraphs.flat();
-  const todo = sentences.filter((s) => !s.words);
-  if (!todo.length) return;
   const schema = object({
     sentences: list(object({ n: { type: "integer" }, words: wordList })),
   });
@@ -335,7 +375,9 @@ async function audit(state, { ask, config }) {
     independent(config.reviewers, config.agents, state.agents.writer),
     state.turn + 1,
   );
-  for (let round = 1; round <= 4; round++) {
+  // A longer text has more to correct.
+  const rounds = state.request?.length === "full" ? 6 : 4;
+  for (let round = 1; round <= rounds; round++) {
     const sentences = reading.paragraphs.flat();
     const { name, answer } = await ask(
       reviewers,
@@ -427,7 +469,7 @@ ${JSON.stringify(
     }
     if (!checkAgain) return;
   }
-  throw new Rejected("The auditor still found errors after four rounds");
+  throw new Rejected(`The auditor still found errors after ${rounds} rounds`);
 }
 
 const steps = {

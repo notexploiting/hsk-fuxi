@@ -50,6 +50,18 @@ function libraryBody(x) {
   return libraryBodies.get(x.id);
 }
 
+// Songs are marked in the library file. In a dialogue most sentences have a speaker.
+export const kinds = ["Reading", "Dialogues", "Songs"];
+const songs = new Set(library.filter((x) => x.style === "song").map((x) => x.id));
+function kindOf(id, body) {
+  if (songs.has(id)) return "Songs";
+  const sentences = body.flat();
+  const spoken = sentences.filter((s) => s.speaker).length;
+  return spoken * 2 >= sentences.length ? "Dialogues" : "Reading";
+}
+const countCharacters = (body) =>
+  body.flat().reduce((n, s) => n + (s.zh.match(/\p{Script=Han}/gu) ?? []).length, 0);
+
 // Each person has a complete database of their own, so no query can reach
 // another person's data. The owner keeps the original file name.
 mkdirSync(join(dir, "users"), { recursive: true, mode: 0o700 });
@@ -129,6 +141,27 @@ PRAGMA user_version=1`);
  CREATE INDEX reading_status ON readings(status,updated DESC);
  PRAGMA user_version=3`),
     );
+  // The version stays 3 because older releases ignore these two columns.
+  const columns = all("pragma table_info(readings)").map((x) => x.name);
+  if (!columns.includes("kind"))
+    tx(() =>
+      db.exec(
+        "ALTER TABLE readings ADD COLUMN kind TEXT; ALTER TABLE readings ADD COLUMN characters INTEGER",
+      ),
+    );
+  // Readings from an older release or an older backup have no kind yet.
+  function fillKinds() {
+    for (const { id, body } of all("select id,body from readings where kind is null")) {
+      const paragraphs = JSON.parse(body);
+      run(
+        "update readings set kind=?,characters=? where id=?",
+        kindOf(id, paragraphs),
+        countCharacters(paragraphs),
+        id,
+      );
+    }
+  }
+  tx(fillKinds);
   for (const [ed, rows] of Object.entries(editions))
     if (!one("select 1 from members where edition=?", ed))
       tx(() => {
@@ -143,7 +176,7 @@ PRAGMA user_version=1`);
       level,
     );
     run(
-      "insert into readings(id,title,en,level,edition,body,search,inside,total,position) values(?,?,?,?,?,?,?,?,?,?)",
+      "insert into readings(id,title,en,level,edition,body,search,inside,total,position,kind,characters) values(?,?,?,?,?,?,?,?,?,?,?,?)",
       id,
       title,
       en,
@@ -154,6 +187,8 @@ PRAGMA user_version=1`);
       inside,
       total,
       body[0][0].id,
+      kindOf(id, body),
+      countCharacters(body),
     );
   }
   read("readings.json").forEach(([title, en, p], i) => {
@@ -243,6 +278,7 @@ PRAGMA user_version=1`);
     run,
     tx,
     addReading,
+    fillKinds,
     prefs,
     expose,
     rate,

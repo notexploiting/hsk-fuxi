@@ -26,6 +26,7 @@ docker compose up --pull never -d --wait
 
 ## Reading and reviewing
 
+- The Library has three tabs. Reading holds prose, Dialogues holds conversations and chats, and Songs holds lyrics. The number on each tab follows the search, level and state.
 - Readings open in Page view, set like a printed Chinese article without pinyin, English or study labels. Select a word for its pinyin and meaning at the bottom of the screen. 译 translates the sentence and 更多 opens the full entry and review ratings. 版式 changes the text size, background and audio, and switches to Study view.
 - Study view shows one sentence at a time with pinyin and translation options. The points below about pinyin and translation apply to it. The app remembers the view.
 - Open a reading to start it. Selecting a word, revealing a translation, selecting a sentence, or playing a sentence saves your place. **Mark as read** records exposure to the words in the reading. Reopening a finished reading preserves its status. The Library state dropdown also changes status.
@@ -70,7 +71,7 @@ npm run generate -- --audit READING-ID
 | Audit | A different model family than the writer | Checks Chinese, pinyin, English and notes. Corrected Chinese, pinyin or meaning is checked again |
 | Check | Code | Vocabulary level, one valid syllable for each character, no missing translation |
 
-Topics come from scripts/topics.txt, least used first. Styles are chat, dialogue, story, diary, drama, article and post. Lengths are short, medium and long. `--jobs` sets how many readings run at once. The default is 1, which suits a computer with 8 GB of memory, because each reading starts up to two Claude or Codex processes.
+Topics come from scripts/topics.txt, least used first. Styles are chat, dialogue, story, diary, drama, article, essay and post. Lengths are short, medium, long and full. A full reading is a page of prose in paragraphs, from 200–300 characters at HSK 1 to 1,500–2,000 at HSK 6. Use it with story, essay, article or diary. `--jobs` sets how many readings run at once. The default is 1, which suits a computer with 8 GB of memory, because each reading starts up to two Claude or Codex processes.
 
 A run can be stopped at any time. `--resume` continues from the last finished step. When an account fails or reaches its limit, another agent takes over for 15 minutes. If no suitable agent is left, the reading waits for `--resume`. Finished states in var/finished list every correction and its reason. Rejected readings are in var/rejected.
 

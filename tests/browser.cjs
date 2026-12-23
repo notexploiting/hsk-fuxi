@@ -169,6 +169,7 @@ const { chromium } = require("playwright-core"),
     await button("Back to library").click();
     await page.getByRole("textbox", { name: "Search title or text" }).fill("");
     await button("Search").click();
+    await page.getByRole("button", { name: /^Dialogues/ }).click();
     await page
       .locator(".card.spread", { hasText: "Have you eaten?" })
       .getByRole("button", { name: "Open reading" })
@@ -180,6 +181,13 @@ const { chromium } = require("playwright-core"),
     await page.getByText("Notes", { exact: true }).click();
     await page.locator("details p").first().waitFor();
     await button("Back to library").click();
+    await page
+      .locator('button[aria-pressed="true"]', { hasText: "Dialogues" })
+      .waitFor();
+    await page.getByRole("button", { name: /^Reading/ }).click();
+    await page
+      .locator('button[aria-pressed="true"]', { hasText: "Reading" })
+      .waitFor();
     await page
       .getByRole("textbox", { name: "Search title or text" })
       .fill("borrowed bicycle");

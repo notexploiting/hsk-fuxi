@@ -182,3 +182,7 @@ Paper|米色
 Dark|深色
 Finish|读完
 Word details|词语详情
+Reading|文章
+Dialogues|对话
+Songs|歌曲
+characters|字

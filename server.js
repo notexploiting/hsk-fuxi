@@ -8,6 +8,7 @@ import {
   dictionary,
   defaults,
   fold,
+  kinds,
   library,
 } from "./core.js";
 import {
@@ -109,6 +110,11 @@ function restore(store, user, data) {
       run("delete from " + table);
       const cols = all("pragma table_info(" + table + ")").map((x) => x.name);
       for (const row of data[table]) {
+        // These are worked out below, so older backups do not need them.
+        if (table === "readings") {
+          row.kind = null;
+          row.characters = null;
+        }
         check(cols.every((k) => Object.hasOwn(row, k)));
         if (table === "settings") {
           if (user.owner || !ownerSettings.includes(row.k))
@@ -150,6 +156,7 @@ function restore(store, user, data) {
         }
       }
     }
+    store.fillKinds();
   });
 }
 // The person's own settings with the owner's provider choices.
@@ -247,7 +254,8 @@ async function api(action, b, user) {
       check(typeof b.text === "string" && b.text.length <= 4000);
       return azure(p, b.text);
     case "library": {
-      const cols = "id,title,en,level,status,position,inside,total,updated";
+      const cols =
+        "id,title,en,level,status,position,inside,total,updated,kind,characters";
       const where = [],
         params = [];
       if (b.level) {
@@ -269,8 +277,21 @@ async function api(action, b, user) {
           params.push(b.q);
         }
       }
+      const matching = where.length ? " where " + where.join(" and ") : "";
+      const counts = Object.fromEntries(
+        all(
+          "select kind,count(*) n from readings" + matching + " group by kind",
+          ...params,
+        ).map((x) => [x.kind, x.n]),
+      );
+      if (b.kind) {
+        check(kinds.includes(b.kind));
+        where.push("kind=?");
+        params.push(b.kind);
+      }
       const condition = where.length ? " where " + where.join(" and ") : "";
       return {
+        counts,
         resume: one(
           "select " +
             cols +

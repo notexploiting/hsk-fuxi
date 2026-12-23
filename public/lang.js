@@ -734,5 +734,21 @@ export const strings={
   "Word details": [
     "词语详情",
     7
+  ],
+  "Reading": [
+    "文章",
+    4
+  ],
+  "Dialogues": [
+    "对话",
+    4
+  ],
+  "Songs": [
+    "歌曲",
+    7
+  ],
+  "characters": [
+    "字",
+    1
   ]
 };
