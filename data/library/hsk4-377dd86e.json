@@ -1,0 +1,50 @@
+{
+  "id": "hsk4-377dd86e",
+  "level": 4,
+  "style": "dialogue",
+  "topic": "要不要辞职去别的城市",
+  "title": "这盆花你先养几天",
+  "english": "Look After This Plant for a Few Days",
+  "agents": {
+    "writer": "claude",
+    "editor": "codex",
+    "translator": "claude",
+    "pinyin": [
+      "local",
+      "claude"
+    ],
+    "pinyinJudge": "codex",
+    "auditor": "codex"
+  },
+  "paragraphs": [
+    [
+      {"speaker":"何佳","zh":"给，这盆花你先帮我养几天。","en":"Here, look after this plant for me for a few days.","words":[["给","gěi"],["这","zhè"],["盆","pén"],["花","huā"],["你","nǐ"],["先","xiān"],["帮","bāng"],["我","wǒ"],["养","yǎng"],["几","jǐ"],["天","tiān"]]},
+      {"speaker":"林悦","zh":"又出差啊？","en":"Another business trip?","words":[["又","yòu"],["出差","chū chāi"],["啊","a"]]},
+      {"speaker":"何佳","zh":"不是，杭州那家公司要我了，让我星期五以前回个话。","en":"No, that company in Hangzhou offered me the job, and they want an answer before Friday.","words":[["不","bú"],["是","shì"],["杭州","háng zhōu"],["那","nà"],["家","jiā"],["公司","gōng sī"],["要","yào"],["我","wǒ"],["了","le"],["让","ràng"],["我","wǒ"],["星期","xīng qī"],["五","wǔ"],["以前","yǐ qián"],["回","huí"],["个","ge"],["话","huà"]]},
+      {"speaker":"林悦","zh":"行啊你，工资怎么样？","en":"Look at you! How's the pay?","words":[["行","xíng"],["啊","a"],["你","nǐ"],["工资","gōng zī"],["怎么样","zěn me yàng"]]},
+      {"speaker":"何佳","zh":"比现在多三千，不过那边房租贵，算下来也剩不了多少。","en":"Three thousand more than I make now, but rent's expensive there, so when you work it all out, I won't have much left over.","words":[["比","bǐ"],["现在","xiàn zài"],["多","duō"],["三","sān"],["千","qiān"],["不过","bú guò"],["那边","nà biān"],["房租","fáng zū"],["贵","guì"],["算","suàn"],["下来","xià lai"],["也","yě"],["剩","shèng"],["不","bu"],["了","liǎo"],["多少","duō shao"]]}
+    ],
+    [
+      {"speaker":"林悦","zh":"那你图什么呀？","en":"Then what's in it for you?","words":[["那","nà"],["你","nǐ"],["图","tú"],["什么","shén me"],["呀","ya"]]},
+      {"speaker":"何佳","zh":"在这儿干了五年，天天就是那几张表格，闭着眼睛都能做完。","en":"I've been working here for five years, and every day it's just the same few spreadsheets. I could do them with my eyes closed.","words":[["在","zài"],["这儿","zhè r"],["干","gàn"],["了","le"],["五","wǔ"],["年","nián"],["天","tiān"],["天","tiān"],["就是","jiù shì"],["那","nà"],["几","jǐ"],["张","zhāng"],["表格","biǎo gé"],["闭","bì"],["着","zhe"],["眼睛","yǎn jing"],["都","dōu"],["能","néng"],["做","zuò"],["完","wán"]]},
+      {"speaker":"林悦","zh":"跟你妈说了没？","en":"Have you told your mom?","words":[["跟","gēn"],["你","nǐ"],["妈","mā"],["说","shuō"],["了","le"],["没","méi"]]},
+      {"speaker":"何佳","zh":"说了，她一晚上没理我，今天早上又问我杭州冬天冷不冷。","en":"Yeah. She ignored me all evening, then this morning she asked me if it gets cold in Hangzhou in the winter.","words":[["说","shuō"],["了","le"],["她","tā"],["一","yì"],["晚上","wǎn shang"],["没","méi"],["理","lǐ"],["我","wǒ"],["今天","jīn tiān"],["早上","zǎo shang"],["又","yòu"],["问","wèn"],["我","wǒ"],["杭州","háng zhōu"],["冬天","dōng tiān"],["冷","lěng"],["不","bu"],["冷","lěng"]]},
+      {"speaker":"林悦","zh":"那就是同意了嘛。","en":"Well, that means she's okay with it.","words":[["那","nà"],["就是","jiù shì"],["同意","tóng yì"],["了","le"],["嘛","ma"]]}
+    ],
+    [
+      {"speaker":"何佳","zh":"我自己还在考虑呢，万一去了不适应怎么办？","en":"I'm still thinking it over myself. What if I go and can't settle in?","words":[["我","wǒ"],["自己","zì jǐ"],["还","hái"],["在","zài"],["考虑","kǎo lǜ"],["呢","ne"],["万一","wàn yī"],["去","qù"],["了","le"],["不","bú"],["适应","shì yìng"],["怎么","zěn me"],["办","bàn"]]},
+      {"speaker":"林悦","zh":"不适应就回来嘛，又不是出国。","en":"If you can't settle in, just come back. It's not like you're moving abroad.","words":[["不","bú"],["适应","shì yìng"],["就","jiù"],["回来","huí lái"],["嘛","ma"],["又","yòu"],["不","bú"],["是","shì"],["出国","chū guó"]]},
+      {"speaker":"林悦","zh":"哎，不对啊，你还在考虑，花怎么都搬我这儿来了？","en":"Hey, wait a minute. If you're still thinking it over, how come your plant's already at my place?","words":[["哎","āi"],["不对","bú duì"],["啊","a"],["你","nǐ"],["还","hái"],["在","zài"],["考虑","kǎo lǜ"],["花","huā"],["怎么","zěn me"],["都","dōu"],["搬","bān"],["我","wǒ"],["这儿","zhè r"],["来","lái"],["了","le"]]},
+      {"speaker":"何佳","zh":"我这不是先看看你家有没有地方放嘛。","en":"I'm just seeing if you have room for it first, that's all.","words":[["我","wǒ"],["这","zhè"],["不","bú"],["是","shì"],["先","xiān"],["看","kàn"],["看","kan"],["你","nǐ"],["家","jiā"],["有","yǒu"],["没有","méi yǒu"],["地方","dì fang"],["放","fàng"],["嘛","ma"]]},
+      {"speaker":"林悦","zh":"少来，房子是不是都看好了？","en":"Oh, come on. You've already found an apartment, haven't you?","words":[["少","shǎo"],["来","lái"],["房子","fáng zi"],["是不是","shì bu shì"],["都","dōu"],["看好","kàn hǎo"],["了","le"]]},
+      {"speaker":"何佳","zh":"就在网上看了两套，有一套离地铁站特别近。","en":"I just looked at two online. One of them's really close to the subway station.","words":[["就","jiù"],["在","zài"],["网上","wǎng shàng"],["看","kàn"],["了","le"],["两","liǎng"],["套","tào"],["有","yǒu"],["一","yí"],["套","tào"],["离","lí"],["地铁站","dì tiě zhàn"],["特别","tè bié"],["近","jìn"]]}
+    ]
+  ],
+  "notes": [
+      {"zh":"要我了","en":"In hiring or admissions, 要 with a person as its object can mean “want to hire” or “want to admit.” Here, 要我了 means the company has decided to hire the speaker."},
+      {"zh":"行啊你","en":"This is a casual way to say you are impressed by a friend, with 你 added after the comment instead of before it."},
+      {"zh":"图什么","en":"图 here is a verb meaning to be after some benefit, so the question asks what someone hopes to get out of a choice that doesn't seem worth it."},
+      {"zh":"我这不是……嘛","en":"This is not a real negative; it offers an explanation or excuse as if it should be obvious."},
+      {"zh":"少来","en":"Said on its own to a friend, this means you don't believe their excuse and want them to drop the act."}
+  ]
+}

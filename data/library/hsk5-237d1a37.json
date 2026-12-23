@@ -1,0 +1,67 @@
+{
+  "id": "hsk5-237d1a37",
+  "level": 5,
+  "style": "article",
+  "topic": "年轻人为什么又开始写信",
+  "title": "信里涂黑的那一行",
+  "english": "The Blacked-Out Line in the Letter",
+  "agents": {
+    "writer": "claude",
+    "editor": "codex",
+    "translator": "claude",
+    "pinyin": [
+      "claude",
+      "claude"
+    ],
+    "pinyinJudge": "codex",
+    "auditor": "codex"
+  },
+  "paragraphs": [
+    [
+      {"zh":"林悦收到一封信，第二页中间有一行字被涂黑了。","en":"Lin Yue got a letter, and in the middle of the second page, one line had been blacked out.","words":[["林悦","lín yuè"],["收到","shōu dào"],["一","yì"],["封","fēng"],["信","xìn"],["第二","dì èr"],["页","yè"],["中间","zhōng jiān"],["有","yǒu"],["一","yì"],["行","háng"],["字","zì"],["被","bèi"],["涂","tú"],["黑","hēi"],["了","le"]]},
+      {"zh":"她把信纸举到台灯底下看，又翻过来看背面，只认出一个“房”字。","en":"She held the page up to her desk lamp, then turned it over and looked at the back, but the only character she could make out was 房.","words":[["她","tā"],["把","bǎ"],["信","xìn"],["纸","zhǐ"],["举","jǔ"],["到","dào"],["台灯","tái dēng"],["底下","dǐ xia"],["看","kàn"],["又","yòu"],["翻","fān"],["过来","guo lai"],["看","kàn"],["背面","bèi miàn"],["只","zhǐ"],["认出","rèn chū"],["一","yí"],["个","gè"],["房","fáng"],["字","zì"]]},
+      {"zh":"写信的是晓雨，她的大学室友，毕业后两人在杭州合租过两年。","en":"The letter was from Xiaoyu, her college roommate. After graduation, the two of them had shared an apartment in Hangzhou for two years.","words":[["写","xiě"],["信","xìn"],["的","de"],["是","shì"],["晓雨","xiǎo yǔ"],["她","tā"],["的","de"],["大学","dà xué"],["室","shì"],["友","yǒu"],["毕业","bì yè"],["后","hòu"],["两","liǎng"],["人","rén"],["在","zài"],["杭州","háng zhōu"],["合","hé"],["租","zū"],["过","guo"],["两","liǎng"],["年","nián"]]},
+      {"zh":"去年秋天晓雨回了洛阳老家，搬走前一天，俩人还为押金吵了一架。","en":"Last fall Xiaoyu moved back home to Luoyang, and the two of them even had a fight over the deposit the day before she left.","words":[["去年","qù nián"],["秋天","qiū tiān"],["晓雨","xiǎo yǔ"],["回","huí"],["了","le"],["洛阳","luò yáng"],["老家","lǎo jiā"],["搬","bān"],["走","zǒu"],["前","qián"],["一","yì"],["天","tiān"],["俩","liǎ"],["人","rén"],["还","hái"],["为","wèi"],["押金","yā jīn"],["吵","chǎo"],["了","le"],["一","yí"],["架","jià"]]}
+    ],
+    [
+      {"zh":"微信倒是一直没删。","en":"They never did delete each other on WeChat, though.","words":[["微信","wēi xìn"],["倒是","dào shi"],["一直","yì zhí"],["没","méi"],["删","shān"]]},
+      {"zh":"过年发个红包，平时点个赞，吵架的事谁也不提。","en":"They'd send a red envelope at Chinese New Year and like each other's posts now and then, but neither of them ever brought up the fight.","words":[["过年","guò nián"],["发","fā"],["个","gè"],["红包","hóng bāo"],["平时","píng shí"],["点","diǎn"],["个","gè"],["赞","zàn"],["吵架","chǎo jià"],["的","de"],["事","shì"],["谁","shéi"],["也","yě"],["不","bù"],["提","tí"]]},
+      {"zh":"有几回林悦字都打好了，看了看又删掉，最后只发过去一个表情。","en":"A few times Lin Yue had a message all typed out, looked it over, and deleted it, and in the end just sent a sticker.","words":[["有","yǒu"],["几","jǐ"],["回","huí"],["林悦","lín yuè"],["字","zì"],["都","dōu"],["打","dǎ"],["好","hǎo"],["了","le"],["看","kàn"],["了","le"],["看","kan"],["又","yòu"],["删","shān"],["掉","diào"],["最后","zuì hòu"],["只","zhǐ"],["发","fā"],["过去","guo qu"],["一","yí"],["个","gè"],["表情","biǎo qíng"]]},
+      {"zh":"晓雨那边呢，盯着“对方正在输入”等了半天，等来一只点头的猫。","en":"And Xiaoyu, on her end, would stare at \"typing…\" for ages, only to get a nodding cat.","words":[["晓雨","xiǎo yǔ"],["那边","nà biān"],["呢","ne"],["盯","dīng"],["着","zhe"],["对方","duì fāng"],["正在","zhèng zài"],["输入","shū rù"],["等","děng"],["了","le"],["半天","bàn tiān"],["等","děng"],["来","lái"],["一","yì"],["只","zhī"],["点头","diǎn tóu"],["的","de"],["猫","māo"]]}
+    ],
+    [
+      {"zh":"今年三月，晓雨收拾抽屉，翻出几张上学时买的邮票，扔了可惜，干脆写封信吧。","en":"This March, Xiaoyu was cleaning out a drawer when she came across a few stamps she'd bought back in her student days. It seemed a shame to throw them out, so she figured she might as well write a letter.","words":[["今年","jīn nián"],["三","sān"],["月","yuè"],["晓雨","xiǎo yǔ"],["收拾","shōu shi"],["抽屉","chōu ti"],["翻","fān"],["出","chū"],["几","jǐ"],["张","zhāng"],["上学","shàng xué"],["时","shí"],["买","mǎi"],["的","de"],["邮票","yóu piào"],["扔","rēng"],["了","le"],["可惜","kě xī"],["干脆","gān cuì"],["写","xiě"],["封","fēng"],["信","xìn"],["吧","ba"]]},
+      {"zh":"信里大多是小事：楼下的桃花开了，她妈又催她考公务员，从杭州带回去的充电器终于坏了。","en":"The letter was mostly little things: the peach trees downstairs were in bloom, her mom was on her case again about taking the civil service exam, and the charger she'd brought back from Hangzhou had finally died.","words":[["信","xìn"],["里","li"],["大多","dà duō"],["是","shì"],["小","xiǎo"],["事","shì"],["楼下","lóu xià"],["的","de"],["桃花","táo huā"],["开","kāi"],["了","le"],["她","tā"],["妈","mā"],["又","yòu"],["催","cuī"],["她","tā"],["考","kǎo"],["公务员","gōng wù yuán"],["从","cóng"],["杭州","háng zhōu"],["带","dài"],["回去","huí qu"],["的","de"],["充电器","chōng diàn qì"],["终于","zhōng yú"],["坏","huài"],["了","le"]]},
+      {"zh":"写到搬走前那次吵架，她涂掉一行，在旁边补了几个字：“算了，见面再说。”","en":"When she got to the part about the fight they'd had before she moved out, she blacked out a line and added a few words next to it: \"Never mind, let's talk about it when we see each other.\"","words":[["写","xiě"],["到","dào"],["搬","bān"],["走","zǒu"],["前","qián"],["那","nà"],["次","cì"],["吵架","chǎo jià"],["她","tā"],["涂","tú"],["掉","diào"],["一","yì"],["行","háng"],["在","zài"],["旁边","páng biān"],["补","bǔ"],["了","le"],["几","jǐ"],["个","gè"],["字","zì"],["算了","suàn le"],["见面","jiàn miàn"],["再说","zài shuō"]]}
+    ],
+    [
+      {"zh":"要是在微信上，这一行删了也就删了，林悦根本不会知道。","en":"On WeChat, she could have deleted that line and that would have been that. Lin Yue would never have known.","words":[["要是","yào shi"],["在","zài"],["微信","wēi xìn"],["上","shang"],["这","zhè"],["一","yì"],["行","háng"],["删","shān"],["了","le"],["也","yě"],["就","jiù"],["删","shān"],["了","le"],["林悦","lín yuè"],["根本","gēn běn"],["不","bú"],["会","huì"],["知道","zhī dào"]]},
+      {"zh":"可纸上涂过的地方，谁都看得见。","en":"But on paper, anyone can see where something was blacked out.","words":[["可","kě"],["纸","zhǐ"],["上","shang"],["涂","tú"],["过","guo"],["的","de"],["地方","dì fang"],["谁","shéi"],["都","dōu"],["看得见","kàn de jiàn"]]},
+      {"zh":"林悦琢磨了一晚上，第二天下班就去买了信封。","en":"Lin Yue puzzled over it all evening, and the next day she went straight from work to buy envelopes.","words":[["林悦","lín yuè"],["琢磨","zuó mo"],["了","le"],["一","yì"],["晚上","wǎn shang"],["第二","dì èr"],["天","tiān"],["下班","xià bān"],["就","jiù"],["去","qù"],["买","mǎi"],["了","le"],["信封","xìn fēng"]]}
+    ],
+    [
+      {"zh":"买信封容易，写信封难。","en":"Buying the envelopes was easy. Addressing one was the hard part.","words":[["买","mǎi"],["信封","xìn fēng"],["容易","róng yì"],["写","xiě"],["信封","xìn fēng"],["难","nán"]]},
+      {"zh":"她把两个人的地址写反了，过了几天，信送到了自己家。","en":"She got the two addresses the wrong way around, and a few days later the letter was delivered to her own home.","words":[["她","tā"],["把","bǎ"],["两","liǎng"],["个","ge"],["人","rén"],["的","de"],["地址","dì zhǐ"],["写","xiě"],["反","fǎn"],["了","le"],["过","guò"],["了","le"],["几","jǐ"],["天","tiān"],["信","xìn"],["送到","sòng dào"],["了","le"],["自己","zì jǐ"],["家","jiā"]]},
+      {"zh":"重寄那次，她专门上网查了一下：左上角填晓雨的邮编，中间写晓雨的地址和名字，自己的地址写在右下角。","en":"When she re-sent it, she made a point of looking it up online first: Xiaoyu's postal code goes in the top left corner, Xiaoyu's address and name in the middle, and her own address in the bottom right.","words":[["重","chóng"],["寄","jì"],["那","nà"],["次","cì"],["她","tā"],["专门","zhuān mén"],["上网","shàng wǎng"],["查","chá"],["了","le"],["一","yí"],["下","xià"],["左","zuǒ"],["上","shàng"],["角","jiǎo"],["填","tián"],["晓雨","xiǎo yǔ"],["的","de"],["邮编","yóu biān"],["中间","zhōng jiān"],["写","xiě"],["晓雨","xiǎo yǔ"],["的","de"],["地址","dì zhǐ"],["和","hé"],["名字","míng zi"],["自己","zì jǐ"],["的","de"],["地址","dì zhǐ"],["写","xiě"],["在","zài"],["右","yòu"],["下","xià"],["角","jiǎo"]]},
+      {"zh":"楼下路口就有个邮筒，她天天从旁边过，居然从来没注意过。","en":"There was a mailbox right at the corner by her building. She walked past it every day and somehow had never noticed it.","words":[["楼下","lóu xià"],["路口","lù kǒu"],["就","jiù"],["有","yǒu"],["个","gè"],["邮","yóu"],["筒","tǒng"],["她","tā"],["天","tiān"],["天","tiān"],["从","cóng"],["旁边","páng biān"],["过","guò"],["居然","jū rán"],["从来","cóng lái"],["没","méi"],["注意","zhù yì"],["过","guo"]]}
+    ],
+    [
+      {"zh":"现在又开始写信的年轻人，好多都跟她俩差不多，手机照样不离手，只是有些话在聊天框里说不出口。","en":"A lot of the young people who are getting back into writing letters are much like these two: they're still glued to their phones, but there are some things they just can't bring themselves to say in a chat window.","words":[["现在","xiàn zài"],["又","yòu"],["开始","kāi shǐ"],["写","xiě"],["信","xìn"],["的","de"],["年轻","nián qīng"],["人","rén"],["好多","hǎo duō"],["都","dōu"],["跟","gēn"],["她","tā"],["俩","liǎ"],["差不多","chà bu duō"],["手机","shǒu jī"],["照样","zhào yàng"],["不","bù"],["离","lí"],["手","shǒu"],["只是","zhǐ shì"],["有些","yǒu xiē"],["话","huà"],["在","zài"],["聊天","liáo tiān"],["框","kuàng"],["里","li"],["说","shuō"],["不","bu"],["出口","chū kǒu"]]},
+      {"zh":"消息发出去，对方五分钟没回，心里就开始乱想。","en":"You send a message, five minutes go by with no reply, and your mind starts running wild.","words":[["消息","xiāo xi"],["发","fā"],["出去","chū qu"],["对方","duì fāng"],["五","wǔ"],["分钟","fēn zhōng"],["没","méi"],["回","huí"],["心里","xīn li"],["就","jiù"],["开始","kāi shǐ"],["乱","luàn"],["想","xiǎng"]]},
+      {"zh":"平信连单号都没有，想查也没处查，扔进邮筒，该吃饭吃饭，该睡觉睡觉。","en":"Regular mail doesn't even have a tracking number, so you couldn't check on it if you wanted to. You drop it in the mailbox and get on with eating and sleeping as usual.","words":[["平","píng"],["信","xìn"],["连","lián"],["单","dān"],["号","hào"],["都","dōu"],["没有","méi yǒu"],["想","xiǎng"],["查","chá"],["也","yě"],["没","méi"],["处","chù"],["查","chá"],["扔","rēng"],["进","jìn"],["邮","yóu"],["筒","tǒng"],["该","gāi"],["吃饭","chī fàn"],["吃饭","chī fàn"],["该","gāi"],["睡觉","shuì jiào"],["睡觉","shuì jiào"]]},
+      {"zh":"信寄出去没几天，林悦一忙，差点把这事忘了。","en":"A few days after mailing the letter, Lin Yue got busy and nearly forgot all about it.","words":[["信","xìn"],["寄","jì"],["出去","chū qu"],["没","méi"],["几","jǐ"],["天","tiān"],["林悦","lín yuè"],["一","yì"],["忙","máng"],["差","chà"],["点","diǎn"],["把","bǎ"],["这","zhè"],["事","shì"],["忘","wàng"],["了","le"]]}
+    ],
+    [
+      {"zh":"林悦在信里别的没多问，就问涂掉的那行到底写了什么。","en":"In her letter, Lin Yue hadn't asked about much else, just what that blacked-out line had actually said.","words":[["林悦","lín yuè"],["在","zài"],["信","xìn"],["里","li"],["别的","bié de"],["没","méi"],["多","duō"],["问","wèn"],["就","jiù"],["问","wèn"],["涂","tú"],["掉","diào"],["的","de"],["那","nà"],["行","háng"],["到底","dào dǐ"],["写","xiě"],["了","le"],["什么","shén me"]]},
+      {"zh":"十来天后，晓雨的回信来了，这次一个字也没涂。","en":"Ten days or so later, Xiaoyu's reply came, and this time not a single character was blacked out.","words":[["十","shí"],["来","lái"],["天","tiān"],["后","hòu"],["晓雨","xiǎo yǔ"],["的","de"],["回信","huí xìn"],["来","lái"],["了","le"],["这","zhè"],["次","cì"],["一","yí"],["个","gè"],["字","zì"],["也","yě"],["没","méi"],["涂","tú"]]},
+      {"zh":"“我写的是，你那间房朝南，我那间朝北，房租还一样多，我忍了两年！”","en":"\"What I wrote was: your room faced south, mine faced north, and we still paid the same rent. I put up with it for two years!\"","words":[["我","wǒ"],["写","xiě"],["的","de"],["是","shì"],["你","nǐ"],["那","nà"],["间","jiān"],["房","fáng"],["朝","cháo"],["南","nán"],["我","wǒ"],["那","nà"],["间","jiān"],["朝","cháo"],["北","běi"],["房租","fáng zū"],["还","hái"],["一样","yí yàng"],["多","duō"],["我","wǒ"],["忍","rěn"],["了","le"],["两","liǎng"],["年","nián"]]}
+    ]
+  ],
+  "notes": [
+      {"zh":"删了也就删了","en":"Repeating the verb here suggests that she could delete the line and leave it at that. In this context, the line could simply disappear without Lin Yue ever knowing it had been there."},
+      {"zh":"该吃饭吃饭，该睡觉睡觉","en":"The pattern 该 A A, 该 B B means doing each thing when it is time to do it. Here, it describes going about your day as usual after mailing the letter."},
+      {"zh":"想查也没处查","en":"没处 plus a verb means there is nowhere to do it, so the phrase means you couldn't check even if you wanted to."},
+      {"zh":"你那间房朝南，我那间朝北","en":"South-facing rooms in China are prized for being sunny and warm, while north-facing ones are darker and colder, so equal rent felt unfair."},
+      {"zh":"别的没多问，就问","en":"别的没多问 means she didn't ask much about anything else. 就 singles out what she chiefly wanted to know."}
+  ]
+}

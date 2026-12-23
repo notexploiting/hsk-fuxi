@@ -1,0 +1,50 @@
+{
+  "id": "hsk2-38c13d05",
+  "level": 2,
+  "style": "chat",
+  "topic": "姐姐要来北京看我",
+  "title": "左边没有你啊",
+  "english": "You're Not on the Left",
+  "agents": {
+    "writer": "claude",
+    "editor": "codex",
+    "translator": "claude",
+    "pinyin": [
+      "local",
+      "claude"
+    ],
+    "pinyinJudge": "codex",
+    "auditor": "codex"
+  },
+  "paragraphs": [
+    [
+      {"speaker":"姐姐","zh":"我出站了，你在哪儿呢？","en":"I'm out of the station. Where are you?","words":[["我","wǒ"],["出","chū"],["站","zhàn"],["了","le"],["你","nǐ"],["在","zài"],["哪儿","nǎ r"],["呢","ne"]]},
+      {"speaker":"我","zh":"出站口左边，穿红衣服的就是我。","en":"To the left of the exit. I'm the one in red.","words":[["出","chū"],["站","zhàn"],["口","kǒu"],["左边","zuǒ bian"],["穿","chuān"],["红","hóng"],["衣服","yī fu"],["的","de"],["就是","jiù shì"],["我","wǒ"]]},
+      {"speaker":"姐姐","zh":"左边没有穿红衣服的啊。","en":"There's nobody in red on the left.","words":[["左边","zuǒ bian"],["没有","méi yǒu"],["穿","chuān"],["红","hóng"],["衣服","yī fu"],["的","de"],["啊","a"]]},
+      {"speaker":"我","zh":"我旁边有个卖水果的，看见了吗？","en":"There's a fruit seller next to me. Can you see them?","words":[["我","wǒ"],["旁边","páng biān"],["有","yǒu"],["个","gè"],["卖","mài"],["水果","shuǐ guǒ"],["的","de"],["看见","kàn jiàn"],["了","le"],["吗","ma"]]},
+      {"speaker":"姐姐","zh":"没有，这儿就一个卖咖啡的。","en":"No, there's just a coffee seller here.","words":[["没有","méi yǒu"],["这儿","zhè r"],["就","jiù"],["一","yí"],["个","gè"],["卖","mài"],["咖啡","kā fēi"],["的","de"]]},
+      {"speaker":"我","zh":"你别走，我去找你。","en":"Stay there. I'll come find you.","words":[["你","nǐ"],["别","bié"],["走","zǒu"],["我","wǒ"],["去","qù"],["找","zhǎo"],["你","nǐ"]]}
+    ],
+    [
+      {"speaker":"我","zh":"找了半天，没看见卖咖啡的啊。","en":"I've been looking for ages, and I don't see anyone selling coffee.","words":[["找","zhǎo"],["了","le"],["半天","bàn tiān"],["没","méi"],["看见","kàn jiàn"],["卖","mài"],["咖啡","kā fēi"],["的","de"],["啊","a"]]},
+      {"speaker":"姐姐","zh":"你这眼睛，是不是得去医院看看？","en":"Those eyes of yours... shouldn't you get them checked at the hospital?","words":[["你","nǐ"],["这","zhè"],["眼睛","yǎn jing"],["是不是","shì bu shì"],["得","děi"],["去","qù"],["医院","yī yuàn"],["看","kàn"],["看","kan"]]},
+      {"speaker":"我","zh":"姐，你看看外面写的是什么站。","en":"Sis, check the station name on the sign outside.","words":[["姐","jiě"],["你","nǐ"],["看","kàn"],["看","kan"],["外面","wài mian"],["写","xiě"],["的","de"],["是","shì"],["什么","shén me"],["站","zhàn"]]},
+      {"speaker":"姐姐","zh":"北京丰台站啊。","en":"Beijing Fengtai Station.","words":[["北京丰台站","běi jīng fēng tái zhàn"],["啊","a"]]},
+      {"speaker":"我","zh":"完了，我在北京西站呢！","en":"Oh no, I'm at Beijing West!","words":[["完了","wán le"],["我","wǒ"],["在","zài"],["北京西站","běi jīng xī zhàn"],["呢","ne"]]}
+    ],
+    [
+      {"speaker":"姐姐","zh":"昨天不是给你看票了吗？","en":"Didn't I show you the ticket yesterday?","words":[["昨天","zuó tiān"],["不","bú"],["是","shì"],["给","gěi"],["你","nǐ"],["看","kàn"],["票","piào"],["了","le"],["吗","ma"]]},
+      {"speaker":"我","zh":"我就看了个时间……","en":"I only looked at the time...","words":[["我","wǒ"],["就","jiù"],["看","kàn"],["了","le"],["个","gè"],["时间","shí jiān"]]},
+      {"speaker":"我","zh":"你找个地方坐会儿，我打车过去。","en":"Find somewhere to sit for a bit. I'll take a taxi over.","words":[["你","nǐ"],["找","zhǎo"],["个","gè"],["地方","dì fang"],["坐","zuò"],["会","huì"],["儿","r"],["我","wǒ"],["打车","dǎ chē"],["过去","guò qu"]]},
+      {"speaker":"姐姐","zh":"打什么车，坐地铁，便宜。","en":"A taxi? No way. Take the subway, it's cheap.","words":[["打","dǎ"],["什么","shén me"],["车","chē"],["坐","zuò"],["地铁","dì tiě"],["便宜","pián yi"]]},
+      {"speaker":"姐姐","zh":"快点儿啊，妈做的羊肉包子，我都吃两个了。","en":"Hurry up! Those lamb buns Mom made? I've already eaten two.","words":[["快点儿","kuài diǎn r"],["啊","a"],["妈","mā"],["做","zuò"],["的","de"],["羊肉","yáng ròu"],["包子","bāo zi"],["我","wǒ"],["都","dōu"],["吃","chī"],["两","liǎng"],["个","gè"],["了","le"]]}
+    ]
+  ],
+  "notes": [
+      {"zh":"卖水果的","en":"A verb phrase plus 的 can stand for a person, so this means \"someone who sells fruit\" with no word for \"person\" needed."},
+      {"zh":"找了半天","en":"半天 literally means \"half a day\", but here it just means \"a long time\", often with a hint of complaint."},
+      {"zh":"完了","en":"Said on its own like this, it doesn't mean \"finished\" but \"oh no\" or \"we're in trouble\"."},
+      {"zh":"打什么车","en":"Here, the sister uses 打什么车 to push back on the idea of taking a taxi. It means “Why take a taxi?” and implies “Don't bother with a taxi.”"},
+      {"zh":"不是……吗","en":"不是……吗 can ask for confirmation. Here, the sister uses it as a rhetorical question to remind the listener that she showed them the ticket yesterday."}
+  ]
+}

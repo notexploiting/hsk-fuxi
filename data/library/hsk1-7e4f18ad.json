@@ -1,0 +1,52 @@
+{
+  "id": "hsk1-7e4f18ad",
+  "level": 1,
+  "style": "story",
+  "topic": "早上去公园看见一只小狗",
+  "title": "坐在字上的小狗",
+  "english": "The Little Dog Who Sat on the Characters",
+  "agents": {
+    "writer": "claude",
+    "editor": "codex",
+    "translator": "claude",
+    "pinyin": [
+      "local",
+      "codex-personal"
+    ],
+    "pinyinJudge": "codex",
+    "auditor": "codex-personal"
+  },
+  "paragraphs": [
+    [
+      {"zh":"北京这几天太热，我和儿子早上六点多去了公园。","en":"It's been too hot in Beijing these past few days, so my son and I went to the park a little after six in the morning.","words":[["北京","běi jīng"],["这","zhè"],["几","jǐ"],["天","tiān"],["太","tài"],["热","rè"],["我","wǒ"],["和","hé"],["儿子","ér zi"],["早上","zǎo shang"],["六","liù"],["点","diǎn"],["多","duō"],["去","qù"],["了","le"],["公园","gōng yuán"]]},
+      {"zh":"前面有个老先生，用水在地上写大字。","en":"Up ahead, an old gentleman was writing big characters on the ground with water.","words":[["前面","qián mian"],["有","yǒu"],["个","ge"],["老","lǎo"],["先生","xiān sheng"],["用","yòng"],["水","shuǐ"],["在","zài"],["地上","dì shang"],["写","xiě"],["大","dà"],["字","zì"]]},
+      {"zh":"儿子四岁，认识的字不多。他看见一个“大”字，高兴地说：“爸爸，这个字我认识！”","en":"My son is four and can't read many characters. He spotted the character 大 (\"big\") and said happily, \"Daddy, I know this one!\"","words":[["儿子","ér zi"],["四","sì"],["岁","suì"],["认识","rèn shi"],["的","de"],["字","zì"],["不","bù"],["多","duō"],["他","tā"],["看见","kàn jiàn"],["一","yí"],["个","gè"],["大","dà"],["字","zì"],["高兴","gāo xìng"],["地","de"],["说","shuō"],["爸爸","bà ba"],["这","zhè"],["个","ge"],["字","zì"],["我","wǒ"],["认识","rèn shi"]]}
+    ],
+    [
+      {"zh":"这时候，后面来了一只小狗，在“大”字上坐下了。","en":"Just then, a little dog came up from behind and sat down on the 大.","words":[["这","zhè"],["时候","shí hou"],["后面","hòu mian"],["来","lái"],["了","le"],["一","yì"],["只","zhī"],["小","xiǎo"],["狗","gǒu"],["在","zài"],["大","dà"],["字","zì"],["上","shàng"],["坐下","zuò xià"],["了","le"]]},
+      {"zh":"“哎，起来，我写字呢！”","en":"\"Hey, get up, I'm writing here!\"","words":[["哎","āi"],["起来","qǐ lái"],["我","wǒ"],["写","xiě"],["字","zì"],["呢","ne"]]},
+      {"zh":"小狗看看老先生，没起来。","en":"The little dog looked at the old gentleman and didn't get up.","words":[["小","xiǎo"],["狗","gǒu"],["看","kàn"],["看","kan"],["老","lǎo"],["先生","xiān sheng"],["没","méi"],["起来","qǐ lái"]]},
+      {"zh":"老先生没说什么，去前面写了个“天”。","en":"The old gentleman didn't say anything. He just went further ahead and wrote the character 天 (\"sky\").","words":[["老","lǎo"],["先生","xiān sheng"],["没","méi"],["说","shuō"],["什么","shén me"],["去","qù"],["前面","qián mian"],["写","xiě"],["了","le"],["个","ge"],["天","tiān"]]},
+      {"zh":"没一分钟，小狗又来了，坐在了“天”字上。","en":"Less than a minute later, the little dog was back, and it sat down on the 天.","words":[["没","méi"],["一","yì"],["分钟","fēn zhōng"],["小","xiǎo"],["狗","gǒu"],["又","yòu"],["来","lái"],["了","le"],["坐","zuò"],["在","zài"],["了","le"],["天","tiān"],["字","zì"],["上","shàng"]]}
+    ],
+    [
+      {"zh":"儿子问：“爷爷，它叫什么名字啊？”","en":"My son asked, \"Grandpa, what's its name?\"","words":[["儿子","ér zi"],["问","wèn"],["爷爷","yé ye"],["它","tā"],["叫","jiào"],["什么","shén me"],["名字","míng zi"],["啊","a"]]},
+      {"zh":"“不知道，不是我家的。我写哪儿，它坐哪儿，天天这样。”","en":"\"I don't know, it's not mine. Wherever I write, it sits. It's like this every day.\"","words":[["不","bù"],["知道","zhī dào"],["不","bú"],["是","shì"],["我","wǒ"],["家","jiā"],["的","de"],["我","wǒ"],["写","xiě"],["哪儿","nǎ r"],["它","tā"],["坐","zuò"],["哪儿","nǎ r"],["天","tiān"],["天","tiān"],["这样","zhè yàng"]]},
+      {"zh":"儿子看了看小狗，说：“它是太热了吧？”","en":"My son took a look at the little dog and said, \"Maybe it's just too hot?\"","words":[["儿子","ér zi"],["看","kàn"],["了","le"],["看","kàn"],["小","xiǎo"],["狗","gǒu"],["说","shuō"],["它","tā"],["是","shì"],["太","tài"],["热","rè"],["了","le"],["吧","ba"]]}
+    ],
+    [
+      {"zh":"老先生一听，说：“那我写个大的，多来点儿水。”","en":"When the old gentleman heard that, he said, \"Then I'll write a big one, with some extra water.\"","words":[["老","lǎo"],["先生","xiān sheng"],["一","yì"],["听","tīng"],["说","shuō"],["那","nà"],["我","wǒ"],["写","xiě"],["个","ge"],["大","dà"],["的","de"],["多","duō"],["来","lái"],["点","diǎn"],["儿","r"],["水","shuǐ"]]},
+      {"zh":"他在椅子后面写了个大大的“狗”字。","en":"Behind a bench, he wrote a great big 狗 (\"dog\").","words":[["他","tā"],["在","zài"],["椅子","yǐ zi"],["后面","hòu mian"],["写","xiě"],["了","le"],["个","ge"],["大大","dà dà"],["的","de"],["狗","gǒu"],["字","zì"]]},
+      {"zh":"“来，这个是你的。”","en":"\"Here, this one's yours.\"","words":[["来","lái"],["这","zhè"],["个","ge"],["是","shì"],["你","nǐ"],["的","de"]]},
+      {"zh":"小狗走过去看了看，就坐在了“狗”字上。","en":"The little dog walked over, took a look, and sat right down on the 狗.","words":[["小","xiǎo"],["狗","gǒu"],["走","zǒu"],["过去","guò qu"],["看","kàn"],["了","le"],["看","kàn"],["就","jiù"],["坐","zuò"],["在","zài"],["了","le"],["狗","gǒu"],["字","zì"],["上","shàng"]]},
+      {"zh":"老先生回来又写了四个字，小狗没再来。","en":"The old gentleman came back and wrote four more characters, and the little dog didn't come back again.","words":[["老","lǎo"],["先生","xiān sheng"],["回来","huí lái"],["又","yòu"],["写","xiě"],["了","le"],["四","sì"],["个","ge"],["字","zì"],["小","xiǎo"],["狗","gǒu"],["没","méi"],["再","zài"],["来","lái"]]}
+    ]
+  ],
+  "notes": [
+      {"zh":"我写字呢","en":"Here, 呢 emphasizes that the action is going on right now, so this means \"I'm in the middle of writing.\""},
+      {"zh":"没一分钟","en":"Here, 没一分钟 means that less than a minute had passed, so this is \"less than a minute later.\""},
+      {"zh":"爷爷","en":"Children often politely address elderly men as 爷爷, even when they are unrelated. Here, the boy uses it to address the old gentleman."},
+      {"zh":"我写哪儿，它坐哪儿","en":"In this pattern, 哪儿 appears in both clauses to refer to the same place, so the dog sits wherever he writes."},
+      {"zh":"老先生一听","en":"In this pattern, 一 introduces an action immediately followed by another action, here \"as soon as he heard this.\""}
+  ]
+}

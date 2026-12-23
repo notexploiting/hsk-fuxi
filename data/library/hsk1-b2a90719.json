@@ -1,0 +1,50 @@
+{
+  "id": "hsk1-b2a90719",
+  "level": 1,
+  "style": "dialogue",
+  "topic": "老师，这个字怎么读",
+  "title": "六个大什么？",
+  "english": "Six Big Whats?",
+  "agents": {
+    "writer": "claude",
+    "editor": "codex",
+    "translator": "claude",
+    "pinyin": [
+      "local",
+      "claude"
+    ],
+    "pinyinJudge": "codex",
+    "auditor": "codex"
+  },
+  "paragraphs": [
+    [
+      {"speaker":"小雨","zh":"老师，这个字怎么读？","en":"Mr. Wang, how do you read this character?","words":[["老师","lǎo shī"],["这","zhè"],["个","ge"],["字","zì"],["怎么","zěn me"],["读","dú"]]},
+      {"speaker":"王老师","zh":"哪个？","en":"Which one?","words":[["哪","nǎ"],["个","ge"]]},
+      {"speaker":"小雨","zh":"这个，“大”后面的。","en":"This one, the one after \"big.\"","words":[["这","zhè"],["个","ge"],["大","dà"],["后面","hòu mian"],["的","de"]]},
+      {"speaker":"王老师","zh":"我看看，“回家的时候买六个大……”","en":"Let me see. \"On your way home, buy six big...\"","words":[["我","wǒ"],["看","kàn"],["看","kan"],["回家","huí jiā"],["的","de"],["时候","shí hou"],["买","mǎi"],["六","liù"],["个","ge"],["大","dà"]]},
+      {"speaker":"王老师","zh":"是不是“杯子”的“杯”？","en":"Is it the \"bēi\" in \"bēizi,\" the word for \"cup\"?","words":[["是不是","shì bu shì"],["杯子","bēi zi"],["的","de"],["杯","bēi"]]},
+      {"speaker":"小雨","zh":"后面没有“子”。","en":"There's no \"zǐ\" after it.","words":[["后面","hòu mian"],["没有","méi yǒu"],["子","zǐ"]]}
+    ],
+    [
+      {"speaker":"王老师","zh":"这是谁写的？","en":"Who wrote this?","words":[["这","zhè"],["是","shì"],["谁","shéi"],["写","xiě"],["的","de"]]},
+      {"speaker":"小雨","zh":"我爸爸。","en":"My dad.","words":[["我","wǒ"],["爸爸","bà ba"]]},
+      {"speaker":"王老师","zh":"你爸爸是医生吗？","en":"Is your dad a doctor?","words":[["你","nǐ"],["爸爸","bà ba"],["是","shì"],["医生","yī shēng"],["吗","ma"]]},
+      {"speaker":"小雨","zh":"是，老师怎么看出来的？","en":"Yes. How could you tell?","words":[["是","shì"],["老师","lǎo shī"],["怎么","zěn me"],["看","kàn"],["出来","chū lai"],["的","de"]]},
+      {"speaker":"王老师","zh":"看字看出来的。","en":"From the handwriting.","words":[["看","kàn"],["字","zì"],["看","kàn"],["出来","chū lai"],["的","de"]]},
+      {"speaker":"王老师","zh":"你打电话问问他。","en":"Give him a call and ask him.","words":[["你","nǐ"],["打电话","dǎ diàn huà"],["问","wèn"],["问","wen"],["他","tā"]]},
+      {"speaker":"小雨","zh":"老师，你看，爸爸来了！","en":"Look, Mr. Wang, my dad's here!","words":[["老师","lǎo shī"],["你","nǐ"],["看","kàn"],["爸爸","bà ba"],["来","lái"],["了","le"]]}
+    ],
+    [
+      {"speaker":"爸爸","zh":"小雨，回家了！","en":"Xiaoyu, time to go home!","words":[["小雨","xiǎo yǔ"],["回家","huí jiā"],["了","le"]]},
+      {"speaker":"小雨","zh":"爸爸，你来看看，这个字怎么读？","en":"Dad, come take a look. How do you read this character?","words":[["爸爸","bà ba"],["你","nǐ"],["来","lái"],["看","kàn"],["看","kan"],["这","zhè"],["个","ge"],["字","zì"],["怎么","zěn me"],["读","dú"]]},
+      {"speaker":"爸爸","zh":"这……这是我写的吗？","en":"Did... did I write this?","words":[["这","zhè"],["这","zhè"],["是","shì"],["我","wǒ"],["写","xiě"],["的","de"],["吗","ma"]]}
+    ]
+  ],
+  "notes": [
+      {"zh":"看出来","en":"出来 after 看 means you work something out from what you see, so the phrase means \"can tell by looking.\""},
+      {"zh":"是……的","en":"This pattern asks about or stresses a detail of something that has already happened, such as who did it."},
+      {"zh":"回家了","en":"了 here signals that it is now time to do something, not that it is already finished."},
+      {"zh":"看看","en":"Repeating a verb makes it sound short and casual, like \"take a look.\""},
+      {"zh":"老师","en":"Students call their teacher 老师 directly, where English speakers would use a name such as \"Mr. Wang.\""}
+  ]
+}

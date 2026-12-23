@@ -1,0 +1,53 @@
+{
+  "id": "hsk2-9590140c",
+  "level": 2,
+  "style": "diary",
+  "topic": "学游泳的第一个星期",
+  "title": "水好喝吗？",
+  "english": "Does the Water Taste Good?",
+  "agents": {
+    "writer": "claude",
+    "editor": "codex",
+    "translator": "claude",
+    "pinyin": [
+      "local",
+      "claude"
+    ],
+    "pinyinJudge": "codex",
+    "auditor": "codex"
+  },
+  "paragraphs": [
+    [
+      {"zh":"星期日，晴。","en":"Sunday. Sunny.","words":[["星期日","xīng qī rì"],["晴","qíng"]]},
+      {"zh":"学游泳一个星期了，家里还没人知道。","en":"I've been learning to swim for a week now, and no one at home knows yet.","words":[["学","xué"],["游泳","yóu yǒng"],["一","yí"],["个","gè"],["星期","xīng qī"],["了","le"],["家里","jiā li"],["还","hái"],["没","méi"],["人","rén"],["知道","zhī dào"]]},
+      {"zh":"上个月女儿说七月想去青岛玩，让我教她游泳。","en":"Last month my daughter said she wanted to visit Qingdao in July, and asked me to teach her to swim.","words":[["上个月","shàng gè yuè"],["女儿","nǚ ér"],["说","shuō"],["七","qī"],["月","yuè"],["想","xiǎng"],["去","qù"],["青岛","qīng dǎo"],["玩","wán"],["让","ràng"],["我","wǒ"],["教","jiāo"],["她","tā"],["游泳","yóu yǒng"]]},
+      {"zh":"我说好啊，没问题。","en":"I said, \"Sure, no problem.\"","words":[["我","wǒ"],["说","shuō"],["好","hǎo"],["啊","a"],["没","méi"],["问题","wèn tí"]]},
+      {"zh":"可我哪会啊！","en":"But I can't swim at all!","words":[["可","kě"],["我","wǒ"],["哪","nǎ"],["会","huì"],["啊","a"]]}
+    ],
+    [
+      {"zh":"星期一下了班就去上课，一次一百二，真不便宜。","en":"On Monday I went to class right after work. It's 120 yuan a lesson, which really isn't cheap.","words":[["星期","xīng qī"],["一","yī"],["下","xià"],["了","le"],["班","bān"],["就","jiù"],["去","qù"],["上课","shàng kè"],["一","yí"],["次","cì"],["一","yī"],["百","bǎi"],["二","èr"],["真","zhēn"],["不","bù"],["便宜","pián yi"]]},
+      {"zh":"到那儿一看，学生都是七八岁的孩子，就我一个大人。","en":"When I got there, I saw that the students were all seven- or eight-year-old kids. I was the only adult.","words":[["到","dào"],["那儿","nà r"],["一","yí"],["看","kàn"],["学生","xué sheng"],["都","dōu"],["是","shì"],["七","qī"],["八","bā"],["岁","suì"],["的","de"],["孩子","hái zi"],["就","jiù"],["我","wǒ"],["一","yí"],["个","gè"],["大人","dà ren"]]},
+      {"zh":"那天什么都没学会，水喝了不少。","en":"I didn't learn a thing that day, but I sure swallowed a lot of water.","words":[["那","nà"],["天","tiān"],["什么","shén me"],["都","dōu"],["没","méi"],["学会","xué huì"],["水","shuǐ"],["喝","hē"],["了","le"],["不少","bù shǎo"]]},
+      {"zh":"旁边一个小男孩儿看着我笑：“叔叔，水好喝吗？”","en":"A little boy next to me looked at me and laughed. \"Hey mister, does the water taste good?\"","words":[["旁边","páng biān"],["一","yí"],["个","gè"],["小","xiǎo"],["男孩儿","nán hái r"],["看","kàn"],["着","zhe"],["我","wǒ"],["笑","xiào"],["叔叔","shū shu"],["水","shuǐ"],["好","hǎo"],["喝","hē"],["吗","ma"]]}
+    ],
+    [
+      {"zh":"星期三还是不行，老师一不看我，我就喝水。","en":"Wednesday still didn't go well. The second the teacher stopped watching me, I'd swallow water.","words":[["星期","xīng qī"],["三","sān"],["还是","hái shi"],["不行","bù xíng"],["老师","lǎo shī"],["一","yí"],["不","bú"],["看","kàn"],["我","wǒ"],["我","wǒ"],["就","jiù"],["喝","hē"],["水","shuǐ"]]},
+      {"zh":"星期五，那个小男孩儿告诉我：“叔叔，你别想那么多，往前游就行了。”","en":"On Friday, that little boy told me, \"Mister, don't think so much. Just swim forward and you'll be fine.\"","words":[["星期","xīng qī"],["五","wǔ"],["那","nà"],["个","ge"],["小","xiǎo"],["男孩儿","nán hái r"],["告诉","gào su"],["我","wǒ"],["叔叔","shū shu"],["你","nǐ"],["别","bié"],["想","xiǎng"],["那么","nà me"],["多","duō"],["往","wǎng"],["前","qián"],["游","yóu"],["就","jiù"],["行","xíng"],["了","le"]]},
+      {"zh":"还真让他说对了，我游出去三四米！","en":"And what do you know, he was right. I swam three or four meters!","words":[["还","hái"],["真","zhēn"],["让","ràng"],["他","tā"],["说","shuō"],["对","duì"],["了","le"],["我","wǒ"],["游","yóu"],["出去","chū qu"],["三","sān"],["四","sì"],["米","mǐ"]]}
+    ],
+    [
+      {"zh":"晚上到家，老婆问我头发上怎么都是水，我说外面下雨了，她看了看外面，没说话。","en":"When I got home that evening, my wife asked me why my hair was all wet. I said it was raining out. She took a look outside and didn't say anything.","words":[["晚上","wǎn shang"],["到","dào"],["家","jiā"],["老婆","lǎo po"],["问","wèn"],["我","wǒ"],["头发","tóu fa"],["上","shang"],["怎么","zěn me"],["都","dōu"],["是","shì"],["水","shuǐ"],["我","wǒ"],["说","shuō"],["外面","wài mian"],["下雨","xià yǔ"],["了","le"],["她","tā"],["看","kàn"],["了","le"],["看","kan"],["外面","wài mian"],["没","méi"],["说话","shuō huà"]]}
+    ],
+    [
+      {"zh":"今天吃早饭的时候，女儿走过来，小声问我：“爸爸，水好喝吗？”","en":"At breakfast today, my daughter came over and asked me in a whisper, \"Dad, does the water taste good?\"","words":[["今天","jīn tiān"],["吃","chī"],["早饭","zǎo fàn"],["的","de"],["时候","shí hou"],["女儿","nǚ ér"],["走","zǒu"],["过来","guò lai"],["小声","xiǎo shēng"],["问","wèn"],["我","wǒ"],["爸爸","bà ba"],["水","shuǐ"],["好","hǎo"],["喝","hē"],["吗","ma"]]},
+      {"zh":"完了，那个小男孩儿不会是她同学吧？","en":"Oh no. That little boy couldn't be one of her classmates, could he?","words":[["完了","wán le"],["那","nà"],["个","ge"],["小","xiǎo"],["男孩儿","nán hái r"],["不","bú"],["会","huì"],["是","shì"],["她","tā"],["同学","tóng xué"],["吧","ba"]]}
+    ]
+  ],
+  "notes": [
+      {"zh":"我哪会啊","en":"哪 here doesn't ask \"which\" or \"where\"; it makes a rhetorical question meaning \"there's no way I can.\""},
+      {"zh":"一……就……","en":"This pattern means that as soon as the first thing happens, the second follows."},
+      {"zh":"还真让他说对了","en":"还真 shows surprise that something turned out to be true, and 让他说对了 means \"he got it right,\" not \"let him say it.\""},
+      {"zh":"完了","en":"Said on its own like this, it means \"Oh no, I'm in trouble,\" not that something is finished."},
+      {"zh":"不会是……吧","en":"This pattern raises a possibility the speaker finds surprising or unlikely. Here the narrator hopes his guess is wrong, so it means “It couldn't be …, could it?”"}
+  ]
+}

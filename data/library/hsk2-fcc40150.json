@@ -1,0 +1,50 @@
+{
+  "id": "hsk2-fcc40150",
+  "level": 2,
+  "style": "dialogue",
+  "topic": "朋友生病了，去看他",
+  "title": "桌子上的两个杯子",
+  "english": "Two Cups on the Table",
+  "agents": {
+    "writer": "claude",
+    "editor": "codex-personal",
+    "translator": "claude",
+    "pinyin": [
+      "local",
+      "codex-personal"
+    ],
+    "pinyinJudge": "claude",
+    "auditor": "codex-personal"
+  },
+  "paragraphs": [
+    [
+      {"speaker":"周明","zh":"门开着呢，进来吧。","en":"The door's open, come on in.","words":[["门","mén"],["开","kāi"],["着","zhe"],["呢","ne"],["进来","jìn lái"],["吧","ba"]]},
+      {"speaker":"李文","zh":"怎么样，好点儿了吗？","en":"How are you doing? Feeling any better?","words":[["怎么样","zěn me yàng"],["好","hǎo"],["点","diǎn"],["儿","r"],["了","le"],["吗","ma"]]},
+      {"speaker":"周明","zh":"好多了，就是没睡好，有点儿累。","en":"Much better. I just didn't sleep well, so I'm a bit tired.","words":[["好多","hǎo duō"],["了","le"],["就是","jiù shì"],["没","méi"],["睡","shuì"],["好","hǎo"],["有点儿","yǒu diǎn r"],["累","lèi"]]},
+      {"speaker":"李文","zh":"给你买了点儿苹果，放哪儿？","en":"I bought you some apples. Where should I put them?","words":[["给","gěi"],["你","nǐ"],["买","mǎi"],["了","le"],["点","diǎn"],["儿","r"],["苹果","píng guǒ"],["放","fàng"],["哪儿","nǎ r"]]},
+      {"speaker":"周明","zh":"来就来吧，还买什么东西啊，放桌子上就行。","en":"You didn't have to buy anything, just coming was enough! Just put them on the table.","words":[["来","lái"],["就","jiù"],["来","lái"],["吧","ba"],["还","hái"],["买","mǎi"],["什么","shén me"],["东西","dōng xi"],["啊","a"],["放","fàng"],["桌子","zhuō zi"],["上","shàng"],["就","jiù"],["行","xíng"]]}
+    ],
+    [
+      {"speaker":"李文","zh":"哎，怎么有两个杯子？","en":"Hey, why are there two cups?","words":[["哎","āi"],["怎么","zěn me"],["有","yǒu"],["两","liǎng"],["个","gè"],["杯子","bēi zi"]]},
+      {"speaker":"周明","zh":"啊……都是我的，一杯水，一杯咖啡。","en":"Uh... they're both mine. One's water, one's coffee.","words":[["啊","ā"],["都","dōu"],["是","shì"],["我","wǒ"],["的","de"],["一","yì"],["杯","bēi"],["水","shuǐ"],["一","yì"],["杯","bēi"],["咖啡","kā fēi"]]},
+      {"speaker":"李文","zh":"生着病呢，还喝咖啡？","en":"You're sick, and you're still drinking coffee?","words":[["生","shēng"],["着","zhe"],["病","bìng"],["呢","ne"],["还","hái"],["喝","hē"],["咖啡","kā fēi"]]},
+      {"speaker":"周明","zh":"就喝了一点儿。","en":"I only had a little.","words":[["就","jiù"],["喝","hē"],["了","le"],["一点儿","yì diǎn r"]]},
+      {"speaker":"李文","zh":"那这杯子上的口红也是你的？","en":"So the lipstick on this cup is yours too?","words":[["那","nà"],["这","zhè"],["杯子","bēi zi"],["上","shàng"],["的","de"],["口","kǒu"],["红","hóng"],["也","yě"],["是","shì"],["你","nǐ"],["的","de"]]},
+      {"speaker":"周明","zh":"……小雪的，她出去买药了。","en":"...It's Xiaoxue's. She went out to buy medicine.","words":[["小雪","xiǎo xuě"],["的","de"],["她","tā"],["出去","chū qù"],["买","mǎi"],["药","yào"],["了","le"]]},
+      {"speaker":"李文","zh":"小雪？","en":"Xiaoxue?","words":[["小雪","xiǎo xuě"]]},
+      {"speaker":"李文","zh":"早上我叫她一起来，她说今天要上班，没时间！","en":"I asked her to come with me this morning, and she said she had to work today and didn't have time!","words":[["早上","zǎo shang"],["我","wǒ"],["叫","jiào"],["她","tā"],["一起","yì qǐ"],["来","lái"],["她","tā"],["说","shuō"],["今天","jīn tiān"],["要","yào"],["上班","shàng bān"],["没","méi"],["时间","shí jiān"]]}
+    ],
+    [
+      {"speaker":"小雪","zh":"药买回来了，外面真冷……李文，你怎么来了？","en":"I got the medicine. It's really cold out... Li Wen, what are you doing here?","words":[["药","yào"],["买","mǎi"],["回来","huí lai"],["了","le"],["外面","wài mian"],["真","zhēn"],["冷","lěng"],["李文","lǐ wén"],["你","nǐ"],["怎么","zěn me"],["来","lái"],["了","le"]]},
+      {"speaker":"李文","zh":"来看看他啊。","en":"I came to see how he's doing, of course.","words":[["来","lái"],["看","kàn"],["看","kan"],["他","tā"],["啊","a"]]},
+      {"speaker":"李文","zh":"你上班的地方可真近！","en":"Your workplace sure is close by!","words":[["你","nǐ"],["上班","shàng bān"],["的","de"],["地方","dì fang"],["可","kě"],["真","zhēn"],["近","jìn"]]}
+    ]
+  ],
+  "notes": [
+      {"zh":"来就来吧，还买什么东西啊","en":"This is a polite, warm way to accept a guest's gift by saying they shouldn't have brought anything."},
+      {"zh":"生着病呢，还……","en":"Here 还 shows disapproval: you are sick, yet you are doing this anyway."},
+      {"zh":"开着呢","en":"Verb + 着 + 呢 describes a state that is continuing right now, so the door is standing open."},
+      {"zh":"你怎么来了","en":"With 了, this 怎么 asks why in surprise, not how the person travelled."},
+      {"zh":"可真近","en":"可真 adds strong emphasis, and here it is sarcastic because Li Wen has caught Xiaoxue in a lie."}
+  ]
+}

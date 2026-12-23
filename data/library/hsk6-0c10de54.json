@@ -1,0 +1,65 @@
+{
+  "id": "hsk6-0c10de54",
+  "level": 6,
+  "style": "article",
+  "topic": "慢下来读一本纸质书",
+  "title": "第十六页的铅笔字",
+  "english": "The Penciled Note on Page Sixteen",
+  "agents": {
+    "writer": "claude",
+    "editor": "codex",
+    "translator": "claude",
+    "pinyin": [
+      "local",
+      "claude"
+    ],
+    "pinyinJudge": "codex",
+    "auditor": "codex"
+  },
+  "paragraphs": [
+    [
+      {"zh":"上个月搬家，从纸箱底下翻出一本侦探小说，是好几年前在旧书摊上花八块钱买的，一直没看。","en":"When I moved last month, I dug a detective novel out from under a cardboard box. I'd bought it for eight yuan at a secondhand bookstall years ago and never read it.","words":[["上","shàng"],["个","ge"],["月","yuè"],["搬家","bān jiā"],["从","cóng"],["纸","zhǐ"],["箱","xiāng"],["底下","dǐ xia"],["翻","fān"],["出","chū"],["一","yì"],["本","běn"],["侦探","zhēn tàn"],["小说","xiǎo shuō"],["是","shì"],["好","hǎo"],["几","jǐ"],["年","nián"],["前","qián"],["在","zài"],["旧","jiù"],["书","shū"],["摊","tān"],["上","shang"],["花","huā"],["八","bā"],["块","kuài"],["钱","qián"],["买","mǎi"],["的","de"],["一直","yì zhí"],["没","méi"],["看","kàn"]]},
+      {"zh":"那天新家的网还没装好，手机流量也快用完了，我就蹬掉拖鞋，往沙发上一靠，翻开了第一页。","en":"The internet hadn't been set up at the new place yet that day, and I was almost out of mobile data, so I kicked off my slippers, leaned back on the sofa, and opened to the first page.","words":[["那","nà"],["天","tiān"],["新","xīn"],["家","jiā"],["的","de"],["网","wǎng"],["还","hái"],["没","méi"],["装","zhuāng"],["好","hǎo"],["手机","shǒu jī"],["流量","liú liàng"],["也","yě"],["快","kuài"],["用","yòng"],["完","wán"],["了","le"],["我","wǒ"],["就","jiù"],["蹬","dēng"],["掉","diào"],["拖鞋","tuō xié"],["往","wǎng"],["沙发","shā fā"],["上","shang"],["一","yí"],["靠","kào"],["翻","fān"],["开","kāi"],["了","le"],["第一","dì yī"],["页","yè"]]},
+      {"zh":"说实话，开头读得挺费劲。","en":"To be honest, the beginning was pretty hard going.","words":[["说实话","shuō shí huà"],["开头","kāi tóu"],["读","dú"],["得","de"],["挺","tǐng"],["费劲","fèi jìn"]]},
+      {"zh":"看两页就想看看手机，等放下手机，连刚才是谁在说话都忘了，只好往回翻。","en":"Every couple of pages I'd want to check my phone, and by the time I put it down, I'd even forgotten who had just been speaking and had to flip back.","words":[["看","kàn"],["两","liǎng"],["页","yè"],["就","jiù"],["想","xiǎng"],["看","kàn"],["看","kan"],["手机","shǒu jī"],["等","děng"],["放下","fàng xià"],["手机","shǒu jī"],["连","lián"],["刚才","gāng cái"],["是","shì"],["谁","shéi"],["在","zài"],["说话","shuō huà"],["都","dōu"],["忘","wàng"],["了","le"],["只好","zhǐ hǎo"],["往","wǎng"],["回","huí"],["翻","fān"]]},
+      {"zh":"不到半个小时，上下眼皮就开始打架了。","en":"In less than half an hour, I could barely keep my eyes open.","words":[["不","bú"],["到","dào"],["半","bàn"],["个","gè"],["小时","xiǎo shí"],["上下","shàng xià"],["眼","yǎn"],["皮","pí"],["就","jiù"],["开始","kāi shǐ"],["打架","dǎ jià"],["了","le"]]}
+    ],
+    [
+      {"zh":"正准备合上书去睡觉，忽然看见第十六页的空白处有一行铅笔字：“别信这个医生。”","en":"I was just about to close the book and go to bed when I suddenly noticed a line in pencil in a blank area on page sixteen: \"Don't trust this doctor.\"","words":[["正","zhèng"],["准备","zhǔn bèi"],["合","hé"],["上","shàng"],["书","shū"],["去","qù"],["睡觉","shuì jiào"],["忽然","hū rán"],["看见","kàn jiàn"],["第","dì"],["十","shí"],["六","liù"],["页","yè"],["的","de"],["空白","kōng bái"],["处","chù"],["有","yǒu"],["一","yì"],["行","háng"],["铅笔","qiān bǐ"],["字","zì"],["别","bié"],["信","xìn"],["这","zhè"],["个","ge"],["医生","yī shēng"]]},
+      {"zh":"字不大，写得挺用力，应该是书原来的主人留下的。","en":"The writing was small, but whoever wrote it had pressed down pretty hard. It must have been left by the book's previous owner.","words":[["字","zì"],["不","bú"],["大","dà"],["写","xiě"],["得","de"],["挺","tǐng"],["用力","yòng lì"],["应该","yīng gāi"],["是","shì"],["书","shū"],["原来","yuán lái"],["的","de"],["主人","zhǔ rén"],["留下","liú xià"],["的","de"]]},
+      {"zh":"我一下子不困了。","en":"All at once, I wasn't sleepy anymore.","words":[["我","wǒ"],["一下子","yí xià zi"],["不","bú"],["困","kùn"],["了","le"]]},
+      {"zh":"医生怎么了？","en":"What was wrong with the doctor?","words":[["医生","yī shēng"],["怎么","zěn me"],["了","le"]]},
+      {"zh":"前面他又送药又帮着找人，看着比谁都热心。","en":"Up to then he'd been bringing people medicine and helping with the search for someone, and he seemed more caring than anybody.","words":[["前面","qián miàn"],["他","tā"],["又","yòu"],["送","sòng"],["药","yào"],["又","yòu"],["帮","bāng"],["着","zhe"],["找","zhǎo"],["人","rén"],["看","kàn"],["着","zhe"],["比","bǐ"],["谁","shéi"],["都","dōu"],["热心","rè xīn"]]},
+      {"zh":"翻回他出场的那几页，一个字一个字地重看，还真看出点问题：他说那天晚上没出过门，可门口的雨伞是湿的。","en":"I flipped back to the pages where he appeared and reread them character by character, and sure enough, something was off: he said he hadn't gone out that night, but the umbrella by the door was wet.","words":[["翻","fān"],["回","huí"],["他","tā"],["出场","chū chǎng"],["的","de"],["那","nà"],["几","jǐ"],["页","yè"],["一","yí"],["个","gè"],["字","zì"],["一","yí"],["个","gè"],["字","zì"],["地","de"],["重","chóng"],["看","kàn"],["还","hái"],["真","zhēn"],["看出","kàn chū"],["点","diǎn"],["问题","wèn tí"],["他","tā"],["说","shuō"],["那","nà"],["天","tiān"],["晚上","wǎn shang"],["没","méi"],["出","chū"],["过","guo"],["门","mén"],["可","kě"],["门口","mén kǒu"],["的","de"],["雨","yǔ"],["伞","sǎn"],["是","shì"],["湿","shī"],["的","de"]]},
+      {"zh":"这种地方，要是在手机上看，手指一划就过去了。","en":"If I'd been reading on my phone, I'd have swiped right past a detail like that.","words":[["这","zhè"],["种","zhǒng"],["地方","dì fang"],["要是","yào shi"],["在","zài"],["手机","shǒu jī"],["上","shang"],["看","kàn"],["手指","shǒu zhǐ"],["一","yì"],["划","huá"],["就","jiù"],["过去","guò qu"],["了","le"]]}
+    ],
+    [
+      {"zh":"从那以后，每天睡前我都把手机留在客厅充电，带着书进卧室，看上二三十页。","en":"From then on, I left my phone charging in the living room every night before bed, took the book into the bedroom, and read a good twenty or thirty pages.","words":[["从","cóng"],["那","nà"],["以后","yǐ hòu"],["每","měi"],["天","tiān"],["睡","shuì"],["前","qián"],["我","wǒ"],["都","dōu"],["把","bǎ"],["手机","shǒu jī"],["留","liú"],["在","zài"],["客厅","kè tīng"],["充电","chōng diàn"],["带","dài"],["着","zhe"],["书","shū"],["进","jìn"],["卧室","wò shì"],["看","kàn"],["上","shàng"],["二","èr"],["三","sān"],["十","shí"],["页","yè"]]},
+      {"zh":"铅笔字隔一阵冒出来一回，有时候是个问号，有时候就两个字：“撒谎！”","en":"The penciled notes popped up every so often. Sometimes it was a question mark, sometimes just the two characters for \"Lying!\"","words":[["铅笔","qiān bǐ"],["字","zì"],["隔","gé"],["一阵","yí zhèn"],["冒","mào"],["出来","chū lai"],["一","yì"],["回","huí"],["有时候","yǒu shí hou"],["是","shì"],["个","ge"],["问","wèn"],["号","hào"],["有时候","yǒu shí hou"],["就","jiù"],["两","liǎng"],["个","gè"],["字","zì"],["撒谎","sā huǎng"]]},
+      {"zh":"有一页什么也没写，只有一圈茶杯印，估计是看得太入迷，杯子随手就搁上去了。","en":"One page had nothing written on it, just a ring from a teacup. He'd probably been so absorbed that he'd set his cup down on it without thinking.","words":[["有","yǒu"],["一","yí"],["页","yè"],["什么","shén me"],["也","yě"],["没","méi"],["写","xiě"],["只有","zhǐ yǒu"],["一","yì"],["圈","quān"],["茶","chá"],["杯","bēi"],["印","yìn"],["估计","gū jì"],["是","shì"],["看","kàn"],["得","de"],["太","tài"],["入","rù"],["迷","mí"],["杯子","bēi zi"],["随手","suí shǒu"],["就","jiù"],["搁","gē"],["上去","shàng qu"],["了","le"]]},
+      {"zh":"看着看着，倒像是两个人在一块儿读，他在前头走，我在后头跟，偶尔还有点儿不服气。","en":"As I read on, it began to feel like two people reading together, with him walking ahead and me following behind, now and then not quite willing to agree with him.","words":[["看","kàn"],["着","zhe"],["看","kàn"],["着","zhe"],["倒","dào"],["像","xiàng"],["是","shì"],["两","liǎng"],["个","gè"],["人","rén"],["在","zài"],["一块儿","yí kuài r"],["读","dú"],["他","tā"],["在","zài"],["前头","qián tou"],["走","zǒu"],["我","wǒ"],["在","zài"],["后头","hòu tou"],["跟","gēn"],["偶尔","ǒu ěr"],["还","hái"],["有点儿","yǒu diǎn r"],["不","bù"],["服气","fú qì"]]},
+      {"zh":"他盯着医生不放，我怀疑的却是那个不爱说话的房东。","en":"He stayed fixated on the doctor, but the one I suspected was the landlord, who didn't like to talk.","words":[["他","tā"],["盯","dīng"],["着","zhe"],["医生","yī shēng"],["不","bú"],["放","fàng"],["我","wǒ"],["怀疑","huái yí"],["的","de"],["却","què"],["是","shì"],["那","nà"],["个","ge"],["不","bú"],["爱","ài"],["说话","shuō huà"],["的","de"],["房东","fáng dōng"]]}
+    ],
+    [
+      {"zh":"还剩三十来页的时候，铅笔字突然没了。","en":"With thirty-some pages left, the penciled notes suddenly stopped.","words":[["还","hái"],["剩","shèng"],["三","sān"],["十","shí"],["来","lái"],["页","yè"],["的","de"],["时候","shí hou"],["铅笔","qiān bǐ"],["字","zì"],["突然","tū rán"],["没","méi"],["了","le"]]},
+      {"zh":"往后翻了翻，干干净净，连个问号都没有。","en":"I flipped ahead a bit. The pages were perfectly clean, without so much as a question mark.","words":[["往后","wǎng hòu"],["翻","fān"],["了","le"],["翻","fān"],["干","gān"],["干净","gān jìng"],["净","jìng"],["连","lián"],["个","ge"],["问","wèn"],["号","hào"],["都","dōu"],["没有","méi yǒu"]]},
+      {"zh":"是觉得自己猜中了，懒得再写，还是看到这儿就放下了？","en":"Did he think he'd guessed right and couldn't be bothered to write any more, or did he get this far and put the book down?","words":[["是","shì"],["觉得","jué de"],["自己","zì jǐ"],["猜","cāi"],["中","zhòng"],["了","le"],["懒得","lǎn de"],["再","zài"],["写","xiě"],["还是","hái shi"],["看到","kàn dào"],["这儿","zhè r"],["就","jiù"],["放下","fàng xià"],["了","le"]]},
+      {"zh":"我想上网搜一下结局，手机都拿起来了，又放了回去。","en":"I thought about looking up the ending online. I'd even picked up my phone, but then I put it back.","words":[["我","wǒ"],["想","xiǎng"],["上网","shàng wǎng"],["搜","sōu"],["一","yí"],["下","xià"],["结局","jié jú"],["手机","shǒu jī"],["都","dōu"],["拿","ná"],["起来","qǐ lai"],["了","le"],["又","yòu"],["放","fàng"],["了","le"],["回去","huí qu"]]},
+      {"zh":"都看到这儿了，让别人一句话说破，那多没劲啊。","en":"I'd already come this far. Having someone give it away in one sentence would be no fun at all.","words":[["都","dōu"],["看到","kàn dào"],["这儿","zhè r"],["了","le"],["让","ràng"],["别人","bié rén"],["一","yí"],["句","jù"],["话","huà"],["说","shuō"],["破","pò"],["那","nà"],["多","duō"],["没劲","méi jìn"],["啊","a"]]}
+    ],
+    [
+      {"zh":"上周日下午，我泡了壶茶，一口气把剩下的看完了。","en":"Last Sunday afternoon, I made a pot of tea and finished the rest in one go.","words":[["上","shàng"],["周","zhōu"],["日","rì"],["下午","xià wǔ"],["我","wǒ"],["泡","pào"],["了","le"],["壶","hú"],["茶","chá"],["一口气","yì kǒu qì"],["把","bǎ"],["剩下","shèng xià"],["的","de"],["看","kàn"],["完","wán"],["了","le"]]},
+      {"zh":"凶手不是医生，也不是房东。反正我是猜错了。","en":"The murderer wasn't the doctor, and it wasn't the landlord either. Well, I guessed wrong, anyway.","words":[["凶手","xiōng shǒu"],["不","bú"],["是","shì"],["医生","yī shēng"],["也","yě"],["不","bú"],["是","shì"],["房东","fáng dōng"],["反正","fǎn zhèng"],["我","wǒ"],["是","shì"],["猜","cāi"],["错","cuò"],["了","le"]]},
+      {"zh":"医生撒谎倒是真的，不过是为了替别人瞒一件事。","en":"The doctor really was lying, but only to keep something secret for someone else.","words":[["医生","yī shēng"],["撒谎","sā huǎng"],["倒是","dào shì"],["真的","zhēn de"],["不过","bú guò"],["是","shì"],["为了","wèi le"],["替","tì"],["别人","bié rén"],["瞒","mán"],["一","yí"],["件","jiàn"],["事","shì"]]},
+      {"zh":"我找了支铅笔，在最后一页底下补了一句：“医生是冤枉的。”","en":"I found a pencil and added a line at the bottom of the last page: \"The doctor was wrongly accused.\"","words":[["我","wǒ"],["找","zhǎo"],["了","le"],["支","zhī"],["铅笔","qiān bǐ"],["在","zài"],["最后","zuì hòu"],["一","yí"],["页","yè"],["底下","dǐ xia"],["补","bǔ"],["了","le"],["一","yí"],["句","jù"],["医生","yī shēng"],["是","shì"],["冤枉","yuān wang"],["的","de"]]},
+      {"zh":"过两天打算把书放到小区门口的旧书柜里，也不知道下一个人翻到第十六页，会信谁。","en":"In a couple of days I plan to leave the book in the used-book cabinet by the entrance to my housing complex. I wonder who the next person will believe when they get to page sixteen.","words":[["过","guò"],["两","liǎng"],["天","tiān"],["打算","dǎ suàn"],["把","bǎ"],["书","shū"],["放","fàng"],["到","dào"],["小区","xiǎo qū"],["门口","mén kǒu"],["的","de"],["旧","jiù"],["书柜","shū guì"],["里","li"],["也","yě"],["不","bù"],["知道","zhī dào"],["下","xià"],["一","yí"],["个","gè"],["人","rén"],["翻","fān"],["到","dào"],["第","dì"],["十","shí"],["六","liù"],["页","yè"],["会","huì"],["信","xìn"],["谁","shéi"]]}
+    ]
+  ],
+  "notes": [
+      {"zh":"上下眼皮就开始打架了","en":"Literally \"the upper and lower eyelids started fighting\", this is a humorous way to say you are so sleepy your eyes keep closing."},
+      {"zh":"又送药又帮着找人","en":"The pattern 又……又…… lists two things someone does, here to stress how much the doctor was doing for others."},
+      {"zh":"看上二三十页","en":"Here 上 helps express how much reading the narrator gets through, about twenty or thirty pages. In context, that is a substantial amount of reading before bed."},
+      {"zh":"看着看着","en":"Repeating the verb with 着 sets up an action in progress. The next clause tells what happened or changed as the action continued. Here 看着看着 means \"as I read on.\""},
+      {"zh":"都看到这儿了","en":"Here 都……了 means \"already\", and it implies that having come this far, it would be a shame to spoil things now."}
+  ]
+}

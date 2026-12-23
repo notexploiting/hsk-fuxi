@@ -1,0 +1,64 @@
+{
+  "id": "hsk6-a40ace8c",
+  "level": 6,
+  "style": "article",
+  "topic": "独处与孤独的区别",
+  "title": "桌上多了一个零件",
+  "english": "An Extra Piece on the Table",
+  "agents": {
+    "writer": "claude",
+    "editor": "codex",
+    "translator": "claude",
+    "pinyin": [
+      "local",
+      "codex-personal"
+    ],
+    "pinyinJudge": "codex",
+    "auditor": "codex-personal"
+  },
+  "paragraphs": [
+    [
+      {"zh":"七月中旬的一个星期一，老婆带儿子回宜昌看外婆，要住十天。","en":"One Monday in mid-July, my wife took our son back to Yichang to see his grandma. They'd be staying ten days.","words":[["七","qī"],["月","yuè"],["中旬","zhōng xún"],["的","de"],["一","yí"],["个","gè"],["星期","xīng qī"],["一","yī"],["老婆","lǎo po"],["带","dài"],["儿子","ér zi"],["回","huí"],["宜昌","yí chāng"],["看","kàn"],["外婆","wài pó"],["要","yào"],["住","zhù"],["十","shí"],["天","tiān"]]},
+      {"zh":"把他们送进高铁站，我回到车里坐了一会儿，差点笑出声来。","en":"After dropping them off at the high-speed rail station, I got back in the car, sat there for a bit, and almost laughed out loud.","words":[["把","bǎ"],["他们","tā men"],["送","sòng"],["进","jìn"],["高铁","gāo tiě"],["站","zhàn"],["我","wǒ"],["回到","huí dào"],["车","chē"],["里","li"],["坐","zuò"],["了","le"],["一会儿","yí huì r"],["差","chà"],["点","diǎn"],["笑","xiào"],["出","chū"],["声","shēng"],["来","lai"]]},
+      {"zh":"家里柜子顶上有一盒舰艇模型，前年买的，六百多个零件，一直没敢拆。","en":"On top of a cabinet at home was a model warship kit. I'd bought it the year before last, it had over six hundred pieces, and I'd never dared open it.","words":[["家里","jiā li"],["柜子","guì zi"],["顶","dǐng"],["上","shang"],["有","yǒu"],["一","yì"],["盒","hé"],["舰艇","jiàn tǐng"],["模型","mó xíng"],["前年","qián nián"],["买","mǎi"],["的","de"],["六","liù"],["百","bǎi"],["多","duō"],["个","gè"],["零件","líng jiàn"],["一直","yì zhí"],["没","méi"],["敢","gǎn"],["拆","chāi"]]},
+      {"zh":"没办法，儿子才五岁，这种东西只要一上桌，第二天准少几个零件。","en":"I had no choice: my son is only five, and once something like that is out on the table, you can bet a few pieces will be missing the next day.","words":[["没","méi"],["办法","bàn fǎ"],["儿子","ér zi"],["才","cái"],["五","wǔ"],["岁","suì"],["这","zhè"],["种","zhǒng"],["东西","dōng xi"],["只要","zhǐ yào"],["一","yí"],["上","shàng"],["桌","zhuō"],["第二","dì èr"],["天","tiān"],["准","zhǔn"],["少","shǎo"],["几","jǐ"],["个","gè"],["零件","líng jiàn"]]}
+    ],
+    [
+      {"zh":"头几天过得真舒服。","en":"The first few days were absolute bliss.","words":[["头","tóu"],["几","jǐ"],["天","tiān"],["过","guò"],["得","de"],["真","zhēn"],["舒服","shū fu"]]},
+      {"zh":"下班路上买份凉皮，到家空调一开，手机往沙发上一扔，坐下就开始拼。","en":"I'd pick up some cold noodles on the way home from work, and once I was in, I'd turn on the AC, toss my phone on the sofa, sit down and start building.","words":[["下班","xià bān"],["路上","lù shang"],["买","mǎi"],["份","fèn"],["凉","liáng"],["皮","pí"],["到","dào"],["家","jiā"],["空调","kōng tiáo"],["一","yì"],["开","kāi"],["手机","shǒu jī"],["往","wǎng"],["沙发","shā fā"],["上","shang"],["一","yì"],["扔","rēng"],["坐下","zuò xià"],["就","jiù"],["开始","kāi shǐ"],["拼","pīn"]]},
+      {"zh":"炮管比牙签还细，得用镊子夹着，蘸点儿胶水，憋着气往上粘。","en":"The gun barrels were even thinner than toothpicks. I had to hold them with tweezers, dab on a little glue, and hold my breath as I stuck them on.","words":[["炮","pào"],["管","guǎn"],["比","bǐ"],["牙","yá"],["签","qiān"],["还","hái"],["细","xì"],["得","děi"],["用","yòng"],["镊","niè"],["子","zi"],["夹","jiā"],["着","zhe"],["蘸","zhàn"],["点","diǎn"],["儿","r"],["胶水","jiāo shuǐ"],["憋","biē"],["着","zhe"],["气","qì"],["往","wǎng"],["上","shàng"],["粘","zhān"]]},
+      {"zh":"有时候一抬头，都十一点多了，凉皮还剩半盒。","en":"Sometimes I'd look up and it would already be past eleven, with half my noodles still in the box.","words":[["有时候","yǒu shí hou"],["一","yì"],["抬头","tái tóu"],["都","dōu"],["十","shí"],["一","yī"],["点","diǎn"],["多","duō"],["了","le"],["凉","liáng"],["皮","pí"],["还","hái"],["剩","shèng"],["半","bàn"],["盒","hé"]]},
+      {"zh":"同事叫我出去吃烧烤，我说家里有事，说完一点儿都不心虚。","en":"When my coworkers asked me out for barbecue, I said I had things to do at home, and didn't feel the least bit guilty about it.","words":[["同事","tóng shì"],["叫","jiào"],["我","wǒ"],["出去","chū qù"],["吃","chī"],["烧烤","shāo kǎo"],["我","wǒ"],["说","shuō"],["家里","jiā li"],["有事","yǒu shì"],["说","shuō"],["完","wán"],["一点儿","yì diǎn r"],["都","dōu"],["不","bù"],["心","xīn"],["虚","xū"]]},
+      {"zh":"老婆晚上打视频过来，我嘴上说着想你们，眼睛还盯着说明书，她一看就明白了：“行了，玩你的去吧。”","en":"When my wife video-called in the evening, I'd be saying \"I miss you two\" with my eyes still glued to the instructions. She saw through me right away: \"All right, go play with your thing.\"","words":[["老婆","lǎo po"],["晚上","wǎn shang"],["打","dǎ"],["视频","shì pín"],["过来","guò lai"],["我","wǒ"],["嘴","zuǐ"],["上","shang"],["说","shuō"],["着","zhe"],["想","xiǎng"],["你们","nǐ men"],["眼睛","yǎn jing"],["还","hái"],["盯","dīng"],["着","zhe"],["说明书","shuō míng shū"],["她","tā"],["一","yí"],["看","kàn"],["就","jiù"],["明白","míng bai"],["了","le"],["行","xíng"],["了","le"],["玩","wán"],["你","nǐ"],["的","de"],["去","qù"],["吧","ba"]]}
+    ],
+    [
+      {"zh":"星期六夜里快十二点，船拼完了。","en":"Saturday night, just before twelve, the ship was finished.","words":[["星期","xīng qī"],["六","liù"],["夜里","yè li"],["快","kuài"],["十","shí"],["二","èr"],["点","diǎn"],["船","chuán"],["拼","pīn"],["完","wán"],["了","le"]]},
+      {"zh":"四十来厘米长，一身灰，往饭桌上一摆特别精神，我拿起来看看，放下，又拿起来，真有点儿爱不释手。","en":"It was about forty centimeters long, gray all over, and looked really sharp sitting on the dining table. I picked it up and looked at it, put it down, then picked it up again. I honestly could hardly put it down.","words":[["四","sì"],["十","shí"],["来","lái"],["厘米","lí mǐ"],["长","cháng"],["一身","yì shēn"],["灰","huī"],["往","wǎng"],["饭","fàn"],["桌","zhuō"],["上","shang"],["一","yì"],["摆","bǎi"],["特别","tè bié"],["精神","jīng shen"],["我","wǒ"],["拿","ná"],["起来","qǐ lai"],["看","kàn"],["看","kan"],["放下","fàng xià"],["又","yòu"],["拿","ná"],["起来","qǐ lai"],["真","zhēn"],["有点儿","yǒu diǎn r"],["爱不释手","ài bú shì shǒu"]]},
+      {"zh":"收拾桌子的时候，我发现说明书底下还压着一个零件。","en":"As I was clearing the table, I found one more piece under the instructions.","words":[["收拾","shōu shi"],["桌子","zhuō zi"],["的","de"],["时候","shí hou"],["我","wǒ"],["发现","fā xiàn"],["说明书","shuō míng shū"],["底下","dǐ xia"],["还","hái"],["压","yā"],["着","zhe"],["一","yí"],["个","gè"],["零件","líng jiàn"]]},
+      {"zh":"黄豆大小，也是灰的，带个弯钩，我把图纸从头翻到尾，也没找着它该装在哪儿。","en":"It was the size of a soybean, also gray, with a little hook on it. I went through the diagrams from start to finish and still couldn't find where it was supposed to go.","words":[["黄","huáng"],["豆","dòu"],["大小","dà xiǎo"],["也","yě"],["是","shì"],["灰","huī"],["的","de"],["带","dài"],["个","gè"],["弯","wān"],["钩","gōu"],["我","wǒ"],["把","bǎ"],["图纸","tú zhǐ"],["从头","cóng tóu"],["翻","fān"],["到","dào"],["尾","wěi"],["也","yě"],["没","méi"],["找","zhǎo"],["着","zháo"],["它","tā"],["该","gāi"],["装","zhuāng"],["在","zài"],["哪儿","nǎ r"]]},
+      {"zh":"我捏着它，张嘴就喊：“哎，你过来看看这个！”","en":"Holding it between my fingers, I called out without thinking, \"Hey, come take a look at this!\"","words":[["我","wǒ"],["捏","niē"],["着","zhe"],["它","tā"],["张","zhāng"],["嘴","zuǐ"],["就","jiù"],["喊","hǎn"],["哎","āi"],["你","nǐ"],["过来","guò lái"],["看","kàn"],["看","kan"],["这","zhè"],["个","ge"]]},
+      {"zh":"喊完才想起来，家里没人。","en":"Only after I'd said it did I remember there was no one home.","words":[["喊","hǎn"],["完","wán"],["才","cái"],["想","xiǎng"],["起来","qǐ lai"],["家里","jiā li"],["没","méi"],["人","rén"]]},
+      {"zh":"冰箱嗡嗡响了一阵，停了，屋里一下子静得厉害。","en":"The fridge hummed for a while, then stopped, and all of a sudden the place was terribly quiet.","words":[["冰箱","bīng xiāng"],["嗡","wēng"],["嗡","wēng"],["响","xiǎng"],["了","le"],["一","yí"],["阵","zhèn"],["停","tíng"],["了","le"],["屋","wū"],["里","li"],["一下子","yí xià zi"],["静","jìng"],["得","de"],["厉害","lì hai"]]}
+    ],
+    [
+      {"zh":"其实前几天屋里也这么静，还是这张桌子、这盏灯，还是我一个人。","en":"Actually, it had been just as quiet the past few days. Same table, same lamp, and still just me.","words":[["其实","qí shí"],["前","qián"],["几","jǐ"],["天","tiān"],["屋","wū"],["里","li"],["也","yě"],["这么","zhè me"],["静","jìng"],["还是","hái shi"],["这","zhè"],["张","zhāng"],["桌子","zhuō zi"],["这","zhè"],["盏","zhǎn"],["灯","dēng"],["还是","hái shi"],["我","wǒ"],["一","yí"],["个","gè"],["人","rén"]]},
+      {"zh":"只不过那几天是我不想说话，这会儿是有话没人接。","en":"It's just that on those days I hadn't felt like talking, and now I had something to say and no one to answer.","words":[["只不过","zhǐ bú guò"],["那","nà"],["几","jǐ"],["天","tiān"],["是","shì"],["我","wǒ"],["不","bù"],["想","xiǎng"],["说话","shuō huà"],["这会儿","zhè huì r"],["是","shì"],["有","yǒu"],["话","huà"],["没","méi"],["人","rén"],["接","jiē"]]},
+      {"zh":"本来想给老婆打个电话，一看都过十二点了，估计她早睡了。","en":"I was going to call my wife, but then I saw it was already past twelve. She'd probably gone to sleep long ago.","words":[["本来","běn lái"],["想","xiǎng"],["给","gěi"],["老婆","lǎo po"],["打","dǎ"],["个","gè"],["电话","diàn huà"],["一","yí"],["看","kàn"],["都","dōu"],["过","guò"],["十","shí"],["二","èr"],["点","diǎn"],["了","le"],["估计","gū jì"],["她","tā"],["早","zǎo"],["睡","shuì"],["了","le"]]},
+      {"zh":"我把通讯录翻了一遍，能聊模型的倒有两三个，可大半夜的，就为了这么个零件打电话，还是算了吧。","en":"I scrolled through my contacts. There were two or three people I could talk models with, but calling someone in the middle of the night over one little piece? Nah, forget it.","words":[["我","wǒ"],["把","bǎ"],["通讯","tōng xùn"],["录","lù"],["翻","fān"],["了","le"],["一","yí"],["遍","biàn"],["能","néng"],["聊","liáo"],["模型","mó xíng"],["的","de"],["倒","dào"],["有","yǒu"],["两","liǎng"],["三","sān"],["个","gè"],["可","kě"],["大","dà"],["半夜","bàn yè"],["的","de"],["就","jiù"],["为了","wèi le"],["这么","zhè me"],["个","gè"],["零件","líng jiàn"],["打电话","dǎ diàn huà"],["还是","hái shi"],["算了","suàn le"],["吧","ba"]]}
+    ],
+    [
+      {"zh":"最后我拍了张照片发给老婆，写了句“多出来一个，不知道是哪儿的”，就去睡了。","en":"In the end I took a photo and sent it to my wife with the message \"Got one left over, no idea where it goes,\" and went to bed.","words":[["最后","zuì hòu"],["我","wǒ"],["拍","pāi"],["了","le"],["张","zhāng"],["照片","zhào piàn"],["发","fā"],["给","gěi"],["老婆","lǎo po"],["写","xiě"],["了","le"],["句","jù"],["多","duō"],["出来","chū lai"],["一","yí"],["个","gè"],["不","bù"],["知道","zhī dào"],["是","shì"],["哪儿","nǎ r"],["的","de"],["就","jiù"],["去","qù"],["睡","shuì"],["了","le"]]},
+      {"zh":"早上七点多，手机响了，是儿子拿他妈的手机发来的语音，嗓门特别大：“爸爸，那是我恐龙的爪子！”","en":"A little after seven in the morning, my phone went off. It was a voice message from my son, sent from his mom's phone, at the top of his lungs: \"Daddy, that's my dinosaur's claw!\"","words":[["早上","zǎo shang"],["七","qī"],["点","diǎn"],["多","duō"],["手机","shǒu jī"],["响","xiǎng"],["了","le"],["是","shì"],["儿子","ér zi"],["拿","ná"],["他","tā"],["妈","mā"],["的","de"],["手机","shǒu jī"],["发","fā"],["来","lái"],["的","de"],["语音","yǔ yīn"],["嗓","sǎng"],["门","mén"],["特别","tè bié"],["大","dà"],["爸爸","bà ba"],["那","nà"],["是","shì"],["我","wǒ"],["恐龙","kǒng lóng"],["的","de"],["爪子","zhuǎ zi"]]},
+      {"zh":"我趴在地上找了半天，从沙发底下掏出那只恐龙，左脚果然缺了一块。","en":"I got down on the floor and hunted around for ages, and finally fished the dinosaur out from under the sofa. Sure enough, there was a piece missing from its left foot.","words":[["我","wǒ"],["趴","pā"],["在","zài"],["地上","dì shang"],["找","zhǎo"],["了","le"],["半天","bàn tiān"],["从","cóng"],["沙发","shā fā"],["底下","dǐ xia"],["掏","tāo"],["出","chū"],["那","nà"],["只","zhī"],["恐龙","kǒng lóng"],["左","zuǒ"],["脚","jiǎo"],["果然","guǒ rán"],["缺","quē"],["了","le"],["一","yí"],["块","kuài"]]},
+      {"zh":"胶水还有剩的，我给它粘好，摆在船旁边，又拍了一张发过去。","en":"There was still some glue left, so I stuck the claw back on, stood the dinosaur next to the ship, and sent over another photo.","words":[["胶水","jiāo shuǐ"],["还","hái"],["有","yǒu"],["剩","shèng"],["的","de"],["我","wǒ"],["给","gěi"],["它","tā"],["粘","zhān"],["好","hǎo"],["摆","bǎi"],["在","zài"],["船","chuán"],["旁边","páng biān"],["又","yòu"],["拍","pāi"],["了","le"],["一","yì"],["张","zhāng"],["发","fā"],["过去","guò qu"]]},
+      {"zh":"这回那边回得很快：“船也是给我的吗？”","en":"This time the reply came quickly: \"Is the ship for me too?\"","words":[["这","zhè"],["回","huí"],["那边","nà biān"],["回","huí"],["得","de"],["很","hěn"],["快","kuài"],["船","chuán"],["也","yě"],["是","shì"],["给","gěi"],["我","wǒ"],["的","de"],["吗","ma"]]}
+    ]
+  ],
+  "notes": [
+      {"zh":"准少几个零件","en":"Here 准 means \"definitely\" or \"for sure\", a casual way to make a confident prediction."},
+      {"zh":"往沙发上一扔","en":"一 before a verb shows one quick action, so this sounds casual and offhand, like \"just toss it on the sofa\"."},
+      {"zh":"玩你的去吧","en":"Putting 你的 after the verb means \"go on with your own thing\", and here it sounds teasing and indulgent, not angry."},
+      {"zh":"特别精神","en":"Said of an object or someone's looks, 精神 (jīngshen) means \"sharp\" or \"smart-looking\", not \"spirit\"."},
+      {"zh":"有话没人接","en":"接 here is short for 接话, to pick up what someone says and reply, so the line means there is nobody to respond."}
+  ]
+}

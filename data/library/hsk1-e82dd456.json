@@ -1,0 +1,52 @@
+{
+  "id": "hsk1-e82dd456",
+  "level": 1,
+  "style": "chat",
+  "topic": "今天下午做什么",
+  "title": "来我家看电影吧",
+  "english": "Come Watch a Movie at My Place",
+  "agents": {
+    "writer": "claude",
+    "editor": "codex-personal",
+    "translator": "claude",
+    "pinyin": [
+      "local",
+      "codex-personal"
+    ],
+    "pinyinJudge": "claude",
+    "auditor": "codex-personal"
+  },
+  "paragraphs": [
+    [
+      {"speaker":"小雨","zh":"下午在家吗？","en":"Are you home this afternoon?","words":[["下午","xià wǔ"],["在家","zài jiā"],["吗","ma"]]},
+      {"speaker":"我","zh":"在啊，怎么了？","en":"Yeah, what's up?","words":[["在","zài"],["啊","a"],["怎么","zěn me"],["了","le"]]},
+      {"speaker":"小雨","zh":"来我家看电影吧，我买了个大电视！","en":"Come watch a movie at my place. I bought a big TV!","words":[["来","lái"],["我","wǒ"],["家","jiā"],["看","kàn"],["电影","diàn yǐng"],["吧","ba"],["我","wǒ"],["买","mǎi"],["了","le"],["个","ge"],["大","dà"],["电视","diàn shì"]]},
+      {"speaker":"我","zh":"今天太冷了，想在家睡觉。","en":"It's too cold today. I want to stay home and sleep.","words":[["今天","jīn tiān"],["太","tài"],["冷","lěng"],["了","le"],["想","xiǎng"],["在家","zài jiā"],["睡觉","shuì jiào"]]}
+    ],
+    [
+      {"speaker":"小雨","zh":"来嘛，你爱吃的菜我都买好了。","en":"Oh, come on! I've already bought all the food you love.","words":[["来","lái"],["嘛","ma"],["你","nǐ"],["爱","ài"],["吃","chī"],["的","de"],["菜","cài"],["我","wǒ"],["都","dōu"],["买","mǎi"],["好","hǎo"],["了","le"]]},
+      {"speaker":"我","zh":"都有什么菜？","en":"What food did you get?","words":[["都","dōu"],["有","yǒu"],["什么","shén me"],["菜","cài"]]},
+      {"speaker":"小雨","zh":"来了再说。","en":"I'll tell you when you get here.","words":[["来","lái"],["了","le"],["再说","zài shuō"]]},
+      {"speaker":"我","zh":"那我三点去？","en":"So should I come at three?","words":[["那","nà"],["我","wǒ"],["三","sān"],["点","diǎn"],["去","qù"]]}
+    ],
+    [
+      {"speaker":"小雨","zh":"现在能来吗？","en":"Can you come now?","words":[["现在","xiàn zài"],["能","néng"],["来","lái"],["吗","ma"]]},
+      {"speaker":"我","zh":"现在啊，我饭都没吃呢。","en":"Now? I haven't even eaten yet.","words":[["现在","xiàn zài"],["啊","a"],["我","wǒ"],["饭","fàn"],["都","dōu"],["没","méi"],["吃","chī"],["呢","ne"]]},
+      {"speaker":"小雨","zh":"电视还在楼下呢。","en":"The TV's still downstairs.","words":[["电视","diàn shì"],["还","hái"],["在","zài"],["楼下","lóu xià"],["呢","ne"]]},
+      {"speaker":"小雨","zh":"太大了，我一个人搬不上去。","en":"It's too big. I can't get it up there by myself.","words":[["太","tài"],["大","dà"],["了","le"],["我","wǒ"],["一","yí"],["个","gè"],["人","rén"],["搬","bān"],["不","bu"],["上去","shàng qu"]]}
+    ],
+    [
+      {"speaker":"我","zh":"你这是请我看电影吗？","en":"And you call this inviting me to watch a movie?","words":[["你","nǐ"],["这","zhè"],["是","shì"],["请","qǐng"],["我","wǒ"],["看","kàn"],["电影","diàn yǐng"],["吗","ma"]]},
+      {"speaker":"小雨","zh":"看啊，搬上去了再看嘛。","en":"We'll watch one! Once we've got it upstairs.","words":[["看","kàn"],["啊","a"],["搬","bān"],["上去","shàng qu"],["了","le"],["再","zài"],["看","kàn"],["嘛","ma"]]},
+      {"speaker":"我","zh":"那菜呢，买了没？","en":"What about the food? Did you buy it?","words":[["那","nà"],["菜","cài"],["呢","ne"],["买","mǎi"],["了","le"],["没","méi"]]},
+      {"speaker":"小雨","zh":"买了买了，都在楼下呢。","en":"I did, I did. It's all downstairs.","words":[["买","mǎi"],["了","le"],["买","mǎi"],["了","le"],["都","dōu"],["在","zài"],["楼下","lóu xià"],["呢","ne"]]}
+    ]
+  ],
+  "notes": [
+      {"zh":"来嘛","en":"嘛 after a request makes it sound coaxing, like \"oh, come on\"."},
+      {"zh":"都有什么菜","en":"都 in a question with 什么 shows the speaker expects a list of several things, not just one."},
+      {"zh":"来了再说","en":"Verb + 了 + 再说 puts something off until the first action is done, and here it dodges the question."},
+      {"zh":"饭都没吃呢","en":"Putting the object before 都没 adds the sense of \"not even\", so this means \"I haven't even eaten\"."},
+      {"zh":"搬不上去","en":"不 between a verb and its result means you can't manage it, so this means \"can't carry it up\"."}
+  ]
+}

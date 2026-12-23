@@ -1,0 +1,52 @@
+{
+  "id": "hsk3-16b68c7f",
+  "level": 3,
+  "style": "story",
+  "topic": "咖啡店里的陌生人",
+  "title": "咖啡店里的叔叔",
+  "english": "The Man in the Coffee Shop",
+  "agents": {
+    "writer": "claude",
+    "editor": "codex",
+    "translator": "claude",
+    "pinyin": [
+      "local",
+      "claude"
+    ],
+    "pinyinJudge": "codex",
+    "auditor": "codex"
+  },
+  "paragraphs": [
+    [
+      {"zh":"上周六下午下大雨，我家附近那家咖啡店坐满了人。","en":"Last Saturday afternoon it was pouring, and the coffee shop near my place was packed.","words":[["上","shàng"],["周","zhōu"],["六","liù"],["下午","xià wǔ"],["下","xià"],["大","dà"],["雨","yǔ"],["我","wǒ"],["家","jiā"],["附近","fù jìn"],["那","nà"],["家","jiā"],["咖啡","kā fēi"],["店","diàn"],["坐","zuò"],["满","mǎn"],["了","le"],["人","rén"]]},
+      {"zh":"我刚打开电脑，一位叔叔走过来，小声问：“这儿有人吗？”","en":"I'd just opened my laptop when a middle-aged man came over and asked quietly, \"Is anyone sitting here?\"","words":[["我","wǒ"],["刚","gāng"],["打开","dǎ kāi"],["电脑","diàn nǎo"],["一","yí"],["位","wèi"],["叔叔","shū shu"],["走","zǒu"],["过来","guò lai"],["小声","xiǎo shēng"],["问","wèn"],["这儿","zhè r"],["有","yǒu"],["人","rén"],["吗","ma"]]},
+      {"zh":"我说没人，他就在我对面坐下了，帽子压得特别低，都快到鼻子了。","en":"I said no, so he sat down across from me, with his hat pulled down so low it was almost touching his nose.","words":[["我","wǒ"],["说","shuō"],["没","méi"],["人","rén"],["他","tā"],["就","jiù"],["在","zài"],["我","wǒ"],["对面","duì miàn"],["坐下","zuò xià"],["了","le"],["帽子","mào zi"],["压","yā"],["得","de"],["特别","tè bié"],["低","dī"],["都","dōu"],["快","kuài"],["到","dào"],["鼻子","bí zi"],["了","le"]]}
+    ],
+    [
+      {"zh":"他买了杯咖啡，一口没喝，眼睛一直往我后面看。","en":"He'd bought a coffee but didn't take a single sip, and he kept looking behind me.","words":[["他","tā"],["买","mǎi"],["了","le"],["杯","bēi"],["咖啡","kā fēi"],["一","yì"],["口","kǒu"],["没","méi"],["喝","hē"],["眼睛","yǎn jing"],["一直","yì zhí"],["往","wǎng"],["我","wǒ"],["后面","hòu mian"],["看","kàn"]]},
+      {"zh":"过了一会儿，他突然问我：“姑娘，你听得见后面那桌在说什么吗？”","en":"After a while, he suddenly asked me, \"Miss, can you hear what they're saying at the table behind you?\"","words":[["过","guò"],["了","le"],["一会儿","yí huì r"],["他","tā"],["突然","tū rán"],["问","wèn"],["我","wǒ"],["姑娘","gū niang"],["你","nǐ"],["听","tīng"],["得","de"],["见","jiàn"],["后面","hòu miàn"],["那","nà"],["桌","zhuō"],["在","zài"],["说","shuō"],["什么","shén me"],["吗","ma"]]},
+      {"zh":"我回头看了一眼，是一男一女，都二十七八岁。","en":"I glanced back and saw a man and a woman, both about twenty-seven or twenty-eight.","words":[["我","wǒ"],["回头","huí tóu"],["看","kàn"],["了","le"],["一眼","yì yǎn"],["是","shì"],["一","yì"],["男","nán"],["一","yì"],["女","nǚ"],["都","dōu"],["二","èr"],["十","shí"],["七","qī"],["八","bā"],["岁","suì"]]},
+      {"zh":"我有点儿害怕，拿起包就想换个地方。","en":"I was a little scared, so I grabbed my bag, intending to move somewhere else.","words":[["我","wǒ"],["有点儿","yǒu diǎn r"],["害怕","hài pà"],["拿","ná"],["起","qǐ"],["包","bāo"],["就","jiù"],["想","xiǎng"],["换","huàn"],["个","ge"],["地方","dì fang"]]},
+      {"zh":"叔叔急了，马上找出一张照片给我看：“别走别走，那是我女儿，今天跟人家第一次见面。”","en":"The man got flustered and quickly found a photo to show me. \"Don't go, don't go! That's my daughter. She's meeting this guy for the first time today.\"","words":[["叔叔","shū shu"],["急","jí"],["了","le"],["马上","mǎ shàng"],["找出","zhǎo chū"],["一","yì"],["张","zhāng"],["照片","zhào piàn"],["给","gěi"],["我","wǒ"],["看","kàn"],["别","bié"],["走","zǒu"],["别","bié"],["走","zǒu"],["那","nà"],["是","shì"],["我","wǒ"],["女儿","nǚ ér"],["今天","jīn tiān"],["跟","gēn"],["人家","rén jia"],["第一","dì yī"],["次","cì"],["见面","jiàn miàn"]]}
+    ],
+    [
+      {"zh":"我差点儿笑出声来，就坐下帮他听了几句。","en":"I almost laughed out loud. Then I sat down and listened in on a few lines of their conversation for him.","words":[["我","wǒ"],["差点儿","chà diǎn r"],["笑","xiào"],["出","chū"],["声","shēng"],["来","lái"],["就","jiù"],["坐下","zuò xià"],["帮","bāng"],["他","tā"],["听","tīng"],["了","le"],["几","jǐ"],["句","jù"]]},
+      {"zh":"“您女儿问他有什么爱好，他说他爱做饭，最会做鱼。”","en":"\"Your daughter asked him what his hobbies are, and he said he loves cooking, and that fish is what he cooks best.\"","words":[["您","nín"],["女儿","nǚ ér"],["问","wèn"],["他","tā"],["有","yǒu"],["什么","shén me"],["爱好","ài hào"],["他","tā"],["说","shuō"],["他","tā"],["爱","ài"],["做饭","zuò fàn"],["最","zuì"],["会","huì"],["做","zuò"],["鱼","yú"]]},
+      {"zh":"“会做鱼好啊，她妈就爱吃鱼。”叔叔终于喝了口咖啡，“那他多高啊？”","en":"\"It's great that he can cook fish! Her mom loves fish.\" The man finally took a sip of his coffee. \"So how tall is he?\"","words":[["会","huì"],["做","zuò"],["鱼","yú"],["好","hǎo"],["啊","a"],["她","tā"],["妈","mā"],["就","jiù"],["爱","ài"],["吃","chī"],["鱼","yú"],["叔叔","shū shu"],["终于","zhōng yú"],["喝","hē"],["了","le"],["口","kǒu"],["咖啡","kā fēi"],["那","nà"],["他","tā"],["多","duō"],["高","gāo"],["啊","a"]]},
+      {"zh":"“坐着呢，看不出来。”","en":"\"He's sitting down. I can't tell.\"","words":[["坐","zuò"],["着","zhe"],["呢","ne"],["看","kàn"],["不","bu"],["出来","chū lai"]]}
+    ],
+    [
+      {"zh":"正说着，叔叔的手机来了条信息。","en":"Just as we were talking, the man's phone got a message.","words":[["正","zhèng"],["说","shuō"],["着","zhe"],["叔叔","shū shu"],["的","de"],["手机","shǒu jī"],["来","lái"],["了","le"],["条","tiáo"],["信息","xìn xī"]]},
+      {"zh":"他看了一眼，脸一下子红了，把手机拿给我看。","en":"He took one look, his face went red all at once, and he held out the phone for me to see.","words":[["他","tā"],["看","kàn"],["了","le"],["一眼","yì yǎn"],["脸","liǎn"],["一下子","yí xià zi"],["红","hóng"],["了","le"],["把","bǎ"],["手机","shǒu jī"],["拿","ná"],["给","gěi"],["我","wǒ"],["看","kàn"]]},
+      {"zh":"上面写着：“爸，帽子摘了吧，店里不热吗？”","en":"It said, \"Dad, just take the hat off. Aren't you hot in here?\"","words":[["上面","shàng mian"],["写","xiě"],["着","zhe"],["爸","bà"],["帽子","mào zi"],["摘","zhāi"],["了","le"],["吧","ba"],["店","diàn"],["里","li"],["不","bú"],["热","rè"],["吗","ma"]]},
+      {"zh":"我回头一看，他女儿正看着我们笑呢。","en":"I looked back, and there was his daughter, looking at us and smiling.","words":[["我","wǒ"],["回头","huí tóu"],["一","yí"],["看","kàn"],["他","tā"],["女儿","nǚ ér"],["正","zhèng"],["看","kàn"],["着","zhe"],["我们","wǒ men"],["笑","xiào"],["呢","ne"]]}
+    ]
+  ],
+  "notes": [
+      {"zh":"这儿有人吗？","en":"Said about an empty seat, this asks whether the seat is taken, not whether anybody is around."},
+      {"zh":"一口没喝","en":"\"一 + measure word + 没 + verb\" means not even one, so he didn't drink a single sip."},
+      {"zh":"跟人家第一次见面","en":"人家 here means the other person, the man she is meeting, and the situation suggests a first date or a blind date."},
+      {"zh":"差点儿笑出声来","en":"Here 差点儿 means “almost.” She came close to laughing out loud."},
+      {"zh":"正说着，","en":"\"正 + verb + 着\" at the start of a sentence sets up something that happens in the middle of that action."}
+  ]
+}

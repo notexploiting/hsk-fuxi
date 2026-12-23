@@ -1,0 +1,64 @@
+{
+  "id": "hsk4-2829c02b",
+  "level": 4,
+  "style": "story",
+  "topic": "搬家时翻出一封旧信",
+  "title": "晚送了十四年",
+  "english": "Delivered Fourteen Years Late",
+  "agents": {
+    "writer": "claude",
+    "editor": "codex",
+    "translator": "claude",
+    "pinyin": [
+      "claude",
+      "codex-personal"
+    ],
+    "pinyinJudge": "codex",
+    "auditor": "codex-personal"
+  },
+  "paragraphs": [
+    [
+      {"zh":"搬家公司的车下午两点到，都上午十点了，我还坐在地上收拾书。","en":"The moving truck was coming at two in the afternoon. It was already ten in the morning, and I was still sitting on the floor packing books.","words":[["搬家","bān jiā"],["公司","gōng sī"],["的","de"],["车","chē"],["下午","xià wǔ"],["两","liǎng"],["点","diǎn"],["到","dào"],["都","dōu"],["上午","shàng wǔ"],["十","shí"],["点","diǎn"],["了","le"],["我","wǒ"],["还","hái"],["坐","zuò"],["在","zài"],["地上","dì shang"],["收拾","shōu shi"],["书","shū"]]},
+      {"zh":"妻子在厨房包碗，过一会儿就喊一声：“快点儿啊，别看了！”","en":"My wife was in the kitchen wrapping bowls, and every so often she'd shout, \"Hurry up! Stop reading!\"","words":[["妻子","qī zi"],["在","zài"],["厨房","chú fáng"],["包","bāo"],["碗","wǎn"],["过","guò"],["一会儿","yí huì r"],["就","jiù"],["喊","hǎn"],["一","yì"],["声","shēng"],["快","kuài"],["点","diǎn"],["儿","r"],["啊","a"],["别","bié"],["看","kàn"],["了","le"]]},
+      {"zh":"我拿起一本上大学时用的词典，正想扔，里面掉出来一封信。","en":"I picked up a dictionary I'd used in college and was just about to toss it when a letter fell out.","words":[["我","wǒ"],["拿","ná"],["起","qǐ"],["一","yì"],["本","běn"],["上","shàng"],["大学","dà xué"],["时","shí"],["用","yòng"],["的","de"],["词典","cí diǎn"],["正","zhèng"],["想","xiǎng"],["扔","rēng"],["里面","lǐ mian"],["掉","diào"],["出来","chū lai"],["一","yì"],["封","fēng"],["信","xìn"]]},
+      {"zh":"信封已经黄了，还没打开过，上面只有三个字：林小雨。","en":"The envelope had yellowed and had never been opened. Written on it were just three Chinese characters: Lin Xiaoyu.","words":[["信封","xìn fēng"],["已经","yǐ jīng"],["黄","huáng"],["了","le"],["还","hái"],["没","méi"],["打开","dǎ kāi"],["过","guo"],["上面","shàng mian"],["只有","zhǐ yǒu"],["三","sān"],["个","gè"],["字","zì"],["林小雨","lín xiǎo yǔ"]]},
+      {"zh":"这字不是我写的，是赵鹏写的。","en":"The handwriting wasn't mine. It was Zhao Peng's.","words":[["这","zhè"],["字","zì"],["不","bú"],["是","shì"],["我","wǒ"],["写","xiě"],["的","de"],["是","shì"],["赵鹏","zhào péng"],["写","xiě"],["的","de"]]}
+    ],
+    [
+      {"zh":"我一下子想起来了，脸有点儿热。","en":"It all came back to me at once, and my face felt a little hot.","words":[["我","wǒ"],["一下子","yí xià zi"],["想","xiǎng"],["起来","qǐ lai"],["了","le"],["脸","liǎn"],["有点儿","yǒu diǎn r"],["热","rè"]]},
+      {"zh":"2012年6月，毕业前两天，赵鹏在宿舍楼下把信交给我，让我带给林小雨，说自己不好意思去。","en":"In June 2012, two days before graduation, Zhao Peng handed me the letter outside our dorm and asked me to take it to Lin Xiaoyu, saying he was too embarrassed to go himself.","words":[["年","nián"],["月","yuè"],["毕业","bì yè"],["前","qián"],["两","liǎng"],["天","tiān"],["赵鹏","zhào péng"],["在","zài"],["宿舍","sù shè"],["楼下","lóu xià"],["把","bǎ"],["信","xìn"],["交给","jiāo gěi"],["我","wǒ"],["让","ràng"],["我","wǒ"],["带","dài"],["给","gěi"],["林小雨","lín xiǎo yǔ"],["说","shuō"],["自己","zì jǐ"],["不好意思","bù hǎo yì si"],["去","qù"]]},
+      {"zh":"那天我忙着寄行李，随手把信往词典里一放，后来就忘得干干净净。","en":"I was busy shipping my luggage that day, so I just stuck the letter in the dictionary, and then I completely forgot about it.","words":[["那","nà"],["天","tiān"],["我","wǒ"],["忙","máng"],["着","zhe"],["寄","jì"],["行李","xíng li"],["随手","suí shǒu"],["把","bǎ"],["信","xìn"],["往","wǎng"],["词典","cí diǎn"],["里","li"],["一","yí"],["放","fàng"],["后来","hòu lái"],["就","jiù"],["忘","wàng"],["得","de"],["干","gān"],["干净","gān jìng"],["净","jìng"]]},
+      {"zh":"妻子过来看了一眼。我说这是赵鹏托我送的，后来给忘了。她笑了：“情书吧？你可把人家害苦了。”","en":"My wife came over and took a look. I told her Zhao Peng had asked me to deliver it and I'd forgotten. She laughed. \"A love letter, I bet? You really messed things up for the poor guy.\"","words":[["妻子","qī zi"],["过来","guò lái"],["看","kàn"],["了","le"],["一","yì"],["眼","yǎn"],["我","wǒ"],["说","shuō"],["这","zhè"],["是","shì"],["赵鹏","zhào péng"],["托","tuō"],["我","wǒ"],["送","sòng"],["的","de"],["后来","hòu lái"],["给","gěi"],["忘","wàng"],["了","le"],["她","tā"],["笑","xiào"],["了","le"],["情","qíng"],["书","shū"],["吧","ba"],["你","nǐ"],["可","kě"],["把","bǎ"],["人家","rén jia"],["害","hài"],["苦","kǔ"],["了","le"]]}
+    ],
+    [
+      {"zh":"我越想越难受，给赵鹏打了个电话。","en":"The more I thought about it, the worse I felt, so I called Zhao Peng.","words":[["我","wǒ"],["越","yuè"],["想","xiǎng"],["越","yuè"],["难受","nán shòu"],["给","gěi"],["赵鹏","zhào péng"],["打","dǎ"],["了","le"],["个","ge"],["电话","diàn huà"]]},
+      {"zh":"他在成都，正带着孩子逛公园，那边挺吵的。","en":"He was in Chengdu, at the park with his kid, and it was pretty noisy on his end.","words":[["他","tā"],["在","zài"],["成都","chéng dū"],["正","zhèng"],["带","dài"],["着","zhe"],["孩子","hái zi"],["逛","guàng"],["公园","gōng yuán"],["那边","nà biān"],["挺","tǐng"],["吵","chǎo"],["的","de"]]},
+      {"zh":"“老赵，毕业的时候，你是不是让我给林小雨带过一封信？”","en":"\"Hey, Zhao, back when we were graduating, did you ask me to take a letter to Lin Xiaoyu?\"","words":[["老赵","lǎo zhào"],["毕业","bì yè"],["的","de"],["时候","shí hou"],["你","nǐ"],["是不是","shì bu shì"],["让","ràng"],["我","wǒ"],["给","gěi"],["林小雨","lín xiǎo yǔ"],["带","dài"],["过","guo"],["一","yì"],["封","fēng"],["信","xìn"]]},
+      {"zh":"“是啊，怎么了？”","en":"\"Yeah, why?\"","words":[["是","shì"],["啊","a"],["怎么","zěn me"],["了","le"]]},
+      {"zh":"“我……忘了给她了。”","en":"\"I... forgot to give it to her.\"","words":[["我","wǒ"],["忘","wàng"],["了","le"],["给","gěi"],["她","tā"],["了","le"]]},
+      {"zh":"电话里半天没声音。","en":"There was a long silence on the phone.","words":[["电话","diàn huà"],["里","li"],["半天","bàn tiān"],["没","méi"],["声音","shēng yīn"]]},
+      {"zh":"“我说呢，”他终于开口了，“我还以为她看完生气了，这么多年都没敢跟她联系。”","en":"\"So that's why,\" he said at last. \"I thought she'd read it and gotten mad. All these years I've never dared to get in touch with her.\"","words":[["我","wǒ"],["说","shuō"],["呢","ne"],["他","tā"],["终于","zhōng yú"],["开口","kāi kǒu"],["了","le"],["我","wǒ"],["还","hái"],["以为","yǐ wéi"],["她","tā"],["看","kàn"],["完","wán"],["生气","shēng qì"],["了","le"],["这么","zhè me"],["多","duō"],["年","nián"],["都","dōu"],["没","méi"],["敢","gǎn"],["跟","gēn"],["她","tā"],["联系","lián xì"]]},
+      {"zh":"我赶紧道歉，问他这信怎么办。","en":"I quickly apologized and asked him what to do with the letter.","words":[["我","wǒ"],["赶紧","gǎn jǐn"],["道歉","dào qiàn"],["问","wèn"],["他","tā"],["这","zhè"],["信","xìn"],["怎么","zěn me"],["办","bàn"]]},
+      {"zh":"“你打开念念吧，我都忘了当时是怎么写的了。”","en":"\"Open it and read it out. I don't even remember what I wrote.\"","words":[["你","nǐ"],["打开","dǎ kāi"],["念","niàn"],["念","nian"],["吧","ba"],["我","wǒ"],["都","dōu"],["忘","wàng"],["了","le"],["当时","dāng shí"],["是","shì"],["怎么","zěn me"],["写","xiě"],["的","de"],["了","le"]]}
+    ],
+    [
+      {"zh":"妻子碗也不包了，在我旁边坐了下来。","en":"My wife stopped wrapping the bowls and sat down next to me.","words":[["妻子","qī zi"],["碗","wǎn"],["也","yě"],["不","bù"],["包","bāo"],["了","le"],["在","zài"],["我","wǒ"],["旁边","páng biān"],["坐","zuò"],["了","le"],["下来","xià lai"]]},
+      {"zh":"信只有半页，我刚念完第一句就笑出了声：“小雨，你那辆红自行车是我骑出去弄丢的，对不起。”","en":"The letter was only half a page long. I'd just finished reading the first sentence aloud when I burst out laughing: \"Xiaoyu, I'm the one who took your red bike out and lost it. I'm sorry.\"","words":[["信","xìn"],["只有","zhǐ yǒu"],["半","bàn"],["页","yè"],["我","wǒ"],["刚","gāng"],["念","niàn"],["完","wán"],["第一","dì yī"],["句","jù"],["就","jiù"],["笑","xiào"],["出","chū"],["了","le"],["声","shēng"],["小","xiǎo"],["雨","yǔ"],["你","nǐ"],["那","nà"],["辆","liàng"],["红","hóng"],["自行车","zì xíng chē"],["是","shì"],["我","wǒ"],["骑","qí"],["出去","chū qu"],["弄","nòng"],["丢","diū"],["的","de"],["对不起","duì bu qǐ"]]},
+      {"zh":"信封里还有三百块钱，放得整整齐齐。","en":"There was also three hundred yuan in the envelope, tucked in very neatly.","words":[["信封","xìn fēng"],["里","li"],["还","hái"],["有","yǒu"],["三","sān"],["百","bǎi"],["块","kuài"],["钱","qián"],["放","fàng"],["得","de"],["整整","zhěng zhěng"],["齐","qí"],["齐","qí"]]},
+      {"zh":"“别笑啊，”老赵在那边急了，“那三百块，我省了一个多月呢！”","en":"\"Hey, don't laugh!\" Zhao protested on the other end. \"It took me over a month to save up that three hundred!\"","words":[["别","bié"],["笑","xiào"],["啊","a"],["老赵","lǎo zhào"],["在","zài"],["那边","nà biān"],["急","jí"],["了","le"],["那","nà"],["三","sān"],["百","bǎi"],["块","kuài"],["我","wǒ"],["省","shěng"],["了","le"],["一","yí"],["个","gè"],["多","duō"],["月","yuè"],["呢","ne"]]}
+    ],
+    [
+      {"zh":"我问老赵能不能把信发给林小雨。他说行，我就把信拍下来发给了她，又说：“信封里还有三百块钱。不好意思，送晚了。”","en":"I asked Zhao if I could send the letter to Lin Xiaoyu. He said sure, so I took a picture of it and sent it to her, then added, \"There's also three hundred yuan in the envelope. Sorry for the late delivery.\"","words":[["我","wǒ"],["问","wèn"],["老赵","lǎo zhào"],["能不能","néng bu néng"],["把","bǎ"],["信","xìn"],["发","fā"],["给","gěi"],["林小雨","lín xiǎo yǔ"],["他","tā"],["说","shuō"],["行","xíng"],["我","wǒ"],["就","jiù"],["把","bǎ"],["信","xìn"],["拍","pāi"],["下来","xià lai"],["发","fā"],["给","gěi"],["了","le"],["她","tā"],["又","yòu"],["说","shuō"],["信封","xìn fēng"],["里","li"],["还","hái"],["有","yǒu"],["三","sān"],["百","bǎi"],["块","kuài"],["钱","qián"],["不好意思","bù hǎo yì si"],["送","sòng"],["晚","wǎn"],["了","le"]]},
+      {"zh":"快十二点的时候，她回了：“原来是他啊！我一直以为是我弟弄丢的，过年还说他呢。”","en":"Just before twelve, she replied: \"So it was him! I always thought my little brother lost it. I was still giving him a hard time about it at Chinese New Year.\"","words":[["快","kuài"],["十","shí"],["二","èr"],["点","diǎn"],["的","de"],["时候","shí hou"],["她","tā"],["回","huí"],["了","le"],["原来","yuán lái"],["是","shì"],["他","tā"],["啊","a"],["我","wǒ"],["一直","yì zhí"],["以为","yǐ wéi"],["是","shì"],["我","wǒ"],["弟","dì"],["弄","nòng"],["丢","diū"],["的","de"],["过年","guò nián"],["还","hái"],["说","shuō"],["他","tā"],["呢","ne"]]},
+      {"zh":"没过一分钟，又来了一条：“钱不要了，让他请我弟吃饭。”","en":"Less than a minute later, another message came: \"I don't want the money. Tell him to buy my brother a meal.\"","words":[["没","méi"],["过","guò"],["一","yì"],["分钟","fēn zhōng"],["又","yòu"],["来","lái"],["了","le"],["一","yì"],["条","tiáo"],["钱","qián"],["不","bú"],["要","yào"],["了","le"],["让","ràng"],["他","tā"],["请","qǐng"],["我","wǒ"],["弟","dì"],["吃饭","chī fàn"]]},
+      {"zh":"我正要告诉老赵，厨房里又喊上了：“几点了，你那些书到底收完了没有？”","en":"I was just about to tell Zhao when the shouting started up again in the kitchen: \"Do you know what time it is? Are you done packing those books of yours or not?\"","words":[["我","wǒ"],["正","zhèng"],["要","yào"],["告诉","gào su"],["老赵","lǎo zhào"],["厨房","chú fáng"],["里","li"],["又","yòu"],["喊","hǎn"],["上","shàng"],["了","le"],["几","jǐ"],["点","diǎn"],["了","le"],["你","nǐ"],["那些","nà xiē"],["书","shū"],["到底","dào dǐ"],["收","shōu"],["完","wán"],["了","le"],["没有","méi yǒu"]]}
+    ]
+  ],
+  "notes": [
+      {"zh":"我说呢","en":"This is what you say when something that puzzled you finally makes sense, like \"so that's why\"."},
+      {"zh":"碗也不包了","en":"Putting 碗 before 也不包了 emphasizes the task she has stopped doing. Here, she stops wrapping the bowls because the letter has caught her attention."},
+      {"zh":"你可把人家害苦了","en":"人家 here means \"him\", the other person, and said with a laugh the sentence is a teasing way to say you caused someone real trouble."},
+      {"zh":"老赵","en":"老 before a surname is a friendly way to address someone you know well, and it does not mean the person is old."},
+      {"zh":"几点了","en":"Said in an impatient tone, this is not a real question about the time but a complaint that it is getting late."}
+  ]
+}

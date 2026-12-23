@@ -1,0 +1,53 @@
+{
+  "id": "hsk2-2b7b1cca",
+  "level": 2,
+  "style": "story",
+  "topic": "哥哥做的生日面条",
+  "title": "八号的生日面",
+  "english": "Birthday Noodles on the Eighth",
+  "agents": {
+    "writer": "claude",
+    "editor": "codex",
+    "translator": "claude",
+    "pinyin": [
+      "local",
+      "claude"
+    ],
+    "pinyinJudge": "codex",
+    "auditor": "codex"
+  },
+  "paragraphs": [
+    [
+      {"zh":"早上六点多，哥哥就来叫我起床。","en":"It was only six-something in the morning when my big brother came to wake me up.","words":[["早上","zǎo shang"],["六","liù"],["点","diǎn"],["多","duō"],["哥哥","gē ge"],["就","jiù"],["来","lái"],["叫","jiào"],["我","wǒ"],["起床","qǐ chuáng"]]},
+      {"zh":"“快点儿，面一会儿就不好吃了！”","en":"\"Hurry up, the noodles won't taste good for much longer!\"","words":[["快","kuài"],["点","diǎn"],["儿","r"],["面","miàn"],["一会儿","yí huì r"],["就","jiù"],["不","bù"],["好吃","hǎo chī"],["了","le"]]}
+    ],
+    [
+      {"zh":"桌子上有一大碗面条，上面还有两个鸡蛋，一个白的，一个黑的。","en":"On the table was a big bowl of noodles with two eggs on top, one white and one black.","words":[["桌子","zhuō zi"],["上","shang"],["有","yǒu"],["一","yí"],["大","dà"],["碗","wǎn"],["面条","miàn tiáo"],["上面","shàng mian"],["还","hái"],["有","yǒu"],["两","liǎng"],["个","gè"],["鸡蛋","jī dàn"],["一","yí"],["个","gè"],["白","bái"],["的","de"],["一","yí"],["个","gè"],["黑","hēi"],["的","de"]]},
+      {"zh":"爸妈去北京了，家里就我和哥哥，可他哪会做饭啊！","en":"Mom and Dad had gone to Beijing, so it was just my brother and me at home, but he didn't know how to cook!","words":[["爸","bà"],["妈","mā"],["去","qù"],["北京","běi jīng"],["了","le"],["家里","jiā li"],["就","jiù"],["我","wǒ"],["和","hé"],["哥哥","gē ge"],["可","kě"],["他","tā"],["哪","nǎ"],["会","huì"],["做饭","zuò fàn"],["啊","a"]]}
+    ],
+    [
+      {"zh":"“生日快乐！”他说，“第一次做，快吃吧。”","en":"\"Happy birthday!\" he said. \"It's my first time making this. Go on, eat up.\"","words":[["生日","shēng rì"],["快乐","kuài lè"],["他","tā"],["说","shuō"],["第一","dì yī"],["次","cì"],["做","zuò"],["快","kuài"],["吃","chī"],["吧","ba"]]},
+      {"zh":"我看了一眼手机，今天八号。","en":"I glanced at my phone. It was the eighth.","words":[["我","wǒ"],["看","kàn"],["了","le"],["一","yì"],["眼","yǎn"],["手机","shǒu jī"],["今天","jīn tiān"],["八","bā"],["号","hào"]]},
+      {"zh":"我生日是九号。","en":"My birthday is the ninth.","words":[["我","wǒ"],["生日","shēng rì"],["是","shì"],["九","jiǔ"],["号","hào"]]}
+    ],
+    [
+      {"zh":"哥哥坐在对面等着，眼睛红红的，一看就没睡好。","en":"My brother sat across from me, waiting. His eyes were all red, and you could tell he hadn't slept well.","words":[["哥哥","gē ge"],["坐","zuò"],["在","zài"],["对面","duì miàn"],["等","děng"],["着","zhe"],["眼睛","yǎn jing"],["红","hóng"],["红","hóng"],["的","de"],["一","yí"],["看","kàn"],["就","jiù"],["没","méi"],["睡","shuì"],["好","hǎo"]]},
+      {"zh":"我什么也没说，吃了一口，真咸！","en":"I didn't say anything. I took a bite, and wow, it was salty!","words":[["我","wǒ"],["什么","shén me"],["也","yě"],["没","méi"],["说","shuō"],["吃","chī"],["了","le"],["一","yì"],["口","kǒu"],["真","zhēn"],["咸","xián"]]},
+      {"zh":"“怎么样？”他问。","en":"\"How is it?\" he asked.","words":[["怎么样","zěn me yàng"],["他","tā"],["问","wèn"]]},
+      {"zh":"“好吃。”我喝了三杯水，面也都吃完了。","en":"\"It's good.\" I drank three glasses of water, and finished all the noodles too.","words":[["好吃","hǎo chī"],["我","wǒ"],["喝","hē"],["了","le"],["三","sān"],["杯","bēi"],["水","shuǐ"],["面","miàn"],["也","yě"],["都","dōu"],["吃","chī"],["完","wán"],["了","le"]]}
+    ],
+    [
+      {"zh":"正要出门，妈妈打电话来了：“明天过生日，想要什么呀？”","en":"I was just about to head out when Mom called. \"It's your birthday tomorrow. What would you like?\"","words":[["正","zhèng"],["要","yào"],["出门","chū mén"],["妈妈","mā ma"],["打","dǎ"],["电话","diàn huà"],["来","lái"],["了","le"],["明天","míng tiān"],["过","guò"],["生日","shēng rì"],["想","xiǎng"],["要","yào"],["什么","shén me"],["呀","ya"]]},
+      {"zh":"哥哥在旁边听见了，半天没说话。","en":"My brother was right there and heard her. For a long moment he didn't say a word.","words":[["哥哥","gē ge"],["在","zài"],["旁边","páng biān"],["听见","tīng jiàn"],["了","le"],["半天","bàn tiān"],["没","méi"],["说话","shuō huà"]]},
+      {"zh":"“你怎么不早说啊？”","en":"\"Why didn't you tell me sooner?\"","words":[["你","nǐ"],["怎么","zěn me"],["不","bù"],["早","zǎo"],["说","shuō"],["啊","a"]]},
+      {"zh":"“明天再做一碗吧，”我笑着说，“别这么咸就行。”","en":"\"Make me another bowl tomorrow,\" I said with a smile. \"Just not this salty, okay?\"","words":[["明天","míng tiān"],["再","zài"],["做","zuò"],["一","yì"],["碗","wǎn"],["吧","ba"],["我","wǒ"],["笑","xiào"],["着","zhe"],["说","shuō"],["别","bié"],["这么","zhè me"],["咸","xián"],["就","jiù"],["行","xíng"]]}
+    ]
+  ],
+  "notes": [
+      {"zh":"他哪会做饭啊","en":"哪 here does not ask \"where\" or \"which\"; it makes a rhetorical question meaning he can't cook at all."},
+      {"zh":"一看就没睡好","en":"Here, 一看就 means that one look was enough to tell that he hadn’t slept well."},
+      {"zh":"什么也没说","en":"Here, 什么 means “anything” in the negative pattern 什么也没说, so the phrase means “didn’t say anything” or “said nothing.”"},
+      {"zh":"半天没说话","en":"半天 literally means \"half a day\", but here it just means what feels like a long time."},
+      {"zh":"别……就行","en":"This pattern sets one condition for something to be fine. It can mean “as long as you don't...” or, here, “as long as it isn't this salty.”"}
+  ]
+}
