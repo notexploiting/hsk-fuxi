@@ -13,7 +13,7 @@ docker compose pull
 docker compose up -d --wait
 ```
 
-Open <http://localhost:3000>. From a terminal use `open http://localhost:3000` on macOS, `xdg-open http://localhost:3000` on Linux, or `Start-Process http://localhost:3000` in PowerShell. Requires Docker with Compose v2. The release image targets linux/amd64 and linux/arm64. The service binds to loopback. It is designed for a trusted local user with no login screen. Anyone who can access it can read and change learning data and use configured providers.
+Open <http://localhost:3000>. From a terminal use `open http://localhost:3000` on macOS, `xdg-open http://localhost:3000` on Linux, or `Start-Process http://localhost:3000` in PowerShell. Requires Docker with Compose v2. The release image targets linux/amd64 and linux/arm64. The service binds to loopback and has no password by default. See [Sign-in and public access](#sign-in-and-public-access) before opening it to other devices.
 
 ### Install from an image archive
 
@@ -80,9 +80,38 @@ Settings → Mandarin audio lists available local Mandarin speech-synthesis voic
 
 For neural speech, select Azure, enter the region and key for your Azure Speech resource, and select **List voices**. Select a Mandarin voice, then **Preview voice**. Word, sentence and reading playback send the requested text to Azure. Audio is cached under /data/audio by engine, region, voice, speed and text. When Azure fails the reader uses an available local Mandarin voice and reports the fallback. Text generation and speech use independent settings.
 
+## Sign-in and public access
+
+There is no password by default. Anyone who can open the app can then change learning data and use the saved API keys. Set a password before other devices can reach it:
+
+```sh
+docker compose exec reader node password.js
+```
+
+Run the same command to change the password, which signs out every device. The server stores a scrypt hash of the password and hashes of the session tokens in /data/login.json. A sign-in lasts 30 days. Five wrong passwords from one address block that address for 15 minutes.
+
+To open the app to the internet, put a reverse proxy with HTTPS in front of it, such as Caddy, and forward only the proxy's HTTPS port on the router. The proxy must pass the Host header and set X-Forwarded-For and X-Forwarded-Proto. Caddy does this by default:
+
+```
+fuxi.example.com {
+  reverse_proxy 192.168.1.10:3000
+}
+```
+
+Set `REQUIRE_LOGIN=1` in the container's environment so that the app refuses all requests if the password file is ever missing. Place it in a compose.override.yaml, along with the port that the proxy uses:
+
+```yaml
+services:
+  reader:
+    environment:
+      REQUIRE_LOGIN: "1"
+    ports: !override
+      - "3000:3000"
+```
+
 ## Persistence and backup
 
-The named volume contains /data/reader.sqlite, /data/audio and /data/credentials.json. Keys are stored server-side in an owner-only file (0600). The host and volume administrators can read them. Settings never returns saved keys to the browser. Saving an empty key removes it. Use Settings → Learner backup to export or restore a JSON snapshot of readings, positions, settings, exposures, cards, ratings and characters. A restore replaces learner data in a single SQLite transaction. Keys, cached audio and generation jobs are excluded.
+The named volume contains /data/reader.sqlite, /data/audio, /data/credentials.json and /data/login.json if a password is set. Keys are stored server-side in an owner-only file (0600). The host and volume administrators can read them. Settings never returns saved keys to the browser. Saving an empty key removes it. Use Settings → Learner backup to export or restore a JSON snapshot of readings, positions, settings, exposures, cards, ratings and characters. A restore replaces learner data in a single SQLite transaction. Keys, cached audio and generation jobs are excluded.
 
 For a complete volume backup, stop the app first. **This archive contains credentials**. Store it privately.
 
