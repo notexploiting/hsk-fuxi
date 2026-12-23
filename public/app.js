@@ -10,6 +10,7 @@ let p,
   generation,
   azure,
   page = "Library",
+  kind = "Reading",
   r = null,
   active = "",
   pageNo = 0,
@@ -247,8 +248,31 @@ function pages(rows) {
       : null,
   );
 }
+const kinds = ["Reading", "Dialogues", "Songs"];
+// The counts follow the search, level and state, so a match in another tab shows.
+function kindTabs(counts) {
+  const tabs = row(
+    ...kinds.map((k) => {
+      const tab = btn(
+        k,
+        () => {
+          kind = k;
+          pageNo = 0;
+          return render();
+        },
+        k === kind ? "active" : "",
+      );
+      tab.append(" (" + (counts[k] ?? 0) + ")");
+      tab.setAttribute("aria-pressed", String(k === kind));
+      return tab;
+    }),
+  );
+  tabs.classList.add("tabs");
+  return tabs;
+}
 async function library() {
-  const { rows, resume } = await api("library", {
+  const { rows, resume, counts } = await api("library", {
+    kind,
     q: query,
     level: filterLevel,
     status: filter,
@@ -279,7 +303,7 @@ async function library() {
         ),
       ),
     );
-  main.append(filters("Library"));
+  main.append(kindTabs(counts), filters("Library"));
   for (const x of rows.slice(0, 25))
     main.append(
       el(
@@ -288,7 +312,11 @@ async function library() {
         el(
           "div",
           "",
-          el("small", "", "HSK " + x.level + " · " + t(x.status)),
+          el(
+            "small",
+            "",
+            ["HSK " + x.level, t(x.status), x.characters + " " + t("characters")].join(" · "),
+          ),
           head("h2", x.title),
           el("div", "muted", x.en),
         ),
@@ -672,6 +700,7 @@ function drawPage() {
 async function finish() {
   if (r.status !== "Read") await api("status", { id: r.id, status: "Read" });
   const { rows } = await api("library", {
+    kind: r.kind,
     q: "",
     level: r.level,
     status: "Unread",

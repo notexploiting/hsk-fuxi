@@ -297,7 +297,7 @@ test("exposure, independent characters, FSRS, edition switch, backup restore and
   const { DatabaseSync } = await import("node:sqlite");
   const old = new DatabaseSync(join(tmp, "volume/reader.sqlite"));
   old.exec(
-    "DROP TRIGGER reading_insert;DROP TRIGGER reading_delete;DROP TABLE reading_search;DROP INDEX reading_status;DROP INDEX reading_recency;PRAGMA user_version=1",
+    "ALTER TABLE readings DROP COLUMN kind;ALTER TABLE readings DROP COLUMN characters;DROP TRIGGER reading_insert;DROP TRIGGER reading_delete;DROP TABLE reading_search;DROP INDEX reading_status;DROP INDEX reading_recency;PRAGMA user_version=1",
   );
   old.close();
   await start();
@@ -403,6 +403,33 @@ test("library readings use stored pinyin, speakers and notes", async () => {
     file.paragraphs.flat().map((s) => s.words),
   );
   assert.throws(() => align("我还钱。", [["我", "wǒ"]]));
+});
+test("the library separates prose, dialogues and songs", async () => {
+  const list = (kind, more = {}) =>
+    api("library", { kind, level: 0, q: "", status: "", ...more });
+  const has = async (kind, q, id) =>
+    (await list(kind, { q })).rows.some((r) => r.id === id);
+  assert.ok(await has("Reading", "library cat", "story-library-cat"));
+  assert.ok(!(await has("Dialogues", "library cat", "story-library-cat")));
+  assert.ok(await has("Dialogues", "Have you eaten", "chat-mom-have-you-eaten"));
+  const songs = await list("Songs");
+  assert.equal(songs.rows.length, 4);
+  assert.ok(songs.rows[0].characters > 100);
+  // Every tab reports all counts, so a match elsewhere is visible.
+  const { counts, rows } = await list("Songs", { q: "library cat" });
+  assert.equal(rows.length, 0);
+  assert.deepEqual(counts, { Reading: 1 });
+  await assert.rejects(list("Poems"));
+});
+test("a backup made before readings had a kind can be restored", async () => {
+  const now = await api("backup");
+  const older = structuredClone(now);
+  for (const r of older.readings) {
+    delete r.kind;
+    delete r.characters;
+  }
+  await api("restore", older);
+  assert.deepEqual(await api("backup"), now);
 });
 test("a corrected library file replaces the text and keeps the learner's place", async () => {
   const path = join(tmp, "app/data/library/chat-mom-have-you-eaten.json");

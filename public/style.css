@@ -351,3 +351,7 @@ nav .active { text-decoration: underline; }
 #gloss strong {
   font-size: 20px;
 }
+
+.tabs {
+  margin: 16px 0;
+}

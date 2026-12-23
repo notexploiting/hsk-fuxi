@@ -115,6 +115,8 @@ function auditState(id, turn) {
     done: ["write"],
   };
 }
+// Start at a random writer, so that separate runs of one reading use them all.
+const firstTurn = Math.floor(Math.random() * config.writers.length);
 const queue = [];
 if (options.resume)
   for (const name of readdirSync(workDir).filter((n) => n.endsWith(".json")))
@@ -126,7 +128,7 @@ else if (options.audit) {
         .map((r) => r.id)
     : options.audit;
   ids.forEach((id, i) => queue.push(() => auditState(id, i)));
-} else for (let i = 0; i < count; i++) queue.push(() => newState(i));
+} else for (let i = 0; i < count; i++) queue.push(() => newState(firstTurn + i));
 
 const total = queue.length;
 const results = { saved: 0, rejected: 0, stopped: 0 };

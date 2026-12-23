@@ -176,6 +176,44 @@ test("an edited line loses its old translation and pinyin", async () => {
   assert.equal(reading.paragraphs[0][0].en, "I paid the money back.");
   assert.equal(reading.english, "Paying it back");
 });
+test("a full reading must have the length for its level and no speakers", async () => {
+  const page = (n, speaker = "") => ({
+    title: "还钱",
+    names: [],
+    paragraphs: [0, 1, 2].map(() =>
+      Array.from({ length: n }, () => ({ speaker, zh: "我还了钱。" })),
+    ),
+  });
+  const answers = [page(5), page(30, "我"), page(30)];
+  let writes = 0;
+  const state = newState();
+  state.request.length = "full";
+  const parts = [];
+  const { result } = produceWith(
+    {
+      title: () => answers[Math.min(writes++, 2)],
+      english: () => ({
+        english: "Paying it back",
+        translations: Array.from({ length: 90 }, (_, i) => ({ n: i + 1, en: "I paid." })),
+        notes: [{ zh: "还", en: "to give back" }],
+      }),
+      sentences: (name, prompt) => {
+        const wanted = prompt
+          .split("Return words for these sentences:\n")[1]
+          .split("\n")
+          .map((line) => parseInt(line));
+        parts.push(wanted.length);
+        return { sentences: wanted.map((n) => ({ n, words: right })) };
+      },
+    },
+    state,
+  );
+  const reading = await result;
+  assert.equal(writes, 3);
+  assert.equal(reading.paragraphs.flat().length, 90);
+  assert.ok(reading.paragraphs.flat().every((s) => s.words.length));
+  assert.ok(Math.max(...parts) <= 28);
+});
 test("unusable text is rejected and a finished step is not repeated", async () => {
   await assert.rejects(
     produceWith({ usable: () => ({ usable: false, problems: [] }) }).result,
