@@ -1,0 +1,62 @@
+{
+  "id": "hsk3-ccb15f00",
+  "level": 3,
+  "style": "story",
+  "topic": "坐错了火车，到了一个没去过的小城市",
+  "title": "北山那碗面",
+  "english": "That Bowl of Noodles in Beishan",
+  "agents": {
+    "writer": "codex",
+    "editor": "claude",
+    "translator": "codex",
+    "pinyin": [
+      "local",
+      "codex-personal"
+    ],
+    "pinyinJudge": "codex",
+    "auditor": "claude"
+  },
+  "paragraphs": [
+    [
+      {"zh":"星期六下午，爸爸要在南桥的公园唱歌。","en":"Dad was going to sing at the park in Nanqiao on Saturday afternoon.","words":[["星期","xīng qī"],["六","liù"],["下午","xià wǔ"],["爸爸","bà ba"],["要","yào"],["在","zài"],["南桥","nán qiáo"],["的","de"],["公园","gōng yuán"],["唱歌","chàng gē"]]},
+      {"zh":"他在家练了一个月，洗碗的时候也在唱。","en":"He’d been practicing at home for a month, even singing while he did the dishes.","words":[["他","tā"],["在","zài"],["家","jiā"],["练","liàn"],["了","le"],["一","yí"],["个","gè"],["月","yuè"],["洗","xǐ"],["碗","wǎn"],["的","de"],["时候","shí hou"],["也","yě"],["在","zài"],["唱","chàng"]]},
+      {"zh":"我答应四点半以前到，坐第一排，给他拍下来。","en":"I promised I’d get there before 4:30, sit in the front row, and film him.","words":[["我","wǒ"],["答应","dā ying"],["四","sì"],["点","diǎn"],["半","bàn"],["以前","yǐ qián"],["到","dào"],["坐","zuò"],["第一","dì yī"],["排","pái"],["给","gěi"],["他","tā"],["拍","pāi"],["下来","xià lai"]]},
+      {"zh":"他一早就打电话来，叫我先把手机充满电，别唱到一半就拍不了了。","en":"He called first thing that morning and told me to charge my phone all the way so it wouldn’t die halfway through his song.","words":[["他","tā"],["一早","yì zǎo"],["就","jiù"],["打电话","dǎ diàn huà"],["来","lái"],["叫","jiào"],["我","wǒ"],["先","xiān"],["把","bǎ"],["手机","shǒu jī"],["充满","chōng mǎn"],["电","diàn"],["别","bié"],["唱","chàng"],["到","dào"],["一半","yí bàn"],["就","jiù"],["拍","pāi"],["不","bù"],["了","liǎo"],["了","le"]]},
+      {"zh":"三点二十，我在青河上了火车，给妹妹发了条微信：“上车了，给我留个位子啊。”","en":"At 3:20, I got on the train in Qinghe and sent my younger sister a message on WeChat: “I’m on the train. Save me a seat, okay?”","words":[["三","sān"],["点","diǎn"],["二","èr"],["十","shí"],["我","wǒ"],["在","zài"],["青河","qīng hé"],["上","shàng"],["了","le"],["火车","huǒ chē"],["给","gěi"],["妹妹","mèi mei"],["发","fā"],["了","le"],["条","tiáo"],["微信","wēi xìn"],["上车","shàng chē"],["了","le"],["给","gěi"],["我","wǒ"],["留","liú"],["个","ge"],["位子","wèi zi"],["啊","a"]]}
+    ],
+    [
+      {"zh":"车开了十来分钟，窗外出现了一条河。","en":"We’d been on the move for about ten minutes when a river came into view outside the window.","words":[["车","chē"],["开","kāi"],["了","le"],["十","shí"],["来","lái"],["分钟","fēn zhōng"],["窗","chuāng"],["外","wài"],["出现","chū xiàn"],["了","le"],["一","yì"],["条","tiáo"],["河","hé"]]},
+      {"zh":"去南桥的车我坐过那么多次，怎么从来没见过这条河？","en":"I’d taken the train to Nanqiao so many times. How come I’d never seen this river before?","words":[["去","qù"],["南桥","nán qiáo"],["的","de"],["车","chē"],["我","wǒ"],["坐","zuò"],["过","guo"],["那么","nà me"],["多","duō"],["次","cì"],["怎么","zěn me"],["从来","cóng lái"],["没","méi"],["见","jiàn"],["过","guo"],["这","zhè"],["条","tiáo"],["河","hé"]]},
+      {"zh":"查票的叔叔过来了，看了一眼我手机上的票就说：“你坐错了，这车是去北山的。”","en":"The ticket inspector came over, took one look at the ticket on my phone, and said, “You’re on the wrong train. This one’s going to Beishan.”","words":[["查","chá"],["票","piào"],["的","de"],["叔叔","shū shu"],["过来","guò lái"],["了","le"],["看","kàn"],["了","le"],["一","yì"],["眼","yǎn"],["我","wǒ"],["手机","shǒu jī"],["上","shang"],["的","de"],["票","piào"],["就","jiù"],["说","shuō"],["你","nǐ"],["坐","zuò"],["错","cuò"],["了","le"],["这","zhè"],["车","chē"],["是","shì"],["去","qù"],["北山","běi shān"],["的","de"]]},
+      {"zh":"原来刚才站台两边都有车，我看见右边那趟开着门，就上去了。","en":"It turned out there’d been a train on each side of the platform. I’d seen that the doors on the one on the right were open, so I’d gotten on.","words":[["原来","yuán lái"],["刚才","gāng cái"],["站台","zhàn tái"],["两边","liǎng biān"],["都","dōu"],["有","yǒu"],["车","chē"],["我","wǒ"],["看见","kàn jiàn"],["右边","yòu bian"],["那","nà"],["趟","tàng"],["开","kāi"],["着","zhe"],["门","mén"],["就","jiù"],["上去","shàng qù"],["了","le"]]}
+    ],
+    [
+      {"zh":"三点四十多，我在北山下了车。","en":"I got off in Beishan a little after 3:40.","words":[["三","sān"],["点","diǎn"],["四","sì"],["十","shí"],["多","duō"],["我","wǒ"],["在","zài"],["北山","běi shān"],["下","xià"],["了","le"],["车","chē"]]},
+      {"zh":"这个小城市我一次也没来过，出了站，只看见一条街，街边有家面馆。","en":"I’d never been to this little city before, and when I came out of the station, all I could see was one street with a noodle shop on it.","words":[["这","zhè"],["个","ge"],["小","xiǎo"],["城市","chéng shì"],["我","wǒ"],["一","yí"],["次","cì"],["也","yě"],["没","méi"],["来","lái"],["过","guo"],["出","chū"],["了","le"],["站","zhàn"],["只","zhǐ"],["看见","kàn jiàn"],["一","yì"],["条","tiáo"],["街","jiē"],["街","jiē"],["边","biān"],["有","yǒu"],["家","jiā"],["面","miàn"],["馆","guǎn"]]},
+      {"zh":"我本来想打车去南桥，可一看地图，开过去也要一个多小时。","en":"I was going to take a cab to Nanqiao, but when I checked the map, it would take over an hour even by car.","words":[["我","wǒ"],["本来","běn lái"],["想","xiǎng"],["打车","dǎ chē"],["去","qù"],["南桥","nán qiáo"],["可","kě"],["一","yí"],["看","kàn"],["地图","dì tú"],["开","kāi"],["过去","guò qu"],["也","yě"],["要","yào"],["一","yí"],["个","gè"],["多","duō"],["小时","xiǎo shí"]]},
+      {"zh":"回青河的车要五点十分才开，我给妹妹打电话，让她帮我拍。","en":"The train back to Qinghe didn’t leave until 5:10, so I called my sister and asked her to film him for me.","words":[["回","huí"],["青河","qīng hé"],["的","de"],["车","chē"],["要","yào"],["五","wǔ"],["点","diǎn"],["十","shí"],["分","fēn"],["才","cái"],["开","kāi"],["我","wǒ"],["给","gěi"],["妹妹","mèi mei"],["打电话","dǎ diàn huà"],["让","ràng"],["她","tā"],["帮","bāng"],["我","wǒ"],["拍","pāi"]]},
+      {"zh":"她说：“我还得在后面等着给爸送花呢，你打视频给妈吧。”","en":"She said, “I still have to wait in the back to give Dad his flowers. Just video-call Mom.”","words":[["她","tā"],["说","shuō"],["我","wǒ"],["还","hái"],["得","děi"],["在","zài"],["后面","hòu mian"],["等","děng"],["着","zhe"],["给","gěi"],["爸","bà"],["送","sòng"],["花","huā"],["呢","ne"],["你","nǐ"],["打","dǎ"],["视频","shì pín"],["给","gěi"],["妈","mā"],["吧","ba"]]}
+    ],
+    [
+      {"zh":"下雨了，我在车站里坐到四点二十，才去那家面馆要了碗鸡蛋面。","en":"It started raining, so I sat in the station until 4:20 before going to the noodle shop and ordering a bowl of noodles with egg.","words":[["下雨","xià yǔ"],["了","le"],["我","wǒ"],["在","zài"],["车站","chē zhàn"],["里","li"],["坐","zuò"],["到","dào"],["四","sì"],["点","diǎn"],["二","èr"],["十","shí"],["才","cái"],["去","qù"],["那","nà"],["家","jiā"],["面","miàn"],["馆","guǎn"],["要","yào"],["了","le"],["碗","wǎn"],["鸡蛋","jī dàn"],["面","miàn"]]},
+      {"zh":"面刚上来，妈妈就打来了。","en":"My noodles had just arrived when Mom called.","words":[["面","miàn"],["刚","gāng"],["上来","shàng lái"],["妈妈","mā ma"],["就","jiù"],["打","dǎ"],["来","lái"],["了","le"]]},
+      {"zh":"我一手拿手机，一手拿筷子，正想把筷子放下，店里的阿姨拿了个杯子过来。","en":"I had my phone in one hand and my chopsticks in the other, and I was just about to put the chopsticks down when the woman at the shop brought over a cup.","words":[["我","wǒ"],["一手","yì shǒu"],["拿","ná"],["手机","shǒu jī"],["一手","yì shǒu"],["拿","ná"],["筷子","kuài zi"],["正","zhèng"],["想","xiǎng"],["把","bǎ"],["筷子","kuài zi"],["放下","fàng xià"],["店","diàn"],["里","li"],["的","de"],["阿姨","ā yí"],["拿","ná"],["了","le"],["个","ge"],["杯子","bēi zi"],["过来","guò lai"]]},
+      {"zh":"“放这儿吧，靠着杯子就行。”","en":"“Put it here. Just lean it against the cup.”","words":[["放","fàng"],["这儿","zhè r"],["吧","ba"],["靠","kào"],["着","zhe"],["杯子","bēi zi"],["就","jiù"],["行","xíng"]]},
+      {"zh":"手机刚放好，就看见爸爸从右边走出来，穿着那件过节才穿的白衬衫。","en":"As soon as I had my phone propped up, I saw Dad walk out from the right, wearing that white shirt he only wore on holidays.","words":[["手机","shǒu jī"],["刚","gāng"],["放","fàng"],["好","hǎo"],["就","jiù"],["看见","kàn jiàn"],["爸爸","bà ba"],["从","cóng"],["右边","yòu bian"],["走","zǒu"],["出来","chū lai"],["穿","chuān"],["着","zhe"],["那","nà"],["件","jiàn"],["过节","guò jié"],["才","cái"],["穿","chuān"],["的","de"],["白","bái"],["衬衫","chèn shān"]]}
+    ],
+    [
+      {"zh":"爸爸刚唱第一句，我就听出他唱快了。","en":"As soon as Dad started singing the first line, I could hear he was singing too fast.","words":[["爸爸","bà ba"],["刚","gāng"],["唱","chàng"],["第一","dì yī"],["句","jù"],["我","wǒ"],["就","jiù"],["听","tīng"],["出","chū"],["他","tā"],["唱","chàng"],["快","kuài"],["了","le"]]},
+      {"zh":"妈妈在那边小声说：“在家可不这么唱。”","en":"On the other end, Mom whispered, “That’s definitely not how he sings it at home.”","words":[["妈妈","mā ma"],["在","zài"],["那边","nà bian"],["小声","xiǎo shēng"],["说","shuō"],["在","zài"],["家","jiā"],["可","kě"],["不","bú"],["这么","zhè me"],["唱","chàng"]]},
+      {"zh":"唱完以后，妹妹上去送花，爸爸接过来，低头找了半天才看见妈妈手里的手机。","en":"When he finished singing, my sister went up to give him the flowers. Dad took them and looked down for quite a while before he finally spotted the phone in Mom’s hand.","words":[["唱","chàng"],["完","wán"],["以后","yǐ hòu"],["妹妹","mèi mei"],["上去","shàng qù"],["送","sòng"],["花","huā"],["爸爸","bà ba"],["接","jiē"],["过来","guò lai"],["低头","dī tóu"],["找","zhǎo"],["了","le"],["半天","bàn tiān"],["才","cái"],["看见","kàn jiàn"],["妈妈","mā ma"],["手里","shǒu li"],["的","de"],["手机","shǒu jī"]]},
+      {"zh":"他把花举到手机前面，问我到哪儿了。","en":"He held the flowers up in front of the phone and asked where I’d gotten to.","words":[["他","tā"],["把","bǎ"],["花","huā"],["举","jǔ"],["到","dào"],["手机","shǒu jī"],["前面","qián mian"],["问","wèn"],["我","wǒ"],["到","dào"],["哪儿","nǎ r"],["了","le"]]},
+      {"zh":"我把手机转过去给他看：“北山呢，你看，这么大一碗，我才吃了一半。”","en":"I turned my phone around to show him. “I’m in Beishan. Look how big this bowl is. I’m only halfway through.”","words":[["我","wǒ"],["把","bǎ"],["手机","shǒu jī"],["转","zhuǎn"],["过去","guò qu"],["给","gěi"],["他","tā"],["看","kàn"],["北山","běi shān"],["呢","ne"],["你","nǐ"],["看","kàn"],["这么","zhè me"],["大","dà"],["一","yì"],["碗","wǎn"],["我","wǒ"],["才","cái"],["吃","chī"],["了","le"],["一半","yí bàn"]]}
+    ]
+  ],
+  "notes": [
+      {"zh":"十来分钟","en":"Putting 来 after 十 makes the number approximate, so this means about ten minutes."},
+      {"zh":"原来刚才站台两边都有车","en":"原来 introduces something the narrator has just realized that explains what happened."},
+      {"zh":"要五点十分才开","en":"Here 要 and 才 together mean the train won’t leave until 5:10."},
+      {"zh":"面刚上来……妈妈就打来了","en":"刚 and 就 show that Mom called as soon as the noodles arrived."},
+      {"zh":"在家可不这么唱","en":"可 stresses the denial and gives Mom’s comment a tone of surprise."}
+  ]
+}

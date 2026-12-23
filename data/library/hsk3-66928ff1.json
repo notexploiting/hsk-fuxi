@@ -1,0 +1,65 @@
+{
+  "id": "hsk3-66928ff1",
+  "level": 3,
+  "style": "story",
+  "topic": "爷爷学会了发语音，但是总是发错人",
+  "title": "这回是不是他？",
+  "english": "Is It Him This Time?",
+  "agents": {
+    "writer": "codex-personal",
+    "editor": "claude",
+    "translator": "codex-personal",
+    "pinyin": [
+      "local",
+      "codex-personal"
+    ],
+    "pinyinJudge": "codex",
+    "auditor": "claude"
+  },
+  "paragraphs": [
+    [
+      {"zh":"上星期，我教会了爷爷发语音。","en":"Last week, I taught Grandpa how to send voice messages.","words":[["上","shàng"],["星期","xīng qī"],["我","wǒ"],["教","jiāo"],["会","huì"],["了","le"],["爷爷","yé ye"],["发","fā"],["语音","yǔ yīn"]]},
+      {"zh":"以前有事他就打电话，现在连在公园看见一只小鸟，也要给我发一段语音。","en":"He used to call whenever he had something to say. Now, even if he sees a little bird in the park, he has to send me a voice message.","words":[["以前","yǐ qián"],["有事","yǒu shì"],["他","tā"],["就","jiù"],["打电话","dǎ diàn huà"],["现在","xiàn zài"],["连","lián"],["在","zài"],["公园","gōng yuán"],["看见","kàn jiàn"],["一","yì"],["只","zhī"],["小","xiǎo"],["鸟","niǎo"],["也","yě"],["要","yào"],["给","gěi"],["我","wǒ"],["发","fā"],["一","yí"],["段","duàn"],["语音","yǔ yīn"]]},
+      {"zh":"可他总是发错人，有时候连我和爸爸都分不清。","en":"But he keeps sending them to the wrong person. Sometimes he can't even tell Dad and me apart.","words":[["可","kě"],["他","tā"],["总是","zǒng shì"],["发","fā"],["错","cuò"],["人","rén"],["有时候","yǒu shí hou"],["连","lián"],["我","wǒ"],["和","hé"],["爸爸","bà ba"],["都","dōu"],["分","fēn"],["不","bu"],["清","qīng"]]}
+    ],
+    [
+      {"zh":"这个星期六下午，我去爷爷家吃饭，爷爷正在厨房洗菜。","en":"This Saturday afternoon, I went to Grandpa's for dinner. He was washing vegetables in the kitchen.","words":[["这","zhè"],["个","ge"],["星期","xīng qī"],["六","liù"],["下午","xià wǔ"],["我","wǒ"],["去","qù"],["爷爷","yé ye"],["家","jiā"],["吃饭","chī fàn"],["爷爷","yé ye"],["正在","zhèng zài"],["厨房","chú fáng"],["洗","xǐ"],["菜","cài"]]},
+      {"zh":"见我来了，他叫我看看他的手机，说给爸爸发了语音，也不知道爸爸听了没有。","en":"When he saw me, he asked me to look at his phone. He said he'd sent Dad a voice message but didn't know if Dad had listened to it yet.","words":[["见","jiàn"],["我","wǒ"],["来","lái"],["了","le"],["他","tā"],["叫","jiào"],["我","wǒ"],["看","kàn"],["看","kan"],["他","tā"],["的","de"],["手机","shǒu jī"],["说","shuō"],["给","gěi"],["爸爸","bà ba"],["发","fā"],["了","le"],["语音","yǔ yīn"],["也","yě"],["不","bù"],["知道","zhī dào"],["爸爸","bà ba"],["听","tīng"],["了","le"],["没有","méi yǒu"]]},
+      {"zh":"我点开那段语音，就听见爷爷说：“来的时候买条鱼啊，两斤左右就行，别买太大的。”","en":"I tapped on the voice message and heard Grandpa say, “Pick up a fish on your way here, will you? About a kilo will do. Don't get one that's too big.”","words":[["我","wǒ"],["点","diǎn"],["开","kāi"],["那","nà"],["段","duàn"],["语音","yǔ yīn"],["就","jiù"],["听见","tīng jiàn"],["爷爷","yé ye"],["说","shuō"],["来","lái"],["的","de"],["时候","shí hou"],["买","mǎi"],["条","tiáo"],["鱼","yú"],["啊","a"],["两","liǎng"],["斤","jīn"],["左右","zuǒ yòu"],["就","jiù"],["行","xíng"],["别","bié"],["买","mǎi"],["太","tài"],["大","dà"],["的","de"]]},
+      {"zh":"再一看名字，是住在楼上的许爷爷。","en":"Then I checked the name. It was Grandpa Xu, who lives upstairs.","words":[["再","zài"],["一","yí"],["看","kàn"],["名字","míng zi"],["是","shì"],["住","zhù"],["在","zài"],["楼上","lóu shàng"],["的","de"],["许","xǔ"],["爷爷","yé ye"]]},
+      {"zh":"许爷爷是爷爷的老朋友，两个人常常一起去买菜。","en":"Grandpa Xu is an old friend of Grandpa's, and the two often go grocery shopping together.","words":[["许","xǔ"],["爷爷","yé ye"],["是","shì"],["爷爷","yé ye"],["的","de"],["老朋友","lǎo péng you"],["两","liǎng"],["个","ge"],["人","rén"],["常常","cháng cháng"],["一起","yì qǐ"],["去","qù"],["买","mǎi"],["菜","cài"]]},
+      {"zh":"爷爷拿过手机看了半天，说：“怎么又是他啊？”","en":"Grandpa took the phone and looked at it for ages. “How come it's him again?” he said.","words":[["爷爷","yé ye"],["拿","ná"],["过","guò"],["手机","shǒu jī"],["看","kàn"],["了","le"],["半天","bàn tiān"],["说","shuō"],["怎么","zěn me"],["又","yòu"],["是","shì"],["他","tā"],["啊","a"]]}
+    ],
+    [
+      {"zh":"我帮爷爷找到了爸爸的名字，正好爸爸发来消息，说今天五点就能到。","en":"I helped Grandpa find Dad's name, and just then Dad sent a message saying he'd be able to get there by five that day.","words":[["我","wǒ"],["帮","bāng"],["爷爷","yé ye"],["找到","zhǎo dào"],["了","le"],["爸爸","bà ba"],["的","de"],["名字","míng zi"],["正好","zhèng hǎo"],["爸爸","bà ba"],["发","fā"],["来","lái"],["消息","xiāo xi"],["说","shuō"],["今天","jīn tiān"],["五","wǔ"],["点","diǎn"],["就","jiù"],["能","néng"],["到","dào"]]},
+      {"zh":"爷爷又说了一遍买鱼的事，这次发对了，爸爸马上回了个“好”。","en":"Grandpa repeated his request about buying a fish. This time he sent it to the right person, and Dad immediately replied, “OK.”","words":[["爷爷","yé ye"],["又","yòu"],["说","shuō"],["了","le"],["一","yí"],["遍","biàn"],["买","mǎi"],["鱼","yú"],["的","de"],["事","shì"],["这","zhè"],["次","cì"],["发","fā"],["对","duì"],["了","le"],["爸爸","bà ba"],["马上","mǎ shàng"],["回","huí"],["了","le"],["个","ge"],["好","hǎo"]]},
+      {"zh":"我问：“那许爷爷那边呢？”","en":"I asked, “What about Grandpa Xu?”","words":[["我","wǒ"],["问","wèn"],["那","nà"],["许","xǔ"],["爷爷","yé ye"],["那边","nà biān"],["呢","ne"]]},
+      {"zh":"爷爷说：“知道了，知道了，这就告诉他。”","en":"Grandpa said, “I know, I know. I'll tell him right now.”","words":[["爷爷","yé ye"],["说","shuō"],["知道","zhī dào"],["了","le"],["知道","zhī dào"],["了","le"],["这","zhè"],["就","jiù"],["告诉","gào su"],["他","tā"]]},
+      {"zh":"我就去房间里写作业了。","en":"So I went into another room to do my homework.","words":[["我","wǒ"],["就","jiù"],["去","qù"],["房间","fáng jiān"],["里","lǐ"],["写","xiě"],["作业","zuò yè"],["了","le"]]}
+    ],
+    [
+      {"zh":"四点半左右，许爷爷来了，手里拿着一条鱼。","en":"Around four-thirty, Grandpa Xu showed up with a fish in his hand.","words":[["四","sì"],["点","diǎn"],["半","bàn"],["左右","zuǒ yòu"],["许","xǔ"],["爷爷","yé ye"],["来","lái"],["了","le"],["手里","shǒu lǐ"],["拿","ná"],["着","zhe"],["一","yì"],["条","tiáo"],["鱼","yú"]]},
+      {"zh":"他说刚才在超市买菜，正好听到爷爷的语音，就买了一条。","en":"He said he'd been grocery shopping at the supermarket earlier when he happened to hear Grandpa's voice message, so he'd bought a fish.","words":[["他","tā"],["说","shuō"],["刚才","gāng cái"],["在","zài"],["超市","chāo shì"],["买","mǎi"],["菜","cài"],["正好","zhèng hǎo"],["听到","tīng dào"],["爷爷","yé ye"],["的","de"],["语音","yǔ yīn"],["就","jiù"],["买","mǎi"],["了","le"],["一","yì"],["条","tiáo"]]},
+      {"zh":"爷爷接过鱼，给他三十块钱，又叫他一会儿下来吃饭。","en":"Grandpa took the fish, gave him thirty yuan, and invited him to come downstairs for dinner in a little while.","words":[["爷爷","yé ye"],["接","jiē"],["过","guò"],["鱼","yú"],["给","gěi"],["他","tā"],["三","sān"],["十","shí"],["块","kuài"],["钱","qián"],["又","yòu"],["叫","jiào"],["他","tā"],["一会儿","yí huì r"],["下来","xià lái"],["吃饭","chī fàn"]]},
+      {"zh":"许爷爷说今天女儿要来家里吃饭，笑着上楼去了。","en":"Grandpa Xu said his daughter was coming over for dinner that day, then went back upstairs with a smile.","words":[["许","xǔ"],["爷爷","yé ye"],["说","shuō"],["今天","jīn tiān"],["女儿","nǚ ér"],["要","yào"],["来","lái"],["家里","jiā lǐ"],["吃饭","chī fàn"],["笑","xiào"],["着","zhe"],["上楼","shàng lóu"],["去","qù"],["了","le"]]}
+    ],
+    [
+      {"zh":"等许爷爷走了，我赶快给爸爸打电话，让他别买鱼了。","en":"As soon as Grandpa Xu left, I quickly called Dad and told him he didn't need to buy a fish anymore.","words":[["等","děng"],["许","xǔ"],["爷爷","yé ye"],["走","zǒu"],["了","le"],["我","wǒ"],["赶快","gǎn kuài"],["给","gěi"],["爸爸","bà ba"],["打电话","dǎ diàn huà"],["让","ràng"],["他","tā"],["别","bié"],["买","mǎi"],["鱼","yú"],["了","le"]]},
+      {"zh":"爸爸说：“我知道啊，你爷爷刚才又给我发语音了。”","en":"Dad said, “I know. Your grandpa just sent me another voice message.”","words":[["爸爸","bà ba"],["说","shuō"],["我","wǒ"],["知道","zhī dào"],["啊","a"],["你","nǐ"],["爷爷","yé ye"],["刚才","gāng cái"],["又","yòu"],["给","gěi"],["我","wǒ"],["发","fā"],["语音","yǔ yīn"],["了","le"]]},
+      {"zh":"我打开爷爷的手机一看，原来爷爷把“不用买鱼了”这句话发给了爸爸。","en":"I checked Grandpa's phone, and it turned out he'd sent Dad the message “No need to buy a fish anymore.”","words":[["我","wǒ"],["打开","dǎ kāi"],["爷爷","yé ye"],["的","de"],["手机","shǒu jī"],["一","yí"],["看","kàn"],["原来","yuán lái"],["爷爷","yé ye"],["把","bǎ"],["不用","bú yòng"],["买","mǎi"],["鱼","yú"],["了","le"],["这","zhè"],["句","jù"],["话","huà"],["发","fā"],["给","gěi"],["了","le"],["爸爸","bà ba"]]},
+      {"zh":"我把手机拿给爷爷看，他自己也笑了。","en":"I showed Grandpa the phone, and he laughed too.","words":[["我","wǒ"],["把","bǎ"],["手机","shǒu jī"],["拿","ná"],["给","gěi"],["爷爷","yé ye"],["看","kàn"],["他","tā"],["自己","zì jǐ"],["也","yě"],["笑","xiào"],["了","le"]]}
+    ],
+    [
+      {"zh":"吃饭时，爷爷说这鱼买得真好，要发张照片给许爷爷看看。","en":"Over dinner, Grandpa said that Grandpa Xu had picked out a really good fish and that he wanted to send him a photo of it.","words":[["吃饭","chī fàn"],["时","shí"],["爷爷","yé ye"],["说","shuō"],["这","zhè"],["鱼","yú"],["买","mǎi"],["得","de"],["真","zhēn"],["好","hǎo"],["要","yào"],["发","fā"],["张","zhāng"],["照片","zhào piàn"],["给","gěi"],["许","xǔ"],["爷爷","yé ye"],["看","kàn"],["看","kan"]]},
+      {"zh":"他给桌上的鱼拍了张照片，拿着手机找了半天。","en":"He took a picture of the fish on the table and spent ages looking for Grandpa Xu on his phone.","words":[["他","tā"],["给","gěi"],["桌","zhuō"],["上","shang"],["的","de"],["鱼","yú"],["拍","pāi"],["了","le"],["张","zhāng"],["照片","zhào piàn"],["拿","ná"],["着","zhe"],["手机","shǒu jī"],["找","zhǎo"],["了","le"],["半天","bàn tiān"]]},
+      {"zh":"我刚把一块鱼肉放进嘴里，爷爷就叫我坐近点：“来来来，看看这回是不是他？”","en":"I'd just put a piece of fish in my mouth when Grandpa asked me to sit closer. “Come here, come here. Check if it's him this time.”","words":[["我","wǒ"],["刚","gāng"],["把","bǎ"],["一","yí"],["块","kuài"],["鱼","yú"],["肉","ròu"],["放","fàng"],["进","jìn"],["嘴","zuǐ"],["里","lǐ"],["爷爷","yé ye"],["就","jiù"],["叫","jiào"],["我","wǒ"],["坐","zuò"],["近","jìn"],["点","diǎn"],["来","lái"],["来","lái"],["来","lái"],["看","kàn"],["看","kan"],["这","zhè"],["回","huí"],["是不是","shì bu shì"],["他","tā"]]}
+    ]
+  ],
+  "notes": [
+      {"zh":"教会了","en":"会 emphasizes that the person being taught successfully learned how to do something."},
+      {"zh":"连……也要","en":"This pattern emphasizes that someone insists on doing something even in an unexpected or trivial situation."},
+      {"zh":"发错人","en":"错 after the verb indicates that the message was sent to the wrong recipient."},
+      {"zh":"看了半天","en":"半天 is used colloquially to mean quite a long time."},
+      {"zh":"刚……就","en":"This pattern indicates that the second action happens immediately after the first."}
+  ]
+}

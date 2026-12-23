@@ -1,0 +1,57 @@
+{
+  "id": "hsk2-674877fc",
+  "level": 2,
+  "style": "story",
+  "topic": "早上跑步时总能见到的那个人，有一天没有来",
+  "title": "红衣服没来",
+  "english": "Red Shirt Didn't Come",
+  "agents": {
+    "writer": "claude",
+    "editor": "codex",
+    "translator": "claude",
+    "pinyin": [
+      "local",
+      "codex-personal"
+    ],
+    "pinyinJudge": "codex",
+    "auditor": "codex-personal"
+  },
+  "paragraphs": [
+    [
+      {"zh":"我家后面有个公园，每天早上六点，我都去那儿跑步。","en":"There's a park behind my home, and I go running there at six every morning.","words":[["我","wǒ"],["家","jiā"],["后面","hòu mian"],["有","yǒu"],["个","ge"],["公园","gōng yuán"],["每","měi"],["天","tiān"],["早上","zǎo shang"],["六","liù"],["点","diǎn"],["我","wǒ"],["都","dōu"],["去","qù"],["那儿","nà r"],["跑步","pǎo bù"]]},
+      {"zh":"那时候人很少，可我每次都能看见一个男人，四十多岁，穿着红衣服，后面还跟着一只大黑狗。","en":"There aren't many people around at that hour, but every time I see the same man, in his forties, wearing a red shirt, with a big black dog running along behind him.","words":[["那","nà"],["时候","shí hou"],["人","rén"],["很","hěn"],["少","shǎo"],["可","kě"],["我","wǒ"],["每","měi"],["次","cì"],["都","dōu"],["能","néng"],["看见","kàn jiàn"],["一","yí"],["个","gè"],["男人","nán rén"],["四","sì"],["十","shí"],["多","duō"],["岁","suì"],["穿","chuān"],["着","zhe"],["红","hóng"],["衣服","yī fu"],["后面","hòu mian"],["还","hái"],["跟","gēn"],["着","zhe"],["一","yì"],["只","zhī"],["大","dà"],["黑","hēi"],["狗","gǒu"]]},
+      {"zh":"他跑得比我快，每次都从后面跑过来，对我笑一下，就跑到前面去了。","en":"He runs faster than me. Every time, he comes up from behind, gives me a smile, and runs on ahead.","words":[["他","tā"],["跑","pǎo"],["得","de"],["比","bǐ"],["我","wǒ"],["快","kuài"],["每","měi"],["次","cì"],["都","dōu"],["从","cóng"],["后面","hòu mian"],["跑","pǎo"],["过来","guò lai"],["对","duì"],["我","wǒ"],["笑","xiào"],["一","yí"],["下","xià"],["就","jiù"],["跑","pǎo"],["到","dào"],["前面","qián mian"],["去","qù"],["了","le"]]},
+      {"zh":"我不知道他姓什么，他也没问我。","en":"I don't know his surname, and he's never asked mine.","words":[["我","wǒ"],["不","bù"],["知道","zhī dào"],["他","tā"],["姓","xìng"],["什么","shén me"],["他","tā"],["也","yě"],["没","méi"],["问","wèn"],["我","wǒ"]]}
+    ],
+    [
+      {"zh":"上个星期三，我跑了快二十分钟，红衣服还没来。","en":"Last Wednesday, I'd been running for almost twenty minutes, and Red Shirt still hadn't come.","words":[["上","shàng"],["个","ge"],["星期","xīng qī"],["三","sān"],["我","wǒ"],["跑","pǎo"],["了","le"],["快","kuài"],["二","èr"],["十","shí"],["分钟","fēn zhōng"],["红","hóng"],["衣服","yī fu"],["还","hái"],["没","méi"],["来","lái"]]},
+      {"zh":"我慢下来，向后看了几次，路上一个人也没有。","en":"I slowed down and looked back a few times, but there wasn't a soul on the path.","words":[["我","wǒ"],["慢","màn"],["下来","xià lai"],["向","xiàng"],["后","hòu"],["看","kàn"],["了","le"],["几","jǐ"],["次","cì"],["路上","lù shang"],["一","yí"],["个","gè"],["人","rén"],["也","yě"],["没有","méi yǒu"]]},
+      {"zh":"是起晚了，还是生病了？","en":"Had he overslept, or was he sick?","words":[["是","shì"],["起","qǐ"],["晚","wǎn"],["了","le"],["还是","hái shi"],["生病","shēng bìng"],["了","le"]]},
+      {"zh":"正想回家，他的狗来了，跑到我旁边，坐下不走了。","en":"I was just about to go home when his dog showed up, ran over to my side, sat down, and wouldn't budge.","words":[["正","zhèng"],["想","xiǎng"],["回家","huí jiā"],["他","tā"],["的","de"],["狗","gǒu"],["来","lái"],["了","le"],["跑","pǎo"],["到","dào"],["我","wǒ"],["旁边","páng biān"],["坐下","zuò xià"],["不","bù"],["走","zǒu"],["了","le"]]}
+    ],
+    [
+      {"zh":"狗后面是个女人，离得很远就在叫：“豆豆，慢点儿！”","en":"Behind the dog was a woman, already shouting from a long way off, \"Doudou, slow down!\"","words":[["狗","gǒu"],["后面","hòu mian"],["是","shì"],["个","ge"],["女人","nǚ rén"],["离","lí"],["得","de"],["很","hěn"],["远","yuǎn"],["就","jiù"],["在","zài"],["叫","jiào"],["豆豆","dòu dou"],["慢","màn"],["点","diǎn"],["儿","r"]]},
+      {"zh":"她跑累了，坐在椅子上休息了一会儿，看看我的衣服，笑了：“你就是‘白衣服’吧？”","en":"Worn out from running, she sat on a bench and rested for a bit, then looked at my clothes and smiled. \"You must be 'White Shirt,' right?\"","words":[["她","tā"],["跑","pǎo"],["累","lèi"],["了","le"],["坐","zuò"],["在","zài"],["椅子","yǐ zi"],["上","shang"],["休息","xiū xi"],["了","le"],["一会儿","yí huì r"],["看","kàn"],["看","kan"],["我","wǒ"],["的","de"],["衣服","yī fu"],["笑","xiào"],["了","le"],["你","nǐ"],["就是","jiù shì"],["白","bái"],["衣服","yī fu"],["吧","ba"]]},
+      {"zh":"我没听懂。","en":"I didn't understand what she meant.","words":[["我","wǒ"],["没","méi"],["听","tīng"],["懂","dǒng"]]},
+      {"zh":"“我丈夫不知道你叫什么。有时候回家就说：‘今天白衣服比昨天快。’有时候又说：‘今天白衣服没睡好。’”","en":"\"My husband doesn't know your name. Sometimes he comes home and says, 'White Shirt was faster today than yesterday.' Other times he says, 'White Shirt didn't sleep well last night.'\"","words":[["我","wǒ"],["丈夫","zhàng fu"],["不","bù"],["知道","zhī dào"],["你","nǐ"],["叫","jiào"],["什么","shén me"],["有时候","yǒu shí hou"],["回家","huí jiā"],["就","jiù"],["说","shuō"],["今天","jīn tiān"],["白","bái"],["衣服","yī fu"],["比","bǐ"],["昨天","zuó tiān"],["快","kuài"],["有时候","yǒu shí hou"],["又","yòu"],["说","shuō"],["今天","jīn tiān"],["白","bái"],["衣服","yī fu"],["没","méi"],["睡","shuì"],["好","hǎo"]]}
+    ],
+    [
+      {"zh":"我也笑了，问她：“那他今天怎么没来？”","en":"I smiled too and asked her, \"So why didn't he come today?\"","words":[["我","wǒ"],["也","yě"],["笑","xiào"],["了","le"],["问","wèn"],["她","tā"],["那","nà"],["他","tā"],["今天","jīn tiān"],["怎么","zěn me"],["没","méi"],["来","lái"]]},
+      {"zh":"“别说了，昨天和儿子踢球，踢到医院去了。”她说，“医生说没什么大事，就是两个星期不能跑步。","en":"\"Don't even ask. He was playing soccer with our son yesterday and ended up in the hospital,\" she said. \"The doctor says it's nothing serious, he just can't run for two weeks.","words":[["别","bié"],["说","shuō"],["了","le"],["昨天","zuó tiān"],["和","hé"],["儿子","ér zi"],["踢","tī"],["球","qiú"],["踢","tī"],["到","dào"],["医院","yī yuàn"],["去","qù"],["了","le"],["她","tā"],["说","shuō"],["医生","yī shēng"],["说","shuō"],["没","méi"],["什么","shén me"],["大事","dà shì"],["就是","jiù shì"],["两","liǎng"],["个","gè"],["星期","xīng qī"],["不","bù"],["能","néng"],["跑步","pǎo bù"]]},
+      {"zh":"今天五点多他就起床了，在家坐不住，让我出来看看你在不在。”","en":"He was up soon after five this morning. He couldn't sit still at home, so he had me come out to see if you were here.\"","words":[["今天","jīn tiān"],["五","wǔ"],["点","diǎn"],["多","duō"],["他","tā"],["就","jiù"],["起床","qǐ chuáng"],["了","le"],["在","zài"],["家","jiā"],["坐","zuò"],["不","bu"],["住","zhù"],["让","ràng"],["我","wǒ"],["出来","chū lái"],["看","kàn"],["看","kan"],["你","nǐ"],["在","zài"],["不","bu"],["在","zài"]]}
+    ],
+    [
+      {"zh":"她拿出手机打了个电话：“喂，看见了，就在我旁边呢。”","en":"She took out her phone and made a call. \"Hey, I've found White Shirt. Right here next to me.\"","words":[["她","tā"],["拿出","ná chū"],["手机","shǒu jī"],["打","dǎ"],["了","le"],["个","ge"],["电话","diàn huà"],["喂","wéi"],["看见","kàn jiàn"],["了","le"],["就","jiù"],["在","zài"],["我","wǒ"],["旁边","páng biān"],["呢","ne"]]},
+      {"zh":"她听了一会儿，笑着让我也听听。","en":"She listened for a while, then smiled and had me listen too.","words":[["她","tā"],["听","tīng"],["了","le"],["一会儿","yí huì r"],["笑","xiào"],["着","zhe"],["让","ràng"],["我","wǒ"],["也","yě"],["听","tīng"],["听","ting"]]},
+      {"zh":"这是我第一次听见红衣服说话。","en":"It was the first time I'd ever heard Red Shirt speak.","words":[["这","zhè"],["是","shì"],["我","wǒ"],["第一","dì yī"],["次","cì"],["听见","tīng jiàn"],["红","hóng"],["衣服","yī fu"],["说话","shuō huà"]]},
+      {"zh":"他说：“白衣服，这两个星期你多跑跑，别等我回去了，你还在后面！”","en":"He said, \"White Shirt, get plenty of running in these two weeks. Don't let me come back and find you're still behind me!\"","words":[["他","tā"],["说","shuō"],["白","bái"],["衣服","yī fu"],["这","zhè"],["两","liǎng"],["个","gè"],["星期","xīng qī"],["你","nǐ"],["多","duō"],["跑","pǎo"],["跑","pao"],["别","bié"],["等","děng"],["我","wǒ"],["回去","huí qù"],["了","le"],["你","nǐ"],["还","hái"],["在","zài"],["后面","hòu mian"]]}
+    ]
+  ],
+  "notes": [
+      {"zh":"红衣服还没来","en":"Here 红衣服 means the man himself, because Chinese, like English, can name a stranger by what he is wearing."},
+      {"zh":"跑了快二十分钟","en":"Before an amount of time, 快 means \"almost\", not \"fast\"."},
+      {"zh":"别说了","en":"This does not really tell the other person to stop talking; it is a sigh that introduces bad or embarrassing news."},
+      {"zh":"踢到医院去了","en":"Here, 踢到医院去了 humorously means that he played soccer and ended up in the hospital as a result."},
+      {"zh":"坐不住","en":"In 坐不住, 住 expresses staying in place, and 不 indicates inability. Here it means he was too restless to sit still."}
+  ]
+}

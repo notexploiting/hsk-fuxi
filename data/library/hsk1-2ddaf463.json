@@ -1,0 +1,57 @@
+{
+  "id": "hsk1-2ddaf463",
+  "level": 1,
+  "style": "story",
+  "topic": "出租车里有一只小猫，它是谁的",
+  "title": "车里的小猫是谁的？",
+  "english": "Whose Kitten Is in the Car?",
+  "agents": {
+    "writer": "claude",
+    "editor": "codex",
+    "translator": "claude",
+    "pinyin": [
+      "local",
+      "codex-personal"
+    ],
+    "pinyinJudge": "codex",
+    "auditor": "codex-personal"
+  },
+  "paragraphs": [
+    [
+      {"zh":"下午五点，下雨了，马师傅开出租车回家。","en":"It was five in the afternoon and raining, and Mr. Ma was driving his taxi home.","words":[["下午","xià wǔ"],["五","wǔ"],["点","diǎn"],["下雨","xià yǔ"],["了","le"],["马","mǎ"],["师傅","shī fu"],["开","kāi"],["出租车","chū zū chē"],["回家","huí jiā"]]},
+      {"zh":"车里没有客人，后面怎么有声音？","en":"There were no passengers in the car, so why was there a noise in the back?","words":[["车","chē"],["里","lǐ"],["没有","méi yǒu"],["客人","kè rén"],["后面","hòu mian"],["怎么","zěn me"],["有","yǒu"],["声音","shēng yīn"]]},
+      {"zh":"他听了听，是猫在叫。","en":"He listened. It was a cat meowing.","words":[["他","tā"],["听","tīng"],["了","le"],["听","tīng"],["是","shì"],["猫","māo"],["在","zài"],["叫","jiào"]]},
+      {"zh":"他停下车，打开后门一看，座位上有件大衣，里面有只小猫在睡觉。","en":"He stopped the car, opened the back door and looked. There was a coat on the seat, with a kitten sleeping inside it.","words":[["他","tā"],["停下","tíng xià"],["车","chē"],["打开","dǎ kāi"],["后","hòu"],["门","mén"],["一","yí"],["看","kàn"],["座位","zuò wèi"],["上","shàng"],["有","yǒu"],["件","jiàn"],["大衣","dà yī"],["里面","lǐ mian"],["有","yǒu"],["只","zhī"],["小","xiǎo"],["猫","māo"],["在","zài"],["睡觉","shuì jiào"]]}
+    ],
+    [
+      {"zh":"今天坐车的人不少，有去医院的，有去火车站的，这猫是谁的呢？","en":"He'd had quite a few passengers today. Some had gone to the hospital, some to the train station. So whose cat was this?","words":[["今天","jīn tiān"],["坐","zuò"],["车","chē"],["的","de"],["人","rén"],["不少","bù shǎo"],["有","yǒu"],["去","qù"],["医院","yī yuàn"],["的","de"],["有","yǒu"],["去","qù"],["火车站","huǒ chē zhàn"],["的","de"],["这","zhè"],["猫","māo"],["是","shì"],["谁","shéi"],["的","de"],["呢","ne"]]},
+      {"zh":"马师傅在想呢，有人打电话来了。","en":"Mr. Ma was still thinking about it when someone called.","words":[["马","mǎ"],["师傅","shī fu"],["在","zài"],["想","xiǎng"],["呢","ne"],["有","yǒu"],["人","rén"],["打","dǎ"],["电话","diàn huà"],["来","lái"],["了","le"]]},
+      {"zh":"“喂，师傅，我三点多坐的你的车，大衣是不是在车上？”","en":"\"Hello, sir. I took your taxi a little after three. Is my coat in the car?\"","words":[["喂","wèi"],["师傅","shī fu"],["我","wǒ"],["三","sān"],["点","diǎn"],["多","duō"],["坐","zuò"],["的","de"],["你","nǐ"],["的","de"],["车","chē"],["大衣","dà yī"],["是不是","shì bu shì"],["在","zài"],["车","chē"],["上","shàng"]]},
+      {"zh":"“在呢。大衣里有只小猫，是你的吗？”","en":"\"Yes, it's here. There's a kitten in the coat. Is it yours?\"","words":[["在","zài"],["呢","ne"],["大衣","dà yī"],["里","lǐ"],["有","yǒu"],["只","zhī"],["小","xiǎo"],["猫","māo"],["是","shì"],["你","nǐ"],["的","de"],["吗","ma"]]},
+      {"zh":"“猫？什么猫？我没有猫啊！”","en":"\"A cat? What cat? I don't have a cat!\"","words":[["猫","māo"],["什么","shén me"],["猫","māo"],["我","wǒ"],["没有","méi yǒu"],["猫","māo"],["啊","a"]]}
+    ],
+    [
+      {"zh":"大衣是她的，猫不是。","en":"The coat was hers. The cat wasn't.","words":[["大衣","dà yī"],["是","shì"],["她","tā"],["的","de"],["猫","māo"],["不","bú"],["是","shì"]]},
+      {"zh":"马师傅看看小猫：“那你是谁家的？”","en":"Mr. Ma looked at the kitten. \"Then who do you belong to?\"","words":[["马","mǎ"],["师傅","shī fu"],["看","kàn"],["看","kan"],["小","xiǎo"],["猫","māo"],["那","nà"],["你","nǐ"],["是","shì"],["谁","shéi"],["家","jiā"],["的","de"]]},
+      {"zh":"小猫看了他一眼，又睡了。","en":"The kitten glanced at him and went back to sleep.","words":[["小","xiǎo"],["猫","māo"],["看","kàn"],["了","le"],["他","tā"],["一眼","yì yǎn"],["又","yòu"],["睡","shuì"],["了","le"]]},
+      {"zh":"他想了几分钟，有了！","en":"He thought for a few minutes. Got it!","words":[["他","tā"],["想","xiǎng"],["了","le"],["几","jǐ"],["分钟","fēn zhōng"],["有","yǒu"],["了","le"]]},
+      {"zh":"四点的时候，他去小高的饭馆买饭，车门没关好。","en":"At four o'clock, he'd gone to Xiao Gao's restaurant to buy some food, and he hadn't shut the car door properly.","words":[["四","sì"],["点","diǎn"],["的","de"],["时候","shí hou"],["他","tā"],["去","qù"],["小高","xiǎo gāo"],["的","de"],["饭馆","fàn guǎn"],["买","mǎi"],["饭","fàn"],["车","chē"],["门","mén"],["没","méi"],["关","guān"],["好","hǎo"]]}
+    ],
+    [
+      {"zh":"马师傅开车回饭馆，小高在门前呢。","en":"Mr. Ma drove back to the restaurant, and there was Xiao Gao at the door.","words":[["马","mǎ"],["师傅","shī fu"],["开车","kāi chē"],["回","huí"],["饭馆","fàn guǎn"],["小高","xiǎo gāo"],["在","zài"],["门","mén"],["前","qián"],["呢","ne"]]},
+      {"zh":"“师傅，看见我家小猫了吗？大猫叫了一个小时了！”","en":"\"Mr. Ma, have you seen my kitten? The adult cat has been meowing for an hour!\"","words":[["师傅","shī fu"],["看见","kàn jiàn"],["我","wǒ"],["家","jiā"],["小","xiǎo"],["猫","māo"],["了","le"],["吗","ma"],["大","dà"],["猫","māo"],["叫","jiào"],["了","le"],["一","yí"],["个","ge"],["小时","xiǎo shí"],["了","le"]]},
+      {"zh":"“你看，是不是这个小东西？”","en":"\"Look, is it this little thing?\"","words":[["你","nǐ"],["看","kàn"],["是不是","shì bu shì"],["这","zhè"],["个","ge"],["小","xiǎo"],["东西","dōng xi"]]},
+      {"zh":"“是是是！怎么跑到你车里去了？”","en":"\"Yes, yes, yes! How did it end up in your car?\"","words":[["是","shì"],["是","shì"],["是","shì"],["怎么","zěn me"],["跑","pǎo"],["到","dào"],["你","nǐ"],["车","chē"],["里","lǐ"],["去","qù"],["了","le"]]},
+      {"zh":"“我下车的时候没关好门，它是那时候进去的吧。”","en":"\"I didn't shut the door properly when I got out. It must have got in then.\"","words":[["我","wǒ"],["下车","xià chē"],["的","de"],["时候","shí hou"],["没","méi"],["关","guān"],["好","hǎo"],["门","mén"],["它","tā"],["是","shì"],["那","nà"],["时候","shí hou"],["进去","jìn qu"],["的","de"],["吧","ba"]]},
+      {"zh":"小高很高兴，请他喝茶。","en":"Xiao Gao was very happy and invited him to have some tea.","words":[["小高","xiǎo gāo"],["很","hěn"],["高兴","gāo xìng"],["请","qǐng"],["他","tā"],["喝","hē"],["茶","chá"]]},
+      {"zh":"“明天喝吧，我还得去送大衣呢。”","en":"\"Let's have it tomorrow. I still have to go and drop off the coat.\"","words":[["明天","míng tiān"],["喝","hē"],["吧","ba"],["我","wǒ"],["还","hái"],["得","děi"],["去","qù"],["送","sòng"],["大衣","dà yī"],["呢","ne"]]}
+    ]
+  ],
+  "notes": [
+      {"zh":"有了","en":"Said on its own after thinking, this means an idea or answer has just come to you, like \"Got it!\""},
+      {"zh":"有去医院的，有去火车站的","en":"Repeating 有……的 lists the different kinds of people in a group, like \"some..., some...\""},
+      {"zh":"我三点多坐的你的车","en":"The 的 after 坐 shows that the ride is already known about and the speaker is pointing out when it happened."},
+      {"zh":"谁家的","en":"家 here means the household that someone or something belongs to, so the question is which family the kitten comes from."},
+      {"zh":"我还得去送大衣呢","en":"还得 (děi) means \"still have to\", and 呢 softens the sentence as a reason for not staying."}
+  ]
+}

@@ -1,0 +1,47 @@
+{
+  "id": "hsk1-397530cd",
+  "level": 1,
+  "style": "diary",
+  "topic": "星期天在家等一个人来吃饭，等了一天",
+  "title": "等爸爸来吃饭",
+  "english": "Waiting for Dad to Come Over to Eat",
+  "agents": {
+    "writer": "codex",
+    "editor": "claude",
+    "translator": "codex",
+    "pinyin": [
+      "local",
+      "codex-personal"
+    ],
+    "pinyinJudge": "codex",
+    "auditor": "claude"
+  },
+  "paragraphs": [
+    [
+      {"zh":"星期天，上午九点多，爸爸打电话说中午来我家吃饭。","en":"A little after nine on Sunday morning, Dad called and said he’d come over to my place at noon for lunch.","words":[["星期天","xīng qī tiān"],["上午","shàng wǔ"],["九","jiǔ"],["点","diǎn"],["多","duō"],["爸爸","bà ba"],["打电话","dǎ diàn huà"],["说","shuō"],["中午","zhōng wǔ"],["来","lái"],["我","wǒ"],["家","jiā"],["吃饭","chī fàn"]]},
+      {"zh":"我去超市买了条鱼，还买了两个大苹果。","en":"I went to the supermarket and bought a fish and two big apples.","words":[["我","wǒ"],["去","qù"],["超市","chāo shì"],["买","mǎi"],["了","le"],["条","tiáo"],["鱼","yú"],["还","hái"],["买","mǎi"],["了","le"],["两","liǎng"],["个","gè"],["大","dà"],["苹果","píng guǒ"]]},
+      {"zh":"回家做饭的时候，我吃了一个苹果。","en":"I ate an apple while I was making lunch back at home.","words":[["回家","huí jiā"],["做饭","zuò fàn"],["的","de"],["时候","shí hou"],["我","wǒ"],["吃","chī"],["了","le"],["一","yí"],["个","gè"],["苹果","píng guǒ"]]}
+    ],
+    [
+      {"zh":"十二点，米饭和鱼都好了，爸爸打电话说还在忙，下午来。","en":"At noon, the rice and fish were both ready, but Dad called and said he was still busy and would come in the afternoon.","words":[["十","shí"],["二","èr"],["点","diǎn"],["米饭","mǐ fàn"],["和","hé"],["鱼","yú"],["都","dōu"],["好","hǎo"],["了","le"],["爸爸","bà ba"],["打电话","dǎ diàn huà"],["说","shuō"],["还","hái"],["在","zài"],["忙","máng"],["下午","xià wǔ"],["来","lái"]]},
+      {"zh":"我看了看鱼，吃了点米饭。","en":"I took a quick look at the fish and ate a little rice.","words":[["我","wǒ"],["看","kàn"],["了","le"],["看","kan"],["鱼","yú"],["吃","chī"],["了","le"],["点","diǎn"],["米饭","mǐ fàn"]]},
+      {"zh":"吃了饭，坐下看电视，三点多了，爸爸还没来。","en":"After I ate, I sat down to watch TV, and a little after three, Dad still hadn’t shown up.","words":[["吃","chī"],["了","le"],["饭","fàn"],["坐下","zuò xià"],["看","kàn"],["电视","diàn shì"],["三","sān"],["点","diǎn"],["多","duō"],["了","le"],["爸爸","bà ba"],["还","hái"],["没","méi"],["来","lái"]]},
+      {"zh":"五点多，我热了热鱼，六点多去看，鱼又冷了。","en":"I warmed up the fish a little after five, and when I checked on it a little after six, it was cold again.","words":[["五","wǔ"],["点","diǎn"],["多","duō"],["我","wǒ"],["热","rè"],["了","le"],["热","re"],["鱼","yú"],["六","liù"],["点","diǎn"],["多","duō"],["去","qù"],["看","kàn"],["鱼","yú"],["又","yòu"],["冷","lěng"],["了","le"]]},
+      {"zh":"七点我打电话，爸爸说：“你先吃，你先吃。”","en":"At seven I called Dad, and he said, “Go ahead and eat. Go ahead and eat.”","words":[["七","qī"],["点","diǎn"],["我","wǒ"],["打电话","dǎ diàn huà"],["爸爸","bà ba"],["说","shuō"],["你","nǐ"],["先","xiān"],["吃","chī"],["你","nǐ"],["先","xiān"],["吃","chī"]]},
+      {"zh":"我没吃，在桌子前坐了会儿，想等他来。","en":"I didn’t eat. I sat at the table for a while, thinking I’d wait till he got there.","words":[["我","wǒ"],["没","méi"],["吃","chī"],["在","zài"],["桌子","zhuō zi"],["前","qián"],["坐","zuò"],["了","le"],["会","huì"],["儿","r"],["想","xiǎng"],["等","děng"],["他","tā"],["来","lái"]]}
+    ],
+    [
+      {"zh":"九点多，爸爸来了，看见桌子上的鱼，说：“你怎么还没吃？”","en":"A little after nine, Dad came, saw the fish on the table, and said, “How come you haven’t eaten yet?”","words":[["九","jiǔ"],["点","diǎn"],["多","duō"],["爸爸","bà ba"],["来","lái"],["了","le"],["看见","kàn jiàn"],["桌子","zhuō zi"],["上","shang"],["的","de"],["鱼","yú"],["说","shuō"],["你","nǐ"],["怎么","zěn me"],["还","hái"],["没","méi"],["吃","chī"]]},
+      {"zh":"我说：“吃了，没吃鱼。”","en":"I said, “I did eat. I just didn’t eat the fish.”","words":[["我","wǒ"],["说","shuō"],["吃","chī"],["了","le"],["没","méi"],["吃","chī"],["鱼","yú"]]},
+      {"zh":"他说：“我今天就吃了一个苹果，饭还没吃呢。”","en":"He said, “I’ve only had one apple today, and I still haven’t had a proper meal.”","words":[["他","tā"],["说","shuō"],["我","wǒ"],["今天","jīn tiān"],["就","jiù"],["吃","chī"],["了","le"],["一","yí"],["个","gè"],["苹果","píng guǒ"],["饭","fàn"],["还","hái"],["没","méi"],["吃","chī"],["呢","ne"]]},
+      {"zh":"我去热鱼，爸爸说：“米饭多一点。”","en":"I went to warm up the fish, and Dad said, “A little more rice.”","words":[["我","wǒ"],["去","qù"],["热","rè"],["鱼","yú"],["爸爸","bà ba"],["说","shuō"],["米饭","mǐ fàn"],["多","duō"],["一","yì"],["点","diǎn"]]}
+    ]
+  ],
+  "notes": [
+      {"zh":"九点多","en":"After an hour, 多 means the time is a little past that hour."},
+      {"zh":"看了看","en":"Repeating 看 with 了 in between makes it sound like a quick look."},
+      {"zh":"你先吃","en":"Here 先 tells the narrator to go ahead and eat without waiting for Dad."},
+      {"zh":"就吃了一个苹果","en":"Here 就 emphasizes that one apple was all Dad had eaten."},
+      {"zh":"饭还没吃呢","en":"Here 饭 means a meal, and 呢 draws attention to the fact that Dad still hasn’t had one."}
+  ]
+}

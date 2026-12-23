@@ -1,0 +1,54 @@
+{
+  "id": "hsk2-047b4357",
+  "level": 2,
+  "style": "essay",
+  "topic": "我为什么喜欢走路去上班",
+  "title": "我为什么喜欢走路去上班",
+  "english": "Why I Like Walking to Work",
+  "agents": {
+    "writer": "codex-personal",
+    "editor": "claude",
+    "translator": "codex-personal",
+    "pinyin": [
+      "local",
+      "codex-personal"
+    ],
+    "pinyinJudge": "codex",
+    "auditor": "claude"
+  },
+  "paragraphs": [
+    [
+      {"zh":"我家离公司不远，坐公共汽车要十分钟，走路要二十多分钟。","en":"I live fairly close to work, about ten minutes by bus or a little over twenty minutes on foot.","words":[["我","wǒ"],["家","jiā"],["离","lí"],["公司","gōng sī"],["不","bù"],["远","yuǎn"],["坐","zuò"],["公共汽车","gōng gòng qì chē"],["要","yào"],["十","shí"],["分钟","fēn zhōng"],["走路","zǒu lù"],["要","yào"],["二","èr"],["十","shí"],["多","duō"],["分钟","fēn zhōng"]]},
+      {"zh":"去年有天早上，我出门晚了，正好看见我要坐的车开走了。","en":"One morning last year, I was late leaving home and saw the bus I needed to catch just as it was pulling away.","words":[["去年","qù nián"],["有","yǒu"],["天","tiān"],["早上","zǎo shang"],["我","wǒ"],["出门","chū mén"],["晚","wǎn"],["了","le"],["正好","zhèng hǎo"],["看见","kàn jiàn"],["我","wǒ"],["要","yào"],["坐","zuò"],["的","de"],["车","chē"],["开","kāi"],["走","zǒu"],["了","le"]]},
+      {"zh":"我看了看时间，离上班还有二十五分钟。","en":"I checked the time and still had twenty-five minutes before work started.","words":[["我","wǒ"],["看","kàn"],["了","le"],["看","kan"],["时间","shí jiān"],["离","lí"],["上班","shàng bān"],["还","hái"],["有","yǒu"],["二","èr"],["十","shí"],["五","wǔ"],["分钟","fēn zhōng"]]},
+      {"zh":"想了想，走路去吧。","en":"After thinking for a moment, I decided to walk.","words":[["想","xiǎng"],["了","le"],["想","xiang"],["走路","zǒu lù"],["去","qù"],["吧","ba"]]}
+    ],
+    [
+      {"zh":"那天我走的是公司后面的一条小路。","en":"That day, I took a little road behind my office.","words":[["那","nà"],["天","tiān"],["我","wǒ"],["走","zǒu"],["的","de"],["是","shì"],["公司","gōng sī"],["后面","hòu mian"],["的","de"],["一","yì"],["条","tiáo"],["小路","xiǎo lù"]]},
+      {"zh":"路右边有家小饭馆，门还没开，门外的椅子上有一只白猫，正在睡觉。","en":"On the right side of the road was a little restaurant that hadn’t opened yet, and a white cat was sleeping on a chair outside the door.","words":[["路","lù"],["右边","yòu bian"],["有","yǒu"],["家","jiā"],["小","xiǎo"],["饭馆","fàn guǎn"],["门","mén"],["还","hái"],["没","méi"],["开","kāi"],["门","mén"],["外","wài"],["的","de"],["椅子","yǐ zi"],["上","shang"],["有","yǒu"],["一","yì"],["只","zhī"],["白","bái"],["猫","māo"],["正在","zhèng zài"],["睡觉","shuì jiào"]]},
+      {"zh":"我看了它两眼，它也看了看我，又睡着了。","en":"I glanced at it a couple of times, and it glanced back at me before going back to sleep.","words":[["我","wǒ"],["看","kàn"],["了","le"],["它","tā"],["两","liǎng"],["眼","yǎn"],["它","tā"],["也","yě"],["看","kàn"],["了","le"],["看","kan"],["我","wǒ"],["又","yòu"],["睡着","shuì zháo"],["了","le"]]},
+      {"zh":"到了公司，还没到上班时间。","en":"When I got to the office, it wasn’t time to start work yet.","words":[["到","dào"],["了","le"],["公司","gōng sī"],["还","hái"],["没","méi"],["到","dào"],["上班","shàng bān"],["时间","shí jiān"]]}
+    ],
+    [
+      {"zh":"从那天开始，我就每天走那条小路，每次都看看白猫在不在。","en":"From that day on, I took that little road every day, checking each time to see if the white cat was there.","words":[["从","cóng"],["那","nà"],["天","tiān"],["开始","kāi shǐ"],["我","wǒ"],["就","jiù"],["每","měi"],["天","tiān"],["走","zǒu"],["那","nà"],["条","tiáo"],["小路","xiǎo lù"],["每","měi"],["次","cì"],["都","dōu"],["看","kàn"],["看","kan"],["白","bái"],["猫","māo"],["在","zài"],["不","bu"],["在","zài"]]},
+      {"zh":"有天早上下着雨，走到小饭馆前，我没看见猫。","en":"It was raining one morning, and when I reached the little restaurant, I didn’t see the cat.","words":[["有","yǒu"],["天","tiān"],["早上","zǎo shang"],["下","xià"],["着","zhe"],["雨","yǔ"],["走","zǒu"],["到","dào"],["小","xiǎo"],["饭馆","fàn guǎn"],["前","qián"],["我","wǒ"],["没","méi"],["看见","kàn jiàn"],["猫","māo"]]},
+      {"zh":"我向门里看了看，饭馆的大姐开门出来，笑着问我：“找猫呢？”","en":"I looked inside, and the woman from the restaurant opened the door, came out and asked with a smile, “Looking for the cat?”","words":[["我","wǒ"],["向","xiàng"],["门","mén"],["里","lǐ"],["看","kàn"],["了","le"],["看","kan"],["饭馆","fàn guǎn"],["的","de"],["大姐","dà jiě"],["开","kāi"],["门","mén"],["出来","chū lái"],["笑","xiào"],["着","zhe"],["问","wèn"],["我","wǒ"],["找","zhǎo"],["猫","māo"],["呢","ne"]]},
+      {"zh":"她说：“在里面呢，进来看看吧。”","en":"She said, “It’s inside. Come in and have a look.”","words":[["她","tā"],["说","shuō"],["在","zài"],["里面","lǐ mian"],["呢","ne"],["进来","jìn lái"],["看","kàn"],["看","kan"],["吧","ba"]]},
+      {"zh":"白猫正在门后面的椅子上睡觉。","en":"The white cat was sleeping on a chair behind the door.","words":[["白","bái"],["猫","māo"],["正在","zhèng zài"],["门","mén"],["后面","hòu mian"],["的","de"],["椅子","yǐ zi"],["上","shang"],["睡觉","shuì jiào"]]}
+    ],
+    [
+      {"zh":"现在我出门早的时候，会在小饭馆门外和大姐说说话。","en":"Now, when I leave home early, I chat with the woman outside the little restaurant.","words":[["现在","xiàn zài"],["我","wǒ"],["出门","chū mén"],["早","zǎo"],["的","de"],["时候","shí hou"],["会","huì"],["在","zài"],["小","xiǎo"],["饭馆","fàn guǎn"],["门","mén"],["外","wài"],["和","hé"],["大姐","dà jiě"],["说","shuō"],["说","shuo"],["话","huà"]]},
+      {"zh":"她有时在吃早饭，有时在喝茶，猫就在她旁边。","en":"Sometimes she’s having breakfast, sometimes she’s drinking tea, and the cat is right beside her.","words":[["她","tā"],["有时","yǒu shí"],["在","zài"],["吃","chī"],["早饭","zǎo fàn"],["有时","yǒu shí"],["在","zài"],["喝","hē"],["茶","chá"],["猫","māo"],["就","jiù"],["在","zài"],["她","tā"],["旁边","páng biān"]]},
+      {"zh":"说着说着，她就问：“你怎么还不去上班啊？”","en":"As we’re chatting, she’ll ask, “How come you haven’t gone to work yet?”","words":[["说","shuō"],["着","zhe"],["说","shuō"],["着","zhe"],["她","tā"],["就","jiù"],["问","wèn"],["你","nǐ"],["怎么","zěn me"],["还","hái"],["不","bú"],["去","qù"],["上班","shàng bān"],["啊","a"]]},
+      {"zh":"我一看手机，八点五十了，笑着和她说再见。","en":"I glance at my phone and see that it’s already 8:50, then smile and say goodbye to her.","words":[["我","wǒ"],["一","yí"],["看","kàn"],["手机","shǒu jī"],["八","bā"],["点","diǎn"],["五","wǔ"],["十","shí"],["了","le"],["笑","xiào"],["着","zhe"],["和","hé"],["她","tā"],["说","shuō"],["再见","zài jiàn"]]},
+      {"zh":"早上出门的时间比去年早了十分钟，到公司的时间还是一样。","en":"I leave home ten minutes earlier in the morning than I did last year and still get to the office at the same time.","words":[["早上","zǎo shang"],["出门","chū mén"],["的","de"],["时间","shí jiān"],["比","bǐ"],["去年","qù nián"],["早","zǎo"],["了","le"],["十","shí"],["分钟","fēn zhōng"],["到","dào"],["公司","gōng sī"],["的","de"],["时间","shí jiān"],["还是","hái shì"],["一样","yí yàng"]]}
+    ]
+  ],
+  "notes": [
+      {"zh":"离上班还有二十五分钟","en":"离 can express how much time remains before an event."},
+      {"zh":"想了想","en":"Repeating the verb in this pattern suggests doing something briefly."},
+      {"zh":"那天我走的是公司后面的一条小路","en":"The 是 construction emphasizes which road the speaker took."},
+      {"zh":"饭馆的大姐","en":"大姐 is a friendly, respectful way to refer to an older woman."},
+      {"zh":"说着说着","en":"Repeating a verb with 着 introduces something that happens while the action is in progress."}
+  ]
+}
