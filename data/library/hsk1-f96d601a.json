@@ -1,0 +1,62 @@
+{
+  "id": "hsk1-f96d601a",
+  "level": 1,
+  "style": "essay",
+  "topic": "我和爸爸不常说话，但是他每天都给我做一件小事",
+  "title": "桌子上的天气",
+  "english": "The Weather on the Table",
+  "agents": {
+    "writer": "claude",
+    "editor": "codex",
+    "translator": "claude",
+    "pinyin": [
+      "local",
+      "codex-personal"
+    ],
+    "pinyinJudge": "codex",
+    "auditor": "codex-personal"
+  },
+  "paragraphs": [
+    [
+      {"zh":"我家吃饭的桌子上有个小本子，爸爸天天在上面记天气。","en":"There's a little notebook on the table where my family eats, and every day my dad writes down the weather in it.","words":[["我","wǒ"],["家","jiā"],["吃饭","chī fàn"],["的","de"],["桌子","zhuō zi"],["上","shàng"],["有","yǒu"],["个","ge"],["小","xiǎo"],["本子","běn zi"],["爸爸","bà ba"],["天","tiān"],["天","tiān"],["在","zài"],["上面","shàng mian"],["记","jì"],["天气","tiān qì"]]},
+      {"zh":"字很少：“热。”“下午有雨。”","en":"He doesn't write much: \"Hot.\" \"Rain in the afternoon.\"","words":[["字","zì"],["很","hěn"],["少","shǎo"],["热","rè"],["下午","xià wǔ"],["有","yǒu"],["雨","yǔ"]]},
+      {"zh":"他去上班的时候，我还在睡觉。","en":"When he leaves for work, I'm still asleep.","words":[["他","tā"],["去","qù"],["上班","shàng bān"],["的","de"],["时候","shí hou"],["我","wǒ"],["还","hái"],["在","zài"],["睡觉","shuì jiào"]]},
+      {"zh":"下午他回来，吃了饭就看电视，我看电脑，两个人也不怎么说话。","en":"In the afternoon he comes home, eats, and goes straight to watching TV, while I'm on my computer, and the two of us don't talk much.","words":[["下午","xià wǔ"],["他","tā"],["回来","huí lái"],["吃","chī"],["了","le"],["饭","fàn"],["就","jiù"],["看","kàn"],["电视","diàn shì"],["我","wǒ"],["看","kàn"],["电脑","diàn nǎo"],["两","liǎng"],["个","ge"],["人","rén"],["也","yě"],["不","bù"],["怎么","zěn me"],["说话","shuō huà"]]}
+    ],
+    [
+      {"zh":"电脑上就能看天气，我跟他说：“爸，别写了，我自己看就行。”","en":"I can check the weather right on my computer, so I told him, \"Dad, you can stop writing it down. I can just check it myself.\"","words":[["电脑","diàn nǎo"],["上","shàng"],["就","jiù"],["能","néng"],["看","kàn"],["天气","tiān qì"],["我","wǒ"],["跟","gēn"],["他","tā"],["说","shuō"],["爸","bà"],["别","bié"],["写","xiě"],["了","le"],["我","wǒ"],["自己","zì jǐ"],["看","kàn"],["就","jiù"],["行","xíng"]]},
+      {"zh":"他说：“好。”","en":"He said, \"OK.\"","words":[["他","tā"],["说","shuō"],["好","hǎo"]]},
+      {"zh":"那天我去睡觉的时候，看见他坐在桌子前面写字。","en":"That night, when I was going to bed, I saw him sitting at the table, writing.","words":[["那","nà"],["天","tiān"],["我","wǒ"],["去","qù"],["睡觉","shuì jiào"],["的","de"],["时候","shí hou"],["看见","kàn jiàn"],["他","tā"],["坐","zuò"],["在","zài"],["桌子","zhuō zi"],["前面","qián mian"],["写","xiě"],["字","zì"]]},
+      {"zh":"本子上写着：“热，多喝水。”","en":"In the notebook it said, \"Hot. Drink plenty of water.\"","words":[["本子","běn zi"],["上","shàng"],["写","xiě"],["着","zhe"],["热","rè"],["多","duō"],["喝","hē"],["水","shuǐ"]]}
+    ],
+    [
+      {"zh":"四月，我去北京开会，住了四天。","en":"In April, I went to Beijing for a meeting and stayed four days.","words":[["四","sì"],["月","yuè"],["我","wǒ"],["去","qù"],["北京","běi jīng"],["开会","kāi huì"],["住","zhù"],["了","le"],["四","sì"],["天","tiān"]]},
+      {"zh":"前一天，爸爸看了看我要带的衣服，问：“几点的飞机？”","en":"The day before I left, Dad took a look at the clothes I was going to take and asked, \"What time's your flight?\"","words":[["前","qián"],["一","yì"],["天","tiān"],["爸爸","bà ba"],["看","kàn"],["了","le"],["看","kan"],["我","wǒ"],["要","yào"],["带","dài"],["的","de"],["衣服","yī fu"],["问","wèn"],["几","jǐ"],["点","diǎn"],["的","de"],["飞机","fēi jī"]]},
+      {"zh":"我说九点。","en":"I said nine o'clock.","words":[["我","wǒ"],["说","shuō"],["九","jiǔ"],["点","diǎn"]]},
+      {"zh":"他说：“衣服太少。”","en":"He said, \"You're not taking enough clothes.\"","words":[["他","tā"],["说","shuō"],["衣服","yī fu"],["太","tài"],["少","shǎo"]]},
+      {"zh":"那几天，我们都没打电话。","en":"Those few days, neither of us called the other.","words":[["那","nà"],["几","jǐ"],["天","tiān"],["我们","wǒ men"],["都","dōu"],["没","méi"],["打电话","dǎ diàn huà"]]}
+    ],
+    [
+      {"zh":"星期五下午我回来，爸爸不在家。","en":"On Friday afternoon I got back, and Dad wasn't home.","words":[["星期","xīng qī"],["五","wǔ"],["下午","xià wǔ"],["我","wǒ"],["回来","huí lái"],["爸爸","bà ba"],["不","bú"],["在家","zài jiā"]]},
+      {"zh":"翻开本子一看，这四天他都写了。","en":"I opened the notebook and saw that he had written something for all four days.","words":[["翻","fān"],["开","kāi"],["本子","běn zi"],["一","yí"],["看","kàn"],["这","zhè"],["四","sì"],["天","tiān"],["他","tā"],["都","dōu"],["写","xiě"],["了","le"]]},
+      {"zh":"星期二是“冷”，星期三是“冷”。","en":"Tuesday was \"Cold.\" Wednesday was \"Cold.\"","words":[["星期","xīng qī"],["二","èr"],["是","shì"],["冷","lěng"],["星期","xīng qī"],["三","sān"],["是","shì"],["冷","lěng"]]},
+      {"zh":"广州四月这么热，怎么会冷呢？","en":"Guangzhou is so hot in April. How could it be cold?","words":[["广州","guǎng zhōu"],["四","sì"],["月","yuè"],["这么","zhè me"],["热","rè"],["怎么","zěn me"],["会","huì"],["冷","lěng"],["呢","ne"]]},
+      {"zh":"再看星期四：“北京下雨。”","en":"Then I looked at Thursday: \"Rain in Beijing.\"","words":[["再","zài"],["看","kàn"],["星期","xīng qī"],["四","sì"],["北京","běi jīng"],["下雨","xià yǔ"]]},
+      {"zh":"星期五多写了几个字：“北京天气好，今天能回来了。”","en":"On Friday he'd written a few more words: \"Weather's good in Beijing. Can come home today.\"","words":[["星期","xīng qī"],["五","wǔ"],["多","duō"],["写","xiě"],["了","le"],["几","jǐ"],["个","ge"],["字","zì"],["北京","běi jīng"],["天气","tiān qì"],["好","hǎo"],["今天","jīn tiān"],["能","néng"],["回来","huí lái"],["了","le"]]}
+    ],
+    [
+      {"zh":"六点多，爸爸回来了，看见我，说：“北京冷吧？”","en":"Sometime after six, Dad came home, saw me, and said, \"Cold in Beijing, wasn't it?\"","words":[["六","liù"],["点","diǎn"],["多","duō"],["爸爸","bà ba"],["回来","huí lái"],["了","le"],["看见","kàn jiàn"],["我","wǒ"],["说","shuō"],["北京","běi jīng"],["冷","lěng"],["吧","ba"]]},
+      {"zh":"“冷，昨天下雨了。”","en":"\"Yeah, it was cold. It rained yesterday.\"","words":[["冷","lěng"],["昨天","zuó tiān"],["下雨","xià yǔ"],["了","le"]]},
+      {"zh":"他说：“嗯。”","en":"He said, \"Mm.\"","words":[["他","tā"],["说","shuō"],["嗯","ǹg"]]},
+      {"zh":"吃了饭，他开电视看天气。","en":"After dinner, he turned on the TV to watch the weather.","words":[["吃","chī"],["了","le"],["饭","fàn"],["他","tā"],["开","kāi"],["电视","diàn shì"],["看","kàn"],["天气","tiān qì"]]},
+      {"zh":"我没开电脑，在他后面的椅子上坐下了。","en":"I didn't turn on my computer. I sat down in the chair behind him.","words":[["我","wǒ"],["没","méi"],["开","kāi"],["电脑","diàn nǎo"],["在","zài"],["他","tā"],["后面","hòu mian"],["的","de"],["椅子","yǐ zi"],["上","shàng"],["坐下","zuò xià"],["了","le"]]}
+    ]
+  ],
+  "notes": [
+      {"zh":"不怎么说话","en":"不怎么 before a verb means \"not much\" or \"not very often\"; it is not asking \"how\"."},
+      {"zh":"别写了","en":"别……了 tells someone to stop doing something they are already doing."},
+      {"zh":"我自己看就行","en":"就行 after an action means that doing just this is enough, so nothing more is needed."},
+      {"zh":"翻开本子一看","en":"一 before a verb like 看 shows a quick action that leads straight to what the person discovers."},
+      {"zh":"怎么会冷呢","en":"怎么会……呢 shows surprise that something could be true, rather than asking how it happens."}
+  ]
+}

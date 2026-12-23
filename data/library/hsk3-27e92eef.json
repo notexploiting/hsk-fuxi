@@ -1,0 +1,63 @@
+{
+  "id": "hsk3-27e92eef",
+  "level": 3,
+  "style": "essay",
+  "topic": "搬了三次家，那把旧椅子还在",
+  "title": "搬了三次家，那把旧椅子还在",
+  "english": "Three Moves Later, That Old Chair Is Still Here",
+  "agents": {
+    "writer": "codex",
+    "editor": "claude",
+    "translator": "codex",
+    "pinyin": [
+      "local",
+      "codex-personal"
+    ],
+    "pinyinJudge": "codex",
+    "auditor": "claude"
+  },
+  "paragraphs": [
+    [
+      {"zh":"第三次搬家那天，东西都搬进屋了，只有那把旧椅子还在外面。","en":"On the day of our third move, we’d brought everything inside, and only that old chair was still outside.","words":[["第","dì"],["三","sān"],["次","cì"],["搬家","bān jiā"],["那","nà"],["天","tiān"],["东西","dōng xi"],["都","dōu"],["搬","bān"],["进","jìn"],["屋","wū"],["了","le"],["只有","zhǐ yǒu"],["那","nà"],["把","bǎ"],["旧","jiù"],["椅子","yǐ zi"],["还","hái"],["在","zài"],["外面","wài mian"]]},
+      {"zh":"我把它放在楼道里，本来想下楼买鸡蛋的时候带下去扔了。","en":"I left it in the hallway, planning to take it downstairs and throw it out when I went down to buy eggs.","words":[["我","wǒ"],["把","bǎ"],["它","tā"],["放","fàng"],["在","zài"],["楼道","lóu dào"],["里","lǐ"],["本来","běn lái"],["想","xiǎng"],["下楼","xià lóu"],["买","mǎi"],["鸡蛋","jī dàn"],["的","de"],["时候","shí hou"],["带","dài"],["下去","xià qu"],["扔","rēng"],["了","le"]]},
+      {"zh":"女儿从电梯里出来，手里拿着两瓶水，看见椅子就坐下了。","en":"My daughter came out of the elevator holding two bottles of water and sat down as soon as she saw the chair.","words":[["女儿","nǚ ér"],["从","cóng"],["电梯","diàn tī"],["里","lǐ"],["出来","chū lái"],["手","shǒu"],["里","lǐ"],["拿","ná"],["着","zhe"],["两","liǎng"],["瓶","píng"],["水","shuǐ"],["看见","kàn jiàn"],["椅子","yǐ zi"],["就","jiù"],["坐下","zuò xià"],["了","le"]]},
+      {"zh":"她刚喝了一口，椅子晃了一下，“咚”地响了一声。","en":"She’d just taken a sip when the chair wobbled and made a thud.","words":[["她","tā"],["刚","gāng"],["喝","hē"],["了","le"],["一","yì"],["口","kǒu"],["椅子","yǐ zi"],["晃","huàng"],["了","le"],["一","yí"],["下","xià"],["咚","dōng"],["地","de"],["响","xiǎng"],["了","le"],["一","yì"],["声","shēng"]]},
+      {"zh":"“妈，你听，又响了。”","en":"“Mom, listen. It did it again.”","words":[["妈","mā"],["你","nǐ"],["听","tīng"],["又","yòu"],["响","xiǎng"],["了","le"]]}
+    ],
+    [
+      {"zh":"第一次搬家的时候，她才六岁，还得坐在这把椅子上换鞋。","en":"When we moved the first time, she was only six and still had to sit on this chair to change her shoes.","words":[["第一","dì yī"],["次","cì"],["搬家","bān jiā"],["的","de"],["时候","shí hou"],["她","tā"],["才","cái"],["六","liù"],["岁","suì"],["还","hái"],["得","děi"],["坐","zuò"],["在","zài"],["这","zhè"],["把","bǎ"],["椅子","yǐ zi"],["上","shang"],["换","huàn"],["鞋","xié"]]},
+      {"zh":"那时我们住一楼，门一开就能听见外面有人说话。","en":"We lived on the ground floor back then, and as soon as you opened the door, you could hear people talking outside.","words":[["那时","nà shí"],["我们","wǒ men"],["住","zhù"],["一","yī"],["楼","lóu"],["门","mén"],["一","yì"],["开","kāi"],["就","jiù"],["能","néng"],["听见","tīng jiàn"],["外面","wài mian"],["有","yǒu"],["人","rén"],["说话","shuō huà"]]},
+      {"zh":"她每天早上坐在那儿，一边穿鞋，一边问今天能不能自己开门。","en":"Every morning she’d sit there putting on her shoes and ask if she could open the door herself that day.","words":[["她","tā"],["每","měi"],["天","tiān"],["早上","zǎo shang"],["坐","zuò"],["在","zài"],["那儿","nà r"],["一边","yì biān"],["穿","chuān"],["鞋","xié"],["一边","yì biān"],["问","wèn"],["今天","jīn tiān"],["能","néng"],["不","bu"],["能","néng"],["自己","zì jǐ"],["开","kāi"],["门","mén"]]},
+      {"zh":"第二个家小，门边放不下椅子，就放在厨房里。","en":"Our second place was small, and there wasn’t room for the chair by the door, so we put it in the kitchen.","words":[["第二","dì èr"],["个","gè"],["家","jiā"],["小","xiǎo"],["门","mén"],["边","biān"],["放","fàng"],["不","bu"],["下","xià"],["椅子","yǐ zi"],["就","jiù"],["放","fàng"],["在","zài"],["厨房","chú fáng"],["里","lǐ"]]},
+      {"zh":"晚上我做饭，她坐在上面看书，有时候看了半天，还在看同一行。","en":"In the evenings I’d cook dinner while she sat on it and read, and sometimes she’d spend ages on the same line.","words":[["晚上","wǎn shang"],["我","wǒ"],["做饭","zuò fàn"],["她","tā"],["坐","zuò"],["在","zài"],["上面","shàng mian"],["看","kàn"],["书","shū"],["有时候","yǒu shí hou"],["看","kàn"],["了","le"],["半天","bàn tiān"],["还","hái"],["在","zài"],["看","kàn"],["同一","tóng yì"],["行","háng"]]}
+    ],
+    [
+      {"zh":"我接过水，让她起来，把椅子搬进门试了试。","en":"I took the water from her, asked her to get up, and brought the chair inside to see how it sat.","words":[["我","wǒ"],["接","jiē"],["过","guò"],["水","shuǐ"],["让","ràng"],["她","tā"],["起来","qǐ lái"],["把","bǎ"],["椅子","yǐ zi"],["搬","bān"],["进","jìn"],["门","mén"],["试","shì"],["了","le"],["试","shi"]]},
+      {"zh":"先是右边的腿不着地，换了个方向，又成了左边那条腿。","en":"At first the leg on the right didn’t touch the floor, but when I turned the chair around, it was the one on the left.","words":[["先","xiān"],["是","shì"],["右边","yòu bian"],["的","de"],["腿","tuǐ"],["不","bù"],["着","zháo"],["地","dì"],["换","huàn"],["了","le"],["个","gè"],["方向","fāng xiàng"],["又","yòu"],["成","chéng"],["了","le"],["左边","zuǒ bian"],["那","nà"],["条","tiáo"],["腿","tuǐ"]]},
+      {"zh":"女儿把椅子往里拉了一点儿，这回四条腿都着地了。","en":"My daughter pulled the chair a little farther inside, and this time all four legs touched the floor.","words":[["女儿","nǚ ér"],["把","bǎ"],["椅子","yǐ zi"],["往","wǎng"],["里","lǐ"],["拉","lā"],["了","le"],["一点儿","yì diǎn r"],["这","zhè"],["回","huí"],["四","sì"],["条","tiáo"],["腿","tuǐ"],["都","dōu"],["着","zháo"],["地","dì"],["了","le"]]},
+      {"zh":"原来门边这块地也有点儿不平。","en":"It turned out the floor by the door was a little uneven too.","words":[["原来","yuán lái"],["门","mén"],["边","biān"],["这","zhè"],["块","kuài"],["地","dì"],["也","yě"],["有点儿","yǒu diǎn r"],["不平","bù píng"]]},
+      {"zh":"以前在厨房里，椅子一响，我还以为是她爱动，总叫她坐好再看。","en":"Back when the chair was in the kitchen, whenever it made a noise, I figured she was fidgeting, so I’d always tell her to sit still before she went on reading.","words":[["以前","yǐ qián"],["在","zài"],["厨房","chú fáng"],["里","lǐ"],["椅子","yǐ zi"],["一","yì"],["响","xiǎng"],["我","wǒ"],["还","hái"],["以为","yǐ wéi"],["是","shì"],["她","tā"],["爱","ài"],["动","dòng"],["总","zǒng"],["叫","jiào"],["她","tā"],["坐","zuò"],["好","hǎo"],["再","zài"],["看","kàn"]]}
+    ],
+    [
+      {"zh":"地上有张纸，是我前一天写的，上面有“厨房”两个大字。","en":"There was a piece of paper on the floor that I’d written on the day before, with the two characters for “kitchen” in big lettering.","words":[["地上","dì shang"],["有","yǒu"],["张","zhāng"],["纸","zhǐ"],["是","shì"],["我","wǒ"],["前","qián"],["一","yì"],["天","tiān"],["写","xiě"],["的","de"],["上面","shàng mian"],["有","yǒu"],["厨房","chú fáng"],["两","liǎng"],["个","gè"],["大","dà"],["字","zì"]]},
+      {"zh":"本来是贴在装碗的箱子上的，碗拿出来以后，纸就掉在地上了。","en":"It had been stuck to the box with the bowls in it, and once the bowls were taken out, the paper fell to the floor.","words":[["本来","běn lái"],["是","shì"],["贴","tiē"],["在","zài"],["装","zhuāng"],["碗","wǎn"],["的","de"],["箱子","xiāng zi"],["上","shang"],["的","de"],["碗","wǎn"],["拿","ná"],["出来","chū lai"],["以后","yǐ hòu"],["纸","zhǐ"],["就","jiù"],["掉","diào"],["在","zài"],["地上","dì shang"],["了","le"]]},
+      {"zh":"我把椅子搬回门边，拿起那张纸折了几下，垫在椅子腿下面。","en":"I moved the chair back by the door, picked up the paper, folded it a few times, and slipped it under the chair leg.","words":[["我","wǒ"],["把","bǎ"],["椅子","yǐ zi"],["搬","bān"],["回","huí"],["门","mén"],["边","biān"],["拿","ná"],["起","qǐ"],["那","nà"],["张","zhāng"],["纸","zhǐ"],["折","zhé"],["了","le"],["几","jǐ"],["下","xià"],["垫","diàn"],["在","zài"],["椅子","yǐ zi"],["腿","tuǐ"],["下面","xià mian"]]},
+      {"zh":"再坐上去，果然不响了。","en":"Sure enough, the next time someone sat on it, it didn’t make a sound.","words":[["再","zài"],["坐","zuò"],["上去","shàng qu"],["果然","guǒ rán"],["不","bù"],["响","xiǎng"],["了","le"]]},
+      {"zh":"女儿把自己的水放在桌上，进屋去换衣服。","en":"My daughter put her bottle of water on the table and went to her room to change her clothes.","words":[["女儿","nǚ ér"],["把","bǎ"],["自己","zì jǐ"],["的","de"],["水","shuǐ"],["放","fàng"],["在","zài"],["桌","zhuō"],["上","shang"],["进","jìn"],["屋","wū"],["去","qù"],["换","huàn"],["衣服","yī fu"]]}
+    ],
+    [
+      {"zh":"后来我买完鸡蛋上楼，一进门就把鸡蛋放在了椅子上。","en":"Later, I bought the eggs and came back upstairs, and as soon as I walked in, I set them on the chair.","words":[["后来","hòu lái"],["我","wǒ"],["买","mǎi"],["完","wán"],["鸡蛋","jī dàn"],["上楼","shàng lóu"],["一","yí"],["进","jìn"],["门","mén"],["就","jiù"],["把","bǎ"],["鸡蛋","jī dàn"],["放","fàng"],["在","zài"],["了","le"],["椅子","yǐ zi"],["上","shang"]]},
+      {"zh":"女儿从房间出来，看了一眼，说：“妈，我还要坐这儿换鞋呢。”","en":"My daughter came out of her room, took one look, and said, “Mom, I still need to sit here to change my shoes.”","words":[["女儿","nǚ ér"],["从","cóng"],["房间","fáng jiān"],["出来","chū lái"],["看","kàn"],["了","le"],["一","yì"],["眼","yǎn"],["说","shuō"],["妈","mā"],["我","wǒ"],["还","hái"],["要","yào"],["坐","zuò"],["这儿","zhè r"],["换","huàn"],["鞋","xié"],["呢","ne"]]},
+      {"zh":"我把鸡蛋拿起来，她坐下换鞋，换完还坐着，把瓶子里最后一点水喝了。","en":"I picked up the eggs, and she sat down to change her shoes, then stayed seated and drank the last bit of water in her bottle.","words":[["我","wǒ"],["把","bǎ"],["鸡蛋","jī dàn"],["拿","ná"],["起来","qǐ lai"],["她","tā"],["坐下","zuò xià"],["换","huàn"],["鞋","xié"],["换","huàn"],["完","wán"],["还","hái"],["坐","zuò"],["着","zhe"],["把","bǎ"],["瓶子","píng zi"],["里","lǐ"],["最后","zuì hòu"],["一","yì"],["点","diǎn"],["水","shuǐ"],["喝","hē"],["了","le"]]},
+      {"zh":"出门前，她低头看了看，椅子腿旁边还看得见半个“厨”字。","en":"Before she left, she looked down and could still see half of the character “厨” beside the chair leg.","words":[["出门","chū mén"],["前","qián"],["她","tā"],["低头","dī tóu"],["看","kàn"],["了","le"],["看","kan"],["椅子","yǐ zi"],["腿","tuǐ"],["旁边","páng biān"],["还","hái"],["看得见","kàn de jiàn"],["半","bàn"],["个","gè"],["厨","chú"],["字","zì"]]},
+      {"zh":"她用脚把纸往里踢了一下，纸没动，她就开门走了。","en":"She gave the paper a little kick to push it farther under the chair leg, but it didn’t budge, so she opened the door and left.","words":[["她","tā"],["用","yòng"],["脚","jiǎo"],["把","bǎ"],["纸","zhǐ"],["往","wǎng"],["里","lǐ"],["踢","tī"],["了","le"],["一","yí"],["下","xià"],["纸","zhǐ"],["没","méi"],["动","dòng"],["她","tā"],["就","jiù"],["开","kāi"],["门","mén"],["走","zǒu"],["了","le"]]}
+    ]
+  ],
+  "notes": [
+      {"zh":"门一开就能听见","en":"The 一…就… pattern means you could hear the voices as soon as the door opened."},
+      {"zh":"看了半天，还在看同一行","en":"Here 半天 means “for ages,” and 还在 shows she was still on the same line after all that time."},
+      {"zh":"原来门边这块地也有点儿不平","en":"原来 introduces what the narrator has just figured out about the floor."},
+      {"zh":"我还以为是她爱动","en":"还以为 introduces an earlier assumption that the narrator now has reason to doubt."},
+      {"zh":"我还要坐这儿换鞋呢","en":"The final 呢 makes the line sound like a reminder that she still needs the chair."}
+  ]
+}

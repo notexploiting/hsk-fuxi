@@ -1,0 +1,51 @@
+{
+  "id": "hsk1-70b65d21",
+  "level": 1,
+  "style": "story",
+  "topic": "住在楼上的老人每天早上都坐同一辆公共汽车",
+  "title": "六点二十的车",
+  "english": "The 6:20 Bus",
+  "agents": {
+    "writer": "codex-personal",
+    "editor": "claude",
+    "translator": "codex-personal",
+    "pinyin": [
+      "local",
+      "codex-personal"
+    ],
+    "pinyinJudge": "codex",
+    "auditor": "claude"
+  },
+  "paragraphs": [
+    [
+      {"zh":"陈老师住在我家楼上，今年七十二岁了。","en":"Mr. Chen lives upstairs from me and is seventy-two this year.","words":[["陈","chén"],["老师","lǎo shī"],["住","zhù"],["在","zài"],["我","wǒ"],["家","jiā"],["楼上","lóu shàng"],["今年","jīn nián"],["七","qī"],["十","shí"],["二","èr"],["岁","suì"],["了","le"]]},
+      {"zh":"我们天天都坐六点二十的车。","en":"We take the 6:20 bus every day.","words":[["我们","wǒ men"],["天","tiān"],["天","tiān"],["都","dōu"],["坐","zuò"],["六","liù"],["点","diǎn"],["二","èr"],["十","shí"],["的","de"],["车","chē"]]},
+      {"zh":"陈老师去医院，我去学校。","en":"Mr. Chen goes to the hospital, and I go to school.","words":[["陈","chén"],["老师","lǎo shī"],["去","qù"],["医院","yī yuàn"],["我","wǒ"],["去","qù"],["学校","xué xiào"]]},
+      {"zh":"陈老师喜欢坐在前面，和开车的人说几句话。","en":"Mr. Chen likes to sit up front and chat a little with the driver.","words":[["陈","chén"],["老师","lǎo shī"],["喜欢","xǐ huan"],["坐","zuò"],["在","zài"],["前面","qián mian"],["和","hé"],["开车","kāi chē"],["的","de"],["人","rén"],["说","shuō"],["几","jǐ"],["句","jù"],["话","huà"]]}
+    ],
+    [
+      {"zh":"今天下雨，天气很冷。","en":"It's raining today, and it's very cold.","words":[["今天","jīn tiān"],["下雨","xià yǔ"],["天气","tiān qì"],["很","hěn"],["冷","lěng"]]},
+      {"zh":"六点十分，我下楼的时候，陈老师已经在楼下了。","en":"When I went downstairs at 6:10, Mr. Chen was already there.","words":[["六","liù"],["点","diǎn"],["十","shí"],["分","fēn"],["我","wǒ"],["下楼","xià lóu"],["的","de"],["时候","shí hou"],["陈","chén"],["老师","lǎo shī"],["已经","yǐ jīng"],["在","zài"],["楼下","lóu xià"],["了","le"]]},
+      {"zh":"六点二十，车来了。","en":"At 6:20, the bus arrived.","words":[["六","liù"],["点","diǎn"],["二","èr"],["十","shí"],["车","chē"],["来","lái"],["了","le"]]},
+      {"zh":"车上的人不多。","en":"There weren't many people on the bus.","words":[["车上","chē shàng"],["的","de"],["人","rén"],["不","bù"],["多","duō"]]},
+      {"zh":"一个小学生上了车，说：“一块钱能坐车吗？”","en":"An elementary school student got on the bus and asked, “Can I ride for one yuan?”","words":[["一","yí"],["个","gè"],["小学生","xiǎo xué shēng"],["上","shàng"],["了","le"],["车","chē"],["说","shuō"],["一","yí"],["块","kuài"],["钱","qián"],["能","néng"],["坐","zuò"],["车","chē"],["吗","ma"]]},
+      {"zh":"开车的人说：“两块钱。”","en":"The driver said, “Two yuan.”","words":[["开车","kāi chē"],["的","de"],["人","rén"],["说","shuō"],["两","liǎng"],["块","kuài"],["钱","qián"]]}
+    ],
+    [
+      {"zh":"小学生看了看钱，想下车。","en":"The child looked at their money and was going to get off.","words":[["小学生","xiǎo xué shēng"],["看","kàn"],["了","le"],["看","kàn"],["钱","qián"],["想","xiǎng"],["下车","xià chē"]]},
+      {"zh":"陈老师在前面说：“我这儿有一块！”","en":"Mr. Chen said from the front, “I've got one yuan here!”","words":[["陈","chén"],["老师","lǎo shī"],["在","zài"],["前面","qián mian"],["说","shuō"],["我","wǒ"],["这儿","zhè r"],["有","yǒu"],["一","yí"],["块","kuài"]]},
+      {"zh":"小学生说：“谢谢爷爷！”","en":"The child said, “Thank you, Grandpa!”","words":[["小学生","xiǎo xué shēng"],["说","shuō"],["谢谢","xiè xie"],["爷爷","yé ye"]]},
+      {"zh":"陈老师说：“不客气，坐吧。”","en":"Mr. Chen said, “You're welcome. Have a seat.”","words":[["陈","chén"],["老师","lǎo shī"],["说","shuō"],["不客气","bú kè qi"],["坐","zuò"],["吧","ba"]]},
+      {"zh":"小学生坐在陈老师后面。","en":"The child sat behind Mr. Chen.","words":[["小学生","xiǎo xué shēng"],["坐","zuò"],["在","zài"],["陈","chén"],["老师","lǎo shī"],["后面","hòu mian"]]},
+      {"zh":"陈老师在医院下车的时候，小学生说：“爷爷再见！”","en":"When Mr. Chen got off at the hospital, the child said, “Bye, Grandpa!”","words":[["陈","chén"],["老师","lǎo shī"],["在","zài"],["医院","yī yuàn"],["下车","xià chē"],["的","de"],["时候","shí hou"],["小学生","xiǎo xué shēng"],["说","shuō"],["爷爷","yé ye"],["再见","zài jiàn"]]},
+      {"zh":"开车的人说：“陈老师，明天见！”","en":"The driver said, “See you tomorrow, Mr. Chen!”","words":[["开车","kāi chē"],["的","de"],["人","rén"],["说","shuō"],["陈","chén"],["老师","lǎo shī"],["明天","míng tiān"],["见","jiàn"]]}
+    ]
+  ],
+  "notes": [
+      {"zh":"陈老师","en":"老师 is placed after a surname as a respectful title for a teacher."},
+      {"zh":"六点二十的车","en":"Putting a time before 的车 identifies a bus by its scheduled departure time."},
+      {"zh":"看了看","en":"Repeating the verb with 了 in between indicates a brief action."},
+      {"zh":"爷爷","en":"Children can use this term to address elderly men outside their own family."},
+      {"zh":"坐吧","en":"The particle 吧 makes the instruction sound like a friendly invitation."}
+  ]
+}

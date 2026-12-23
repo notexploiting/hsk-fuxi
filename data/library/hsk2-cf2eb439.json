@@ -1,0 +1,54 @@
+{
+  "id": "hsk2-cf2eb439",
+  "level": 2,
+  "style": "article",
+  "topic": "一家开了二十年的小面馆，早上五点就有人",
+  "title": "五点，先给爸下一碗面",
+  "english": "Five O’Clock. Make Dad a Bowl of Noodles First",
+  "agents": {
+    "writer": "codex",
+    "editor": "claude",
+    "translator": "codex",
+    "pinyin": [
+      "local",
+      "codex-personal"
+    ],
+    "pinyinJudge": "codex",
+    "auditor": "claude"
+  },
+  "paragraphs": [
+    [
+      {"zh":"早上五点，路上还没什么人，路边的小面馆已经开门了。","en":"It was five in the morning, and there were still hardly any people on the street, but the little noodle shop by the road was already open.","words":[["早上","zǎo shang"],["五","wǔ"],["点","diǎn"],["路上","lù shang"],["还","hái"],["没","méi"],["什么","shén me"],["人","rén"],["路边","lù biān"],["的","de"],["小","xiǎo"],["面","miàn"],["馆","guǎn"],["已经","yǐ jīng"],["开","kāi"],["门","mén"],["了","le"]]},
+      {"zh":"老许在这儿做了二十年的面，每天都是他开门。","en":"Lao Xu had been making noodles here for twenty years, and he was the one who opened up every day.","words":[["老许","lǎo xǔ"],["在","zài"],["这儿","zhè r"],["做","zuò"],["了","le"],["二","èr"],["十","shí"],["年","nián"],["的","de"],["面","miàn"],["每","měi"],["天","tiān"],["都","dōu"],["是","shì"],["他","tā"],["开","kāi"],["门","mén"]]},
+      {"zh":"今天他到门口一看，女儿正在洗碗。","en":"When he got to the door today, he saw his daughter washing dishes.","words":[["今天","jīn tiān"],["他","tā"],["到","dào"],["门口","mén kǒu"],["一","yí"],["看","kàn"],["女儿","nǚ ér"],["正在","zhèng zài"],["洗","xǐ"],["碗","wǎn"]]},
+      {"zh":"她一看见老许就笑了：“爸，您坐吧，今天第一碗给您。”","en":"She smiled as soon as she saw him. “Dad, have a seat. The first bowl’s for you today.”","words":[["她","tā"],["一","yí"],["看见","kàn jiàn"],["老许","lǎo xǔ"],["就","jiù"],["笑","xiào"],["了","le"],["爸","bà"],["您","nín"],["坐","zuò"],["吧","ba"],["今天","jīn tiān"],["第一","dì yī"],["碗","wǎn"],["给","gěi"],["您","nín"]]},
+      {"zh":"门旁边那张小桌子上，已经放好了一杯热水。","en":"A cup of hot water was already waiting on the little table by the door.","words":[["门","mén"],["旁边","páng biān"],["那","nà"],["张","zhāng"],["小","xiǎo"],["桌子","zhuō zi"],["上","shang"],["已经","yǐ jīng"],["放","fàng"],["好","hǎo"],["了","le"],["一","yì"],["杯","bēi"],["热水","rè shuǐ"]]}
+    ],
+    [
+      {"zh":"老许坐下了，椅子还没坐热，就问水开了没有。","en":"Lao Xu had barely sat down when he asked if the water had come to a boil.","words":[["老许","lǎo xǔ"],["坐下","zuò xià"],["了","le"],["椅子","yǐ zi"],["还","hái"],["没","méi"],["坐","zuò"],["热","rè"],["就","jiù"],["问","wèn"],["水","shuǐ"],["开","kāi"],["了","le"],["没有","méi yǒu"]]},
+      {"zh":"女儿说：“开了，面都下了。”","en":"His daughter said, “Yes, the noodles are already in.”","words":[["女儿","nǚ ér"],["说","shuō"],["开","kāi"],["了","le"],["面","miàn"],["都","dōu"],["下","xià"],["了","le"]]},
+      {"zh":"过了一会儿，她给老许送来一碗面，面上还有个鸡蛋。","en":"A little while later, she brought Lao Xu a bowl of noodles with an egg on top.","words":[["过","guò"],["了","le"],["一会儿","yí huì r"],["她","tā"],["给","gěi"],["老许","lǎo xǔ"],["送","sòng"],["来","lái"],["一","yì"],["碗","wǎn"],["面","miàn"],["面","miàn"],["上","shang"],["还","hái"],["有","yǒu"],["个","ge"],["鸡蛋","jī dàn"]]},
+      {"zh":"老许平时都是忙完了才吃，自己吃面也不放鸡蛋。","en":"Lao Xu usually waited until all the work was done before he ate, and he never put an egg in his own noodles.","words":[["老许","lǎo xǔ"],["平时","píng shí"],["都","dōu"],["是","shì"],["忙","máng"],["完","wán"],["了","le"],["才","cái"],["吃","chī"],["自己","zì jǐ"],["吃","chī"],["面","miàn"],["也","yě"],["不","bú"],["放","fàng"],["鸡蛋","jī dàn"]]}
+    ],
+    [
+      {"zh":"老许还没吃多少，就看见有人骑着自行车过来了。","en":"Lao Xu hadn’t eaten much yet when he saw someone ride up on a bike.","words":[["老许","lǎo xǔ"],["还","hái"],["没","méi"],["吃","chī"],["多少","duō shao"],["就","jiù"],["看见","kàn jiàn"],["有","yǒu"],["人","rén"],["骑","qí"],["着","zhe"],["自行车","zì xíng chē"],["过来","guò lái"],["了","le"]]},
+      {"zh":"他一看那车，就知道是谁，放下碗就要起来。","en":"He knew who it was the moment he saw the bike, and he put down his bowl and started to get up.","words":[["他","tā"],["一","yí"],["看","kàn"],["那","nà"],["车","chē"],["就","jiù"],["知道","zhī dào"],["是","shì"],["谁","shéi"],["放下","fàng xià"],["碗","wǎn"],["就","jiù"],["要","yào"],["起来","qǐ lái"]]},
+      {"zh":"女儿已经在问了：“还是老样子，放两个鸡蛋吧？”","en":"His daughter was already asking, “The usual, with two eggs?”","words":[["女儿","nǚ ér"],["已经","yǐ jīng"],["在","zài"],["问","wèn"],["了","le"],["还是","hái shi"],["老","lǎo"],["样子","yàng zi"],["放","fàng"],["两","liǎng"],["个","gè"],["鸡蛋","jī dàn"],["吧","ba"]]},
+      {"zh":"那人说：“对，再来杯热水，外面冷。”","en":"The man said, “Yeah, and a cup of hot water. It’s cold out.”","words":[["那","nà"],["人","rén"],["说","shuō"],["对","duì"],["再","zài"],["来","lái"],["杯","bēi"],["热水","rè shuǐ"],["外面","wài mian"],["冷","lěng"]]}
+    ],
+    [
+      {"zh":"他在老许旁边坐下，看了看老许的碗，问：“您也才吃啊？”","en":"He sat down next to Lao Xu, glanced at his bowl, and asked, “You’re just now getting to eat, too?”","words":[["他","tā"],["在","zài"],["老许","lǎo xǔ"],["旁边","páng biān"],["坐下","zuò xià"],["看","kàn"],["了","le"],["看","kàn"],["老许","lǎo xǔ"],["的","de"],["碗","wǎn"],["问","wèn"],["您","nín"],["也","yě"],["才","cái"],["吃","chī"],["啊","a"]]},
+      {"zh":"老许笑了笑，说：“刚吃上。”","en":"Lao Xu gave a little smile and said, “I just started.”","words":[["老许","lǎo xǔ"],["笑","xiào"],["了","le"],["笑","xiào"],["说","shuō"],["刚","gāng"],["吃","chī"],["上","shàng"]]},
+      {"zh":"女儿送来一杯热水，放在那人手边。","en":"His daughter brought over a cup of hot water and set it down within the man’s reach.","words":[["女儿","nǚ ér"],["送","sòng"],["来","lái"],["一","yì"],["杯","bēi"],["热水","rè shuǐ"],["放","fàng"],["在","zài"],["那","nà"],["人","rén"],["手","shǒu"],["边","biān"]]},
+      {"zh":"老许喝了点儿水，慢慢吃起面来。","en":"Lao Xu drank a little water and started eating his noodles slowly.","words":[["老许","lǎo xǔ"],["喝","hē"],["了","le"],["点","diǎn"],["儿","r"],["水","shuǐ"],["慢慢","màn màn"],["吃","chī"],["起","qǐ"],["面","miàn"],["来","lái"]]},
+      {"zh":"又有人进来了，老许看了一眼，这次没起来。","en":"Someone else came in, and Lao Xu glanced over and stayed seated this time.","words":[["又","yòu"],["有","yǒu"],["人","rén"],["进来","jìn lái"],["了","le"],["老许","lǎo xǔ"],["看","kàn"],["了","le"],["一","yì"],["眼","yǎn"],["这","zhè"],["次","cì"],["没","méi"],["起来","qǐ lái"]]}
+    ]
+  ],
+  "notes": [
+      {"zh":"椅子还没坐热","en":"Saying the chair hasn’t warmed up yet means he’s only just sat down."},
+      {"zh":"面都下了","en":"下 means to put the noodles into boiling water, and 都 stresses that she’s already done it."},
+      {"zh":"忙完了才吃","en":"才 shows that he waits until the work is finished before eating."},
+      {"zh":"还是老样子","en":"This is how the daughter checks whether a regular wants the same order as usual."},
+      {"zh":"刚吃上","en":"上 suggests that he’s finally gotten to eat, and 刚 tells us he’s just started."}
+  ]
+}

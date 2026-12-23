@@ -1,0 +1,54 @@
+{
+  "id": "hsk2-785cc916",
+  "level": 2,
+  "style": "story",
+  "topic": "服务员记错了菜，客人却没有说",
+  "title": "今天吃鸡蛋",
+  "english": "We're Having Eggs Today",
+  "agents": {
+    "writer": "codex",
+    "editor": "claude",
+    "translator": "codex",
+    "pinyin": [
+      "local",
+      "codex-personal"
+    ],
+    "pinyinJudge": "codex",
+    "auditor": "claude"
+  },
+  "paragraphs": [
+    [
+      {"zh":"星期三下午，方宁下班到学校的时候，女儿还在打篮球。","en":"On Wednesday afternoon, when Fang Ning got to the school after work, her daughter was still playing basketball.","words":[["星期","xīng qī"],["三","sān"],["下午","xià wǔ"],["方宁","fāng níng"],["下班","xià bān"],["到","dào"],["学校","xué xiào"],["的","de"],["时候","shí hou"],["女儿","nǚ ér"],["还","hái"],["在","zài"],["打","dǎ"],["篮球","lán qiú"]]},
+      {"zh":"她在门口等了十分钟，女儿一出来就说想吃饭。","en":"She waited at the entrance for ten minutes, and as soon as her daughter came out, she said she wanted to eat.","words":[["她","tā"],["在","zài"],["门口","mén kǒu"],["等","děng"],["了","le"],["十","shí"],["分钟","fēn zhōng"],["女儿","nǚ ér"],["一","yì"],["出来","chū lái"],["就","jiù"],["说","shuō"],["想","xiǎng"],["吃饭","chī fàn"]]},
+      {"zh":"两人进了学校旁边的小饭馆，坐在门边。","en":"The two went into the little restaurant next to the school and sat by the door.","words":[["两","liǎng"],["人","rén"],["进","jìn"],["了","le"],["学校","xué xiào"],["旁边","páng biān"],["的","de"],["小","xiǎo"],["饭馆","fàn guǎn"],["坐","zuò"],["在","zài"],["门","mén"],["边","biān"]]},
+      {"zh":"方宁点了一条鱼和两碗米饭。","en":"Fang Ning ordered a whole fish and two bowls of rice.","words":[["方宁","fāng níng"],["点","diǎn"],["了","le"],["一","yì"],["条","tiáo"],["鱼","yú"],["和","hé"],["两","liǎng"],["碗","wǎn"],["米饭","mǐ fàn"]]},
+      {"zh":"旁边桌上的人也在点菜，服务员一边听那边说话，一边在纸上写。","en":"The people at the next table were ordering too, and the server listened to them while writing on a piece of paper.","words":[["旁边","páng biān"],["桌","zhuō"],["上","shàng"],["的","de"],["人","rén"],["也","yě"],["在","zài"],["点","diǎn"],["菜","cài"],["服务员","fú wù yuán"],["一边","yì biān"],["听","tīng"],["那边","nà biān"],["说话","shuō huà"],["一边","yì biān"],["在","zài"],["纸","zhǐ"],["上","shàng"],["写","xiě"]]}
+    ],
+    [
+      {"zh":"米饭来了，服务员送来的菜却是炒鸡蛋。","en":"The rice came, but the dish the server brought was scrambled eggs.","words":[["米饭","mǐ fàn"],["来","lái"],["了","le"],["服务员","fú wù yuán"],["送","sòng"],["来","lái"],["的","de"],["菜","cài"],["却","què"],["是","shì"],["炒","chǎo"],["鸡蛋","jī dàn"]]},
+      {"zh":"方宁正想叫住她，女儿已经吃了一大口米饭，又吃了些鸡蛋。","en":"Fang Ning was about to call the server back, but her daughter had already taken a big bite of rice and then eaten some of the eggs.","words":[["方宁","fāng níng"],["正","zhèng"],["想","xiǎng"],["叫","jiào"],["住","zhù"],["她","tā"],["女儿","nǚ ér"],["已经","yǐ jīng"],["吃","chī"],["了","le"],["一","yí"],["大","dà"],["口","kǒu"],["米饭","mǐ fàn"],["又","yòu"],["吃","chī"],["了","le"],["些","xiē"],["鸡蛋","jī dàn"]]},
+      {"zh":"女儿在家吃鸡蛋，可没这么快。","en":"Her daughter never ate eggs this fast at home.","words":[["女儿","nǚ ér"],["在","zài"],["家","jiā"],["吃","chī"],["鸡蛋","jī dàn"],["可","kě"],["没","méi"],["这么","zhè me"],["快","kuài"]]},
+      {"zh":"方宁想看看她还吃不吃，就没叫服务员。","en":"Fang Ning wanted to see if her daughter would keep eating, so she didn't call the server over.","words":[["方宁","fāng níng"],["想","xiǎng"],["看","kàn"],["看","kan"],["她","tā"],["还","hái"],["吃","chī"],["不","bu"],["吃","chī"],["就","jiù"],["没","méi"],["叫","jiào"],["服务员","fú wù yuán"]]},
+      {"zh":"女儿吃了几口，才想起来说：“妈妈，你也吃啊。”","en":"Her daughter took a few bites before she remembered to say, “Mom, you should have some too.”","words":[["女儿","nǚ ér"],["吃","chī"],["了","le"],["几","jǐ"],["口","kǒu"],["才","cái"],["想起","xiǎng qǐ"],["来","lai"],["说","shuō"],["妈妈","mā ma"],["你","nǐ"],["也","yě"],["吃","chī"],["啊","a"]]}
+    ],
+    [
+      {"zh":"服务员来给旁边桌上的人送茶，看见方宁桌上的鸡蛋，停了一下。","en":"The server came to bring tea to the people at the next table, caught sight of the eggs on Fang Ning's table, and paused for a moment.","words":[["服务员","fú wù yuán"],["来","lái"],["给","gěi"],["旁边","páng biān"],["桌","zhuō"],["上","shàng"],["的","de"],["人","rén"],["送","sòng"],["茶","chá"],["看见","kàn jiàn"],["方宁","fāng níng"],["桌","zhuō"],["上","shàng"],["的","de"],["鸡蛋","jī dàn"],["停","tíng"],["了","le"],["一","yí"],["下","xià"]]},
+      {"zh":"她看了看手里的纸，问方宁：“您点的是鱼吧？”","en":"She glanced at the piece of paper in her hand and asked Fang Ning, “You ordered the fish, right?”","words":[["她","tā"],["看","kàn"],["了","le"],["看","kàn"],["手里","shǒu lǐ"],["的","de"],["纸","zhǐ"],["问","wèn"],["方宁","fāng níng"],["您","nín"],["点","diǎn"],["的","de"],["是","shì"],["鱼","yú"],["吧","ba"]]},
+      {"zh":"她又看了一眼，说：“对不起，两桌都写成鸡蛋了。”","en":"She looked again and said, “Sorry, I wrote down eggs for both tables by mistake.”","words":[["她","tā"],["又","yòu"],["看","kàn"],["了","le"],["一","yì"],["眼","yǎn"],["说","shuō"],["对不起","duì bu qǐ"],["两","liǎng"],["桌","zhuō"],["都","dōu"],["写","xiě"],["成","chéng"],["鸡蛋","jī dàn"],["了","le"]]},
+      {"zh":"方宁笑着说：“鸡蛋好吃，就吃这个吧。”","en":"Fang Ning smiled and said, “The eggs are good. We'll just have these.”","words":[["方宁","fāng níng"],["笑","xiào"],["着","zhe"],["说","shuō"],["鸡蛋","jī dàn"],["好吃","hǎo chī"],["就","jiù"],["吃","chī"],["这","zhè"],["个","ge"],["吧","ba"]]}
+    ],
+    [
+      {"zh":"吃完出了门，还没走到路口，女儿就问明天打完篮球还能不能来。","en":"After they finished eating and left, they hadn't even reached the corner when her daughter asked if they could come back tomorrow after basketball.","words":[["吃","chī"],["完","wán"],["出","chū"],["了","le"],["门","mén"],["还","hái"],["没","méi"],["走","zǒu"],["到","dào"],["路口","lù kǒu"],["女儿","nǚ ér"],["就","jiù"],["问","wèn"],["明天","míng tiān"],["打","dǎ"],["完","wán"],["篮球","lán qiú"],["还","hái"],["能","néng"],["不","bu"],["能","néng"],["来","lái"]]},
+      {"zh":"方宁问：“你想吃鱼？”","en":"Fang Ning asked, “Do you want the fish?”","words":[["方宁","fāng níng"],["问","wèn"],["你","nǐ"],["想","xiǎng"],["吃","chī"],["鱼","yú"]]},
+      {"zh":"女儿说：“还吃鸡蛋吧。","en":"Her daughter said, “Let's have eggs again.","words":[["女儿","nǚ ér"],["说","shuō"],["还","hái"],["吃","chī"],["鸡蛋","jī dàn"],["吧","ba"]]},
+      {"zh":"你今天都没吃几口。”","en":"You barely had any today.”","words":[["你","nǐ"],["今天","jīn tiān"],["都","dōu"],["没","méi"],["吃","chī"],["几","jǐ"],["口","kǒu"]]}
+    ]
+  ],
+  "notes": [
+      {"zh":"一出来就说","en":"The 一 and 就 show that she spoke as soon as she came out."},
+      {"zh":"可没这么快","en":"Here 可 adds emphasis, like saying she certainly didn't eat this fast at home."},
+      {"zh":"吃了几口，才想起来","en":"才 shows that she only remembered after taking a few bites."},
+      {"zh":"写成鸡蛋了","en":"写成鸡蛋 means that the server ended up writing down eggs in place of the intended order."},
+      {"zh":"都没吃几口","en":"Here 都 adds emphasis to 没吃几口, so the daughter is saying her mom barely ate any."}
+  ]
+}

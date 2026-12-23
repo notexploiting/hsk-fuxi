@@ -1,0 +1,61 @@
+{
+  "id": "hsk3-eb9680a8",
+  "level": 3,
+  "style": "story",
+  "topic": "洗衣店里没人来拿的一件衬衫",
+  "title": "没人来拿的白衬衫",
+  "english": "The White Shirt No One Came to Pick Up",
+  "agents": {
+    "writer": "codex-personal",
+    "editor": "claude",
+    "translator": "codex-personal",
+    "pinyin": [
+      "local",
+      "codex-personal"
+    ],
+    "pinyinJudge": "codex",
+    "auditor": "claude"
+  },
+  "paragraphs": [
+    [
+      {"zh":"赵阿姨的洗衣店晚上八点关门。","en":"Ms. Zhao's laundry shop closes at eight in the evening.","words":[["赵","zhào"],["阿姨","ā yí"],["的","de"],["洗","xǐ"],["衣","yī"],["店","diàn"],["晚上","wǎn shang"],["八","bā"],["点","diǎn"],["关","guān"],["门","mén"]]},
+      {"zh":"这个星期五，她忙到七点多才吃晚饭。","en":"This Friday, she was so busy she didn't get to eat dinner until after seven.","words":[["这","zhè"],["个","ge"],["星期","xīng qī"],["五","wǔ"],["她","tā"],["忙","máng"],["到","dào"],["七","qī"],["点","diǎn"],["多","duō"],["才","cái"],["吃","chī"],["晚饭","wǎn fàn"]]},
+      {"zh":"吃过饭，她去里面打扫，又看见了那件白衬衫。","en":"After dinner, she went into the back to clean up and saw that white shirt again.","words":[["吃","chī"],["过","guo"],["饭","fàn"],["她","tā"],["去","qù"],["里面","lǐ mian"],["打扫","dǎ sǎo"],["又","yòu"],["看见","kàn jiàn"],["了","le"],["那","nà"],["件","jiàn"],["白","bái"],["衬衫","chèn shān"]]},
+      {"zh":"五月六日就洗好了，已经在这儿挂了一个多月。","en":"It had been washed back on May 6 and had been hanging there for over a month.","words":[["五","wǔ"],["月","yuè"],["六","liù"],["日","rì"],["就","jiù"],["洗","xǐ"],["好","hǎo"],["了","le"],["已经","yǐ jīng"],["在","zài"],["这儿","zhè r"],["挂","guà"],["了","le"],["一","yí"],["个","ge"],["多","duō"],["月","yuè"]]},
+      {"zh":"单子上的手机号少了一位，当时也没注意，现在想打电话都没办法。","en":"The phone number on the ticket was missing a digit. She hadn't noticed at the time, and now she had no way to call.","words":[["单","dān"],["子","zi"],["上","shang"],["的","de"],["手机","shǒu jī"],["号","hào"],["少","shǎo"],["了","le"],["一","yí"],["位","wèi"],["当时","dāng shí"],["也","yě"],["没","méi"],["注意","zhù yì"],["现在","xiàn zài"],["想","xiǎng"],["打电话","dǎ diàn huà"],["都","dōu"],["没","méi"],["办法","bàn fǎ"]]}
+    ],
+    [
+      {"zh":"赵阿姨正要关门，一个十来岁的男孩跑了进来，问：“阿姨，这附近还有洗衣店吗？”","en":"Ms. Zhao was about to close up when a boy of about ten came running in and asked, “Ma'am, are there any other laundry shops around here?”","words":[["赵","zhào"],["阿姨","ā yí"],["正","zhèng"],["要","yào"],["关","guān"],["门","mén"],["一","yí"],["个","ge"],["十","shí"],["来","lái"],["岁","suì"],["的","de"],["男","nán"],["孩","hái"],["跑","pǎo"],["了","le"],["进来","jìn lai"],["问","wèn"],["阿姨","ā yí"],["这","zhè"],["附近","fù jìn"],["还","hái"],["有","yǒu"],["洗","xǐ"],["衣","yī"],["店","diàn"],["吗","ma"]]},
+      {"zh":"赵阿姨说学校西门那儿还有一家。","en":"Ms. Zhao said there was another one by the school's west gate.","words":[["赵","zhào"],["阿姨","ā yí"],["说","shuō"],["学校","xué xiào"],["西","xī"],["门","mén"],["那儿","nà r"],["还","hái"],["有","yǒu"],["一","yì"],["家","jiā"]]},
+      {"zh":"男孩说：“那家刚去过。我爷爷有件白衬衫洗了还没拿，家里人都记不清是哪家店了。”","en":"The boy said, “I've just been to that one. My grandpa had a white shirt washed but hasn't picked it up yet, and no one in the family can remember which shop it was.”","words":[["男","nán"],["孩","hái"],["说","shuō"],["那","nà"],["家","jiā"],["刚","gāng"],["去","qù"],["过","guo"],["我","wǒ"],["爷爷","yé ye"],["有","yǒu"],["件","jiàn"],["白","bái"],["衬衫","chèn shān"],["洗","xǐ"],["了","le"],["还","hái"],["没","méi"],["拿","ná"],["家里","jiā li"],["人","rén"],["都","dōu"],["记","jì"],["不","bu"],["清","qīng"],["是","shì"],["哪","nǎ"],["家","jiā"],["店","diàn"],["了","le"]]},
+      {"zh":"赵阿姨忙问他爷爷姓什么。","en":"Ms. Zhao quickly asked what his grandpa's last name was.","words":[["赵","zhào"],["阿姨","ā yí"],["忙","máng"],["问","wèn"],["他","tā"],["爷爷","yé ye"],["姓","xìng"],["什么","shén me"]]}
+    ],
+    [
+      {"zh":"男孩说爷爷姓方，赵阿姨就把那件白衬衫的单子拿出来看。","en":"The boy said his grandpa's last name was Fang, so Ms. Zhao took out the ticket for the white shirt to check.","words":[["男","nán"],["孩","hái"],["说","shuō"],["爷爷","yé ye"],["姓","xìng"],["方","fāng"],["赵","zhào"],["阿姨","ā yí"],["就","jiù"],["把","bǎ"],["那","nà"],["件","jiàn"],["白","bái"],["衬衫","chèn shān"],["的","de"],["单","dān"],["子","zi"],["拿","ná"],["出来","chū lai"],["看","kàn"]]},
+      {"zh":"上面写的是个“陈”字，她又看了看其他几张单子，也没有姓方的。","en":"It had the name Chen written on it. She checked a few other tickets too, but none of them had the name Fang on them.","words":[["上面","shàng mian"],["写","xiě"],["的","de"],["是","shì"],["个","ge"],["陈","chén"],["字","zì"],["她","tā"],["又","yòu"],["看","kàn"],["了","le"],["看","kan"],["其他","qí tā"],["几","jǐ"],["张","zhāng"],["单","dān"],["子","zi"],["也","yě"],["没有","méi yǒu"],["姓","xìng"],["方","fāng"],["的","de"]]},
+      {"zh":"男孩想了想，说：“我爷爷那件衣服最上面那个扣子是蓝的，其他的都是白的。”","en":"The boy thought for a moment and said, “The top button on my grandpa's shirt is blue, and all the others are white.”","words":[["男","nán"],["孩","hái"],["想","xiǎng"],["了","le"],["想","xiang"],["说","shuō"],["我","wǒ"],["爷爷","yé ye"],["那","nà"],["件","jiàn"],["衣服","yī fu"],["最","zuì"],["上面","shàng mian"],["那","nà"],["个","ge"],["扣","kòu"],["子","zi"],["是","shì"],["蓝","lán"],["的","de"],["其他","qí tā"],["的","de"],["都","dōu"],["是","shì"],["白","bái"],["的","de"]]},
+      {"zh":"赵阿姨把里面那件白衬衫拿下来一看，还真是这样。","en":"Ms. Zhao took down the white shirt in the back to check, and sure enough, he was right.","words":[["赵","zhào"],["阿姨","ā yí"],["把","bǎ"],["里面","lǐ mian"],["那","nà"],["件","jiàn"],["白","bái"],["衬衫","chèn shān"],["拿","ná"],["下来","xià lai"],["一","yí"],["看","kàn"],["还","hái"],["真","zhēn"],["是","shì"],["这样","zhè yàng"]]},
+      {"zh":"男孩马上给爷爷打了个电话。","en":"The boy immediately called his grandpa.","words":[["男","nán"],["孩","hái"],["马上","mǎ shàng"],["给","gěi"],["爷爷","yé ye"],["打","dǎ"],["了","le"],["个","ge"],["电话","diàn huà"]]}
+    ],
+    [
+      {"zh":"原来姓陈的是他奶奶，那天是奶奶拿衣服来洗的。","en":"It turned out that Chen was his grandma's last name, and she was the one who had brought the shirt in to be washed that day.","words":[["原来","yuán lái"],["姓","xìng"],["陈","chén"],["的","de"],["是","shì"],["他","tā"],["奶奶","nǎi nai"],["那","nà"],["天","tiān"],["是","shì"],["奶奶","nǎi nai"],["拿","ná"],["衣服","yī fu"],["来","lái"],["洗","xǐ"],["的","de"]]},
+      {"zh":"两位老人第二天就坐火车去了女儿家，本来只想住一个星期。","en":"The elderly couple had taken the train to their daughter's place the very next day, originally planning to stay for just a week.","words":[["两","liǎng"],["位","wèi"],["老人","lǎo rén"],["第二","dì èr"],["天","tiān"],["就","jiù"],["坐","zuò"],["火车","huǒ chē"],["去","qù"],["了","le"],["女儿","nǚ ér"],["家","jiā"],["本来","běn lái"],["只","zhǐ"],["想","xiǎng"],["住","zhù"],["一","yí"],["个","ge"],["星期","xīng qī"]]},
+      {"zh":"后来爷爷腿疼，在那边看了病，前天晚上才回来。","en":"Then Grandpa's leg started hurting, so he saw a doctor while they were there, and they only got back the night before last.","words":[["后来","hòu lái"],["爷爷","yé ye"],["腿","tuǐ"],["疼","téng"],["在","zài"],["那边","nà biān"],["看","kàn"],["了","le"],["病","bìng"],["前天","qián tiān"],["晚上","wǎn shang"],["才","cái"],["回来","huí lái"]]},
+      {"zh":"有几个老同学明天要来看爷爷，他在家找了半天白衬衫，奶奶这才想起来衣服还在洗衣店呢。","en":"A few of Grandpa's old classmates were coming to see him the next day. He'd spent ages looking for his white shirt at home, and only then did Grandma remember that it was still at the laundry shop.","words":[["有","yǒu"],["几","jǐ"],["个","ge"],["老","lǎo"],["同学","tóng xué"],["明天","míng tiān"],["要","yào"],["来","lái"],["看","kàn"],["爷爷","yé ye"],["他","tā"],["在","zài"],["家","jiā"],["找","zhǎo"],["了","le"],["半天","bàn tiān"],["白","bái"],["衬衫","chèn shān"],["奶奶","nǎi nai"],["这","zhè"],["才","cái"],["想","xiǎng"],["起来","qǐ lai"],["衣服","yī fu"],["还","hái"],["在","zài"],["洗","xǐ"],["衣","yī"],["店","diàn"],["呢","ne"]]},
+      {"zh":"洗衣单早就不知道放在哪儿了，两个人都只记得店在学校附近。","en":"They'd long since forgotten where they'd put the laundry ticket, and all either of them remembered was that the shop was near the school.","words":[["洗","xǐ"],["衣","yī"],["单","dān"],["早就","zǎo jiù"],["不","bù"],["知道","zhī dào"],["放","fàng"],["在","zài"],["哪儿","nǎ r"],["了","le"],["两","liǎng"],["个","ge"],["人","rén"],["都","dōu"],["只","zhǐ"],["记得","jì de"],["店","diàn"],["在","zài"],["学校","xué xiào"],["附近","fù jìn"]]}
+    ],
+    [
+      {"zh":"男孩给了十五块钱，赵阿姨把衣服包好，又在单子上写了店里的电话。","en":"The boy paid fifteen yuan, and Ms. Zhao wrapped up the shirt and also wrote the shop's phone number on the ticket.","words":[["男","nán"],["孩","hái"],["给","gěi"],["了","le"],["十","shí"],["五","wǔ"],["块","kuài"],["钱","qián"],["赵","zhào"],["阿姨","ā yí"],["把","bǎ"],["衣服","yī fu"],["包","bāo"],["好","hǎo"],["又","yòu"],["在","zài"],["单","dān"],["子","zi"],["上","shang"],["写","xiě"],["了","le"],["店","diàn"],["里","li"],["的","de"],["电话","diàn huà"]]},
+      {"zh":"男孩走到门口，突然又回过头来，说：“阿姨，我给您的店照张照片吧，下次爷爷自己来就好找了。”","en":"The boy reached the door, then suddenly turned around and said, “Ma'am, let me take a picture of your shop so Grandpa can find it easily when he comes on his own next time.”","words":[["男","nán"],["孩","hái"],["走","zǒu"],["到","dào"],["门口","mén kǒu"],["突然","tū rán"],["又","yòu"],["回","huí"],["过","guò"],["头","tóu"],["来","lái"],["说","shuō"],["阿姨","ā yí"],["我","wǒ"],["给","gěi"],["您","nín"],["的","de"],["店","diàn"],["照","zhào"],["张","zhāng"],["照片","zhào piàn"],["吧","ba"],["下次","xià cì"],["爷爷","yé ye"],["自己","zì jǐ"],["来","lái"],["就","jiù"],["好","hǎo"],["找","zhǎo"],["了","le"]]},
+      {"zh":"外面天已经黑了，赵阿姨又把门口的灯打开了。","en":"It was already dark outside, so Ms. Zhao turned the light by the entrance back on.","words":[["外面","wài mian"],["天","tiān"],["已经","yǐ jīng"],["黑","hēi"],["了","le"],["赵","zhào"],["阿姨","ā yí"],["又","yòu"],["把","bǎ"],["门口","mén kǒu"],["的","de"],["灯","dēng"],["打开","dǎ kāi"],["了","le"]]},
+      {"zh":"男孩站到街对面，连旁边的面包店也一起照了进去。","en":"The boy stood across the street and got the bakery next door in the picture too.","words":[["男","nán"],["孩","hái"],["站","zhàn"],["到","dào"],["街","jiē"],["对面","duì miàn"],["连","lián"],["旁边","páng biān"],["的","de"],["面包","miàn bāo"],["店","diàn"],["也","yě"],["一起","yì qǐ"],["照","zhào"],["了","le"],["进去","jìn qu"]]}
+    ]
+  ],
+  "notes": [
+      {"zh":"忙到七点多才吃晚饭","en":"才 emphasizes that dinner happened later than expected because she had been busy until after seven."},
+      {"zh":"想打电话都没办法","en":"都 emphasizes that even making a phone call is impossible in this situation."},
+      {"zh":"拿下来一看，还真是这样","en":"一看 introduces an immediate discovery, and 还真是这样 expresses confirmation with a little surprise."},
+      {"zh":"奶奶这才想起来","en":"这才 indicates that Grandma remembered only after something prompted her to."},
+      {"zh":"连旁边的面包店也一起照了进去","en":"连……也 emphasizes that the photo even included the bakery next door."}
+  ]
+}

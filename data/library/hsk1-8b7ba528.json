@@ -1,0 +1,54 @@
+{
+  "id": "hsk1-8b7ba528",
+  "level": 1,
+  "style": "story",
+  "topic": "一个小学生第一次自己去商店买东西，回家以后少了一样",
+  "title": "茶呢？",
+  "english": "Where’s the Tea?",
+  "agents": {
+    "writer": "codex",
+    "editor": "claude",
+    "translator": "codex",
+    "pinyin": [
+      "local",
+      "codex-personal"
+    ],
+    "pinyinJudge": "codex",
+    "auditor": "claude"
+  },
+  "paragraphs": [
+    [
+      {"zh":"星期六下午，妈妈在家做饭，叫乐乐去买苹果和茶。","en":"On Saturday afternoon, Mom was cooking at home and told Lele to go buy some apples and tea.","words":[["星期","xīng qī"],["六","liù"],["下午","xià wǔ"],["妈妈","mā ma"],["在","zài"],["家","jiā"],["做饭","zuò fàn"],["叫","jiào"],["乐乐","lè le"],["去","qù"],["买","mǎi"],["苹果","píng guǒ"],["和","hé"],["茶","chá"]]},
+      {"zh":"乐乐还没自己买过东西。","en":"Lele had never bought anything on their own before.","words":[["乐乐","lè le"],["还","hái"],["没","méi"],["自己","zì jǐ"],["买","mǎi"],["过","guo"],["东西","dōng xi"]]},
+      {"zh":"妈妈说：“茶买小瓶的。”","en":"Mom said, “Get a small bottle of tea.”","words":[["妈妈","mā ma"],["说","shuō"],["茶","chá"],["买","mǎi"],["小","xiǎo"],["瓶","píng"],["的","de"]]},
+      {"zh":"乐乐拿了八块钱，去了学校后面的小商店。","en":"Lele took eight yuan and went to the little shop behind the school.","words":[["乐乐","lè le"],["拿","ná"],["了","le"],["八","bā"],["块","kuài"],["钱","qián"],["去","qù"],["了","le"],["学校","xué xiào"],["后面","hòu mian"],["的","de"],["小","xiǎo"],["商店","shāng diàn"]]}
+    ],
+    [
+      {"zh":"商店里有个同学，买了一瓶水。","en":"One of Lele’s classmates was in the shop and bought a bottle of water.","words":[["商店","shāng diàn"],["里","li"],["有","yǒu"],["个","ge"],["同学","tóng xué"],["买","mǎi"],["了","le"],["一","yì"],["瓶","píng"],["水","shuǐ"]]},
+      {"zh":"乐乐说：“三个苹果，一瓶茶。”","en":"Lele said, “Three apples and a bottle of tea.”","words":[["乐乐","lè le"],["说","shuō"],["三","sān"],["个","gè"],["苹果","píng guǒ"],["一","yì"],["瓶","píng"],["茶","chá"]]},
+      {"zh":"三个苹果五块钱，茶三块钱。","en":"The three apples cost five yuan, and the tea cost three yuan.","words":[["三","sān"],["个","gè"],["苹果","píng guǒ"],["五","wǔ"],["块","kuài"],["钱","qián"],["茶","chá"],["三","sān"],["块","kuài"],["钱","qián"]]},
+      {"zh":"同学在商店门口问：“乐乐，回家吗？”","en":"At the shop door, the classmate asked, “Lele, are you heading home?”","words":[["同学","tóng xué"],["在","zài"],["商店","shāng diàn"],["门口","mén kǒu"],["问","wèn"],["乐乐","lè le"],["回家","huí jiā"],["吗","ma"]]},
+      {"zh":"乐乐拿了苹果，和同学一块儿走了。","en":"Lele took the apples and left with the classmate.","words":[["乐乐","lè le"],["拿","ná"],["了","le"],["苹果","píng guǒ"],["和","hé"],["同学","tóng xué"],["一块儿","yí kuài r"],["走","zǒu"],["了","le"]]}
+    ],
+    [
+      {"zh":"到了家，乐乐拿出三个苹果。","en":"When Lele got home, they took out three apples.","words":[["到","dào"],["了","le"],["家","jiā"],["乐乐","lè le"],["拿出","ná chū"],["三","sān"],["个","gè"],["苹果","píng guǒ"]]},
+      {"zh":"妈妈问：“茶呢？”","en":"Mom asked, “Where’s the tea?”","words":[["妈妈","mā ma"],["问","wèn"],["茶","chá"],["呢","ne"]]},
+      {"zh":"乐乐看看妈妈，看看桌上的苹果。","en":"Lele glanced at Mom, then at the apples on the table.","words":[["乐乐","lè le"],["看","kàn"],["看","kan"],["妈妈","mā ma"],["看","kàn"],["看","kan"],["桌","zhuō"],["上","shang"],["的","de"],["苹果","píng guǒ"]]},
+      {"zh":"“在商店呢，我去拿。”","en":"“It’s at the shop. I’ll go get it.”","words":[["在","zài"],["商店","shāng diàn"],["呢","ne"],["我","wǒ"],["去","qù"],["拿","ná"]]}
+    ],
+    [
+      {"zh":"在路上，乐乐又看见了那个同学。同学问：“又去买东西啊？”","en":"On the way, Lele saw the same classmate again. The classmate asked, “Going to buy something again?”","words":[["在","zài"],["路上","lù shang"],["乐乐","lè le"],["又","yòu"],["看见","kàn jiàn"],["了","le"],["那","nà"],["个","ge"],["同学","tóng xué"],["同学","tóng xué"],["问","wèn"],["又","yòu"],["去","qù"],["买","mǎi"],["东西","dōng xi"],["啊","a"]]},
+      {"zh":"乐乐说：“去拿茶。”","en":"Lele said, “I’m going to get the tea.”","words":[["乐乐","lè le"],["说","shuō"],["去","qù"],["拿","ná"],["茶","chá"]]},
+      {"zh":"那瓶茶就在商店的桌子上。","en":"The bottle of tea was right there on the table in the shop.","words":[["那","nà"],["瓶","píng"],["茶","chá"],["就","jiù"],["在","zài"],["商店","shāng diàn"],["的","de"],["桌子","zhuō zi"],["上","shang"]]},
+      {"zh":"商店里的人看见乐乐，说：“你的茶在这儿呢！”","en":"The person in the shop saw Lele and said, “Your tea’s right here!”","words":[["商店","shāng diàn"],["里","li"],["的","de"],["人","rén"],["看见","kàn jiàn"],["乐乐","lè le"],["说","shuō"],["你","nǐ"],["的","de"],["茶","chá"],["在","zài"],["这儿","zhè r"],["呢","ne"]]},
+      {"zh":"乐乐拿了茶，出了商店就喝了一口。","en":"Lele took the tea and had a sip as soon as they stepped out of the shop.","words":[["乐乐","lè le"],["拿","ná"],["了","le"],["茶","chá"],["出","chū"],["了","le"],["商店","shāng diàn"],["就","jiù"],["喝","hē"],["了","le"],["一","yì"],["口","kǒu"]]}
+    ]
+  ],
+  "notes": [
+      {"zh":"还没……过","en":"This pattern says someone has never done something up to that point."},
+      {"zh":"茶买小瓶的","en":"茶 sets the topic, and 小瓶的 means “the kind that comes in a small bottle.”"},
+      {"zh":"茶呢？","en":"Adding 呢 after 茶 here asks where the tea is."},
+      {"zh":"看看妈妈，看看桌上的苹果","en":"Doubling 看 makes each look sound brief, like a glance."},
+      {"zh":"出了商店就喝了一口","en":"Here 就 shows that Lele took a sip as soon as they left the shop."}
+  ]
+}

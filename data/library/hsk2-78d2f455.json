@@ -1,0 +1,50 @@
+{
+  "id": "hsk2-78d2f455",
+  "level": 2,
+  "style": "story",
+  "topic": "妹妹要去外地上学，哥哥帮她准备东西",
+  "title": "明天去北京",
+  "english": "Going to Beijing Tomorrow",
+  "agents": {
+    "writer": "codex-personal",
+    "editor": "claude",
+    "translator": "codex-personal",
+    "pinyin": [
+      "local",
+      "codex-personal"
+    ],
+    "pinyinJudge": "codex",
+    "auditor": "claude"
+  },
+  "paragraphs": [
+    [
+      {"zh":"明天早上七点，小静要坐火车去北京上学。","en":"Tomorrow morning at seven, Xiaojing is taking the train to Beijing to go to school.","words":[["明天","míng tiān"],["早上","zǎo shang"],["七","qī"],["点","diǎn"],["小静","xiǎo jìng"],["要","yào"],["坐","zuò"],["火车","huǒ chē"],["去","qù"],["北京","běi jīng"],["上学","shàng xué"]]},
+      {"zh":"晚饭后，哥哥来到她的房间，床上都是衣服，桌上还有十几本书。","en":"After dinner, her older brother came into her room. There were clothes all over the bed and a dozen or so books on the desk.","words":[["晚饭","wǎn fàn"],["后","hòu"],["哥哥","gē ge"],["来到","lái dào"],["她","tā"],["的","de"],["房间","fáng jiān"],["床","chuáng"],["上","shang"],["都","dōu"],["是","shì"],["衣服","yī fu"],["桌","zhuō"],["上","shang"],["还","hái"],["有","yǒu"],["十","shí"],["几","jǐ"],["本","běn"],["书","shū"]]},
+      {"zh":"小静看着床边的箱子，说：“哥，东西太多了，箱子放不下啊。”","en":"Xiaojing looked at the suitcase beside her bed and said, “Bro, there's too much stuff. It won't all fit in the suitcase.”","words":[["小静","xiǎo jìng"],["看","kàn"],["着","zhe"],["床","chuáng"],["边","biān"],["的","de"],["箱子","xiāng zi"],["说","shuō"],["哥","gē"],["东西","dōng xi"],["太","tài"],["多","duō"],["了","le"],["箱子","xiāng zi"],["放","fàng"],["不","bu"],["下","xià"],["啊","a"]]},
+      {"zh":"哥哥说：“那就少带点儿吧。明天我能送你到火车站，到了北京可就你一个人了。”","en":"Her brother said, “Then take a little less. I can take you to the train station tomorrow, but once you get to Beijing, you'll be on your own.”","words":[["哥哥","gē ge"],["说","shuō"],["那","nà"],["就","jiù"],["少","shǎo"],["带","dài"],["点","diǎn"],["儿","r"],["吧","ba"],["明天","míng tiān"],["我","wǒ"],["能","néng"],["送","sòng"],["你","nǐ"],["到","dào"],["火车站","huǒ chē zhàn"],["到","dào"],["了","le"],["北京","běi jīng"],["可","kě"],["就","jiù"],["你","nǐ"],["一","yí"],["个","gè"],["人","rén"],["了","le"]]}
+    ],
+    [
+      {"zh":"哥哥看了看床上的衣服，问：“这两件大衣现在也要带吗？”","en":"Her brother looked at the clothes on the bed and asked, “Do you need to take these two coats with you now, too?”","words":[["哥哥","gē ge"],["看","kàn"],["了","le"],["看","kan"],["床","chuáng"],["上","shang"],["的","de"],["衣服","yī fu"],["问","wèn"],["这","zhè"],["两","liǎng"],["件","jiàn"],["大衣","dà yī"],["现在","xiàn zài"],["也","yě"],["要","yào"],["带","dài"],["吗","ma"]]},
+      {"zh":"“妈妈让我带的。”","en":"“Mom told me to take them.”","words":[["妈妈","mā ma"],["让","ràng"],["我","wǒ"],["带","dài"],["的","de"]]},
+      {"zh":"“我十月去北京看你，到时候给你带过去吧。”","en":"“I'm going to Beijing to visit you in October. Why don't I bring them to you then?”","words":[["我","wǒ"],["十","shí"],["月","yuè"],["去","qù"],["北京","běi jīng"],["看","kàn"],["你","nǐ"],["到","dào"],["时候","shí hou"],["给","gěi"],["你","nǐ"],["带","dài"],["过去","guò qu"],["吧","ba"]]},
+      {"zh":"小静笑着说：“那你去问妈妈吧。”","en":"Xiaojing smiled and said, “Then go ask Mom.”","words":[["小静","xiǎo jìng"],["笑","xiào"],["着","zhe"],["说","shuō"],["那","nà"],["你","nǐ"],["去","qù"],["问","wèn"],["妈妈","mā ma"],["吧","ba"]]},
+      {"zh":"哥哥去找妈妈，几分钟后，两个人一起进了房间。","en":"Her brother went to find Mom, and a few minutes later, the two of them came into the room together.","words":[["哥哥","gē ge"],["去","qù"],["找","zhǎo"],["妈妈","mā ma"],["几","jǐ"],["分钟","fēn zhōng"],["后","hòu"],["两","liǎng"],["个","gè"],["人","rén"],["一起","yì qǐ"],["进","jìn"],["了","le"],["房间","fáng jiān"]]},
+      {"zh":"妈妈看了看那两件大衣，说：“红的这件要带，黑的就放家里吧。”","en":"Mom looked at the two coats and said, “You need to take this red one. Leave the black one at home.”","words":[["妈妈","mā ma"],["看","kàn"],["了","le"],["看","kan"],["那","nà"],["两","liǎng"],["件","jiàn"],["大衣","dà yī"],["说","shuō"],["红","hóng"],["的","de"],["这","zhè"],["件","jiàn"],["要","yào"],["带","dài"],["黑","hēi"],["的","de"],["就","jiù"],["放","fàng"],["家里","jiā li"],["吧","ba"]]}
+    ],
+    [
+      {"zh":"放好衣服，哥哥看着桌上的书，问：“这些书呢？”","en":"Once the clothes were packed, her brother looked at the books on the desk and asked, “What about these books?”","words":[["放","fàng"],["好","hǎo"],["衣服","yī fu"],["哥哥","gē ge"],["看","kàn"],["着","zhe"],["桌","zhuō"],["上","shang"],["的","de"],["书","shū"],["问","wèn"],["这些","zhè xiē"],["书","shū"],["呢","ne"]]},
+      {"zh":"小静从桌上找出三本书，说：“这三本还没看完。”","en":"Xiaojing picked out three books from the desk and said, “I haven't finished reading these three yet.”","words":[["小静","xiǎo jìng"],["从","cóng"],["桌","zhuō"],["上","shang"],["找出","zhǎo chū"],["三","sān"],["本","běn"],["书","shū"],["说","shuō"],["这","zhè"],["三","sān"],["本","běn"],["还","hái"],["没","méi"],["看","kàn"],["完","wán"]]},
+      {"zh":"哥哥问：“看完的也要带去吗？”","en":"Her brother asked, “Are you taking the ones you've already finished reading, too?”","words":[["哥哥","gē ge"],["问","wèn"],["看","kàn"],["完","wán"],["的","de"],["也","yě"],["要","yào"],["带","dài"],["去","qù"],["吗","ma"]]},
+      {"zh":"小静指着桌上的一本书，说：“这本是你送我的，我都看了三遍了，还想看呢。”","en":"Xiaojing pointed to a book on the desk and said, “You gave me this one. I've already read it three times, and I still want to read it again.”","words":[["小静","xiǎo jìng"],["指","zhǐ"],["着","zhe"],["桌","zhuō"],["上","shang"],["的","de"],["一","yì"],["本","běn"],["书","shū"],["说","shuō"],["这","zhè"],["本","běn"],["是","shì"],["你","nǐ"],["送","sòng"],["我","wǒ"],["的","de"],["我","wǒ"],["都","dōu"],["看","kàn"],["了","le"],["三","sān"],["遍","biàn"],["了","le"],["还","hái"],["想","xiǎng"],["看","kàn"],["呢","ne"]]},
+      {"zh":"最后，小静在箱子里放了四本书，又拿了两本给哥哥，说：“这两本你先看，十月来北京的时候给我带来。”","en":"In the end, Xiaojing put four books in the suitcase, then gave two more to her brother and said, “You can read these two first. Bring them to me when you come to Beijing in October.”","words":[["最后","zuì hòu"],["小静","xiǎo jìng"],["在","zài"],["箱子","xiāng zi"],["里","li"],["放","fàng"],["了","le"],["四","sì"],["本","běn"],["书","shū"],["又","yòu"],["拿","ná"],["了","le"],["两","liǎng"],["本","běn"],["给","gěi"],["哥哥","gē ge"],["说","shuō"],["这","zhè"],["两","liǎng"],["本","běn"],["你","nǐ"],["先","xiān"],["看","kàn"],["十","shí"],["月","yuè"],["来","lái"],["北京","běi jīng"],["的","de"],["时候","shí hou"],["给","gěi"],["我","wǒ"],["带来","dài lái"]]},
+      {"zh":"晚上十点，东西都放好了，哥哥走到门口，说：“快睡吧，明天五点就得起床。”","en":"At ten that night, everything was packed. Her brother walked over to the doorway and said, “Go to sleep now. You've got to be up at five tomorrow.”","words":[["晚上","wǎn shang"],["十","shí"],["点","diǎn"],["东西","dōng xi"],["都","dōu"],["放","fàng"],["好","hǎo"],["了","le"],["哥哥","gē ge"],["走","zǒu"],["到","dào"],["门口","mén kǒu"],["说","shuō"],["快","kuài"],["睡","shuì"],["吧","ba"],["明天","míng tiān"],["五","wǔ"],["点","diǎn"],["就","jiù"],["得","děi"],["起床","qǐ chuáng"]]}
+    ]
+  ],
+  "notes": [
+      {"zh":"箱子放不下","en":"放不下 means there isn't enough room for something to fit."},
+      {"zh":"到了北京可就你一个人了","en":"可就 emphasizes that her situation will change once she reaches Beijing."},
+      {"zh":"妈妈让我带的","en":"The final 的 helps emphasize that it was Mom who told her to bring the coats."},
+      {"zh":"看完的","en":"Adding 的 after 看完 refers to the books she has finished reading."},
+      {"zh":"都看了三遍了，还想看呢","en":"都 emphasizes that she has already read it three times, while 还 expresses her continuing desire to read it."}
+  ]
+}
