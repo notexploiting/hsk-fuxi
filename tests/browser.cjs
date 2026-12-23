@@ -240,6 +240,8 @@ const { chromium } = require("playwright-core"),
     await button("I know this word").click();
     await button("Undo known").waitFor();
     await button("Undo known").click();
+    // The dialog is drawn again. Opening a character before that would be undone.
+    await button("I know this word").waitFor();
     await page
       .getByRole("dialog")
       .getByRole("button", { name: "可", exact: true })
