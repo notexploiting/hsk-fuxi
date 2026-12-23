@@ -1,0 +1,50 @@
+{
+  "id": "chat-cousin-exam",
+  "level": 3,
+  "style": "chat",
+  "topic": "family",
+  "title": "表妹的数学考试",
+  "english": "My younger female cousin's maths test",
+  "agents": {
+    "writer": "claude",
+    "editor": "codex-personal",
+    "translator": "codex",
+    "pinyin": [
+      "local",
+      "codex-personal"
+    ],
+    "pinyinJudge": "codex",
+    "auditor": "codex"
+  },
+  "paragraphs": [
+    [
+      {"speaker":"小雨","zh":"救命！明天有数学考试 😭","en":"Help! I have a maths test tomorrow 😭","words":[["救命","jiù mìng"],["明天","míng tiān"],["有","yǒu"],["数学","shù xué"],["考试","kǎo shì"]]},
+      {"speaker":"我","zh":"别着急，哪儿不懂？","en":"Don't panic. What don't you understand?","words":[["别","bié"],["着急","zháo jí"],["哪儿","nǎ r"],["不","bù"],["懂","dǒng"]]},
+      {"speaker":"小雨","zh":"都不懂……老师讲得太快了。","en":"Everything… the teacher goes way too fast.","words":[["都","dōu"],["不","bù"],["懂","dǒng"],["老师","lǎo shī"],["讲","jiǎng"],["得","de"],["太","tài"],["快","kuài"],["了","le"]]},
+      {"speaker":"我","zh":"你先把题发给我看看。","en":"Send me the problem first so I can take a look.","words":[["你","nǐ"],["先","xiān"],["把","bǎ"],["题","tí"],["发","fā"],["给","gěi"],["我","wǒ"],["看","kàn"],["看","kan"]]},
+      {"speaker":"小雨","zh":"[图片] 就是这个，第三题。","en":"[image] It's this one, number three.","words":[["图片","tú piàn"],["就是","jiù shì"],["这","zhè"],["个","ge"],["第","dì"],["三","sān"],["题","tí"]]},
+      {"speaker":"我","zh":"哦，这个不难。你看，一共有三十个人，一半是男生……","en":"Oh, this one's not hard. Look — there are thirty people in total, and half of them are boys…","words":[["哦","ò"],["这","zhè"],["个","ge"],["不难","bù nán"],["你","nǐ"],["看","kàn"],["一共","yí gòng"],["有","yǒu"],["三","sān"],["十","shí"],["个","gè"],["人","rén"],["一半","yí bàn"],["是","shì"],["男生","nán shēng"]]},
+      {"speaker":"小雨","zh":"等一下，一半是多少？","en":"Wait, how many is half?","words":[["等","děng"],["一","yí"],["下","xià"],["一半","yí bàn"],["是","shì"],["多少","duō shao"]]},
+      {"speaker":"我","zh":"……小雨，你几年级了？","en":"…Xiaoyu, what grade are you in?","words":[["小雨","xiǎo yǔ"],["你","nǐ"],["几","jǐ"],["年级","nián jí"],["了","le"]]},
+      {"speaker":"小雨","zh":"五年级 😅 我知道是十五！我只是太紧张了。","en":"Fifth 😅 I know it's fifteen! I'm just too stressed.","words":[["五","wǔ"],["年级","nián jí"],["我","wǒ"],["知道","zhī dào"],["是","shì"],["十","shí"],["五","wǔ"],["我","wǒ"],["只是","zhǐ shì"],["太","tài"],["紧张","jǐn zhāng"],["了","le"]]},
+      {"speaker":"我","zh":"哈哈，那就好。你其实很聪明，就是不认真。","en":"Haha, good. You're actually really smart. You just don't focus.","words":[["哈哈","hā hā"],["那","nà"],["就","jiù"],["好","hǎo"],["你","nǐ"],["其实","qí shí"],["很","hěn"],["聪明","cōng ming"],["就是","jiù shì"],["不","bú"],["认真","rèn zhēn"]]},
+      {"speaker":"小雨","zh":"我妈也这么说。她说我上课总是在画画。","en":"My mom says that too. She says I'm always drawing in class.","words":[["我","wǒ"],["妈","mā"],["也","yě"],["这么","zhè me"],["说","shuō"],["她","tā"],["说","shuō"],["我","wǒ"],["上课","shàng kè"],["总是","zǒng shì"],["在","zài"],["画","huà"],["画","huà"]]},
+      {"speaker":"我","zh":"画画也很好啊，不过考试前要好好复习。","en":"Drawing is great too, but you have to review properly before a test.","words":[["画","huà"],["画","huà"],["也","yě"],["很","hěn"],["好","hǎo"],["啊","a"],["不过","bú guò"],["考试","kǎo shì"],["前","qián"],["要","yào"],["好好","hǎo hǎo"],["复习","fù xí"]]},
+      {"speaker":"小雨","zh":"上次数学没考好，老师都给我妈打电话了 😱","en":"I didn't do well on my last maths test, and the teacher even called my mom 😱","words":[["上次","shàng cì"],["数学","shù xué"],["没","méi"],["考","kǎo"],["好","hǎo"],["老师","lǎo shī"],["都","dōu"],["给","gěi"],["我","wǒ"],["妈","mā"],["打电话","dǎ diàn huà"],["了","le"]]},
+      {"speaker":"我","zh":"没事，这次努力一点儿，一定能考好。","en":"It's okay. Try a little harder this time and you'll definitely do well.","words":[["没","méi"],["事","shì"],["这","zhè"],["次","cì"],["努力","nǔ lì"],["一点儿","yì diǎn r"],["一定","yí dìng"],["能","néng"],["考","kǎo"],["好","hǎo"]]},
+      {"speaker":"小雨","zh":"你上学的时候数学好吗？","en":"Were you good at maths when you were at school?","words":[["你","nǐ"],["上学","shàng xué"],["的","de"],["时候","shí hou"],["数学","shù xué"],["好","hǎo"],["吗","ma"]]},
+      {"speaker":"我","zh":"一般般，我比较喜欢体育和历史。","en":"So-so. I liked PE and history more.","words":[["一般","yì bān"],["般","bān"],["我","wǒ"],["比较","bǐ jiào"],["喜欢","xǐ huan"],["体育","tǐ yù"],["和","hé"],["历史","lì shǐ"]]},
+      {"speaker":"小雨","zh":"我也喜欢体育！我还喜欢跳舞。","en":"I like PE too! I also like dancing.","words":[["我","wǒ"],["也","yě"],["喜欢","xǐ huan"],["体育","tǐ yù"],["我","wǒ"],["还","hái"],["喜欢","xǐ huan"],["跳舞","tiào wǔ"]]},
+      {"speaker":"我","zh":"好了，先别聊天了，快去做练习。做完了给我看。","en":"OK, enough chatting for now. Hurry up and do your practice problems. Show me when you're done.","words":[["好","hǎo"],["了","le"],["先","xiān"],["别","bié"],["聊天","liáo tiān"],["了","le"],["快","kuài"],["去","qù"],["做","zuò"],["练习","liàn xí"],["做","zuò"],["完了","wán le"],["给","gěi"],["我","wǒ"],["看","kàn"]]},
+      {"speaker":"小雨","zh":"好的！谢谢你，爱你 ❤️","en":"OK! Thank you, love you ❤️","words":[["好","hǎo"],["的","de"],["谢谢","xiè xie"],["你","nǐ"],["爱","ài"],["你","nǐ"]]},
+      {"speaker":"我","zh":"加油！明天别迟到。","en":"You got this! Don't be late tomorrow.","words":[["加油","jiā yóu"],["明天","míng tiān"],["别","bié"],["迟到","chí dào"]]}
+    ]
+  ],
+  "notes": [
+      {"zh":"救命","en":"jiù mìng — literally \"save (my) life!\"; used jokingly like \"help!!\""},
+      {"zh":"你先把题发给我","en":"“Send me the problem first.” 把 puts the object 题 before the verb phrase 发给我. 先 means “first.”"},
+      {"zh":"一般般","en":"\"so-so; nothing special\" — the casual way to say 一般."},
+      {"zh":"加油","en":"jiā yóu — \"you can do it! go for it!\" Literally \"add oil\"."},
+      {"zh":"表妹","en":"biǎo mèi means a younger female cousin who is the daughter of your father's sister or of your mother's brother or sister. You may address an older cousin as 哥 or 姐."}
+  ]
+}

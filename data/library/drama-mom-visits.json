@@ -1,0 +1,54 @@
+{
+  "id": "drama-mom-visits",
+  "level": 3,
+  "style": "drama",
+  "topic": "family",
+  "title": "妈妈突然来了",
+  "english": "Mom shows up out of the blue",
+  "agents": {
+    "writer": "claude",
+    "editor": "codex",
+    "translator": "claude",
+    "pinyin": [
+      "local",
+      "codex-personal"
+    ],
+    "pinyinJudge": "codex",
+    "auditor": "codex-personal"
+  },
+  "paragraphs": [
+    [
+      {"zh":"（星期天上午，有人敲门。大明还在睡觉。）","en":"(Sunday morning, someone knocks at the door. Daming is still asleep.)","words":[["星期天","xīng qī tiān"],["上午","shàng wǔ"],["有人","yǒu rén"],["敲门","qiāo mén"],["大明","dà míng"],["还","hái"],["在","zài"],["睡觉","shuì jiào"]]},
+      {"speaker":"小红","zh":"大明！快起床！你妈来了！","en":"Daming! Get up! Your mom's here!","words":[["大明","dà míng"],["快","kuài"],["起床","qǐ chuáng"],["你","nǐ"],["妈","mā"],["来","lái"],["了","le"]]},
+      {"speaker":"大明","zh":"什么？她不是下个星期才来吗？","en":"What? Wasn't she coming next week?","words":[["什么","shén me"],["她","tā"],["不","bú"],["是","shì"],["下","xià"],["个","gè"],["星期","xīng qī"],["才","cái"],["来","lái"],["吗","ma"]]},
+      {"speaker":"小红","zh":"她说想给我们一个惊喜……房间太乱了！","en":"She said she wanted to surprise us… and the place is a mess!","words":[["她","tā"],["说","shuō"],["想","xiǎng"],["给","gěi"],["我们","wǒ men"],["一","yí"],["个","gè"],["惊喜","jīng xǐ"],["房间","fáng jiān"],["太","tài"],["乱","luàn"],["了","le"]]},
+      {"zh":"（两个人赶紧收拾房间。）","en":"(The two of them rush to tidy up the place.)","words":[["两","liǎng"],["个","gè"],["人","rén"],["赶紧","gǎn jǐn"],["收拾","shōu shi"],["房间","fáng jiān"]]},
+      {"speaker":"妈妈","zh":"儿子！开门啊，妈妈带了好多东西！","en":"Son! Open the door, Mom brought loads of stuff!","words":[["儿子","ér zi"],["开","kāi"],["门","mén"],["啊","a"],["妈妈","mā ma"],["带","dài"],["了","le"],["好多","hǎo duō"],["东西","dōng xi"]]},
+      {"speaker":"大明","zh":"来了来了！","en":"Coming, coming!","words":[["来","lái"],["了","le"],["来","lái"],["了","le"]]},
+      {"zh":"（门开了。妈妈拿着两个大包进来。）","en":"(The door opens. Mom comes in carrying two big bags.)","words":[["门","mén"],["开","kāi"],["了","le"],["妈妈","mā ma"],["拿","ná"],["着","zhe"],["两","liǎng"],["个","gè"],["大","dà"],["包","bāo"],["进来","jìn lái"]]},
+      {"speaker":"妈妈","zh":"哎呀，你们的房间……还挺干净的嘛。","en":"Oh my, your place… is actually pretty clean.","words":[["哎呀","āi yā"],["你们","nǐ men"],["的","de"],["房间","fáng jiān"],["还","hái"],["挺","tǐng"],["干净","gān jing"],["的","de"],["嘛","ma"]]},
+      {"speaker":"小红","zh":"妈，您坐。您渴不渴？喝茶还是喝饮料？","en":"Mom, have a seat. Are you thirsty? Tea, or something else to drink?","words":[["妈","mā"],["您","nín"],["坐","zuò"],["您","nín"],["渴","kě"],["不","bu"],["渴","kě"],["喝","hē"],["茶","chá"],["还是","hái shi"],["喝","hē"],["饮料","yǐn liào"]]},
+      {"speaker":"妈妈","zh":"喝茶就行。（打开冰箱）你们冰箱里怎么只有啤酒？","en":"Tea's fine. (opens the fridge) Why is there only beer in your fridge?","words":[["喝","hē"],["茶","chá"],["就","jiù"],["行","xíng"],["打开","dǎ kāi"],["冰箱","bīng xiāng"],["你们","nǐ men"],["冰箱","bīng xiāng"],["里","lǐ"],["怎么","zěn me"],["只有","zhǐ yǒu"],["啤酒","pí jiǔ"]]},
+      {"speaker":"大明","zh":"还有两瓶牛奶呢。","en":"There are two bottles of milk, too.","words":[["还有","hái yǒu"],["两","liǎng"],["瓶","píng"],["牛奶","niú nǎi"],["呢","ne"]]},
+      {"speaker":"妈妈","zh":"鸡蛋呢？面包呢？菜呢？你们平时都吃什么？","en":"Where are the eggs? The bread? The vegetables? What do you usually eat?","words":[["鸡蛋","jī dàn"],["呢","ne"],["面包","miàn bāo"],["呢","ne"],["菜","cài"],["呢","ne"],["你们","nǐ men"],["平时","píng shí"],["都","dōu"],["吃","chī"],["什么","shén me"]]},
+      {"speaker":"小红","zh":"我们工作太忙了，一般在外面吃。","en":"We're so busy with work, we usually eat out.","words":[["我们","wǒ men"],["工作","gōng zuò"],["太","tài"],["忙","máng"],["了","le"],["一般","yì bān"],["在","zài"],["外面","wài mian"],["吃","chī"]]},
+      {"speaker":"妈妈","zh":"外面的东西不健康！你看看你，都瘦了。","en":"Food you get when you eat out isn't healthy! Look at you, you've lost weight.","words":[["外面","wài mian"],["的","de"],["东西","dōng xi"],["不","bù"],["健康","jiàn kāng"],["你","nǐ"],["看","kàn"],["看","kan"],["你","nǐ"],["都","dōu"],["瘦","shòu"],["了","le"]]},
+      {"speaker":"大明","zh":"妈，我胖了三公斤……","en":"Mom, I gained three kilos…","words":[["妈","mā"],["我","wǒ"],["胖","pàng"],["了","le"],["三","sān"],["公斤","gōng jīn"]]},
+      {"speaker":"妈妈","zh":"那是饿出来的！","en":"That's from going hungry!","words":[["那","nà"],["是","shì"],["饿","è"],["出来","chū lai"],["的","de"]]},
+      {"speaker":"小红","zh":"（小声）饿了怎么会胖？","en":"(under her breath) How do you get fat from being hungry?","words":[["小声","xiǎo shēng"],["饿","è"],["了","le"],["怎么","zěn me"],["会","huì"],["胖","pàng"]]},
+      {"speaker":"妈妈","zh":"我带了鱼、羊肉，还有我自己做的面条。从今天开始，妈妈给你们做饭。","en":"I brought fish, lamb, and noodles I made myself. Starting today, Mom's cooking for you.","words":[["我","wǒ"],["带","dài"],["了","le"],["鱼","yú"],["羊肉","yáng ròu"],["还有","hái yǒu"],["我","wǒ"],["自己","zì jǐ"],["做","zuò"],["的","de"],["面条","miàn tiáo"],["从","cóng"],["今天","jīn tiān"],["开始","kāi shǐ"],["妈妈","mā ma"],["给","gěi"],["你们","nǐ men"],["做饭","zuò fàn"]]},
+      {"speaker":"大明","zh":"从今天开始？您要住多久？","en":"Starting today? How long are you staying?","words":[["从","cóng"],["今天","jīn tiān"],["开始","kāi shǐ"],["您","nín"],["要","yào"],["住","zhù"],["多久","duō jiǔ"]]},
+      {"speaker":"妈妈","zh":"就住一个月。","en":"Just a month.","words":[["就","jiù"],["住","zhù"],["一","yí"],["个","gè"],["月","yuè"]]},
+      {"speaker":"大明、小红","zh":"一个月？！","en":"A month?!","words":[["一","yí"],["个","gè"],["月","yuè"]]},
+      {"speaker":"妈妈","zh":"我是关心你们。你们结婚两年了，什么时候要孩子啊？","en":"I care about you two. You've been married two years — when are you going to have a baby?","words":[["我","wǒ"],["是","shì"],["关心","guān xīn"],["你们","nǐ men"],["你们","nǐ men"],["结婚","jié hūn"],["两","liǎng"],["年","nián"],["了","le"],["什么","shén me"],["时候","shí hou"],["要","yào"],["孩子","hái zi"],["啊","a"]]},
+      {"zh":"（两个人看了看对方，都不说话了。）","en":"(The two of them look at each other and go quiet.)","words":[["两","liǎng"],["个","gè"],["人","rén"],["看","kàn"],["了","le"],["看","kan"],["对方","duì fāng"],["都","dōu"],["不","bù"],["说话","shuō huà"],["了","le"]]}
+    ]
+  ],
+  "notes": [
+      {"zh":"惊喜","en":"jīngxǐ — \"a (pleasant) surprise\"."},
+      {"zh":"还挺……的","en":"\"actually quite…\" — 还挺干净的 = \"actually pretty clean\" (better than expected)."},
+      {"zh":"喝茶还是喝饮料？","en":"还是 in questions means \"or\": A 还是 B?"},
+      {"zh":"饿出来的","en":"Here, V + 出来的 describes a result brought about by V-ing — Mom's logic: you got fat *from hunger*!"},
+      {"zh":"什么时候要孩子？","en":"A common question young married couples in China hear at family gatherings."}
+  ]
+}

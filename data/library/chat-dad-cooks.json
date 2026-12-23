@@ -1,0 +1,48 @@
+{
+  "id": "chat-dad-cooks",
+  "level": 3,
+  "style": "chat",
+  "topic": "family",
+  "title": "爸爸第一次做饭",
+  "english": "Dad cooks for the first time",
+  "agents": {
+    "writer": "claude",
+    "editor": "codex",
+    "translator": "codex-personal",
+    "pinyin": [
+      "local",
+      "codex-personal"
+    ],
+    "pinyinJudge": "codex",
+    "auditor": "codex-personal"
+  },
+  "paragraphs": [
+    [
+      {"speaker":"妈妈","zh":"告诉你一件事，你爸今天做饭了！","en":"Let me tell you something — your dad cooked today!","words":[["告诉","gào su"],["你","nǐ"],["一","yí"],["件","jiàn"],["事","shì"],["你","nǐ"],["爸","bà"],["今天","jīn tiān"],["做饭","zuò fàn"],["了","le"]]},
+      {"speaker":"我","zh":"什么？！真的假的？","en":"What?! For real?","words":[["什么","shén me"],["真","zhēn"],["的","de"],["假","jiǎ"],["的","de"]]},
+      {"speaker":"妈妈","zh":"真的。我下班回来，他已经在厨房里了。","en":"For real. When I got home from work he was already in the kitchen.","words":[["真的","zhēn de"],["我","wǒ"],["下班","xià bān"],["回来","huí lai"],["他","tā"],["已经","yǐ jīng"],["在","zài"],["厨房","chú fáng"],["里","lǐ"],["了","le"]]},
+      {"speaker":"我","zh":"他做了什么菜？","en":"What did he make?","words":[["他","tā"],["做","zuò"],["了","le"],["什么","shén me"],["菜","cài"]]},
+      {"speaker":"妈妈","zh":"做了鱼，还做了西红柿鸡蛋面。","en":"He made fish, and he also made tomato and egg noodles.","words":[["做","zuò"],["了","le"],["鱼","yú"],["还","hái"],["做","zuò"],["了","le"],["西红柿","xī hóng shì"],["鸡蛋","jī dàn"],["面","miàn"]]},
+      {"speaker":"我","zh":"哇，鱼很难做啊。","en":"Wow, fish is hard to cook.","words":[["哇","wā"],["鱼","yú"],["很","hěn"],["难","nán"],["做","zuò"],["啊","a"]]},
+      {"speaker":"妈妈","zh":"是啊，鱼是早上在市场买的，很新鲜。结果他把糖当成盐放进去了 😂","en":"Yeah, the fish was bought at the market this morning and was really fresh. He ended up putting in sugar, thinking it was salt 😂","words":[["是","shì"],["啊","a"],["鱼","yú"],["是","shì"],["早上","zǎo shang"],["在","zài"],["市场","shì chǎng"],["买","mǎi"],["的","de"],["很","hěn"],["新鲜","xīn xiān"],["结果","jié guǒ"],["他","tā"],["把","bǎ"],["糖","táng"],["当成","dàng chéng"],["盐","yán"],["放","fàng"],["进去","jìn qu"],["了","le"]]},
+      {"speaker":"我","zh":"哈哈哈，那鱼是甜的吗？","en":"Hahaha, so the fish was sweet?","words":[["哈哈","hā hā"],["哈","hā"],["那","nà"],["鱼","yú"],["是","shì"],["甜","tián"],["的","de"],["吗","ma"]]},
+      {"speaker":"妈妈","zh":"特别甜！像蛋糕一样。","en":"Super sweet! Like cake.","words":[["特别","tè bié"],["甜","tián"],["像","xiàng"],["蛋糕","dàn gāo"],["一样","yí yàng"]]},
+      {"speaker":"我","zh":"那面条呢？","en":"And the noodles?","words":[["那","nà"],["面条","miàn tiáo"],["呢","ne"]]},
+      {"speaker":"妈妈","zh":"面条还可以，就是鸡蛋有点儿糊了。","en":"The noodles were okay, except the eggs were a little burnt.","words":[["面条","miàn tiáo"],["还","hái"],["可以","kě yǐ"],["就是","jiù shì"],["鸡蛋","jī dàn"],["有点儿","yǒu diǎn r"],["糊","hú"],["了","le"]]},
+      {"speaker":"爸爸","zh":"你们说的我都看到了 🙄","en":"I've seen everything you guys have been saying 🙄","words":[["你们","nǐ men"],["说","shuō"],["的","de"],["我","wǒ"],["都","dōu"],["看到","kàn dào"],["了","le"]]},
+      {"speaker":"我","zh":"爸！你都看见啦 😂","en":"Dad! You saw all that! 😂","words":[["爸","bà"],["你","nǐ"],["都","dōu"],["看见","kàn jiàn"],["啦","la"]]},
+      {"speaker":"爸爸","zh":"其实鱼不太甜。你妈吃了两碗米饭呢。","en":"Actually the fish wasn't that sweet. Your mom had two bowls of rice.","words":[["其实","qí shí"],["鱼","yú"],["不太","bú tài"],["甜","tián"],["你","nǐ"],["妈","mā"],["吃","chī"],["了","le"],["两","liǎng"],["碗","wǎn"],["米饭","mǐ fàn"],["呢","ne"]]},
+      {"speaker":"妈妈","zh":"鱼太甜了，得跟米饭一起吃！","en":"The fish was so sweet I had to eat it with rice!","words":[["鱼","yú"],["太","tài"],["甜","tián"],["了","le"],["得","děi"],["跟","gēn"],["米饭","mǐ fàn"],["一起","yì qǐ"],["吃","chī"]]},
+      {"speaker":"爸爸","zh":"下次我做羊肉，一定好吃。","en":"Next time I'll make lamb. It'll definitely be good.","words":[["下次","xià cì"],["我","wǒ"],["做","zuò"],["羊肉","yáng ròu"],["一定","yí dìng"],["好吃","hǎo chī"]]},
+      {"speaker":"我","zh":"爸，你别着急，先从简单的开始。","en":"Dad, take it easy — start with something simple.","words":[["爸","bà"],["你","nǐ"],["别","bié"],["着急","zháo jí"],["先","xiān"],["从","cóng"],["简单","jiǎn dān"],["的","de"],["开始","kāi shǐ"]]},
+      {"speaker":"爸爸","zh":"好，那明天我做米饭。","en":"OK, then tomorrow I'll make rice.","words":[["好","hǎo"],["那","nà"],["明天","míng tiān"],["我","wǒ"],["做","zuò"],["米饭","mǐ fàn"]]},
+      {"speaker":"妈妈","zh":"那你也得洗碗啊。","en":"Then you'll have to do the dishes too.","words":[["那","nà"],["你","nǐ"],["也","yě"],["得","děi"],["洗","xǐ"],["碗","wǎn"],["啊","a"]]},
+      {"speaker":"爸爸","zh":"……我饱了，先去休息了。","en":"…I'm full, I'm going to go rest.","words":[["我","wǒ"],["饱","bǎo"],["了","le"],["先","xiān"],["去","qù"],["休息","xiū xi"],["了","le"]]}
+    ]
+  ],
+  "notes": [
+      {"zh":"真的假的？","en":"\"Real or fake?\" — the go-to way to say \"No way! Seriously?\""},
+      {"zh":"像蛋糕一样","en":"像 A 一样 = \"just like A\"."},
+      {"zh":"我饱了","en":"\"I'm full\" — here Dad is escaping the washing up!"}
+  ]
+}

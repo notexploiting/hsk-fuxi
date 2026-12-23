@@ -1,0 +1,49 @@
+{
+  "id": "drama-class-reunion",
+  "level": 3,
+  "style": "drama",
+  "topic": "friends",
+  "title": "十年后的同学会",
+  "english": "The class reunion, ten years on",
+  "agents": {
+    "writer": "claude",
+    "editor": "codex-personal",
+    "translator": "claude",
+    "pinyin": [
+      "local",
+      "codex-personal"
+    ],
+    "pinyinJudge": "codex",
+    "auditor": "codex"
+  },
+  "paragraphs": [
+    [
+      {"zh":"（饭店里，老同学们十年后第一次见面。）","en":"(In a restaurant, old classmates meet for the first time in ten years.)","words":[["饭店","fàn diàn"],["里","lǐ"],["老","lǎo"],["同学","tóng xué"],["们","men"],["十","shí"],["年","nián"],["后","hòu"],["第一","dì yī"],["次","cì"],["见面","jiàn miàn"]]},
+      {"speaker":"李文","zh":"王东？真的是你吗？你变化太大了！","en":"Wang Dong? Is that really you? You've changed so much!","words":[["王东","wáng dōng"],["真的","zhēn de"],["是","shì"],["你","nǐ"],["吗","ma"],["你","nǐ"],["变化","biàn huà"],["太","tài"],["大","dà"],["了","le"]]},
+      {"speaker":"王东","zh":"李文！你一点儿也没变，还是那么年轻。","en":"Li Wen! You haven't changed a bit — still just as young.","words":[["李文","lǐ wén"],["你","nǐ"],["一点儿","yì diǎn r"],["也","yě"],["没","méi"],["变","biàn"],["还是","hái shì"],["那么","nà me"],["年轻","nián qīng"]]},
+      {"speaker":"李文","zh":"哪有，我都有白头发了。你呢？听说你去国外留学了？","en":"Come on, I've already got grey hair. What about you? I heard you went abroad to study?","words":[["哪","nǎ"],["有","yǒu"],["我","wǒ"],["都","dōu"],["有","yǒu"],["白","bái"],["头发","tóu fa"],["了","le"],["你","nǐ"],["呢","ne"],["听说","tīng shuō"],["你","nǐ"],["去","qù"],["国外","guó wài"],["留学","liú xué"],["了","le"]]},
+      {"speaker":"王东","zh":"对，在英国留学了五年，去年才回来。","en":"Yes, I studied in the UK for five years and only came back last year.","words":[["对","duì"],["在","zài"],["英","yīng"],["国","guó"],["留学","liú xué"],["了","le"],["五","wǔ"],["年","nián"],["去年","qù nián"],["才","cái"],["回来","huí lái"]]},
+      {"speaker":"李文","zh":"那边的生活跟国内很不一样吧？","en":"Life over there must be very different from life here in China, right?","words":[["那边","nà biān"],["的","de"],["生活","shēng huó"],["跟","gēn"],["国内","guó nèi"],["很","hěn"],["不","bù"],["一样","yí yàng"],["吧","ba"]]},
+      {"speaker":"王东","zh":"是啊。刚去的时候不太习惯，后来慢慢就喜欢上那儿了。","en":"Yeah. I wasn't really used to it when I first got there, but then I gradually grew to like it.","words":[["是","shì"],["啊","a"],["刚","gāng"],["去","qù"],["的","de"],["时候","shí hou"],["不","bú"],["太","tài"],["习惯","xí guàn"],["后来","hòu lái"],["慢慢","màn màn"],["就","jiù"],["喜欢","xǐ huan"],["上","shàng"],["那儿","nà r"],["了","le"]]},
+      {"speaker":"李文","zh":"你还记得我们的数学老师吗？","en":"Do you still remember our maths teacher?","words":[["你","nǐ"],["还","hái"],["记得","jì de"],["我们","wǒ men"],["的","de"],["数学","shù xué"],["老师","lǎo shī"],["吗","ma"]]},
+      {"speaker":"王东","zh":"当然记得！他上课总是在黑板上画小猫。","en":"Of course! He was always drawing little cats on the blackboard during class.","words":[["当然","dāng rán"],["记得","jì de"],["他","tā"],["上课","shàng kè"],["总是","zǒng shì"],["在","zài"],["黑板","hēi bǎn"],["上","shàng"],["画","huà"],["小","xiǎo"],["猫","māo"]]},
+      {"speaker":"李文","zh":"哈哈，对！他现在是我们学校的校长了。","en":"Haha, yes! He's now the principal of our school.","words":[["哈哈","hā hā"],["对","duì"],["他","tā"],["现在","xiàn zài"],["是","shì"],["我们","wǒ men"],["学校","xué xiào"],["的","de"],["校长","xiào zhǎng"],["了","le"]]},
+      {"speaker":"王东","zh":"真的吗？那他现在还画猫吗？","en":"Really? So does he still draw cats?","words":[["真的","zhēn de"],["吗","ma"],["那","nà"],["他","tā"],["现在","xiàn zài"],["还","hái"],["画","huà"],["猫","māo"],["吗","ma"]]},
+      {"speaker":"李文","zh":"不知道，不过听说现在的学生也都很喜欢他。","en":"I don't know, but I hear all the current students really like him too.","words":[["不","bù"],["知道","zhī dào"],["不过","bú guò"],["听说","tīng shuō"],["现在","xiàn zài"],["的","de"],["学生","xué sheng"],["也","yě"],["都","dōu"],["很","hěn"],["喜欢","xǐ huan"],["他","tā"]]},
+      {"speaker":"王东","zh":"你还记得我们三年级的教室吗？在四楼，夏天特别热。","en":"Do you still remember our third-grade classroom? It was on the fourth floor, and it was especially hot in summer.","words":[["你","nǐ"],["还","hái"],["记得","jì de"],["我们","wǒ men"],["三","sān"],["年级","nián jí"],["的","de"],["教室","jiào shì"],["吗","ma"],["在","zài"],["四","sì"],["楼","lóu"],["夏天","xià tiān"],["特别","tè bié"],["热","rè"]]},
+      {"speaker":"李文","zh":"记得！你总是借我的铅笔，从来不还。","en":"I do! You were always borrowing my pencils and never giving them back.","words":[["记得","jì de"],["你","nǐ"],["总是","zǒng shì"],["借","jiè"],["我","wǒ"],["的","de"],["铅笔","qiān bǐ"],["从来","cóng lái"],["不","bù"],["还","huán"]]},
+      {"speaker":"王东","zh":"有吗？我忘记了 😅","en":"Did I? I've forgotten 😅","words":[["有","yǒu"],["吗","ma"],["我","wǒ"],["忘记","wàng jì"],["了","le"]]},
+      {"speaker":"李文","zh":"你那时候说，你以后要当歌手，每天都在教室后面唱歌。","en":"Back then you said you'd be a singer one day. You sang at the back of the classroom every day.","words":[["你","nǐ"],["那","nà"],["时候","shí hou"],["说","shuō"],["你","nǐ"],["以后","yǐ hòu"],["要","yào"],["当","dāng"],["歌手","gē shǒu"],["每","měi"],["天","tiān"],["都","dōu"],["在","zài"],["教室","jiào shì"],["后面","hòu mian"],["唱歌","chàng gē"]]},
+      {"speaker":"王东","zh":"我现在周末还在酒吧唱歌呢。","en":"I still sing in a bar at weekends, you know.","words":[["我","wǒ"],["现在","xiàn zài"],["周末","zhōu mò"],["还","hái"],["在","zài"],["酒吧","jiǔ bā"],["唱歌","chàng gē"],["呢","ne"]]},
+      {"speaker":"李文","zh":"太好了！那今天你一定要给大家唱一首。","en":"That's great! Then you have to sing everyone a song today.","words":[["太","tài"],["好","hǎo"],["了","le"],["那","nà"],["今天","jīn tiān"],["你","nǐ"],["一定","yí dìng"],["要","yào"],["给","gěi"],["大家","dà jiā"],["唱","chàng"],["一","yì"],["首","shǒu"]]},
+      {"speaker":"王东","zh":"好啊。不过我有一个要求。","en":"Sure. But I have one condition.","words":[["好","hǎo"],["啊","a"],["不过","bú guò"],["我","wǒ"],["有","yǒu"],["一","yí"],["个","gè"],["要求","yāo qiú"]]},
+      {"speaker":"李文","zh":"什么要求？","en":"What condition?","words":[["什么","shén me"],["要求","yāo qiú"]]},
+      {"speaker":"王东","zh":"你选歌，我来唱，跟以前一样。","en":"You pick the song and I'll sing it, just like before.","words":[["你","nǐ"],["选","xuǎn"],["歌","gē"],["我","wǒ"],["来","lái"],["唱","chàng"],["跟","gēn"],["以前","yǐ qián"],["一样","yí yàng"]]}
+    ]
+  ],
+  "notes": [
+      {"zh":"变化太大了","en":"“(You've) changed so much.” You can say this when you're surprised by how much someone has changed."},
+      {"zh":"哪有","en":"\"No way / not at all\" — modestly rejecting a compliment."},
+      {"zh":"从来不还","en":"从来不 = \"never (ever)\" — for habits."}
+  ]
+}

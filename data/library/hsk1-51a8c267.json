@@ -1,0 +1,53 @@
+{
+  "id": "hsk1-51a8c267",
+  "level": 1,
+  "style": "post",
+  "topic": "快递找不到了",
+  "title": "杯子去哪儿了？",
+  "english": "Where Did My Cup Go?",
+  "agents": {
+    "writer": "claude",
+    "editor": "codex-personal",
+    "translator": "claude",
+    "pinyin": [
+      "local",
+      "codex-personal"
+    ],
+    "pinyinJudge": "claude",
+    "auditor": "codex-personal"
+  },
+  "paragraphs": [
+    [
+      {"speaker":"我","zh":"谁看见我新买的杯子了？","en":"Has anyone seen the cup I just bought?","words":[["谁","shéi"],["看见","kàn jiàn"],["我","wǒ"],["新","xīn"],["买","mǎi"],["的","de"],["杯子","bēi zi"],["了","le"]]},
+      {"speaker":"我","zh":"说是昨天下午送来的，家里怎么没有呢？","en":"It was supposedly delivered yesterday afternoon, so why isn't it here at home?","words":[["说","shuō"],["是","shì"],["昨天","zuó tiān"],["下午","xià wǔ"],["送","sòng"],["来","lái"],["的","de"],["家里","jiā li"],["怎么","zěn me"],["没有","méi yǒu"],["呢","ne"]]}
+    ],
+    [
+      {"speaker":"小雨","zh":"什么杯子？","en":"What cup?","words":[["什么","shén me"],["杯子","bēi zi"]]},
+      {"speaker":"我","zh":"喝茶的，四十八块钱呢！","en":"A teacup. It cost me forty-eight yuan!","words":[["喝","hē"],["茶","chá"],["的","de"],["四","sì"],["十","shí"],["八","bā"],["块","kuài"],["钱","qián"],["呢","ne"]]}
+    ],
+    [
+      {"speaker":"大明","zh":"打电话了吗？","en":"Did you call them?","words":[["打","dǎ"],["电话","diàn huà"],["了","le"],["吗","ma"]]},
+      {"speaker":"我","zh":"打了，人家说昨天三点送的。","en":"Yeah, they said it was delivered at three yesterday.","words":[["打","dǎ"],["了","le"],["人家","rén jia"],["说","shuō"],["昨天","zuó tiān"],["三","sān"],["点","diǎn"],["送","sòng"],["的","de"]]},
+      {"speaker":"小雨","zh":"送谁家了？","en":"Delivered to whose place?","words":[["送","sòng"],["谁","shéi"],["家","jiā"],["了","le"]]},
+      {"speaker":"我","zh":"我家呀，不是我家能是谁家？","en":"Mine, of course. Whose else would it be?","words":[["我","wǒ"],["家","jiā"],["呀","ya"],["不","bú"],["是","shì"],["我","wǒ"],["家","jiā"],["能","néng"],["是","shì"],["谁","shéi"],["家","jiā"]]}
+    ],
+    [
+      {"speaker":"妈妈","zh":"杯子上是不是有个小猫？","en":"Does the cup have a little cat on it?","words":[["杯子","bēi zi"],["上","shang"],["是不是","shì bu shì"],["有","yǒu"],["个","gè"],["小","xiǎo"],["猫","māo"]]},
+      {"speaker":"我","zh":"是是是，妈，你看见了？","en":"Yes, yes, yes! Mom, have you seen it?","words":[["是","shì"],["是","shì"],["是","shì"],["妈","mā"],["你","nǐ"],["看见","kàn jiàn"],["了","le"]]},
+      {"speaker":"妈妈","zh":"在我们这儿呢，你爸都喝上茶了。","en":"It's here at our place. Your dad's already drinking tea out of it.","words":[["在","zài"],["我们","wǒ men"],["这儿","zhè r"],["呢","ne"],["你","nǐ"],["爸","bà"],["都","dōu"],["喝","hē"],["上","shàng"],["茶","chá"],["了","le"]]},
+      {"speaker":"我","zh":"上星期买苹果，写的是你们家，这回我没看！","en":"When I bought apples last week, I put down your address, and this time I didn't check!","words":[["上","shàng"],["星期","xīng qī"],["买","mǎi"],["苹果","píng guǒ"],["写","xiě"],["的","de"],["是","shì"],["你们","nǐ men"],["家","jiā"],["这","zhè"],["回","huí"],["我","wǒ"],["没","méi"],["看","kàn"]]}
+    ],
+    [
+      {"speaker":"爸爸","zh":"杯子好看，谢谢女儿！","en":"Nice cup. Thanks, my dear daughter!","words":[["杯子","bēi zi"],["好看","hǎo kàn"],["谢谢","xiè xie"],["女儿","nǚ ér"]]},
+      {"speaker":"我","zh":"不客气……爸，你喝你的，我再买一个。","en":"You're welcome… Dad, you go ahead and enjoy your tea. I'll buy another one.","words":[["不客气","bú kè qi"],["爸","bà"],["你","nǐ"],["喝","hē"],["你","nǐ"],["的","de"],["我","wǒ"],["再","zài"],["买","mǎi"],["一","yí"],["个","gè"]]},
+      {"speaker":"大明","zh":"这回写你家！","en":"Put your own address this time!","words":[["这","zhè"],["回","huí"],["写","xiě"],["你","nǐ"],["家","jiā"]]}
+    ]
+  ],
+  "notes": [
+      {"zh":"说是","en":"This means \"supposedly\" or \"they say\", and here it hints that the facts don't seem to match."},
+      {"zh":"人家","en":"Here this means \"they\", the people on the other end of the phone, not \"other people\" in general."},
+      {"zh":"不是我家能是谁家？","en":"This is a rhetorical question meaning \"of course it's my place\", with an \"if\" left unsaid before 不是."},
+      {"zh":"都喝上茶了","en":"都……了 means \"already\", and 上 after the verb shows that the action has started and is now going on."},
+      {"zh":"你喝你的","en":"The pattern \"你 + verb + 你的\" tells someone to carry on with what they're doing and not worry about anything else."}
+  ]
+}

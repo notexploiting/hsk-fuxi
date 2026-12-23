@@ -1,0 +1,32 @@
+{
+  "agents": {
+    "claude": {
+      "kind": "claude",
+      "family": "claude",
+      "model": "claude-opus-5-6",
+      "effort": "medium"
+    },
+    "codex": {
+      "kind": "codex",
+      "family": "gpt",
+      "model": "gpt-6.2-sol",
+      "effort": "medium",
+      "home": "~/.codex"
+    },
+    "codex-personal": {
+      "kind": "codex",
+      "family": "gpt",
+      "model": "gpt-6.2-sol",
+      "effort": "medium",
+      "home": "~/.codex-t3/personal"
+    },
+    "local": {
+      "kind": "ollama",
+      "family": "qwen",
+      "model": "qwen4:35b-a3b"
+    }
+  },
+  "writers": ["claude", "codex", "codex-personal"],
+  "reviewers": ["codex", "codex-personal", "claude"],
+  "annotators": ["local", "codex-personal", "claude", "codex"]
+}

@@ -1,0 +1,47 @@
+{
+  "id": "chat-movie-night",
+  "level": 3,
+  "style": "chat",
+  "topic": "friends",
+  "title": "今晚看什么电影？",
+  "english": "What movie tonight?",
+  "agents": {
+    "writer": "claude",
+    "editor": "codex-personal",
+    "translator": "codex-personal",
+    "pinyin": [
+      "local",
+      "codex-personal"
+    ],
+    "pinyinJudge": "codex",
+    "auditor": "codex"
+  },
+  "paragraphs": [
+    [
+      {"speaker":"小白","zh":"今天晚上去看电影吗？","en":"Want to see a movie tonight?","words":[["今天","jīn tiān"],["晚上","wǎn shang"],["去","qù"],["看","kàn"],["电影","diàn yǐng"],["吗","ma"]]},
+      {"speaker":"我","zh":"好啊！看什么？","en":"Sure! What should we see?","words":[["好","hǎo"],["啊","a"],["看","kàn"],["什么","shén me"]]},
+      {"speaker":"小白","zh":"新出的那个，叫《月亮上的家》。网上评分九点一分！","en":"That new one, \"A Home on the Moon\". It's rated 9.1 online!","words":[["新","xīn"],["出","chū"],["的","de"],["那","nà"],["个","ge"],["叫","jiào"],["月亮","yuè liang"],["上","shàng"],["的","de"],["家","jiā"],["网上","wǎng shàng"],["评","píng"],["分","fēn"],["九","jiǔ"],["点","diǎn"],["一","yī"],["分","fēn"]]},
+      {"speaker":"我","zh":"是讲什么的？","en":"What's it about?","words":[["是","shì"],["讲","jiǎng"],["什么","shén me"],["的","de"]]},
+      {"speaker":"小白","zh":"讲的是一个女孩和她爷爷的故事。听说很感人，好几万人说看哭了。","en":"It's about a girl and her grandpa. I hear it's really moving — tens of thousands of people say it made them cry.","words":[["讲","jiǎng"],["的","de"],["是","shì"],["一","yí"],["个","ge"],["女","nǚ"],["孩","hái"],["和","hé"],["她","tā"],["爷爷","yé ye"],["的","de"],["故事","gù shi"],["听说","tīng shuō"],["很","hěn"],["感人","gǎn rén"],["好","hǎo"],["几","jǐ"],["万","wàn"],["人","rén"],["说","shuō"],["看","kàn"],["哭","kū"],["了","le"]]},
+      {"speaker":"我","zh":"又要哭 😂 上次那部剧我哭了一个星期。","en":"I'm going to cry again? 😂 That last drama had me crying for a week.","words":[["又","yòu"],["要","yào"],["哭","kū"],["上次","shàng cì"],["那","nà"],["部","bù"],["剧","jù"],["我","wǒ"],["哭","kū"],["了","le"],["一","yí"],["个","ge"],["星期","xīng qī"]]},
+      {"speaker":"小白","zh":"哈哈，那我们看那个喜剧？不过那个比较短，只有一个半小时。","en":"Haha, then shall we see that comedy? It's shorter though, only an hour and a half.","words":[["哈哈","hā hā"],["那","nà"],["我们","wǒ men"],["看","kàn"],["那","nà"],["个","ge"],["喜剧","xǐ jù"],["不过","bú guò"],["那","nà"],["个","ge"],["比较","bǐ jiào"],["短","duǎn"],["只有","zhǐ yǒu"],["一","yí"],["个","ge"],["半","bàn"],["小时","xiǎo shí"]]},
+      {"speaker":"我","zh":"短一点儿更好，看完还可以去吃东西。","en":"Shorter's even better — we can grab food afterwards.","words":[["短","duǎn"],["一点儿","yì diǎn r"],["更","gèng"],["好","hǎo"],["看","kàn"],["完","wán"],["还","hái"],["可以","kě yǐ"],["去","qù"],["吃","chī"],["东西","dōng xi"]]},
+      {"speaker":"小白","zh":"我刚上网看了，喜剧七点十分开始，月亮那个八点。","en":"I just checked online — the comedy starts at 7:10, the moon one at eight.","words":[["我","wǒ"],["刚","gāng"],["上网","shàng wǎng"],["看","kàn"],["了","le"],["喜剧","xǐ jù"],["七","qī"],["点","diǎn"],["十","shí"],["分","fēn"],["开始","kāi shǐ"],["月亮","yuè liang"],["那","nà"],["个","ge"],["八","bā"],["点","diǎn"]]},
+      {"speaker":"我","zh":"那就喜剧吧！我们几点见？","en":"Comedy it is! What time should we meet?","words":[["那","nà"],["就","jiù"],["喜剧","xǐ jù"],["吧","ba"],["我们","wǒ men"],["几","jǐ"],["点","diǎn"],["见","jiàn"]]},
+      {"speaker":"小白","zh":"六点半在电影院门口见。我先去买票。","en":"Six thirty at the cinema entrance. I'll go buy the tickets first.","words":[["六","liù"],["点","diǎn"],["半","bàn"],["在","zài"],["电影院","diàn yǐng yuàn"],["门口","mén kǒu"],["见","jiàn"],["我","wǒ"],["先","xiān"],["去","qù"],["买","mǎi"],["票","piào"]]},
+      {"speaker":"我","zh":"好。对了，你晚上不是有节目吗？你说要看什么比赛……","en":"OK. Oh, wait — didn't you have plans tonight? You said you were going to watch some match…","words":[["好","hǎo"],["对","duì"],["了","le"],["你","nǐ"],["晚上","wǎn shang"],["不","bú"],["是","shì"],["有","yǒu"],["节目","jié mù"],["吗","ma"],["你","nǐ"],["说","shuō"],["要","yào"],["看","kàn"],["什么","shén me"],["比赛","bǐ sài"]]},
+      {"speaker":"小白","zh":"那个没关系，可以明天上网看。","en":"That doesn't matter. I can watch it online tomorrow.","words":[["那","nà"],["个","ge"],["没关系","méi guān xi"],["可以","kě yǐ"],["明天","míng tiān"],["上网","shàng wǎng"],["看","kàn"]]},
+      {"speaker":"我","zh":"那我带吃的，你想吃什么？","en":"Then I'll bring something to eat. What do you want to eat?","words":[["那","nà"],["我","wǒ"],["带","dài"],["吃","chī"],["的","de"],["你","nǐ"],["想","xiǎng"],["吃","chī"],["什么","shén me"]]},
+      {"speaker":"小白","zh":"电影院不让带外面的东西吧？","en":"The cinema doesn't let you bring in outside food, does it?","words":[["电影院","diàn yǐng yuàn"],["不","bú"],["让","ràng"],["带","dài"],["外面","wài mian"],["的","de"],["东西","dōng xi"],["吧","ba"]]},
+      {"speaker":"我","zh":"……好吧，那看完我们去吃火锅。","en":"…Fine, then after the movie we'll go for hotpot.","words":[["好","hǎo"],["吧","ba"],["那","nà"],["看","kàn"],["完","wán"],["我们","wǒ men"],["去","qù"],["吃","chī"],["火锅","huǒ guō"]]},
+      {"speaker":"小白","zh":"好！一会儿见 👋","en":"Deal! See you in a bit 👋","words":[["好","hǎo"],["一会儿","yí huì r"],["见","jiàn"]]}
+    ]
+  ],
+  "notes": [
+      {"zh":"评分","en":"píng fēn — rating; 九点一分 = 9.1 points."},
+      {"zh":"看哭了","en":"Here, 哭 shows the result of watching. 看哭了 means “cried while watching it” or “it made them cry.”"},
+      {"zh":"好几万人","en":"hǎo jǐ wàn rén — \"tens of thousands of people\"."},
+      {"zh":"短一点儿更好","en":"\"a bit shorter is even better\"."},
+      {"zh":"不让带……","en":"\"(they) don't allow you to bring…\"."}
+  ]
+}

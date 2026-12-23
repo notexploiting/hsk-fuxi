@@ -1,0 +1,50 @@
+{
+  "id": "chat-binge-watching",
+  "level": 3,
+  "style": "chat",
+  "topic": "drama",
+  "title": "你也在追这部剧？",
+  "english": "You're watching this drama too?",
+  "agents": {
+    "writer": "claude",
+    "editor": "codex",
+    "translator": "claude",
+    "pinyin": [
+      "claude",
+      "codex-personal"
+    ],
+    "pinyinJudge": "codex",
+    "auditor": "codex-personal"
+  },
+  "paragraphs": [
+    [
+      {"speaker":"小白","zh":"你看了昨天那一集吗？？？","en":"Did you watch yesterday's episode???","words":[["你","nǐ"],["看","kàn"],["了","le"],["昨天","zuó tiān"],["那","nà"],["一","yì"],["集","jí"],["吗","ma"]]},
+      {"speaker":"我","zh":"看了！！我哭了一个小时 😭","en":"I did!! I cried for an hour 😭","words":[["看","kàn"],["了","le"],["我","wǒ"],["哭","kū"],["了","le"],["一","yí"],["个","gè"],["小时","xiǎo shí"]]},
+      {"speaker":"小白","zh":"我也是！我没想到男主角会离开。","en":"Me too! I never thought the male lead would leave.","words":[["我","wǒ"],["也","yě"],["是","shì"],["我","wǒ"],["没","méi"],["想到","xiǎng dào"],["男","nán"],["主角","zhǔ jué"],["会","huì"],["离开","lí kāi"]]},
+      {"speaker":"我","zh":"他其实很爱她，就是不说。","en":"He actually really loves her, he just won't say it.","words":[["他","tā"],["其实","qí shí"],["很","hěn"],["爱","ài"],["她","tā"],["就是","jiù shì"],["不","bù"],["说","shuō"]]},
+      {"speaker":"小白","zh":"对啊，为什么不说？说一句\"我爱你\"那么难吗？","en":"Right? Why not say it? Is saying \"I love you\" really that hard?","words":[["对","duì"],["啊","a"],["为什么","wèi shén me"],["不","bù"],["说","shuō"],["说","shuō"],["一","yí"],["句","jù"],["我","wǒ"],["爱","ài"],["你","nǐ"],["那么","nà me"],["难","nán"],["吗","ma"]]},
+      {"speaker":"我","zh":"如果他说了，故事就结束了 😂","en":"If he said it, the story would be over 😂","words":[["如果","rú guǒ"],["他","tā"],["说","shuō"],["了","le"],["故事","gù shi"],["就","jiù"],["结束","jié shù"],["了","le"]]},
+      {"speaker":"小白","zh":"哈哈哈，有道理。","en":"Hahaha, fair point.","words":[["哈哈","hā hā"],["哈","hā"],["有","yǒu"],["道理","dào li"]]},
+      {"speaker":"我","zh":"他妈妈太奇怪了，一直不同意他们结婚。","en":"His mom is so weird — she keeps refusing to let them get married.","words":[["他","tā"],["妈妈","mā ma"],["太","tài"],["奇怪","qí guài"],["了","le"],["一直","yì zhí"],["不","bù"],["同意","tóng yì"],["他们","tā men"],["结婚","jié hūn"]]},
+      {"speaker":"小白","zh":"我觉得她是害怕。她以前也遇到过这种事。","en":"I think she's scared. She's been through this kind of thing before too.","words":[["我","wǒ"],["觉得","jué de"],["她","tā"],["是","shì"],["害怕","hài pà"],["她","tā"],["以前","yǐ qián"],["也","yě"],["遇到","yù dào"],["过","guo"],["这","zhè"],["种","zhǒng"],["事","shì"]]},
+      {"speaker":"我","zh":"真的吗？我怎么不知道？","en":"Really? How come I didn't know that?","words":[["真的","zhēn de"],["吗","ma"],["我","wǒ"],["怎么","zěn me"],["不","bù"],["知道","zhī dào"]]},
+      {"speaker":"小白","zh":"第十二集讲了，你是不是快进了？","en":"It was in episode 12 — did you skip ahead?","words":[["第","dì"],["十","shí"],["二","èr"],["集","jí"],["讲","jiǎng"],["了","le"],["你","nǐ"],["是不是","shì bu shì"],["快","kuài"],["进","jìn"],["了","le"]]},
+      {"speaker":"我","zh":"……可能 😅 那一集太长了。","en":"…Maybe 😅 That episode was too long.","words":[["可能","kě néng"],["那","nà"],["一","yì"],["集","jí"],["太","tài"],["长","cháng"],["了","le"]]},
+      {"speaker":"小白","zh":"后来她突然变了，对女主角特别好，越看越感动。","en":"Later she suddenly changed and was super nice to the female lead. The more I watched, the more it moved me.","words":[["后来","hòu lái"],["她","tā"],["突然","tū rán"],["变","biàn"],["了","le"],["对","duì"],["女","nǚ"],["主角","zhǔ jué"],["特别","tè bié"],["好","hǎo"],["越","yuè"],["看","kàn"],["越","yuè"],["感动","gǎn dòng"]]},
+      {"speaker":"我","zh":"女主角也挺好的，从来不生气，见谁都笑。","en":"The female lead is really nice too. She never gets mad, and she smiles at everyone she meets.","words":[["女","nǚ"],["主角","zhǔ jué"],["也","yě"],["挺","tǐng"],["好","hǎo"],["的","de"],["从来","cóng lái"],["不","bù"],["生气","shēng qì"],["见","jiàn"],["谁","shéi"],["都","dōu"],["笑","xiào"]]},
+      {"speaker":"小白","zh":"我最喜欢的是她的爷爷！特别可爱。","en":"My favorite is her grandpa! He's adorable.","words":[["我","wǒ"],["最","zuì"],["喜欢","xǐ huan"],["的","de"],["是","shì"],["她","tā"],["的","de"],["爷爷","yé ye"],["特别","tè bié"],["可爱","kě ài"]]},
+      {"speaker":"我","zh":"对！爷爷每次出现我都笑死了。","en":"Yes! Every time Grandpa shows up I die laughing.","words":[["对","duì"],["爷爷","yé ye"],["每","měi"],["次","cì"],["出现","chū xiàn"],["我","wǒ"],["都","dōu"],["笑","xiào"],["死","sǐ"],["了","le"]]},
+      {"speaker":"小白","zh":"听说最后一集下个星期六出来。","en":"I heard the final episode comes out next Saturday.","words":[["听说","tīng shuō"],["最后","zuì hòu"],["一","yì"],["集","jí"],["下","xià"],["个","gè"],["星期","xīng qī"],["六","liù"],["出来","chū lái"]]},
+      {"speaker":"我","zh":"终于！我一定要看到他们在一起。","en":"Finally! I have to see them end up together.","words":[["终于","zhōng yú"],["我","wǒ"],["一定","yí dìng"],["要","yào"],["看到","kàn dào"],["他们","tā men"],["在","zài"],["一起","yì qǐ"]]},
+      {"speaker":"小白","zh":"要是他们最后没在一起呢？","en":"What if they don't end up together?","words":[["要是","yào shi"],["他们","tā men"],["最后","zuì hòu"],["没","méi"],["在","zài"],["一起","yì qǐ"],["呢","ne"]]},
+      {"speaker":"我","zh":"那我就不看电视了，一年都不看！","en":"Then I'm quitting TV. For a whole year!","words":[["那","nà"],["我","wǒ"],["就","jiù"],["不","bú"],["看","kàn"],["电视","diàn shì"],["了","le"],["一","yì"],["年","nián"],["都","dōu"],["不","bú"],["看","kàn"]]},
+      {"speaker":"小白","zh":"哈哈，你上次也是这么说的。","en":"Haha, you said that last time too.","words":[["哈哈","hā hā"],["你","nǐ"],["上次","shàng cì"],["也","yě"],["是","shì"],["这么","zhè me"],["说","shuō"],["的","de"]]}
+    ]
+  ],
+  "notes": [
+      {"zh":"男主角 / 女主角","en":"nán / nǚ zhǔ jué — the male / female lead."},
+      {"zh":"有道理","en":"yǒu dào li — \"that makes sense; fair point\"."},
+      {"zh":"越看越感动","en":"越 A 越 B = \"the more A, the more B\"."},
+      {"zh":"笑死了","en":"\"laughing to death\" — \"I'm dying (of laughter)\"."}
+  ]
+}

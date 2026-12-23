@@ -1,0 +1,54 @@
+{
+  "id": "hsk6-c9131d0b",
+  "level": 6,
+  "style": "story",
+  "topic": "和室友一起住",
+  "title": "一只袖子",
+  "english": "One Sleeve",
+  "agents": {
+    "writer": "claude",
+    "editor": "codex",
+    "translator": "claude",
+    "pinyin": [
+      "claude",
+      "codex-personal"
+    ],
+    "pinyinJudge": "codex",
+    "auditor": "codex-personal"
+  },
+  "paragraphs": [
+    [
+      {"zh":"毕业典礼前一天晚上，宿舍里的东西打包得差不多了，地上堆的全是纸箱，走路得侧着身子。","en":"The night before graduation, we'd packed up most of the things in our dorm room, and the floor was so covered in cardboard boxes that you had to walk sideways to get through.","words":[["毕业","bì yè"],["典礼","diǎn lǐ"],["前","qián"],["一","yì"],["天","tiān"],["晚上","wǎn shang"],["宿舍","sù shè"],["里","li"],["的","de"],["东西","dōng xi"],["打包","dǎ bāo"],["得","de"],["差不多","chà bu duō"],["了","le"],["地上","dì shang"],["堆","duī"],["的","de"],["全","quán"],["是","shì"],["纸","zhǐ"],["箱","xiāng"],["走路","zǒu lù"],["得","děi"],["侧","cè"],["着","zhe"],["身子","shēn zi"]]},
+      {"zh":"快十点了，周凯才从箱底翻出那件白衬衫，皱得跟咸菜似的。","en":"It was almost ten when Zhou Kai finally dug that white shirt out from the bottom of a box, as wrinkled as pickled vegetables.","words":[["快","kuài"],["十","shí"],["点","diǎn"],["了","le"],["周凯","zhōu kǎi"],["才","cái"],["从","cóng"],["箱","xiāng"],["底","dǐ"],["翻","fān"],["出","chū"],["那","nà"],["件","jiàn"],["白","bái"],["衬衫","chèn shān"],["皱","zhòu"],["得","de"],["跟","gēn"],["咸","xián"],["菜","cài"],["似的","shì de"]]},
+      {"zh":"他第二天要代表毕业生上台发言，急得直转圈，最后跑到隔壁那栋楼，找老乡借了个熨斗。","en":"He was supposed to give a speech on stage the next day on behalf of the graduating class. He paced in circles, frantic, and in the end he ran over to the building next door and borrowed an iron from someone from his hometown.","words":[["他","tā"],["第二","dì èr"],["天","tiān"],["要","yào"],["代表","dài biǎo"],["毕业生","bì yè shēng"],["上台","shàng tái"],["发言","fā yán"],["急","jí"],["得","de"],["直","zhí"],["转","zhuàn"],["圈","quān"],["最后","zuì hòu"],["跑","pǎo"],["到","dào"],["隔壁","gé bì"],["那","nà"],["栋","dòng"],["楼","lóu"],["找","zhǎo"],["老乡","lǎo xiāng"],["借","jiè"],["了","le"],["个","ge"],["熨","yùn"],["斗","dǒu"]]}
+    ],
+    [
+      {"zh":"“宿舍能用这个吗？”我问。","en":"\"Are we allowed to use that in the dorm?\" I asked.","words":[["宿舍","sù shè"],["能","néng"],["用","yòng"],["这","zhè"],["个","ge"],["吗","ma"],["我","wǒ"],["问","wèn"]]},
+      {"zh":"“就两分钟，阿姨发现不了。”","en":"\"It'll only take two minutes. The dorm supervisor won't notice.\"","words":[["就","jiù"],["两","liǎng"],["分钟","fēn zhōng"],["阿姨","ā yí"],["发现","fā xiàn"],["不","bu"],["了","liǎo"]]},
+      {"zh":"他随手抓了几张纸垫在书桌上，铺好衬衫，刚熨完一只袖子，啪的一声，灯全灭了。","en":"He casually grabbed a few sheets of paper, put them down on the desk as padding, and spread the shirt out on top. He'd just finished ironing one sleeve when, with a pop, all the lights went out.","words":[["他","tā"],["随手","suí shǒu"],["抓","zhuā"],["了","le"],["几","jǐ"],["张","zhāng"],["纸","zhǐ"],["垫","diàn"],["在","zài"],["书桌","shū zhuō"],["上","shang"],["铺","pū"],["好","hǎo"],["衬衫","chèn shān"],["刚","gāng"],["熨","yùn"],["完","wán"],["一","yì"],["只","zhī"],["袖","xiù"],["子","zi"],["啪","pā"],["的","de"],["一","yì"],["声","shēng"],["灯","dēng"],["全","quán"],["灭","miè"],["了","le"]]},
+      {"zh":"楼道里有人喊：“谁啊？我游戏正打着呢！”","en":"Someone in the hallway yelled, \"Who did that? I'm in the middle of a game!\"","words":[["楼道","lóu dào"],["里","li"],["有","yǒu"],["人","rén"],["喊","hǎn"],["谁","shéi"],["啊","a"],["我","wǒ"],["游戏","yóu xì"],["正","zhèng"],["打","dǎ"],["着","zhe"],["呢","ne"]]}
+    ],
+    [
+      {"zh":"没过多久，外面传来宿管刘阿姨的声音。她正挨个敲门。","en":"Before long, we heard the voice of Ms. Liu, the dorm supervisor, outside. She was knocking on every door, one by one.","words":[["没","méi"],["过","guò"],["多久","duō jiǔ"],["外面","wài mian"],["传来","chuán lái"],["宿","sù"],["管","guǎn"],["刘","liú"],["阿姨","ā yí"],["的","de"],["声音","shēng yīn"],["她","tā"],["正","zhèng"],["挨","āi"],["个","gè"],["敲门","qiāo mén"]]},
+      {"zh":"周凯慌了，抓起熨斗就往纸箱里塞，我一把拉住他：“还烫着呢，那里头是我的被子！”","en":"Zhou Kai panicked. He grabbed the iron and went to stuff it into a cardboard box, but I caught hold of him. \"It's still hot! That's my comforter in there!\"","words":[["周凯","zhōu kǎi"],["慌","huāng"],["了","le"],["抓","zhuā"],["起","qǐ"],["熨","yùn"],["斗","dǒu"],["就","jiù"],["往","wǎng"],["纸","zhǐ"],["箱","xiāng"],["里","li"],["塞","sāi"],["我","wǒ"],["一","yì"],["把","bǎ"],["拉","lā"],["住","zhù"],["他","tā"],["还","hái"],["烫","tàng"],["着","zhe"],["呢","ne"],["那","nà"],["里头","lǐ tou"],["是","shì"],["我","wǒ"],["的","de"],["被子","bèi zi"]]},
+      {"zh":"他举着熨斗在屋里窜来窜去，最后往阳台地砖上一放，拿脸盆扣住了。","en":"He darted all around the room holding up the iron, and finally set it down on the balcony tiles and covered it with a washbasin.","words":[["他","tā"],["举","jǔ"],["着","zhe"],["熨","yùn"],["斗","dǒu"],["在","zài"],["屋","wū"],["里","li"],["窜","cuàn"],["来","lái"],["窜","cuàn"],["去","qù"],["最后","zuì hòu"],["往","wǎng"],["阳台","yáng tái"],["地","dì"],["砖","zhuān"],["上","shang"],["一","yí"],["放","fàng"],["拿","ná"],["脸盆","liǎn pén"],["扣","kòu"],["住","zhù"],["了","le"]]}
+    ],
+    [
+      {"zh":"刘阿姨打着手电进来，先照了照插座，又照了照桌上的衬衫，一只袖子平平整整，另一只还皱着。","en":"Ms. Liu came in with a flashlight. She shone it on the outlet first, then on the shirt on the desk: one sleeve perfectly smooth, the other still wrinkled.","words":[["刘","liú"],["阿姨","ā yí"],["打","dǎ"],["着","zhe"],["手","shǒu"],["电","diàn"],["进来","jìn lái"],["先","xiān"],["照","zhào"],["了","le"],["照","zhào"],["插","chā"],["座","zuò"],["又","yòu"],["照","zhào"],["了","le"],["照","zhào"],["桌","zhuō"],["上","shang"],["的","de"],["衬衫","chèn shān"],["一","yì"],["只","zhī"],["袖","xiù"],["子","zi"],["平","píng"],["平","píng"],["整整","zhěng zhěng"],["另","lìng"],["一","yì"],["只","zhī"],["还","hái"],["皱","zhòu"],["着","zhe"]]},
+      {"zh":"“东西呢？”","en":"\"Where is it?\"","words":[["东西","dōng xi"],["呢","ne"]]},
+      {"zh":"周凯低着头，去阳台把脸盆掀开了。","en":"Head down, Zhou Kai went out to the balcony and lifted off the washbasin.","words":[["周凯","zhōu kǎi"],["低","dī"],["着","zhe"],["头","tóu"],["去","qù"],["阳台","yáng tái"],["把","bǎ"],["脸盆","liǎn pén"],["掀","xiān"],["开","kāi"],["了","le"]]}
+    ],
+    [
+      {"zh":"“先放我那儿，明天走的时候来拿。”刘阿姨拎着熨斗走到门口，又回过头来，“衬衫也带上，值班室有挂烫机，快点儿啊，我十一点锁门。”","en":"\"I'm keeping this in my office for now. Come get it when you leave tomorrow.\" Ms. Liu carried the iron to the door, then turned back. \"Bring the shirt too. There's a garment steamer in the duty office. Hurry up, I lock the door at eleven.\"","words":[["先","xiān"],["放","fàng"],["我","wǒ"],["那儿","nà r"],["明天","míng tiān"],["走","zǒu"],["的","de"],["时候","shí hou"],["来","lái"],["拿","ná"],["刘","liú"],["阿姨","ā yí"],["拎","līn"],["着","zhe"],["熨","yùn"],["斗","dǒu"],["走","zǒu"],["到","dào"],["门口","mén kǒu"],["又","yòu"],["回","huí"],["过","guò"],["头","tóu"],["来","lái"],["衬衫","chèn shān"],["也","yě"],["带","dài"],["上","shàng"],["值班","zhí bān"],["室","shì"],["有","yǒu"],["挂","guà"],["烫","tàng"],["机","jī"],["快","kuài"],["点","diǎn"],["儿","r"],["啊","a"],["我","wǒ"],["十","shí"],["一","yī"],["点","diǎn"],["锁","suǒ"],["门","mén"]]},
+      {"zh":"周凯拿起衬衫就跟着下楼了。","en":"Zhou Kai picked up the shirt and followed her straight downstairs.","words":[["周凯","zhōu kǎi"],["拿","ná"],["起","qǐ"],["衬衫","chèn shān"],["就","jiù"],["跟","gēn"],["着","zhe"],["下楼","xià lóu"],["了","le"]]},
+      {"zh":"我拿手机照了照书桌。他刚才垫在衬衫底下的，正是明天的发言稿。","en":"I shone my phone's light on the desk. What he'd put under the shirt was none other than his speech for the next day.","words":[["我","wǒ"],["拿","ná"],["手机","shǒu jī"],["照","zhào"],["了","le"],["照","zhào"],["书桌","shū zhuō"],["他","tā"],["刚才","gāng cái"],["垫","diàn"],["在","zài"],["衬衫","chèn shān"],["底下","dǐ xia"],["的","de"],["正","zhèng"],["是","shì"],["明天","míng tiān"],["的","de"],["发言","fā yán"],["稿","gǎo"]]}
+    ]
+  ],
+  "notes": [
+      {"zh":"皱得跟咸菜似的","en":"跟……似的 means \"just like\", and comparing clothes to shriveled pickled vegetables is a common, funny way to say they are badly wrinkled."},
+      {"zh":"阿姨","en":"Besides \"aunt\", this is the everyday polite way to refer to a middle-aged woman, and here students use it for the woman who runs the dorm."},
+      {"zh":"我游戏正打着呢","en":"The object 游戏 is moved in front of the verb, and 正……着呢 stresses that the speaker was right in the middle of playing."},
+      {"zh":"抓起熨斗就往纸箱里塞","en":"Verb + 起 + object + 就 + another verb shows that the second action immediately follows the first. Here, it conveys Zhou Kai's panicked haste."},
+      {"zh":"东西呢？","en":"In this context, a noun followed by 呢 asks where something is. Here, 东西 refers to the iron, which she suspects the students have hidden."}
+  ]
+}

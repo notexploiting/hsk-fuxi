@@ -1,0 +1,48 @@
+{
+  "id": "hsk4-514cdacc",
+  "level": 4,
+  "style": "diary",
+  "topic": "忘了密码",
+  "title": "差点就记住了",
+  "english": "I Almost Had It Memorized",
+  "agents": {
+    "writer": "codex",
+    "editor": "claude",
+    "translator": "codex",
+    "pinyin": [
+      "local",
+      "codex-personal"
+    ],
+    "pinyinJudge": "codex",
+    "auditor": "claude"
+  },
+  "paragraphs": [
+    [
+      {"zh":"晚上打完羽毛球回来，站在门口输了两次密码，都不对。","en":"I got back from playing badminton tonight and stood at the door punching in the code twice, getting it wrong both times.","words":[["晚上","wǎn shang"],["打","dǎ"],["完","wán"],["羽毛球","yǔ máo qiú"],["回来","huí lái"],["站","zhàn"],["在","zài"],["门口","mén kǒu"],["输","shū"],["了","le"],["两","liǎng"],["次","cì"],["密码","mì mǎ"],["都","dōu"],["不","bú"],["对","duì"]]},
+      {"zh":"还以为是手太冷，按错了。","en":"At first I thought I'd hit the wrong buttons because my hands were so cold.","words":[["还","hái"],["以为","yǐ wéi"],["是","shì"],["手","shǒu"],["太","tài"],["冷","lěng"],["按","àn"],["错","cuò"],["了","le"]]},
+      {"zh":"刚想再试一次，才想起来爸昨天换了密码。","en":"I was just about to try again when I remembered that Dad had changed the code yesterday.","words":[["刚","gāng"],["想","xiǎng"],["再","zài"],["试","shì"],["一","yí"],["次","cì"],["才","cái"],["想","xiǎng"],["起来","qǐ lai"],["爸","bà"],["昨天","zuó tiān"],["换","huàn"],["了","le"],["密码","mì mǎ"]]},
+      {"zh":"他明明告诉过我，我当时还说好记呢。","en":"He'd definitely told me, and I'd even said it was easy to remember.","words":[["他","tā"],["明明","míng míng"],["告诉","gào su"],["过","guo"],["我","wǒ"],["我","wǒ"],["当时","dāng shí"],["还","hái"],["说","shuō"],["好","hǎo"],["记","jì"],["呢","ne"]]},
+      {"zh":"在家人群里翻了半天，只找到爸说换密码的那条消息。","en":"I scrolled through the family chat for ages and only found the message where Dad said he'd changed the code.","words":[["在","zài"],["家人","jiā rén"],["群","qún"],["里","li"],["翻","fān"],["了","le"],["半天","bàn tiān"],["只","zhǐ"],["找到","zhǎo dào"],["爸","bà"],["说","shuō"],["换","huàn"],["密码","mì mǎ"],["的","de"],["那","nà"],["条","tiáo"],["消息","xiāo xi"]]}
+    ],
+    [
+      {"zh":"给爸打电话，没接。","en":"I called Dad, but he didn't pick up.","words":[["给","gěi"],["爸","bà"],["打电话","dǎ diàn huà"],["没","méi"],["接","jiē"]]},
+      {"zh":"又给妈打，她一听就笑了，让我试试咱们搬家那天。","en":"Then I called Mom, and she laughed as soon as she heard what happened and told me to try the date we moved in.","words":[["又","yòu"],["给","gěi"],["妈","mā"],["打","dǎ"],["她","tā"],["一","yì"],["听","tīng"],["就","jiù"],["笑","xiào"],["了","le"],["让","ràng"],["我","wǒ"],["试","shì"],["试","shi"],["咱们","zán men"],["搬家","bān jiā"],["那","nà"],["天","tiān"]]},
+      {"zh":"哪天啊？","en":"What day was that again?","words":[["哪","nǎ"],["天","tiān"],["啊","a"]]},
+      {"zh":"只记得那天下大雨，鞋都湿了。","en":"All I remember is that it poured that day and my shoes got soaked.","words":[["只","zhǐ"],["记得","jì de"],["那","nà"],["天","tiān"],["下","xià"],["大","dà"],["雨","yǔ"],["鞋","xié"],["都","dōu"],["湿","shī"],["了","le"]]},
+      {"zh":"妈让我去群里翻翻那张新家的照片，看是哪天发的。","en":"Mom told me to find the photo of our new place in the group chat and check what day it was posted.","words":[["妈","mā"],["让","ràng"],["我","wǒ"],["去","qù"],["群","qún"],["里","li"],["翻","fān"],["翻","fan"],["那","nà"],["张","zhāng"],["新","xīn"],["家","jiā"],["的","de"],["照片","zhào piàn"],["看","kàn"],["是","shì"],["哪","nǎ"],["天","tiān"],["发","fā"],["的","de"]]},
+      {"zh":"一看是二四年九月六号，就输了２４０９０６。","en":"When I saw it was September 6, 2024, I punched in 240906.","words":[["一","yí"],["看","kàn"],["是","shì"],["二","èr"],["四","sì"],["年","nián"],["九","jiǔ"],["月","yuè"],["六","liù"],["号","hào"],["就","jiù"],["输","shū"],["了","le"]]},
+      {"zh":"门总算开了。","en":"The door finally opened.","words":[["门","mén"],["总算","zǒng suàn"],["开","kāi"],["了","le"]]}
+    ],
+    [
+      {"zh":"进门一看，爸在沙发上睡得正香，手机就放在手边。","en":"I walked in and saw Dad sound asleep on the couch, with his phone right beside him.","words":[["进","jìn"],["门","mén"],["一","yí"],["看","kàn"],["爸","bà"],["在","zài"],["沙发","shā fā"],["上","shang"],["睡","shuì"],["得","de"],["正","zhèng"],["香","xiāng"],["手机","shǒu jī"],["就","jiù"],["放","fàng"],["在","zài"],["手","shǒu"],["边","biān"]]},
+      {"zh":"换了鞋，在他那条消息下面回了一句「差点就记住了」。","en":"I changed my shoes and replied to his message, “I almost had it memorized.”","words":[["换","huàn"],["了","le"],["鞋","xié"],["在","zài"],["他","tā"],["那","nà"],["条","tiáo"],["消息","xiāo xi"],["下面","xià mian"],["回","huí"],["了","le"],["一","yí"],["句","jù"],["差","chà"],["点","diǎn"],["就","jiù"],["记住","jì zhù"],["了","le"]]}
+    ]
+  ],
+  "notes": [
+      {"zh":"还以为","en":"This introduces an initial guess the speaker later realized was wrong."},
+      {"zh":"刚想再试一次……才想起来","en":"The memory came back only when the speaker was about to try again."},
+      {"zh":"明明告诉过我……还说好记呢","en":"The wording makes it especially funny that the speaker forgot after being told and even saying the code was easy to remember."},
+      {"zh":"翻了半天","en":"Here 翻 means scrolling through messages, and 半天 means it felt like ages."},
+      {"zh":"差点就记住了","en":"The speaker is joking that they almost managed to make the code stick in their memory."}
+  ]
+}

@@ -1,0 +1,44 @@
+{
+  "id": "hsk1-b06ad235",
+  "level": 1,
+  "style": "drama",
+  "topic": "坐地铁坐过了站",
+  "title": "五点的火车",
+  "english": "The Five O’Clock Train",
+  "agents": {
+    "writer": "codex",
+    "editor": "claude",
+    "translator": "codex",
+    "pinyin": [
+      "claude",
+      "codex-personal"
+    ],
+    "pinyinJudge": "codex",
+    "auditor": "claude"
+  },
+  "paragraphs": [
+    [
+      {"speaker":"小雨","zh":"妈，火车几点开？","en":"Mom, what time does the train leave?","words":[["妈","mā"],["火车","huǒ chē"],["几","jǐ"],["点","diǎn"],["开","kāi"]]},
+      {"speaker":"妈妈","zh":"五点。","en":"Five o’clock.","words":[["五","wǔ"],["点","diǎn"]]},
+      {"speaker":"妈妈","zh":"你们到哪儿了？","en":"Where are you two now?","words":[["你们","nǐ men"],["到","dào"],["哪儿","nǎ r"],["了","le"]]},
+      {"zh":"（小雨一看，车到建国门了。）","en":"(Xiaoyu looks and sees they’re at Jianguomen.)","words":[["小雨","xiǎo yǔ"],["一","yí"],["看","kàn"],["车","chē"],["到","dào"],["建国门","jiàn guó mén"],["了","le"]]},
+      {"speaker":"小雨","zh":"妈，坐过站了。","en":"Mom, we missed our stop.","words":[["妈","mā"],["坐","zuò"],["过","guò"],["站","zhàn"],["了","le"]]},
+      {"speaker":"妈妈","zh":"你爸呢？","en":"Where’s your dad?","words":[["你","nǐ"],["爸","bà"],["呢","ne"]]}
+    ],
+    [
+      {"zh":"（爸爸在小雨后面睡觉呢。）","en":"(Dad is asleep behind Xiaoyu.)","words":[["爸爸","bà ba"],["在","zài"],["小雨","xiǎo yǔ"],["后面","hòu mian"],["睡觉","shuì jiào"],["呢","ne"]]},
+      {"speaker":"小雨","zh":"爸，下车了！","en":"Dad, time to get off!","words":[["爸","bà"],["下车","xià chē"],["了","le"]]},
+      {"speaker":"爸爸","zh":"到北京站了？","en":"Are we at Beijing Station?","words":[["到","dào"],["北京站","běi jīng zhàn"],["了","le"]]},
+      {"speaker":"小雨","zh":"建国门。","en":"Jianguomen.","words":[["建国门","jiàn guó mén"]]},
+      {"speaker":"爸爸","zh":"哪儿？","en":"Where?","words":[["哪儿","nǎ r"]]},
+      {"speaker":"小雨","zh":"下车再说。","en":"Let’s get off first, then we’ll talk.","words":[["下车","xià chē"],["再说","zài shuō"]]}
+    ]
+  ],
+  "notes": [
+      {"zh":"到哪儿了","en":"The final 了 helps ask how far someone has gotten by now."},
+      {"zh":"一看","en":"Here 一看 links Xiaoyu’s glance to what she immediately sees."},
+      {"zh":"坐过站了","en":"Here 过 means ‘past,’ so 坐过站 means staying on past your stop."},
+      {"zh":"下车了","en":"Here 了 signals that it’s time to get off now."},
+      {"zh":"下车再说","en":"再说 puts the conversation after getting off."}
+  ]
+}
