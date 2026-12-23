@@ -2,13 +2,13 @@
 
 A self-hosted Mandarin guided reader for simplified Chinese. It starts with a library of original bilingual readings, an offline dictionary and 5,000 HSK 2.0 vocabulary entries. Choose HSK 3 in Library and open **吃饭了吗？**. Tap any word to see its pronunciation and meanings. The default interface is English.
 
-## Install v0.3.0
+## Install v0.4.0
 
 After the image is published and made public, Docker can retrieve the release Compose file directly from it. For a locally delivered image archive, use the offline installation below.
 
 ```sh
 mkdir -p hsk-fuxi-reader && cd hsk-fuxi-reader
-docker run --rm --entrypoint cat ghcr.io/notexploiting/hsk-fuxi-reader:0.3.0 /app/compose.yaml > compose.yaml
+docker run --rm --entrypoint cat ghcr.io/notexploiting/hsk-fuxi-reader:0.4.0 /app/compose.yaml > compose.yaml
 docker compose pull
 docker compose up -d --wait
 ```
@@ -20,7 +20,7 @@ Open <http://localhost:3000>. From a terminal use `open http://localhost:3000` o
 Place the matching architecture's image archive and release compose.yaml in the same directory. Run these commands there, substituting arm64 for amd64 on Apple Silicon or ARM Linux.
 
 ```sh
-docker load -i hsk-fuxi-reader-0.3.0-amd64.tar.gz
+docker load -i hsk-fuxi-reader-0.4.0-amd64.tar.gz
 docker compose up --pull never -d --wait
 ```
 
@@ -178,7 +178,7 @@ Pull requests run the backend and browser suites. A semantic version tag runs th
 ```sh
 export DOCKER_CONFIG="$(mktemp -d)"
 export FUXI_VOLUME="hsk-fuxi-release-check-$(date +%s)"
-docker pull ghcr.io/notexploiting/hsk-fuxi-reader:0.3.0
+docker pull ghcr.io/notexploiting/hsk-fuxi-reader:0.4.0
 docker compose up -d --wait
 curl --fail http://127.0.0.1:3000/health
 ```
