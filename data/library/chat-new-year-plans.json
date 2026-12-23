@@ -1,0 +1,49 @@
+{
+  "id": "chat-new-year-plans",
+  "level": 3,
+  "style": "chat",
+  "topic": "family",
+  "title": "过年回家吗？",
+  "english": "Coming home for New Year?",
+  "agents": {
+    "writer": "claude",
+    "editor": "codex",
+    "translator": "codex-personal",
+    "pinyin": [
+      "claude",
+      "codex-personal"
+    ],
+    "pinyinJudge": "codex",
+    "auditor": "codex-personal"
+  },
+  "paragraphs": [
+    [
+      {"speaker":"爸爸","zh":"机票买了吗？","en":"Did you buy your plane ticket?","words":[["机票","jī piào"],["买","mǎi"],["了","le"],["吗","ma"]]},
+      {"speaker":"我","zh":"还没。春节的票太贵了，比平时贵很多。","en":"Not yet. Spring Festival tickets are so expensive — way more than usual.","words":[["还","hái"],["没","méi"],["春节","chūn jié"],["的","de"],["票","piào"],["太","tài"],["贵","guì"],["了","le"],["比","bǐ"],["平时","píng shí"],["贵","guì"],["很","hěn"],["多","duō"]]},
+      {"speaker":"爸爸","zh":"贵也要回来。你已经两年没回家过年了。","en":"Even if it's expensive you should come back. You haven't been home for New Year in two years.","words":[["贵","guì"],["也","yě"],["要","yào"],["回来","huí lai"],["你","nǐ"],["已经","yǐ jīng"],["两","liǎng"],["年","nián"],["没","méi"],["回家","huí jiā"],["过年","guò nián"],["了","le"]]},
+      {"speaker":"我","zh":"我知道……我在看有没有便宜一点儿的。","en":"I know… I'm looking to see if there's anything a bit cheaper.","words":[["我","wǒ"],["知道","zhī dào"],["我","wǒ"],["在","zài"],["看","kàn"],["有","yǒu"],["没有","méi yǒu"],["便宜","pián yi"],["一点儿","yì diǎn r"],["的","de"]]},
+      {"speaker":"爸爸","zh":"早点儿买就便宜。别等了，今天就决定吧。","en":"It's cheaper if you buy early. Don't wait — decide today.","words":[["早","zǎo"],["点","diǎn"],["儿","r"],["买","mǎi"],["就","jiù"],["便宜","pián yi"],["别","bié"],["等","děng"],["了","le"],["今天","jīn tiān"],["就","jiù"],["决定","jué dìng"],["吧","ba"]]},
+      {"speaker":"我","zh":"好吧。那我坐二月五号的飞机，晚上十点到北京。","en":"OK. Then I'll take the flight on February 5th, landing in Beijing at 10 p.m.","words":[["好","hǎo"],["吧","ba"],["那","nà"],["我","wǒ"],["坐","zuò"],["二","èr"],["月","yuè"],["五","wǔ"],["号","hào"],["的","de"],["飞机","fēi jī"],["晚上","wǎn shang"],["十","shí"],["点","diǎn"],["到","dào"],["北京","běi jīng"]]},
+      {"speaker":"爸爸","zh":"好！我去机场接你。","en":"Great! I'll come pick you up at the airport.","words":[["好","hǎo"],["我","wǒ"],["去","qù"],["机场","jī chǎng"],["接","jiē"],["你","nǐ"]]},
+      {"speaker":"我","zh":"太晚了，我自己坐出租车回去就可以。","en":"That's too late — I can just take a taxi home myself.","words":[["太","tài"],["晚","wǎn"],["了","le"],["我","wǒ"],["自己","zì jǐ"],["坐","zuò"],["出租车","chū zū chē"],["回去","huí qu"],["就","jiù"],["可以","kě yǐ"]]},
+      {"speaker":"爸爸","zh":"不行，我一定要去。你妈也要去。","en":"No way, I'm definitely going. Your mom wants to come too.","words":[["不行","bù xíng"],["我","wǒ"],["一定","yí dìng"],["要","yào"],["去","qù"],["你","nǐ"],["妈","mā"],["也","yě"],["要","yào"],["去","qù"]]},
+      {"speaker":"我","zh":"哈哈，好吧。对了，奶奶喜欢什么礼物？","en":"Haha, alright. Oh, by the way, what kind of present would Grandma like?","words":[["哈哈","hā hā"],["好","hǎo"],["吧","ba"],["对","duì"],["了","le"],["奶奶","nǎi nai"],["喜欢","xǐ huan"],["什么","shén me"],["礼物","lǐ wù"]]},
+      {"speaker":"爸爸","zh":"你回来就是最好的礼物。","en":"You coming home is the best present.","words":[["你","nǐ"],["回来","huí lai"],["就是","jiù shì"],["最","zuì"],["好","hǎo"],["的","de"],["礼物","lǐ wù"]]},
+      {"speaker":"我","zh":"爸，我是认真的 😂","en":"Dad, I'm being serious 😂","words":[["爸","bà"],["我","wǒ"],["是","shì"],["认真","rèn zhēn"],["的","de"]]},
+      {"speaker":"爸爸","zh":"那就买点儿吃的吧。她喜欢甜的，别买太硬的。","en":"Then get her something to eat. She likes sweet things, so don't get anything too hard.","words":[["那","nà"],["就","jiù"],["买","mǎi"],["点","diǎn"],["儿","r"],["吃","chī"],["的","de"],["吧","ba"],["她","tā"],["喜欢","xǐ huan"],["甜","tián"],["的","de"],["别","bié"],["买","mǎi"],["太","tài"],["硬","yìng"],["的","de"]]},
+      {"speaker":"我","zh":"好，我去超市看看。还要准备什么？","en":"OK, I'll check the supermarket. What else should I get ready?","words":[["好","hǎo"],["我","wǒ"],["去","qù"],["超市","chāo shì"],["看","kàn"],["看","kan"],["还","hái"],["要","yào"],["准备","zhǔn bèi"],["什么","shén me"]]},
+      {"speaker":"爸爸","zh":"护照别忘了带！上次你差一点儿没上飞机。","en":"Don't forget your passport! Last time you almost didn't make the flight.","words":[["护照","hù zhào"],["别","bié"],["忘","wàng"],["了","le"],["带","dài"],["上次","shàng cì"],["你","nǐ"],["差一点儿","chà yì diǎn r"],["没","méi"],["上","shàng"],["飞机","fēi jī"]]},
+      {"speaker":"我","zh":"那次是意外……","en":"That was an accident…","words":[["那","nà"],["次","cì"],["是","shì"],["意外","yì wài"]]},
+      {"speaker":"爸爸","zh":"还有，箱子别装太满。你妈给你准备了好多东西，过完年带走。","en":"And don't pack your suitcase too full. Your mom's got lots of stuff ready for you to take with you after New Year.","words":[["还有","hái yǒu"],["箱子","xiāng zi"],["别","bié"],["装","zhuāng"],["太","tài"],["满","mǎn"],["你","nǐ"],["妈","mā"],["给","gěi"],["你","nǐ"],["准备","zhǔn bèi"],["了","le"],["好多","hǎo duō"],["东西","dōng xi"],["过","guò"],["完","wán"],["年","nián"],["带","dài"],["走","zǒu"]]},
+      {"speaker":"我","zh":"我还没回去，她就准备好了？","en":"I haven't even come back yet and she's already got things ready?","words":[["我","wǒ"],["还","hái"],["没","méi"],["回去","huí qu"],["她","tā"],["就","jiù"],["准备","zhǔn bèi"],["好","hǎo"],["了","le"]]},
+      {"speaker":"爸爸","zh":"你妈就是这样 😄","en":"That's just how your mom is 😄","words":[["你","nǐ"],["妈","mā"],["就是","jiù shì"],["这样","zhè yàng"]]}
+    ]
+  ],
+  "notes": [
+      {"zh":"过年","en":"guònián — \"to celebrate (Chinese) New Year\"; going home 回家过年 is the big trip of the year."},
+      {"zh":"春节","en":"Chūnjié — the Spring Festival, i.e. Chinese New Year."},
+      {"zh":"贵也要回来","en":"(even if) A 也 B — \"even if it's expensive, still come back\"."},
+      {"zh":"差一点儿","en":"\"almost; nearly\" — 差一点儿没上飞机 = \"almost missed the plane\"."},
+      {"zh":"你妈就是这样","en":"\"That's just how your mom is.\" A very common family phrase."}
+  ]
+}

@@ -1,0 +1,49 @@
+{
+  "id": "hsk6-bce96da9",
+  "level": 6,
+  "style": "drama",
+  "topic": "春节回家",
+  "title": "爸，你在哪个站",
+  "english": "Dad, Which Station Are You At?",
+  "agents": {
+    "writer": "codex",
+    "editor": "claude",
+    "translator": "codex",
+    "pinyin": [
+      "local",
+      "codex-personal"
+    ],
+    "pinyinJudge": "codex",
+    "auditor": "claude"
+  },
+  "paragraphs": [
+    [
+      {"zh":"（除夕下午，周宁出了高铁站，一手拖着箱子，一手举着手机，冻得直缩脖子。）","en":"(On the afternoon of Lunar New Year’s Eve, Zhou Ning came out of the high-speed rail station, pulling a suitcase with one hand and holding up her phone with the other, hunching her shoulders against the cold.)","words":[["除夕","chú xī"],["下午","xià wǔ"],["周宁","zhōu níng"],["出","chū"],["了","le"],["高铁","gāo tiě"],["站","zhàn"],["一手","yì shǒu"],["拖","tuō"],["着","zhe"],["箱子","xiāng zi"],["一手","yì shǒu"],["举","jǔ"],["着","zhe"],["手机","shǒu jī"],["冻","dòng"],["得","de"],["直","zhí"],["缩","suō"],["脖子","bó zi"]]},
+      {"speaker":"周宁","zh":"爸，你到哪儿了？","en":"Dad, where are you now?","words":[["爸","bà"],["你","nǐ"],["到","dào"],["哪儿","nǎ r"],["了","le"]]},
+      {"speaker":"爸爸","zh":"早到了，就在出站口这儿呢。","en":"I got here a while ago. I’m right here at the exit.","words":[["早","zǎo"],["到","dào"],["了","le"],["就","jiù"],["在","zài"],["出","chū"],["站","zhàn"],["口","kǒu"],["这儿","zhè r"],["呢","ne"]]},
+      {"speaker":"周宁","zh":"哪个口啊，东边还是西边？","en":"Which exit, east or west?","words":[["哪","nǎ"],["个","ge"],["口","kǒu"],["啊","a"],["东边","dōng bian"],["还是","hái shi"],["西边","xī bian"]]},
+      {"speaker":"爸爸","zh":"就这一个口，哪儿来的东边西边？","en":"There’s only one exit. What do you mean, east or west?","words":[["就","jiù"],["这","zhè"],["一","yí"],["个","ge"],["口","kǒu"],["哪儿","nǎ r"],["来","lái"],["的","de"],["东边","dōng bian"],["西边","xī bian"]]},
+      {"zh":"（身后有人催她让一让，周宁有点儿恼火，拖着箱子退到墙边。）","en":"(Someone behind her told her to move aside, and Zhou Ning, a little annoyed, backed up to the wall, pulling her suitcase with her.)","words":[["身","shēn"],["后","hòu"],["有","yǒu"],["人","rén"],["催","cuī"],["她","tā"],["让","ràng"],["一","yi"],["让","ràng"],["周宁","zhōu níng"],["有点儿","yǒu diǎn r"],["恼火","nǎo huǒ"],["拖","tuō"],["着","zhe"],["箱子","xiāng zi"],["退","tuì"],["到","dào"],["墙","qiáng"],["边","biān"]]}
+    ],
+    [
+      {"speaker":"周宁","zh":"你看看旁边有什么？","en":"Can you look around and tell me what’s near you?","words":[["你","nǐ"],["看","kàn"],["看","kan"],["旁边","páng biān"],["有","yǒu"],["什么","shén me"]]},
+      {"speaker":"爸爸","zh":"有个卖烤红薯的，都问我三回买不买了。","en":"There’s a guy selling roasted sweet potatoes, and he’s already asked me three times if I want to buy one.","words":[["有","yǒu"],["个","ge"],["卖","mài"],["烤","kǎo"],["红薯","hóng shǔ"],["的","de"],["都","dōu"],["问","wèn"],["我","wǒ"],["三","sān"],["回","huí"],["买","mǎi"],["不","bu"],["买","mǎi"],["了","le"]]},
+      {"speaker":"周宁","zh":"是不是台阶底下那个，旁边还有家修鞋的？","en":"Is it the one at the bottom of the steps, with a shoe repair shop next to it?","words":[["是不是","shì bu shì"],["台阶","tái jiē"],["底下","dǐ xia"],["那","nà"],["个","ge"],["旁边","páng biān"],["还有","hái yǒu"],["家","jiā"],["修","xiū"],["鞋","xié"],["的","de"]]},
+      {"speaker":"爸爸","zh":"对啊，你看见我了？","en":"Yeah, can you see me?","words":[["对","duì"],["啊","a"],["你","nǐ"],["看见","kàn jiàn"],["我","wǒ"],["了","le"]]},
+      {"speaker":"周宁","zh":"爸，那是老站，我在高铁站呢。","en":"Dad, that’s the old station. I’m at the high-speed rail station.","words":[["爸","bà"],["那","nà"],["是","shì"],["老","lǎo"],["站","zhàn"],["我","wǒ"],["在","zài"],["高铁","gāo tiě"],["站","zhàn"],["呢","ne"]]}
+    ],
+    [
+      {"speaker":"爸爸","zh":"那你找个暖和的地方等着，我这就过去。","en":"Then find somewhere warm to wait. I’ll be right over.","words":[["那","nà"],["你","nǐ"],["找","zhǎo"],["个","ge"],["暖和","nuǎn huo"],["的","de"],["地方","dì fang"],["等","děng"],["着","zhe"],["我","wǒ"],["这","zhè"],["就","jiù"],["过去","guò qu"]]},
+      {"speaker":"周宁","zh":"别来回跑了，我打个车过去接你，正好一块儿回家。","en":"Don’t run back and forth. I’ll take a cab over and pick you up, and we can go straight home together.","words":[["别","bié"],["来回","lái huí"],["跑","pǎo"],["了","le"],["我","wǒ"],["打","dǎ"],["个","ge"],["车","chē"],["过去","guò qu"],["接","jiē"],["你","nǐ"],["正好","zhèng hǎo"],["一块儿","yí kuài r"],["回家","huí jiā"]]},
+      {"zh":"（周宁刚要挂电话，就听见她爸在那头喊。）","en":"(Zhou Ning was just about to hang up when she heard her dad call out on the other end.)","words":[["周宁","zhōu níng"],["刚","gāng"],["要","yào"],["挂","guà"],["电话","diàn huà"],["就","jiù"],["听见","tīng jiàn"],["她","tā"],["爸","bà"],["在","zài"],["那","nà"],["头","tóu"],["喊","hǎn"]]},
+      {"speaker":"爸爸","zh":"老板，来俩红薯，挑软和的啊！","en":"Hey, I’ll take two sweet potatoes. Pick me some soft ones, okay?","words":[["老板","lǎo bǎn"],["来","lái"],["俩","liǎ"],["红薯","hóng shǔ"],["挑","tiāo"],["软","ruǎn"],["和","huo"],["的","de"],["啊","a"]]}
+    ]
+  ],
+  "notes": [
+      {"zh":"冻得直缩脖子","en":"得 introduces the effect of the cold, and 直 shows that she keeps tucking her head down."},
+      {"zh":"哪儿来的东边西边","en":"Dad uses this rhetorical question to dismiss the idea that there could be an east exit and a west exit."},
+      {"zh":"我这就过去","en":"这就 shows that he’s about to head over right away."},
+      {"zh":"刚要挂电话……就听见","en":"刚要 and 就 put the second event right at the moment when the first is about to happen."},
+      {"zh":"老板，来俩红薯","en":"老板 is a common way to address a vendor, and 来俩 is a casual way to ask for two."}
+  ]
+}

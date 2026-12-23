@@ -1,0 +1,49 @@
+{
+  "id": "hsk5-be11d653",
+  "level": 5,
+  "style": "chat",
+  "topic": "生病去看医生",
+  "title": "昨晚吃的什么药",
+  "english": "What Medicine Did I Take Last Night?",
+  "agents": {
+    "writer": "codex",
+    "editor": "claude",
+    "translator": "codex",
+    "pinyin": [
+      "claude",
+      "codex-personal"
+    ],
+    "pinyinJudge": "codex",
+    "auditor": "claude"
+  },
+  "paragraphs": [
+    [
+      {"speaker":"我","zh":"妈，昨晚你给我吃的那片药叫什么啊？","en":"Mom, what’s the name of that pill you gave me last night?","words":[["妈","mā"],["昨","zuó"],["晚","wǎn"],["你","nǐ"],["给","gěi"],["我","wǒ"],["吃","chī"],["的","de"],["那","nà"],["片","piàn"],["药","yào"],["叫","jiào"],["什么","shén me"],["啊","a"]]},
+      {"speaker":"妈","zh":"到医院了？","en":"Are you at the hospital now?","words":[["到","dào"],["医院","yī yuàn"],["了","le"]]},
+      {"speaker":"我","zh":"刚轮到我，医生问我发烧以后吃过什么药。","en":"My turn just came up, and the doctor asked what medicine I’d taken since I got the fever.","words":[["刚","gāng"],["轮","lún"],["到","dào"],["我","wǒ"],["医生","yī shēng"],["问","wèn"],["我","wǒ"],["发烧","fā shāo"],["以后","yǐ hòu"],["吃","chī"],["过","guo"],["什么","shén me"],["药","yào"]]},
+      {"speaker":"妈","zh":"我找找啊，药盒好像扔了。","en":"Let me look. I think the box got thrown out.","words":[["我","wǒ"],["找","zhǎo"],["找","zhao"],["啊","a"],["药","yào"],["盒","hé"],["好像","hǎo xiàng"],["扔","rēng"],["了","le"]]},
+      {"speaker":"我","zh":"是在楼下药店买的吗？","en":"Was it bought at the pharmacy downstairs?","words":[["是","shì"],["在","zài"],["楼下","lóu xià"],["药店","yào diàn"],["买","mǎi"],["的","de"],["吗","ma"]]},
+      {"speaker":"妈","zh":"昨晚药店都关门了，是你爸在手机上下的单。","en":"All the pharmacies were closed last night. Your dad placed the order on his phone.","words":[["昨","zuó"],["晚","wǎn"],["药店","yào diàn"],["都","dōu"],["关","guān"],["门","mén"],["了","le"],["是","shì"],["你","nǐ"],["爸","bà"],["在","zài"],["手机","shǒu jī"],["上","shang"],["下","xià"],["的","de"],["单","dān"]]}
+    ],
+    [
+      {"speaker":"我","zh":"那让爸看看订单呗。","en":"Then why don’t you ask Dad to check the order?","words":[["那","nà"],["让","ràng"],["爸","bà"],["看","kàn"],["看","kan"],["订单","dìng dān"],["呗","bei"]]},
+      {"speaker":"妈","zh":"还睡着呢，昨晚等你退烧才睡的。","en":"He’s still asleep. He waited until your fever broke last night before going to sleep.","words":[["还","hái"],["睡着","shuì zhe"],["呢","ne"],["昨","zuó"],["晚","wǎn"],["等","děng"],["你","nǐ"],["退","tuì"],["烧","shāo"],["才","cái"],["睡","shuì"],["的","de"]]},
+      {"speaker":"我","zh":"那你把他手机拿来看看吧。","en":"Then grab his phone and take a look.","words":[["那","nà"],["你","nǐ"],["把","bǎ"],["他","tā"],["手机","shǒu jī"],["拿","ná"],["来","lái"],["看","kàn"],["看","kan"],["吧","ba"]]},
+      {"speaker":"妈","zh":"刚拿起来他就醒了。","en":"He woke up as soon as I picked it up.","words":[["刚","gāng"],["拿","ná"],["起来","qǐ lai"],["他","tā"],["就","jiù"],["醒","xǐng"],["了","le"]]},
+      {"speaker":"妈","zh":"订单截图发你了，你给医生看看。","en":"I sent you a screenshot of the order. Show it to the doctor.","words":[["订单","dìng dān"],["截","jié"],["图","tú"],["发","fā"],["你","nǐ"],["了","le"],["你","nǐ"],["给","gěi"],["医生","yī shēng"],["看","kàn"],["看","kan"]]}
+    ],
+    [
+      {"speaker":"我","zh":"看过了，医生让我先去验个血。","en":"The doctor’s seen it and wants me to get a blood test first.","words":[["看","kàn"],["过","guo"],["了","le"],["医生","yī shēng"],["让","ràng"],["我","wǒ"],["先","xiān"],["去","qù"],["验","yàn"],["个","ge"],["血","xuè"]]},
+      {"speaker":"妈","zh":"要我过去陪你吗？","en":"Do you want me to come over and keep you company?","words":[["要","yào"],["我","wǒ"],["过去","guò qù"],["陪","péi"],["你","nǐ"],["吗","ma"]]},
+      {"speaker":"我","zh":"先不用，抽血那儿前面就俩人。","en":"No need for now. There are only two people ahead of me in line to get blood drawn.","words":[["先","xiān"],["不用","bú yòng"],["抽","chōu"],["血","xuè"],["那儿","nà r"],["前面","qián mian"],["就","jiù"],["俩","liǎ"],["人","rén"]]},
+      {"speaker":"妈","zh":"行，有事随时给我发消息啊。","en":"Okay, text me anytime if anything comes up.","words":[["行","xíng"],["有事","yǒu shì"],["随时","suí shí"],["给","gěi"],["我","wǒ"],["发","fā"],["消息","xiāo xi"],["啊","a"]]}
+    ]
+  ],
+  "notes": [
+      {"zh":"发烧以后吃过什么药","en":"过 asks what the speaker has already taken in the time since the fever started."},
+      {"zh":"是……在楼下药店……买的","en":"是……的 frames the question around where the medicine was bought."},
+      {"zh":"那让爸看看订单呗","en":"呗 makes asking Dad sound like an easy next step."},
+      {"zh":"等你退烧才睡的","en":"才 shows that Dad stayed up until the fever broke."},
+      {"zh":"刚拿起来……就醒了","en":"刚 and 就 together show that he woke up the moment she picked up the phone."}
+  ]
+}

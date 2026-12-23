@@ -12,6 +12,7 @@ import {
   rate,
   expose,
   fold,
+  library,
 } from "./core.js";
 import { saveKey, batch, cancel, drain, provider, azure } from "./providers.js";
 const statuses = ["Unread", "In progress", "Read"];
@@ -31,6 +32,17 @@ function check(ok, msg = "Invalid request") {
 function setting(k, v) {
   check(Object.hasOwn(defaults, k));
   if (choices[k]) check(choices[k].includes(v));
+  else if (k === "models" || k === "voices")
+    check(
+      v &&
+        typeof v === "object" &&
+        Object.entries(v).every(
+          ([name, value]) =>
+            choices[k === "models" ? "provider" : "engine"].includes(name) &&
+            typeof value === "string" &&
+            value.length <= 500,
+        ),
+    );
   else if (k === "speed") check(typeof v === "number" && v >= 0.5 && v <= 2);
   else check(typeof v === "string" && v.length <= 500);
   if (k === "ollama") {
@@ -45,6 +57,24 @@ function setting(k, v) {
     );
   }
   run("insert or replace into settings values(?,?)", k, JSON.stringify(v));
+}
+// A model ID belongs to one provider and a voice to one engine. When either
+// choice changes, remember the old value and bring back the one last used.
+function withMatchingChoices(current, changes) {
+  const result = { ...changes };
+  for (const [owner, value, saved] of [
+    ["provider", "model", "models"],
+    ["engine", "voice", "voices"],
+  ]) {
+    const next = changes[owner];
+    if (next === undefined || next === current[owner]) continue;
+    result[saved] = {
+      ...current[saved],
+      [current[owner]]: current[value],
+    };
+    result[value] ??= current[saved][next] ?? "";
+  }
+  return result;
 }
 const tables = ["readings", "learning", "history", "characters", "settings"];
 function restore(data) {
@@ -105,7 +135,11 @@ async function api(action, b) {
     case "settings":
       return { p, editions: Object.keys(editions) };
     case "save":
-      tx(() => Object.entries(b).forEach(([k, v]) => setting(k, v)));
+      tx(() =>
+        Object.entries(withMatchingChoices(p, b)).forEach(([k, v]) =>
+          setting(k, v),
+        ),
+      );
       return prefs();
     case "key":
       saveKey(b.provider, b.key);
@@ -199,7 +233,8 @@ async function api(action, b) {
       const familiar = all(
         "select w from learning where known=1 or state='Review'",
       ).map((x) => x.w);
-      return { ...r, body, familiar };
+      const notes = library.find((x) => x.id === r.id)?.notes ?? [];
+      return { ...r, body, familiar, notes };
     }
     case "word": {
       const w = b.w;

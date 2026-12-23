@@ -1,0 +1,43 @@
+{
+  "id": "diary-first-day",
+  "level": 3,
+  "style": "diary",
+  "topic": "work",
+  "title": "上班第一天",
+  "english": "My first day at work",
+  "agents": {
+    "writer": "claude",
+    "editor": "codex",
+    "translator": "codex-personal",
+    "pinyin": [
+      "local",
+      "codex-personal"
+    ],
+    "pinyinJudge": "codex",
+    "auditor": "codex-personal"
+  },
+  "paragraphs": [
+    [
+      {"zh":"三月四日 星期一 阴","en":"Monday, March 4th. Cloudy.","words":[["三","sān"],["月","yuè"],["四","sì"],["日","rì"],["星期","xīng qī"],["一","yī"],["阴","yīn"]]},
+      {"zh":"今天是我上班的第一天。我太紧张了，昨天晚上几乎没睡着。","en":"Today was my first day at work. I was so nervous I could barely get to sleep last night.","words":[["今天","jīn tiān"],["是","shì"],["我","wǒ"],["上班","shàng bān"],["的","de"],["第一","dì yī"],["天","tiān"],["我","wǒ"],["太","tài"],["紧张","jǐn zhāng"],["了","le"],["昨天","zuó tiān"],["晚上","wǎn shang"],["几乎","jī hū"],["没","méi"],["睡着","shuì zháo"]]},
+      {"zh":"早上六点我就起床了。刷牙、洗脸、洗澡，然后换上了新买的衬衫。","en":"I was up at six. Brushed my teeth, washed my face, showered, then put on the shirt I'd just bought.","words":[["早上","zǎo shang"],["六","liù"],["点","diǎn"],["我","wǒ"],["就","jiù"],["起床","qǐ chuáng"],["了","le"],["刷牙","shuā yá"],["洗","xǐ"],["脸","liǎn"],["洗澡","xǐ zǎo"],["然后","rán hòu"],["换","huàn"],["上","shàng"],["了","le"],["新","xīn"],["买","mǎi"],["的","de"],["衬衫","chèn shān"]]},
+      {"zh":"妈妈打电话来说：\"第一天别迟到，对人要热情一点儿。\"","en":"Mom called and said, \"Don't be late on your first day, and be a little friendlier to people.\"","words":[["妈妈","mā ma"],["打","dǎ"],["电话","diàn huà"],["来","lái"],["说","shuō"],["第一","dì yī"],["天","tiān"],["别","bié"],["迟到","chí dào"],["对","duì"],["人","rén"],["要","yào"],["热情","rè qíng"],["一点儿","yì diǎn r"]]},
+      {"zh":"九点才上班，我七点半就出门了。","en":"I didn't start work until nine, but I left home at seven thirty.","words":[["九","jiǔ"],["点","diǎn"],["才","cái"],["上班","shàng bān"],["我","wǒ"],["七","qī"],["点","diǎn"],["半","bàn"],["就","jiù"],["出门","chū mén"],["了","le"]]},
+      {"zh":"地铁上人很多，我站了四十分钟，可是心里很高兴。","en":"The subway was packed and I stood for forty minutes, but I felt really happy.","words":[["地铁","dì tiě"],["上","shàng"],["人","rén"],["很","hěn"],["多","duō"],["我","wǒ"],["站","zhàn"],["了","le"],["四","sì"],["十","shí"],["分钟","fēn zhōng"],["可是","kě shì"],["心里","xīn li"],["很","hěn"],["高兴","gāo xìng"]]},
+      {"zh":"公司在十八楼，楼挺高的。","en":"The office is on the eighteenth floor, and the building is pretty tall.","words":[["公司","gōng sī"],["在","zài"],["十","shí"],["八","bā"],["楼","lóu"],["楼","lóu"],["挺","tǐng"],["高","gāo"],["的","de"]]},
+      {"zh":"同事们都很好。坐我旁边的同事叫小林，她跟我说了很多公司里的事。","en":"My coworkers are all really nice. The coworker sitting next to me is called Xiao Lin, and she told me a lot about the company.","words":[["同事","tóng shì"],["们","men"],["都","dōu"],["很","hěn"],["好","hǎo"],["坐","zuò"],["我","wǒ"],["旁边","páng biān"],["的","de"],["同事","tóng shì"],["叫","jiào"],["小","xiǎo"],["林","lín"],["她","tā"],["跟","gēn"],["我","wǒ"],["说","shuō"],["了","le"],["很","hěn"],["多","duō"],["公司","gōng sī"],["里","lǐ"],["的","de"],["事","shì"]]},
+      {"zh":"中午我们一起去吃饭。她说附近有家店的面条特别好吃，就带我去吃了。还真挺好吃的。","en":"At noon we went to have lunch together. She said a place nearby had really good noodles, so she took me there to eat. They really were pretty good.","words":[["中午","zhōng wǔ"],["我们","wǒ men"],["一起","yì qǐ"],["去","qù"],["吃饭","chī fàn"],["她","tā"],["说","shuō"],["附近","fù jìn"],["有","yǒu"],["家","jiā"],["店","diàn"],["的","de"],["面条","miàn tiáo"],["特别","tè bié"],["好吃","hǎo chī"],["就","jiù"],["带","dài"],["我","wǒ"],["去","qù"],["吃","chī"],["了","le"],["还","hái"],["真","zhēn"],["挺","tǐng"],["好吃","hǎo chī"],["的","de"]]},
+      {"zh":"下午经理让我写一个报告。我写了三个小时，写完以后检查了很多次才发给他。","en":"In the afternoon the manager asked me to write a report. I wrote for three hours and checked it many times before sending it to him.","words":[["下午","xià wǔ"],["经理","jīng lǐ"],["让","ràng"],["我","wǒ"],["写","xiě"],["一","yí"],["个","gè"],["报告","bào gào"],["我","wǒ"],["写","xiě"],["了","le"],["三","sān"],["个","gè"],["小时","xiǎo shí"],["写","xiě"],["完","wán"],["以后","yǐ hòu"],["检查","jiǎn chá"],["了","le"],["很","hěn"],["多","duō"],["次","cì"],["才","cái"],["发","fā"],["给","gěi"],["他","tā"]]},
+      {"zh":"经理说：\"写得不错，明天再改一下。\"","en":"The manager said, \"Not bad. Revise it a little tomorrow.\"","words":[["经理","jīng lǐ"],["说","shuō"],["写","xiě"],["得","de"],["不错","bú cuò"],["明天","míng tiān"],["再","zài"],["改","gǎi"],["一","yí"],["下","xià"]]},
+      {"zh":"下班回家的时候已经七点了。虽然有点儿累，但觉得今天过得挺好。","en":"It was already seven when I got home from work. I was a little tired, but I felt the day had gone pretty well.","words":[["下班","xià bān"],["回家","huí jiā"],["的","de"],["时候","shí hou"],["已经","yǐ jīng"],["七","qī"],["点","diǎn"],["了","le"],["虽然","suī rán"],["有点儿","yǒu diǎn r"],["累","lèi"],["但","dàn"],["觉得","jué de"],["今天","jīn tiān"],["过","guò"],["得","de"],["挺","tǐng"],["好","hǎo"]]},
+      {"zh":"希望以后每天都像今天一样顺利。","en":"I hope every day from now on goes as smoothly as today.","words":[["希望","xī wàng"],["以后","yǐ hòu"],["每","měi"],["天","tiān"],["都","dōu"],["像","xiàng"],["今天","jīn tiān"],["一样","yí yàng"],["顺利","shùn lì"]]}
+    ]
+  ],
+  "notes": [
+      {"zh":"几乎没睡着","en":"jī hū méi shuì zháo — \"barely got to sleep\"; 睡着 = fall asleep."},
+      {"zh":"换上","en":"\"change into\" — 上 shows putting clothes on."},
+      {"zh":"心里很高兴","en":"\"happy inside\" — 心里 = in one's heart/mind."},
+      {"zh":"检查了很多次才……","en":"\"checked many times before (finally)…\" — 才 = only then."},
+      {"zh":"不错","en":"bú cuò — \"not bad; pretty good\" (a real compliment!)."}
+  ]
+}

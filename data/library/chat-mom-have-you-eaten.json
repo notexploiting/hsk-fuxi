@@ -1,0 +1,48 @@
+{
+  "id": "chat-mom-have-you-eaten",
+  "level": 3,
+  "style": "chat",
+  "topic": "family",
+  "title": "吃饭了吗？",
+  "english": "Have you eaten?",
+  "agents": {
+    "writer": "claude",
+    "editor": "codex",
+    "translator": "codex",
+    "pinyin": [
+      "local",
+      "codex-personal"
+    ],
+    "pinyinJudge": "codex",
+    "auditor": "codex-personal"
+  },
+  "paragraphs": [
+    [
+      {"speaker":"妈妈","zh":"宝贝，吃饭了吗？","en":"Sweetie, have you eaten?","words":[["宝贝","bǎo bei"],["吃饭","chī fàn"],["了","le"],["吗","ma"]]},
+      {"speaker":"我","zh":"还没呢，刚下班。","en":"Not yet, I just got off work.","words":[["还","hái"],["没","méi"],["呢","ne"],["刚","gāng"],["下班","xià bān"]]},
+      {"speaker":"妈妈","zh":"都八点了，你怎么还没吃？","en":"It's already eight o'clock — how come you still haven't eaten?","words":[["都","dōu"],["八","bā"],["点","diǎn"],["了","le"],["你","nǐ"],["怎么","zěn me"],["还","hái"],["没","méi"],["吃","chī"]]},
+      {"speaker":"我","zh":"今天太忙了，下午一直在开会。","en":"Today was way too busy. I was in meetings all afternoon.","words":[["今天","jīn tiān"],["太","tài"],["忙","máng"],["了","le"],["下午","xià wǔ"],["一直","yì zhí"],["在","zài"],["开会","kāi huì"]]},
+      {"speaker":"妈妈","zh":"工作再忙也要吃饭啊。身体最重要！","en":"However busy work is, you still have to eat. Your health comes first!","words":[["工作","gōng zuò"],["再","zài"],["忙","máng"],["也","yě"],["要","yào"],["吃饭","chī fàn"],["啊","a"],["身体","shēn tǐ"],["最","zuì"],["重要","zhòng yào"]]},
+      {"speaker":"我","zh":"知道啦知道啦 😂","en":"I know, I know 😂","words":[["知道","zhī dào"],["啦","la"],["知道","zhī dào"],["啦","la"]]},
+      {"speaker":"妈妈","zh":"你那边冷不冷？我看新闻说你们那儿下雪了。","en":"Is it cold over there? I saw on the news that it snowed where you are.","words":[["你","nǐ"],["那边","nà biān"],["冷","lěng"],["不","bu"],["冷","lěng"],["我","wǒ"],["看","kàn"],["新闻","xīn wén"],["说","shuō"],["你们","nǐ men"],["那儿","nà r"],["下雪","xià xuě"],["了","le"]]},
+      {"speaker":"我","zh":"外面有点儿冷，屋里倒挺暖和的。","en":"It's a little cold outside, but it's pretty warm inside.","words":[["外面","wài mian"],["有点儿","yǒu diǎn r"],["冷","lěng"],["屋","wū"],["里","li"],["倒","dào"],["挺","tǐng"],["暖和","nuǎn huo"],["的","de"]]},
+      {"speaker":"妈妈","zh":"出门多穿点儿衣服，别感冒了。","en":"Wear more layers when you go out. Don't catch a cold.","words":[["出门","chū mén"],["多","duō"],["穿","chuān"],["点","diǎn"],["儿","r"],["衣服","yī fu"],["别","bié"],["感冒","gǎn mào"],["了","le"]]},
+      {"speaker":"我","zh":"嗯嗯，我今天穿了两件。","en":"Mm-hm, I'm wearing two layers today.","words":[["嗯","ǹg"],["嗯","ǹg"],["我","wǒ"],["今天","jīn tiān"],["穿","chuān"],["了","le"],["两","liǎng"],["件","jiàn"]]},
+      {"speaker":"妈妈","zh":"上个星期你说头疼，现在好了吗？","en":"Last week you said you had a headache — is it better now?","words":[["上","shàng"],["个","ge"],["星期","xīng qī"],["你","nǐ"],["说","shuō"],["头疼","tóu téng"],["现在","xiàn zài"],["好","hǎo"],["了","le"],["吗","ma"]]},
+      {"speaker":"我","zh":"早就好了。医生说是太累了，多休息就好。","en":"It went away a while ago. The doctor said I was just too tired and would be fine if I got more rest.","words":[["早就","zǎo jiù"],["好","hǎo"],["了","le"],["医生","yī shēng"],["说","shuō"],["是","shì"],["太","tài"],["累","lèi"],["了","le"],["多","duō"],["休息","xiū xi"],["就","jiù"],["好","hǎo"]]},
+      {"speaker":"妈妈","zh":"那你今天早点儿睡觉，别玩手机玩到太晚。","en":"Then go to bed early tonight. Don't stay up too late on your phone.","words":[["那","nà"],["你","nǐ"],["今天","jīn tiān"],["早","zǎo"],["点","diǎn"],["儿","r"],["睡觉","shuì jiào"],["别","bié"],["玩","wán"],["手机","shǒu jī"],["玩","wán"],["到","dào"],["太","tài"],["晚","wǎn"]]},
+      {"speaker":"我","zh":"好，妈。你和爸也要注意身体啊！","en":"Okay, Mom. You and Dad take care of yourselves too!","words":[["好","hǎo"],["妈","mā"],["你","nǐ"],["和","hé"],["爸","bà"],["也","yě"],["要","yào"],["注意","zhù yì"],["身体","shēn tǐ"],["啊","a"]]},
+      {"speaker":"妈妈","zh":"放心吧，我们都很好。你爸今天还去跑步了呢。","en":"Don't worry, we're both fine. Your dad even went for a run today.","words":[["放心","fàng xīn"],["吧","ba"],["我们","wǒ men"],["都","dōu"],["很","hěn"],["好","hǎo"],["你","nǐ"],["爸","bà"],["今天","jīn tiān"],["还","hái"],["去","qù"],["跑步","pǎo bù"],["了","le"],["呢","ne"]]},
+      {"speaker":"我","zh":"哇，爸爸真厉害 👍","en":"Wow, Dad's amazing 👍","words":[["哇","wā"],["爸爸","bà ba"],["真","zhēn"],["厉害","lì hai"]]},
+      {"speaker":"妈妈","zh":"快去吃吧！吃之前拍张照片，让妈妈看看你吃什么。","en":"Go eat now! Take a picture before you eat so Mom can see what you're having.","words":[["快","kuài"],["去","qù"],["吃","chī"],["吧","ba"],["吃","chī"],["之前","zhī qián"],["拍","pāi"],["张","zhāng"],["照片","zhào piàn"],["让","ràng"],["妈妈","mā ma"],["看","kàn"],["看","kan"],["你","nǐ"],["吃","chī"],["什么","shén me"]]},
+      {"speaker":"我","zh":"哈哈，好，一会儿发给你。","en":"Haha, OK, I'll send it in a bit.","words":[["哈哈","hā hā"],["好","hǎo"],["一会儿","yí huì r"],["发","fā"],["给","gěi"],["你","nǐ"]]}
+    ]
+  ],
+  "notes": [
+      {"zh":"吃饭了吗？","en":"\"Have you eaten?\" — a question that often also expresses care and concern."},
+      {"zh":"知道啦","en":"\"I know~\" — 啦 softens it; it can sound playful or a little impatient."},
+      {"zh":"都八点了","en":"都……了 = \"it's already…\", showing surprise that it's late."},
+      {"zh":"再忙也要……","en":"\"however busy (you are), you still have to…\""},
+      {"zh":"厉害","en":"lì hai — \"amazing, impressive\"; one of the most useful compliments in spoken Chinese."}
+  ]
+}

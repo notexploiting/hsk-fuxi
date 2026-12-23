@@ -1,0 +1,49 @@
+{
+  "id": "hsk2-9f935cb7",
+  "level": 2,
+  "style": "drama",
+  "topic": "唱歌",
+  "title": "唱完就走",
+  "english": "We’ll Leave After the Song",
+  "agents": {
+    "writer": "codex",
+    "editor": "claude",
+    "translator": "codex",
+    "pinyin": [
+      "local",
+      "codex-personal"
+    ],
+    "pinyinJudge": "codex",
+    "auditor": "claude"
+  },
+  "paragraphs": [
+    [
+      {"zh":"（小林看了看手机。）","en":"(Xiaolin checks their phone.)","words":[["小林","xiǎo lín"],["看","kàn"],["了","le"],["看","kan"],["手机","shǒu jī"]]},
+      {"speaker":"小林","zh":"走吧，再不走就没车了。","en":"Let’s go, or we’ll miss the last ride.","words":[["走","zǒu"],["吧","ba"],["再","zài"],["不","bù"],["走","zǒu"],["就","jiù"],["没","méi"],["车","chē"],["了","le"]]},
+      {"speaker":"小周","zh":"还有一首呢。","en":"But there’s still one more song.","words":[["还有","hái yǒu"],["一","yì"],["首","shǒu"],["呢","ne"]]},
+      {"speaker":"小林","zh":"你点的？","en":"Did you pick it?","words":[["你","nǐ"],["点","diǎn"],["的","de"]]},
+      {"speaker":"小周","zh":"你点的。","en":"You picked it.","words":[["你","nǐ"],["点","diǎn"],["的","de"]]},
+      {"zh":"（小林看了一眼电视，笑了。）","en":"(Xiaolin glances at the TV and smiles.)","words":[["小林","xiǎo lín"],["看","kàn"],["了","le"],["一","yì"],["眼","yǎn"],["电视","diàn shì"],["笑","xiào"],["了","le"]]}
+    ],
+    [
+      {"speaker":"小周","zh":"你上次还说不会唱这首呢。","en":"But last time you said you didn’t know how to sing this one.","words":[["你","nǐ"],["上次","shàng cì"],["还","hái"],["说","shuō"],["不","bú"],["会","huì"],["唱","chàng"],["这","zhè"],["首","shǒu"],["呢","ne"]]},
+      {"speaker":"小林","zh":"上次人太多了。","en":"There were too many people last time.","words":[["上次","shàng cì"],["人","rén"],["太","tài"],["多","duō"],["了","le"]]},
+      {"zh":"（小周拿了个麦克风给小林。）","en":"(Xiaozhou hands Xiaolin a microphone.)","words":[["小周","xiǎo zhōu"],["拿","ná"],["了","le"],["个","ge"],["麦克风","mài kè fēng"],["给","gěi"],["小林","xiǎo lín"]]},
+      {"speaker":"小林","zh":"那车呢？","en":"What about the ride, though?","words":[["那","nà"],["车","chē"],["呢","ne"]]},
+      {"speaker":"小周","zh":"唱完一起打车回去吧。","en":"Let’s finish the song and take a cab back together.","words":[["唱","chàng"],["完","wán"],["一起","yì qǐ"],["打车","dǎ chē"],["回去","huí qu"],["吧","ba"]]}
+    ],
+    [
+      {"speaker":"小林","zh":"那你跟我一起唱。","en":"Then you have to sing it with me.","words":[["那","nà"],["你","nǐ"],["跟","gēn"],["我","wǒ"],["一起","yì qǐ"],["唱","chàng"]]},
+      {"speaker":"小周","zh":"好，你先来。","en":"Okay, you go first.","words":[["好","hǎo"],["你","nǐ"],["先","xiān"],["来","lái"]]},
+      {"zh":"（小林还没开口，小周就唱了起来。）","en":"(Xiaozhou starts singing before Xiaolin can even sing a note.)","words":[["小林","xiǎo lín"],["还","hái"],["没","méi"],["开口","kāi kǒu"],["小周","xiǎo zhōu"],["就","jiù"],["唱","chàng"],["了","le"],["起来","qǐ lai"]]},
+      {"speaker":"小林","zh":"不是让我先唱吗？","en":"Didn’t you tell me to sing first?","words":[["不","bú"],["是","shì"],["让","ràng"],["我","wǒ"],["先","xiān"],["唱","chàng"],["吗","ma"]]}
+    ]
+  ],
+  "notes": [
+      {"zh":"再不走就没车了","en":"再不…就… warns what will happen if you wait any longer to act."},
+      {"zh":"还有一首呢","en":"呢 makes the reminder sound like a gentle objection to leaving."},
+      {"zh":"你点的？……你点的。","en":"The same words ask or tell who picked the song depending on the speaker’s intonation, and the song itself is left unstated."},
+      {"zh":"还没开口……就唱了起来","en":"还没…就… shows that Xiaozhou started singing before Xiaolin had even opened their mouth."},
+      {"zh":"不是让我先唱吗？","en":"不是…吗 is a way to remind someone of what they just said while pointing out that their actions don’t match."}
+  ]
+}

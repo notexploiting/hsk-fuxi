@@ -1,0 +1,173 @@
+// Command line for the reading pipeline. See "Generate library readings" in README.md.
+import { parseArgs } from "node:util";
+import { randomBytes } from "node:crypto";
+import {
+  existsSync,
+  mkdirSync,
+  readFileSync,
+  readdirSync,
+  renameSync,
+  rmSync,
+  writeFileSync,
+} from "node:fs";
+import { createAsk } from "./agents.js";
+import { format, levels } from "./check.js";
+import { lengths, produce, Rejected, styles } from "./pipeline.js";
+
+if (existsSync(".env")) process.loadEnvFile(".env");
+const config = JSON.parse(readFileSync("scripts/agents.json"));
+const topics = readFileSync("scripts/topics.txt", "utf8").trim().split("\n");
+const { values: options } = parseArgs({
+  options: {
+    level: { type: "string", default: "1" },
+    topic: { type: "string" },
+    style: { type: "string" },
+    length: { type: "string", default: "medium" },
+    count: { type: "string", default: "1" },
+    jobs: { type: "string", default: "1" },
+    audit: { type: "string", multiple: true },
+    resume: { type: "boolean", default: false },
+  },
+});
+const level = Number(options.level),
+  count = Number(options.count),
+  jobs = Number(options.jobs);
+if (!(Number.isInteger(level) && level >= 1 && level <= 6))
+  throw Error("--level must be 1 to 6");
+if (!(count >= 1 && jobs >= 1)) throw Error("--count and --jobs must be 1 or more");
+if (options.style && !styles[options.style])
+  throw Error("--style must be one of " + Object.keys(styles).join(", "));
+if (!lengths[options.length])
+  throw Error("--length must be one of " + Object.keys(lengths).join(", "));
+
+const libraryDir = "data/library/",
+  workDir = "var/pipeline/",
+  rejectedDir = "var/rejected/",
+  finishedDir = "var/finished/";
+for (const dir of [libraryDir, workDir, rejectedDir, finishedDir])
+  mkdirSync(dir, { recursive: true });
+const readJson = (path) => JSON.parse(readFileSync(path));
+function save(state) {
+  const path = workDir + state.reading.id + ".json";
+  writeFileSync(path + ".tmp", JSON.stringify(state, null, 1));
+  renameSync(path + ".tmp", path);
+}
+const readLibrary = () =>
+  readdirSync(libraryDir)
+    .filter((name) => name.endsWith(".json"))
+    .map((name) => readJson(libraryDir + name));
+const pick = (items) => items[Math.floor(Math.random() * items.length)];
+
+// Choose the least used topic, and practice words that no reading contains yet.
+const inProgress = [];
+function newState(turn) {
+  const library = readLibrary();
+  const sameLevel = [
+    ...library.filter((r) => r.level === level),
+    ...inProgress,
+  ];
+  const uses = (topic) => sameLevel.filter((r) => r.topic === topic).length;
+  const fewest = Math.min(...topics.map(uses));
+  const topic = options.topic ?? pick(topics.filter((t) => uses(t) === fewest));
+  const seen = new Set(
+    library.flatMap((r) =>
+      r.paragraphs.flat().flatMap((s) => s.words.map(([w]) => w)),
+    ),
+  );
+  const atLevel = [...levels].filter(([, l]) => l === level).map(([w]) => w);
+  const unseen = atLevel.filter((w) => !seen.has(w));
+  const pool = unseen.length >= 12 ? unseen : atLevel;
+  const targets = pool.sort(() => Math.random() - 0.5).slice(0, 12);
+  const reading = {
+    id: "hsk" + level + "-" + randomBytes(4).toString("hex"),
+    level,
+    style: options.style ?? pick(Object.keys(styles)),
+    topic,
+  };
+  inProgress.push(reading);
+  return {
+    turn,
+    reading,
+    request: {
+      level,
+      topic,
+      style: reading.style,
+      length: options.length,
+      targets,
+      avoid: sameLevel
+        .map((r) => r.title)
+        .filter(Boolean)
+        .slice(-60),
+    },
+  };
+}
+// An existing reading skips the writing step and gets new pinyin.
+function auditState(id, turn) {
+  const { agents, ...reading } = readJson(libraryDir + id + ".json");
+  for (const s of reading.paragraphs.flat()) delete s.words;
+  return {
+    turn,
+    reading,
+    agents: { writer: agents?.writer ?? "claude" },
+    names: [
+      ...new Set(reading.paragraphs.flat().map((s) => s.speaker)),
+    ].filter(Boolean),
+    done: ["write"],
+  };
+}
+const queue = [];
+if (options.resume)
+  for (const name of readdirSync(workDir).filter((n) => n.endsWith(".json")))
+    queue.push(() => readJson(workDir + name));
+else if (options.audit) {
+  const ids = options.audit.includes("all")
+    ? readLibrary()
+        .filter((r) => !r.agents?.auditor)
+        .map((r) => r.id)
+    : options.audit;
+  ids.forEach((id, i) => queue.push(() => auditState(id, i)));
+} else for (let i = 0; i < count; i++) queue.push(() => newState(i));
+
+const total = queue.length;
+const results = { saved: 0, rejected: 0, stopped: 0 };
+async function worker() {
+  let next;
+  while ((next = queue.shift())) {
+    const state = next();
+    const id = state.reading.id;
+    const log = (message) => console.log(id + ": " + message);
+    save(state);
+    try {
+      const reading = await produce(state, {
+        config,
+        save: (s) => {
+          save(s);
+          log(s.done.at(-1) + " done");
+        },
+        ask: createAsk(config.agents, log),
+      });
+      writeFileSync(libraryDir + id + ".json", format(reading));
+      // The finished state lists every correction and its reason.
+      renameSync(workDir + id + ".json", finishedDir + id + ".json");
+      results.saved++;
+      log("saved " + reading.title + " (" + state.log.length + " corrections)");
+    } catch (e) {
+      if (e instanceof Rejected) {
+        state.rejected = e.message;
+        writeFileSync(rejectedDir + id + ".json", JSON.stringify(state, null, 1));
+        rmSync(workDir + id + ".json");
+        results.rejected++;
+        log("rejected. " + e.message);
+      } else {
+        save(state);
+        results.stopped++;
+        log("stopped, use --resume to continue. " + e.message);
+      }
+    }
+  }
+}
+await Promise.all(Array.from({ length: Math.min(jobs, total) }, worker));
+console.log(
+  `${results.saved} saved, ${results.rejected} rejected, ${results.stopped} stopped`,
+);
+if (results.stopped) process.exitCode = 1;

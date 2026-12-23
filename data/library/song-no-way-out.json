@@ -1,0 +1,55 @@
+{
+  "id": "song-no-way-out",
+  "level": 3,
+  "style": "song",
+  "topic": "song",
+  "title": "没办法不爱你",
+  "english": "Can't Help Loving You",
+  "agents": {
+    "writer": "claude",
+    "editor": "codex-personal",
+    "translator": "claude",
+    "pinyin": [
+      "local",
+      "codex-personal"
+    ],
+    "pinyinJudge": "codex",
+    "auditor": "codex"
+  },
+  "paragraphs": [
+    [
+      {"zh":"我以为自己很聪明","en":"I thought I was so smart","words":[["我","wǒ"],["以为","yǐ wéi"],["自己","zì jǐ"],["很","hěn"],["聪明","cōng ming"]]},
+      {"zh":"不会为了谁哭","en":"I'd never cry over anyone","words":[["不","bú"],["会","huì"],["为了","wèi le"],["谁","shéi"],["哭","kū"]]},
+      {"zh":"可是遇到你以后","en":"But after I met you","words":[["可是","kě shì"],["遇到","yù dào"],["你","nǐ"],["以后","yǐ hòu"]]},
+      {"zh":"我还是为你哭了","en":"I ended up crying over you","words":[["我","wǒ"],["还是","hái shi"],["为","wèi"],["你","nǐ"],["哭","kū"],["了","le"]]}
+    ],
+    [
+      {"zh":"你说你很忙","en":"You say you're busy","words":[["你","nǐ"],["说","shuō"],["你","nǐ"],["很","hěn"],["忙","máng"]]},
+      {"zh":"我说没关系","en":"I say it's fine","words":[["我","wǒ"],["说","shuō"],["没关系","méi guān xi"]]},
+      {"zh":"你说你要走","en":"You say you have to go","words":[["你","nǐ"],["说","shuō"],["你","nǐ"],["要","yào"],["走","zǒu"]]},
+      {"zh":"我说我等你","en":"I say I'll wait for you","words":[["我","wǒ"],["说","shuō"],["我","wǒ"],["等","děng"],["你","nǐ"]]}
+    ],
+    [
+      {"zh":"没办法不爱你","en":"I can't help loving you","words":[["没","méi"],["办法","bàn fǎ"],["不","bú"],["爱","ài"],["你","nǐ"]]},
+      {"zh":"没有办法","en":"I can't help it","words":[["没有","méi yǒu"],["办法","bàn fǎ"]]},
+      {"zh":"我选择相信你","en":"I choose to believe you","words":[["我","wǒ"],["选择","xuǎn zé"],["相信","xiāng xìn"],["你","nǐ"]]},
+      {"zh":"相信你会回来","en":"I believe that you'll come back","words":[["相信","xiāng xìn"],["你","nǐ"],["会","huì"],["回来","huí lái"]]},
+      {"zh":"没办法不爱你","en":"I can't help loving you","words":[["没","méi"],["办法","bàn fǎ"],["不","bú"],["爱","ài"],["你","nǐ"]]},
+      {"zh":"真的没有办法","en":"I really can't help it","words":[["真的","zhēn de"],["没有","méi yǒu"],["办法","bàn fǎ"]]},
+      {"zh":"其实我也知道","en":"Actually I know too","words":[["其实","qí shí"],["我","wǒ"],["也","yě"],["知道","zhī dào"]]},
+      {"zh":"有些话不用说","en":"some words don't need saying","words":[["有些","yǒu xiē"],["话","huà"],["不用","bú yòng"],["说","shuō"]]}
+    ],
+    [
+      {"zh":"别人都说","en":"Everyone else says","words":[["别人","bié ren"],["都","dōu"],["说","shuō"]]},
+      {"zh":"你只是想玩玩","en":"You just want to play around","words":[["你","nǐ"],["只是","zhǐ shì"],["想","xiǎng"],["玩","wán"],["玩","wan"]]},
+      {"zh":"可是我愿意","en":"But I'm willing","words":[["可是","kě shì"],["我","wǒ"],["愿意","yuàn yì"]]},
+      {"zh":"为你再试一次","en":"to try once more for you","words":[["为","wèi"],["你","nǐ"],["再","zài"],["试","shì"],["一","yí"],["次","cì"]]}
+    ]
+  ],
+  "notes": [
+      {"zh":"为了谁哭","en":"Here 为了 means “over” or “because of.” In 不会为了谁哭, 谁 means “anyone,” so the line means “I'd never cry over anyone.”"},
+      {"zh":"没有办法","en":"\"there's nothing to be done\" — also 没办法 in speech."},
+      {"zh":"有些话","en":"yǒuxiē huà — \"some things (to say)\"."},
+      {"zh":"再试一次","en":"\"try one more time\"."}
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "id": "hsk5-88795031",
+  "level": 5,
+  "style": "diary",
+  "topic": "在饭馆点菜",
+  "title": "鱼怎么又没了",
+  "english": "Where Did the Fish Go This Time?",
+  "agents": {
+    "writer": "claude",
+    "editor": "codex",
+    "translator": "claude",
+    "pinyin": [
+      "claude",
+      "codex-personal"
+    ],
+    "pinyinJudge": "codex",
+    "auditor": "codex-personal"
+  },
+  "paragraphs": [
+    [
+      {"zh":"12月19日，星期六，阴。","en":"Saturday, December 19. Overcast.","words":[["月","yuè"],["日","rì"],["星期","xīng qī"],["六","liù"],["阴","yīn"]]},
+      {"zh":"上周我发烧，房东刘阿姨给我送了三天粥，今天说什么也得请她吃顿饭。","en":"Last week I had a fever, and my landlady, Auntie Liu, brought me rice porridge three days in a row, so today I was determined to take her out for a meal, no matter what.","words":[["上周","shàng zhōu"],["我","wǒ"],["发烧","fā shāo"],["房东","fáng dōng"],["刘","liú"],["阿姨","ā yí"],["给","gěi"],["我","wǒ"],["送","sòng"],["了","le"],["三","sān"],["天","tiān"],["粥","zhōu"],["今天","jīn tiān"],["说","shuō"],["什么","shén me"],["也","yě"],["得","děi"],["请","qǐng"],["她","tā"],["吃","chī"],["顿","dùn"],["饭","fàn"]]},
+      {"zh":"地方是她挑的，就小区门口那家湘菜馆，说是近，我看主要是便宜。","en":"She picked the place, just that Hunan restaurant by the entrance to our complex. She said it was because it was close, but if you ask me, it was mostly because it was cheap.","words":[["地方","dì fang"],["是","shì"],["她","tā"],["挑","tiāo"],["的","de"],["就","jiù"],["小区","xiǎo qū"],["门口","mén kǒu"],["那","nà"],["家","jiā"],["湘","xiāng"],["菜","cài"],["馆","guǎn"],["说","shuō"],["是","shì"],["近","jìn"],["我","wǒ"],["看","kàn"],["主要","zhǔ yào"],["是","shì"],["便宜","pián yi"]]}
+    ],
+    [
+      {"zh":"坐下扫码点菜，我让她想吃什么自己加，她说随便，都行。","en":"We sat down and scanned the QR code to order. I told her to add whatever she felt like, and she said, \"Whatever, anything's fine.\"","words":[["坐下","zuò xià"],["扫","sǎo"],["码","mǎ"],["点","diǎn"],["菜","cài"],["我","wǒ"],["让","ràng"],["她","tā"],["想","xiǎng"],["吃","chī"],["什么","shén me"],["自己","zì jǐ"],["加","jiā"],["她","tā"],["说","shuō"],["随便","suí biàn"],["都","dōu"],["行","xíng"]]},
+      {"zh":"我先加了个清蒸鲈鱼，六十八，又去看别的菜，回头一看，鱼没了。","en":"I started by adding a steamed sea bass, 68 yuan, then went to look at the other dishes, and when I looked back, the fish was gone.","words":[["我","wǒ"],["先","xiān"],["加","jiā"],["了","le"],["个","ge"],["清","qīng"],["蒸","zhēng"],["鲈","lú"],["鱼","yú"],["六","liù"],["十","shí"],["八","bā"],["又","yòu"],["去","qù"],["看","kàn"],["别的","bié de"],["菜","cài"],["回头","huí tóu"],["一","yí"],["看","kàn"],["鱼","yú"],["没","méi"],["了","le"]]},
+      {"zh":"还以为是手机卡了，又加了一遍，没过一会儿又没了，倒是多了个酸辣土豆丝。","en":"I thought my phone was just lagging, so I added it again. Before long it was gone again, and instead a dish of hot and sour shredded potatoes had appeared.","words":[["还","hái"],["以为","yǐ wéi"],["是","shì"],["手机","shǒu jī"],["卡","kǎ"],["了","le"],["又","yòu"],["加","jiā"],["了","le"],["一","yí"],["遍","biàn"],["没","méi"],["过","guò"],["一会儿","yí huì r"],["又","yòu"],["没","méi"],["了","le"],["倒是","dào shì"],["多","duō"],["了","le"],["个","ge"],["酸","suān"],["辣","là"],["土豆","tǔ dòu"],["丝","sī"]]},
+      {"zh":"一抬头，刘阿姨正戴着老花镜，在手机上一下一下地点呢。","en":"I looked up, and there was Auntie Liu with her reading glasses on, tapping away at her phone, one tap at a time.","words":[["一","yì"],["抬头","tái tóu"],["刘","liú"],["阿姨","ā yí"],["正","zhèng"],["戴","dài"],["着","zhe"],["老","lǎo"],["花","huā"],["镜","jìng"],["在","zài"],["手机","shǒu jī"],["上","shàng"],["一","yí"],["下","xià"],["一","yí"],["下","xià"],["地","de"],["点","diǎn"],["呢","ne"]]},
+      {"zh":"“阿姨，您是不是把鱼删了？”","en":"\"Auntie, did you delete the fish?\"","words":[["阿姨","ā yí"],["您","nín"],["是不是","shì bu shì"],["把","bǎ"],["鱼","yú"],["删","shān"],["了","le"]]},
+      {"zh":"她一点儿也没不好意思：“晚上吃那么多干吗，土豆丝多下饭啊。”","en":"She wasn't the least bit embarrassed. \"Why eat that much at night? Shredded potato goes so well with rice!\"","words":[["她","tā"],["一点儿","yì diǎn r"],["也","yě"],["没","méi"],["不好意思","bù hǎo yì si"],["晚上","wǎn shang"],["吃","chī"],["那么","nà me"],["多","duō"],["干吗","gàn má"],["土豆","tǔ dòu"],["丝","sī"],["多","duō"],["下","xià"],["饭","fàn"],["啊","a"]]}
+    ],
+    [
+      {"zh":"我没跟她争，等她去洗手间，赶紧把鱼加回来，下了单。","en":"I didn't argue with her. I waited till she went to the restroom, then quickly added the fish back and placed the order.","words":[["我","wǒ"],["没","méi"],["跟","gēn"],["她","tā"],["争","zhēng"],["等","děng"],["她","tā"],["去","qù"],["洗手间","xǐ shǒu jiān"],["赶紧","gǎn jǐn"],["把","bǎ"],["鱼","yú"],["加","jiā"],["回来","huí lai"],["下","xià"],["了","le"],["单","dān"]]},
+      {"zh":"结果鱼端上来，她冲服务员直摆手：“上错了上错了，我们没点这个。”","en":"But when the fish came out, she kept waving the server off: \"Wrong table, wrong table! We didn't order this.\"","words":[["结果","jié guǒ"],["鱼","yú"],["端","duān"],["上来","shàng lai"],["她","tā"],["冲","chòng"],["服务员","fú wù yuán"],["直","zhí"],["摆","bǎi"],["手","shǒu"],["上","shàng"],["错","cuò"],["了","le"],["上","shàng"],["错","cuò"],["了","le"],["我们","wǒ men"],["没","méi"],["点","diǎn"],["这","zhè"],["个","ge"]]},
+      {"zh":"服务员端着盘子就要走，急得我站起来喊：“是我们的，放这儿！”","en":"The server was about to walk off with the plate, and I got so frantic that I stood up and shouted, \"It's ours! Put it here!\"","words":[["服务员","fú wù yuán"],["端","duān"],["着","zhe"],["盘子","pán zi"],["就","jiù"],["要","yào"],["走","zǒu"],["急","jí"],["得","de"],["我","wǒ"],["站","zhàn"],["起来","qǐ lai"],["喊","hǎn"],["是","shì"],["我们","wǒ men"],["的","de"],["放","fàng"],["这儿","zhè r"]]},
+      {"zh":"刘阿姨看了我一眼，沉默了几秒，拿起筷子说：“那趁热吃吧，凉了就腥了。”","en":"Auntie Liu gave me a look, was silent for a few seconds, then picked up her chopsticks and said, \"Well, let's eat it while it's hot, then. It'll taste fishy once it gets cold.\"","words":[["刘","liú"],["阿姨","ā yí"],["看","kàn"],["了","le"],["我","wǒ"],["一","yì"],["眼","yǎn"],["沉默","chén mò"],["了","le"],["几","jǐ"],["秒","miǎo"],["拿","ná"],["起","qǐ"],["筷子","kuài zi"],["说","shuō"],["那","nà"],["趁","chèn"],["热","rè"],["吃","chī"],["吧","ba"],["凉","liáng"],["了","le"],["就","jiù"],["腥","xīng"],["了","le"]]}
+    ],
+    [
+      {"zh":"最后那条鱼她吃了大半，土豆丝基本是我一个人解决的。","en":"In the end, she ate most of that fish, and I polished off the shredded potato pretty much by myself.","words":[["最后","zuì hòu"],["那","nà"],["条","tiáo"],["鱼","yú"],["她","tā"],["吃","chī"],["了","le"],["大","dà"],["半","bàn"],["土豆","tǔ dòu"],["丝","sī"],["基本","jī běn"],["是","shì"],["我","wǒ"],["一","yí"],["个","gè"],["人","rén"],["解决","jiě jué"],["的","de"]]},
+      {"zh":"出门的时候她还在念叨，六十八，菜市场能买两条。","en":"On our way out she was still going on about it: 68 yuan would buy you two at the market.","words":[["出门","chū mén"],["的","de"],["时候","shí hou"],["她","tā"],["还","hái"],["在","zài"],["念","niàn"],["叨","dao"],["六","liù"],["十","shí"],["八","bā"],["菜市场","cài shì chǎng"],["能","néng"],["买","mǎi"],["两","liǎng"],["条","tiáo"]]},
+      {"zh":"刚才她发微信来，问我明天在不在家，她要去买鱼。","en":"Just now she messaged me on WeChat to ask if I'll be home tomorrow. She's going to buy fish.","words":[["刚才","gāng cái"],["她","tā"],["发","fā"],["微信","wēi xìn"],["来","lái"],["问","wèn"],["我","wǒ"],["明天","míng tiān"],["在","zài"],["不","bu"],["在","zài"],["家","jiā"],["她","tā"],["要","yào"],["去","qù"],["买","mǎi"],["鱼","yú"]]}
+    ]
+  ],
+  "notes": [
+      {"zh":"说什么也得","en":"This means \"must, no matter what\"; it has nothing to do with saying anything."},
+      {"zh":"说是近，我看主要是便宜","en":"说是 reports someone's stated reason with a hint of doubt, and 我看 then gives the speaker's own opinion."},
+      {"zh":"倒是多了个酸辣土豆丝","en":"倒是 marks a contrast with what was expected: the fish vanished, yet a different dish turned up."},
+      {"zh":"土豆丝多下饭啊","en":"下饭 describes a tasty dish that helps you eat plenty of rice, and 多……啊 makes it an exclamation."},
+      {"zh":"急得我站起来喊","en":"In this pattern, the feeling comes first and 得 introduces what it made the person do: \"I was so frantic that I stood up and shouted.\""}
+  ]
+}

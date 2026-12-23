@@ -4,7 +4,7 @@ WORKDIR /app
 COPY package*.json ./
 COPY vendor ./vendor
 RUN npm ci --offline --omit=dev --ignore-scripts && rm -rf vendor && mkdir /data && chmod 700 /data
-COPY core.js providers.js server.js compose.yaml LICENSE ./
+COPY core.js language.js providers.js server.js compose.yaml LICENSE ./
 COPY data ./data
 COPY public ./public
 RUN chmod -R a+rX /app

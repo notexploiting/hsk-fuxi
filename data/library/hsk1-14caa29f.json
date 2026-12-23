@@ -1,0 +1,39 @@
+{
+  "id": "hsk1-14caa29f",
+  "level": 1,
+  "style": "chat",
+  "topic": "约朋友见面但是迟到了",
+  "title": "今天谁请？",
+  "english": "Whose Treat Is It Today?",
+  "agents": {
+    "writer": "claude",
+    "editor": "codex",
+    "translator": "claude",
+    "pinyin": [
+      "local",
+      "codex-personal"
+    ],
+    "pinyinJudge": "claude",
+    "auditor": "codex-personal"
+  },
+  "paragraphs": [
+    [
+      {"speaker":"小雨","zh":"在哪儿呢？","en":"Where are you?","words":[["在","zài"],["哪儿","nǎ r"],["呢","ne"]]},
+      {"speaker":"我","zh":"对不起对不起，在出租车上呢！","en":"Sorry, sorry, I'm in a taxi!","words":[["对不起","duì bu qǐ"],["对不起","duì bu qǐ"],["在","zài"],["出租车","chū zū chē"],["上","shàng"],["呢","ne"]]},
+      {"speaker":"我","zh":"下雨，车太多了。","en":"It's raining, and there's too much traffic.","words":[["下雨","xià yǔ"],["车","chē"],["太","tài"],["多","duō"],["了","le"]]},
+      {"speaker":"小雨","zh":"十二点能来吗？","en":"Can you get here by twelve?","words":[["十","shí"],["二","èr"],["点","diǎn"],["能","néng"],["来","lái"],["吗","ma"]]},
+      {"speaker":"我","zh":"来不了，得十二点二十。","en":"I can't make it by then. It'll have to be twelve twenty.","words":[["来","lái"],["不","bu"],["了","liǎo"],["得","děi"],["十","shí"],["二","èr"],["点","diǎn"],["二","èr"],["十","shí"]]},
+      {"speaker":"我","zh":"你先点菜，今天我请！","en":"You go ahead and order. Lunch is on me today!","words":[["你","nǐ"],["先","xiān"],["点","diǎn"],["菜","cài"],["今天","jīn tiān"],["我","wǒ"],["请","qǐng"]]},
+      {"speaker":"小雨","zh":"点不了，我在家呢。","en":"I can't order. I'm at home.","words":[["点","diǎn"],["不","bu"],["了","liǎo"],["我","wǒ"],["在","zài"],["家","jiā"],["呢","ne"]]},
+      {"speaker":"小雨","zh":"下雨，打不上车。","en":"It's raining, and I can't get a taxi.","words":[["下雨","xià yǔ"],["打","dǎ"],["不","bu"],["上","shàng"],["车","chē"]]},
+      {"speaker":"我","zh":"那今天你请！","en":"Then it's your treat today!","words":[["那","nà"],["今天","jīn tiān"],["你","nǐ"],["请","qǐng"]]}
+    ]
+  ],
+  "notes": [
+      {"zh":"在出租车上呢","en":"Here, 呢 at the end of the statement emphasizes the speaker's current situation, and 我在家呢 works the same way."},
+      {"zh":"来不了","en":"Verb + 不了 (bu liǎo) means you are unable to do something, so this is \"can't come\", and 点不了 is \"can't order\"."},
+      {"zh":"得十二点二十","en":"得 is read děi here and means \"it will have to be\", giving the earliest time that is possible."},
+      {"zh":"今天我请","en":"请 here means to pay for someone else's meal, not \"please\" or \"invite\"."},
+      {"zh":"打不上车","en":"打车 means to take a taxi, and putting 不上 in the middle shows that you can't manage to get one."}
+  ]
+}
