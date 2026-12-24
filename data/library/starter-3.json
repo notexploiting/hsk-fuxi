@@ -1,0 +1,40 @@
+{
+  "id": "starter-3",
+  "level": 3,
+  "style": "story",
+  "topic": "借来的自行车",
+  "title": "借来的自行车",
+  "english": "The borrowed bicycle",
+  "agents": {
+    "writer": "codex",
+    "translator": "claude",
+    "pinyin": [
+      "local",
+      "codex-personal"
+    ],
+    "pinyinJudge": "codex",
+    "auditor": "claude",
+    "meanings": [
+      "claude",
+      "codex",
+      "codex-personal"
+    ]
+  },
+  "paragraphs": [
+    [
+      {"zh":"周末，我想骑自行车去公园。","en":"This weekend I want to cycle to the park.","words":[["周末","zhōu mò","weekend","weekend"],["我","wǒ","I","I; me; my"],["想","xiǎng","to want to","to desire; to want (to)"],["骑","qí","to ride","to ride (a horse, bike etc)"],["自行车","zì xíng chē","bicycle","bicycle; bike"],["去","qù","to go to","to go to (a place)"],["公园","gōng yuán","park","park (for public recreation)"]]},
+      {"zh":"可是我的自行车坏了。","en":"But my bicycle is broken.","words":[["可是","kě shì","but","but; however"],["我","wǒ","my","I; me; my"],["的","de","(possessive)","of; ~'s (possessive particle)"],["自行车","zì xíng chē","bicycle","bicycle; bike"],["坏","huài","broken","broken"],["了","le","(change of state)","(modal particle indicating change of state, situation now)"]]}
+    ],
+    [
+      {"zh":"邻居说：“你可以用我的。”","en":"My neighbor says, “You can use mine.”","words":[["邻居","lín jū","neighbor","neighbor"],["说","shuō","to say","to speak; to talk; to say"],["你","nǐ","you","you (informal, as opposed to courteous 您)"],["可以","kě yǐ","may","may"],["用","yòng","to use","to use"],["我","wǒ","my","I; me; my"],["的","de","(the one belonging to)","(used to form a nominal expression)"]],"phrases":[["我的","mine"]]},
+      {"zh":"回来的时候，我把车洗干净，还给了他。","en":"When I get back, I wash the bicycle and return it to him.","words":[["回来","huí lái","to come back","to return; to come back"],["的","de","(links description to noun)","(used after an attribute)"],["时候","shí hou","time","time"],["我","wǒ","I","I; me; my"],["把","bǎ","(before the object)","(used to put the object before the verb: 把 + {noun} + {verb})"],["车","chē","bicycle","vehicle"],["洗","xǐ","to wash","to wash; to bathe"],["干净","gān jìng","clean","clean"],["还","huán","to return","to return"],["给","gěi","to","to"],["了","le","(completed action)","(completed action marker)"],["他","tā","him","he; him (used for either sex when the sex is unknown or unimportant)"]],"phrases":[["的时候","when"]]},
+      {"zh":"他看着车说：“比以前漂亮多了！”","en":"He looks at the bicycle and says, “It looks much nicer than before!”","words":[["他","tā","he","he; him (used for either sex when the sex is unknown or unimportant)"],["看","kàn","to look at","to see; to look at"],["着","zhe","(ongoing action)","aspect particle indicating action in progress or ongoing state"],["车","chē","bicycle","vehicle"],["说","shuō","to say","to speak; to talk; to say"],["比","bǐ","than","(followed by a noun and adjective) more {adj.} than {noun}"],["以前","yǐ qián","before","before"],["漂亮","piào liang","nice-looking","pretty"],["多","duō","much","many; much"],["了","le","(emphasizes the degree)","(modal particle intensifying preceding clause)"]],"phrases":[["多了","much more (after an adjective)"]]}
+    ]
+  ],
+  "notes": [
+      {"zh":"我的","en":"The noun after 的 can be dropped when it is clear, so in the neighbor's words this means \"mine\", that is, my bicycle."},
+      {"zh":"把……洗干净","en":"把 puts the object before the verb, and 干净 after 洗 gives the result: washed until clean."},
+      {"zh":"还给了他","en":"Here 还 is read huán and means \"return\", not hái \"still\", and 给 after it introduces the person who gets the thing back."},
+      {"zh":"比以前漂亮多了","en":"In a comparison with 比, 多了 after the adjective means \"much more\", so this means much nicer than before."}
+  ]
+}

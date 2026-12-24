@@ -1,0 +1,41 @@
+{
+  "id": "starter-1",
+  "level": 1,
+  "style": "story",
+  "topic": "两杯茶",
+  "title": "两杯茶",
+  "english": "Two cups of tea",
+  "agents": {
+    "writer": "codex",
+    "translator": "codex",
+    "pinyin": [
+      "local",
+      "codex-personal"
+    ],
+    "pinyinJudge": "codex",
+    "auditor": "claude",
+    "meanings": [
+      "claude",
+      "codex",
+      "codex-personal"
+    ]
+  },
+  "paragraphs": [
+    [
+      {"zh":"今天，妈妈来我家。","en":"Mom is coming to my home today.","words":[["今天","jīn tiān","today","today"],["妈妈","mā ma","Mom","mother"],["来","lái","to come","to come"],["我","wǒ","my","I; me; my"],["家","jiā","home","home"]]},
+      {"zh":"我问妈妈：“你喝水吗？”","en":"I ask Mom, “Would you like water?”","words":[["我","wǒ","I","I; me; my"],["问","wèn","to ask","to ask; to inquire"],["妈妈","mā ma","Mom","mother"],["你","nǐ","you","you (informal, as opposed to courteous 您)"],["喝","hē","to drink","to drink"],["水","shuǐ","water","water"],["吗","ma","(question)","(question particle for \"yes-no\" questions)"]]}
+    ],
+    [
+      {"zh":"妈妈说：“我想喝茶。”","en":"Mom says, “I'd like tea.”","words":[["妈妈","mā ma","Mom","mother"],["说","shuō","to say","to speak; to talk; to say"],["我","wǒ","I","I; me; my"],["想","xiǎng","to want to","to desire; to want (to)"],["喝","hē","to drink","to drink"],["茶","chá","tea","tea"]]},
+      {"zh":"我拿了两个杯子。","en":"I get two cups.","words":[["我","wǒ","I","I; me; my"],["拿","ná","to get","to take"],["了","le","(completed action)","(completed action marker)"],["两","liǎng","two","two"],["个","ge","(measure word for cups)","(classifier used before a noun that has no specific classifier)"],["杯子","bēi zi","cup","cup"]]},
+      {"zh":"我们坐下喝茶。","en":"We sit down and drink tea.","words":[["我们","wǒ men","we","we"],["坐下","zuò xià","to sit down","to sit down"],["喝","hē","to drink","to drink"],["茶","chá","tea","tea"]]}
+    ]
+  ],
+  "notes": [
+      {"zh":"来我家","en":"A destination can follow 来 directly, as 我家 does here."},
+      {"zh":"你喝水吗？","en":"In this situation, the yes-or-no question is an offer of water."},
+      {"zh":"想喝茶","en":"Before a verb, 想 can express what someone would like to do."},
+      {"zh":"拿了","en":"The 了 after 拿 marks the action as completed, even though the English story uses the present tense."},
+      {"zh":"坐下喝茶","en":"Chinese can put these two actions side by side without a word for “and.”"}
+  ]
+}

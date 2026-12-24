@@ -14,29 +14,33 @@
       "codex-personal"
     ],
     "pinyinJudge": "codex",
-    "auditor": "claude"
+    "auditor": "claude",
+    "meanings": [
+      "claude",
+      "codex"
+    ]
   },
   "paragraphs": [
     [
-      {"zh":"（小林看了看手机。）","en":"(Xiaolin checks their phone.)","words":[["小林","xiǎo lín"],["看","kàn"],["了","le"],["看","kan"],["手机","shǒu jī"]]},
-      {"speaker":"小林","zh":"走吧，再不走就没车了。","en":"Let’s go, or we’ll miss the last ride.","words":[["走","zǒu"],["吧","ba"],["再","zài"],["不","bù"],["走","zǒu"],["就","jiù"],["没","méi"],["车","chē"],["了","le"]]},
-      {"speaker":"小周","zh":"还有一首呢。","en":"But there’s still one more song.","words":[["还有","hái yǒu"],["一","yì"],["首","shǒu"],["呢","ne"]]},
-      {"speaker":"小林","zh":"你点的？","en":"Did you pick it?","words":[["你","nǐ"],["点","diǎn"],["的","de"]]},
-      {"speaker":"小周","zh":"你点的。","en":"You picked it.","words":[["你","nǐ"],["点","diǎn"],["的","de"]]},
-      {"zh":"（小林看了一眼电视，笑了。）","en":"(Xiaolin glances at the TV and smiles.)","words":[["小林","xiǎo lín"],["看","kàn"],["了","le"],["一","yì"],["眼","yǎn"],["电视","diàn shì"],["笑","xiào"],["了","le"]]}
+      {"zh":"（小林看了看手机。）","en":"(Xiaolin checks their phone.)","words":[["小林","xiǎo lín","Xiaolin (name)"],["看","kàn","to look at","to see; to look at"],["了","le","(completed action)","(completed action marker)"],["看","kan","(repeated verb: a quick look)","to see; to look at"],["手机","shǒu jī","cell phone","cell phone"]],"phrases":[["看了看","to take a quick look at"]]},
+      {"speaker":"小林","zh":"走吧，再不走就没车了。","en":"Let’s go, or we’ll miss the last ride.","words":[["走","zǒu","to leave","to leave"],["吧","ba","(suggestion)","(modal particle indicating suggestion or surmise)"],["再","zài","any longer","again; once more; re-"],["不","bù","not","no; not so"],["走","zǒu","to leave","to leave"],["就","jiù","then","(after a suppositional clause) in that case; then"],["没","méi","to not have"],["车","chē","ride, transport","vehicle"],["了","le","(change of situation)","(modal particle indicating change of state, situation now)"]],"phrases":[["再不走","if we don't leave now"]]},
+      {"speaker":"小周","zh":"还有一首呢。","en":"But there’s still one more song.","words":[["还有","hái yǒu","there is still","still"],["一","yì","one","one"],["首","shǒu","(measure word for songs)","classifier for poems, songs etc"],["呢","ne","(situation still continuing)","(at the end of a declarative sentence) particle indicating continuation of a state or action"]]},
+      {"speaker":"小林","zh":"你点的？","en":"Did you pick it?","words":[["你","nǐ","you","you (informal, as opposed to courteous 您)"],["点","diǎn","to pick (a song)","to choose"],["的","de","(stresses who did it)","(used at the end of a declarative sentence for emphasis)"]]},
+      {"speaker":"小周","zh":"你点的。","en":"You picked it.","words":[["你","nǐ","you","you (informal, as opposed to courteous 您)"],["点","diǎn","to pick (a song)","to choose"],["的","de","(stresses who did it)","(used at the end of a declarative sentence for emphasis)"]]},
+      {"zh":"（小林看了一眼电视，笑了。）","en":"(Xiaolin glances at the TV and smiles.)","words":[["小林","xiǎo lín","Xiaolin (name)"],["看","kàn","to look at","to see; to look at"],["了","le","(completed action)","(completed action marker)"],["一","yì","one","one"],["眼","yǎn","(measure word for glances)"],["电视","diàn shì","TV","television; TV"],["笑","xiào","to smile","to laugh; to smile"],["了","le","(completed action)","(completed action marker)"]],"phrases":[["看了一眼","to glance at"]]}
     ],
     [
-      {"speaker":"小周","zh":"你上次还说不会唱这首呢。","en":"But last time you said you didn’t know how to sing this one.","words":[["你","nǐ"],["上次","shàng cì"],["还","hái"],["说","shuō"],["不","bú"],["会","huì"],["唱","chàng"],["这","zhè"],["首","shǒu"],["呢","ne"]]},
-      {"speaker":"小林","zh":"上次人太多了。","en":"There were too many people last time.","words":[["上次","shàng cì"],["人","rén"],["太","tài"],["多","duō"],["了","le"]]},
-      {"zh":"（小周拿了个麦克风给小林。）","en":"(Xiaozhou hands Xiaolin a microphone.)","words":[["小周","xiǎo zhōu"],["拿","ná"],["了","le"],["个","ge"],["麦克风","mài kè fēng"],["给","gěi"],["小林","xiǎo lín"]]},
-      {"speaker":"小林","zh":"那车呢？","en":"What about the ride, though?","words":[["那","nà"],["车","chē"],["呢","ne"]]},
-      {"speaker":"小周","zh":"唱完一起打车回去吧。","en":"Let’s finish the song and take a cab back together.","words":[["唱","chàng"],["完","wán"],["一起","yì qǐ"],["打车","dǎ chē"],["回去","huí qu"],["吧","ba"]]}
+      {"speaker":"小周","zh":"你上次还说不会唱这首呢。","en":"But last time you said you didn’t know how to sing this one.","words":[["你","nǐ","you","you (informal, as opposed to courteous 您)"],["上次","shàng cì","last time","last time"],["还","hái","even (contrary to now)","even"],["说","shuō","to say","to speak; to talk; to say"],["不","bú","not","no; not so"],["会","huì","to know how to","can; to have the skill; to know how to"],["唱","chàng","to sing","to sing"],["这","zhè","this","(bound form) this; these (followed by a classifier) (in this sense, commonly pr. [zhèi], esp. in Beijing)"],["首","shǒu","(measure word for songs)","classifier for poems, songs etc"],["呢","ne","(emphasizes the statement)","particle indicating strong affirmation"]]},
+      {"speaker":"小林","zh":"上次人太多了。","en":"There were too many people last time.","words":[["上次","shàng cì","last time","last time"],["人","rén","people","person; people"],["太","tài","too","too (much)"],["多","duō","many","many; much"],["了","le","(emphasis, with 太)","(modal particle intensifying preceding clause)"]]},
+      {"zh":"（小周拿了个麦克风给小林。）","en":"(Xiaozhou hands Xiaolin a microphone.)","words":[["小周","xiǎo zhōu","Xiaozhou (name)"],["拿","ná","to take","to take"],["了","le","(completed action)","(completed action marker)"],["个","ge","(measure word for microphones)","(classifier used before a noun that has no specific classifier)"],["麦克风","mài kè fēng","microphone","microphone (loanword)"],["给","gěi","to (marks the recipient)","to"],["小林","xiǎo lín","Xiaolin (name)"]]},
+      {"speaker":"小林","zh":"那车呢？","en":"What about the ride, though?","words":[["那","nà","then, in that case","then (in that case)"],["车","chē","ride, transport","vehicle"],["呢","ne","(what about ...?)","particle indicating that a previously asked question is to be applied to the preceding word (\"What about ...?\", \"And ...?\")"]]},
+      {"speaker":"小周","zh":"唱完一起打车回去吧。","en":"Let’s finish the song and take a cab back together.","words":[["唱","chàng","to sing","to sing"],["完","wán","to finish","to finish"],["一起","yì qǐ","together","together"],["打车","dǎ chē","to take a taxi","to take a taxi (in town)"],["回去","huí qu","to go back","to go back"],["吧","ba","(suggestion)","(modal particle indicating suggestion or surmise)"]]}
     ],
     [
-      {"speaker":"小林","zh":"那你跟我一起唱。","en":"Then you have to sing it with me.","words":[["那","nà"],["你","nǐ"],["跟","gēn"],["我","wǒ"],["一起","yì qǐ"],["唱","chàng"]]},
-      {"speaker":"小周","zh":"好，你先来。","en":"Okay, you go first.","words":[["好","hǎo"],["你","nǐ"],["先","xiān"],["来","lái"]]},
-      {"zh":"（小林还没开口，小周就唱了起来。）","en":"(Xiaozhou starts singing before Xiaolin can even sing a note.)","words":[["小林","xiǎo lín"],["还","hái"],["没","méi"],["开口","kāi kǒu"],["小周","xiǎo zhōu"],["就","jiù"],["唱","chàng"],["了","le"],["起来","qǐ lai"]]},
-      {"speaker":"小林","zh":"不是让我先唱吗？","en":"Didn’t you tell me to sing first?","words":[["不","bú"],["是","shì"],["让","ràng"],["我","wǒ"],["先","xiān"],["唱","chàng"],["吗","ma"]]}
+      {"speaker":"小林","zh":"那你跟我一起唱。","en":"Then you have to sing it with me.","words":[["那","nà","then, in that case","then (in that case)"],["你","nǐ","you","you (informal, as opposed to courteous 您)"],["跟","gēn","with","with"],["我","wǒ","me","I; me; my"],["一起","yì qǐ","together","together"],["唱","chàng","to sing","to sing"]]},
+      {"speaker":"小周","zh":"好，你先来。","en":"Okay, you go first.","words":[["好","hǎo","okay","all right!"],["你","nǐ","you","you (informal, as opposed to courteous 您)"],["先","xiān","first","first"],["来","lái","to do it (sing)","(used as a substitute for a more specific verb)"]],"phrases":[["你先来","you go first"]]},
+      {"zh":"（小林还没开口，小周就唱了起来。）","en":"(Xiaozhou starts singing before Xiaolin can even sing a note.)","words":[["小林","xiǎo lín","Xiaolin (name)"],["还","hái","still, yet","still"],["没","méi","have not","(negative prefix for verbs) have not; not"],["开口","kāi kǒu","to open one's mouth","to open one's mouth"],["小周","xiǎo zhōu","Xiaozhou (name)"],["就","jiù","already (that early)","(after a clause of action) as soon as; immediately after"],["唱","chàng","to sing","to sing"],["了","le","(completed action)","(completed action marker)"],["起来","qǐ lai","(starting to do something)","(after a verb) indicating the beginning and continuation of an action or a state"]],"phrases":[["唱了起来","to start singing"]]},
+      {"speaker":"小林","zh":"不是让我先唱吗？","en":"Didn’t you tell me to sing first?","words":[["不","bú","not","(bound form) not; un-"],["是","shì","to be","to be (followed by substantives only)"],["让","ràng","to tell (someone to do)","to have sb do sth"],["我","wǒ","me","I; me; my"],["先","xiān","first","first"],["唱","chàng","to sing","to sing"],["吗","ma","(question)","(question particle for \"yes-no\" questions)"]],"phrases":[["不是","didn't ...? (reminding of something already said)"]]}
     ]
   ],
   "notes": [

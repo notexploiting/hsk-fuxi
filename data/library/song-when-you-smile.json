@@ -14,38 +14,42 @@
       "codex-personal"
     ],
     "pinyinJudge": "codex",
-    "auditor": "codex"
+    "auditor": "codex",
+    "meanings": [
+      "claude",
+      "codex-personal"
+    ]
   },
   "paragraphs": [
     [
-      {"zh":"你笑起来","en":"When you smile","words":[["你","nǐ"],["笑","xiào"],["起来","qǐ lai"]]},
-      {"zh":"像夏天的太阳","en":"you're like the summer sun","words":[["像","xiàng"],["夏天","xià tiān"],["的","de"],["太阳","tài yáng"]]},
-      {"zh":"你笑起来","en":"When you smile","words":[["你","nǐ"],["笑","xiào"],["起来","qǐ lai"]]},
-      {"zh":"世界都变甜了","en":"the whole world turns sweet","words":[["世界","shì jiè"],["都","dōu"],["变","biàn"],["甜","tián"],["了","le"]]}
+      {"zh":"你笑起来","en":"When you smile","words":[["你","nǐ","you","you (informal, as opposed to courteous 您)"],["笑","xiào","to smile","to laugh; to smile"],["起来","qǐ lai","(action starts and continues)","(after a verb) indicating the beginning and continuation of an action or a state"]],"phrases":[["笑起来","to smile (when smiling)"]]},
+      {"zh":"像夏天的太阳","en":"you're like the summer sun","words":[["像","xiàng","to be like","to be like"],["夏天","xià tiān","summer","summer"],["的","de","(links summer to sun)","of; ~'s (possessive particle)"],["太阳","tài yáng","sun","sun"]]},
+      {"zh":"你笑起来","en":"When you smile","words":[["你","nǐ","you","you (informal, as opposed to courteous 您)"],["笑","xiào","to smile","to laugh; to smile"],["起来","qǐ lai","(action starts and continues)","(after a verb) indicating the beginning and continuation of an action or a state"]],"phrases":[["笑起来","to smile (when smiling)"]]},
+      {"zh":"世界都变甜了","en":"the whole world turns sweet","words":[["世界","shì jiè","world","world"],["都","dōu","entirely","all; both; entirely"],["变","biàn","to become","to become different"],["甜","tián","sweet","sweet"],["了","le","(change of state)","(modal particle indicating change of state, situation now)"]]}
     ],
     [
-      {"zh":"你的眼睛","en":"Your eyes","words":[["你","nǐ"],["的","de"],["眼睛","yǎn jing"]]},
-      {"zh":"像天上的星星","en":"are like stars in the sky","words":[["像","xiàng"],["天上","tiān shàng"],["的","de"],["星星","xīng xing"]]},
-      {"zh":"你说一句话","en":"You say just one thing","words":[["你","nǐ"],["说","shuō"],["一句话","yí jù huà"]]},
-      {"zh":"我就快乐一整天","en":"and I'm happy the whole day","words":[["我","wǒ"],["就","jiù"],["快乐","kuài lè"],["一","yì"],["整天","zhěng tiān"]]}
+      {"zh":"你的眼睛","en":"Your eyes","words":[["你","nǐ","you","you (informal, as opposed to courteous 您)"],["的","de","(possessive)","of; ~'s (possessive particle)"],["眼睛","yǎn jing","eye","eye"]]},
+      {"zh":"像天上的星星","en":"are like stars in the sky","words":[["像","xiàng","to be like","to be like"],["天上","tiān shàng","in the sky"],["的","de","(links description to noun)","(used after an attribute)"],["星星","xīng xing","star","(coll.) a star; the stars in the sky"]]},
+      {"zh":"你说一句话","en":"You say just one thing","words":[["你","nǐ","you","you (informal, as opposed to courteous 您)"],["说","shuō","to say","to speak; to talk; to say"],["一句话","yí jù huà","one sentence"]]},
+      {"zh":"我就快乐一整天","en":"and I'm happy the whole day","words":[["我","wǒ","I","I; me; my"],["就","jiù","then, right away","(after a clause of action) as soon as; immediately after"],["快乐","kuài lè","happy","happy; joyful"],["一","yì","one","one"],["整天","zhěng tiān","whole day","whole day"]],"phrases":[["一整天","the whole day"]]}
     ],
     [
-      {"zh":"如果你难过","en":"If you're sad","words":[["如果","rú guǒ"],["你","nǐ"],["难过","nán guò"]]},
-      {"zh":"我就给你讲故事","en":"I'll tell you stories","words":[["我","wǒ"],["就","jiù"],["给","gěi"],["你","nǐ"],["讲","jiǎng"],["故事","gù shi"]]},
-      {"zh":"如果你生气","en":"If you're angry","words":[["如果","rú guǒ"],["你","nǐ"],["生气","shēng qì"]]},
-      {"zh":"我就做你喜欢的菜","en":"I'll cook the dishes you like","words":[["我","wǒ"],["就","jiù"],["做","zuò"],["你","nǐ"],["喜欢","xǐ huan"],["的","de"],["菜","cài"]]},
-      {"zh":"只有你开心","en":"Only when you're happy","words":[["只有","zhǐ yǒu"],["你","nǐ"],["开心","kāi xīn"]]},
-      {"zh":"我才开心","en":"am I happy","words":[["我","wǒ"],["才","cái"],["开心","kāi xīn"]]}
+      {"zh":"如果你难过","en":"If you're sad","words":[["如果","rú guǒ","if","if"],["你","nǐ","you","you (informal, as opposed to courteous 您)"],["难过","nán guò","to feel sad","to feel sad"]]},
+      {"zh":"我就给你讲故事","en":"I'll tell you stories","words":[["我","wǒ","I","I; me; my"],["就","jiù","then","(after a suppositional clause) in that case; then"],["给","gěi","to","to"],["你","nǐ","you","you (informal, as opposed to courteous 您)"],["讲","jiǎng","to tell","to speak"],["故事","gù shi","story","narrative; story; tale"]]},
+      {"zh":"如果你生气","en":"If you're angry","words":[["如果","rú guǒ","if","if"],["你","nǐ","you","you (informal, as opposed to courteous 您)"],["生气","shēng qì","angry","angry"]]},
+      {"zh":"我就做你喜欢的菜","en":"I'll cook the dishes you like","words":[["我","wǒ","I","I; me; my"],["就","jiù","then","(after a suppositional clause) in that case; then"],["做","zuò","to cook","to make; to produce"],["你","nǐ","you","you (informal, as opposed to courteous 您)"],["喜欢","xǐ huan","to like","to like; to be fond of"],["的","de","(links description to noun)","(used after an attribute)"],["菜","cài","dish","dish (type of food)"]]},
+      {"zh":"只有你开心","en":"Only when you're happy","words":[["只有","zhǐ yǒu","only if","(used in combination with 才) it is only if one ... (that one can ...) (Example: 只有通过治疗才能痊愈 \"the only way to cure it is with therapy\")"],["你","nǐ","you","you (informal, as opposed to courteous 您)"],["开心","kāi xīn","to feel happy","to feel happy"]]},
+      {"zh":"我才开心","en":"am I happy","words":[["我","wǒ","I","I; me; my"],["才","cái","only then","then and only then"],["开心","kāi xīn","to feel happy","to feel happy"]]}
     ],
     [
-      {"zh":"你笑起来","en":"When you smile","words":[["你","nǐ"],["笑","xiào"],["起来","qǐ lai"]]},
-      {"zh":"真的很可爱","en":"you're truly adorable","words":[["真的","zhēn de"],["很","hěn"],["可爱","kě ài"]]},
-      {"zh":"你笑起来","en":"When you smile","words":[["你","nǐ"],["笑","xiào"],["起来","qǐ lai"]]},
-      {"zh":"我的心就跳得好快","en":"my heart beats so fast","words":[["我","wǒ"],["的","de"],["心","xīn"],["就","jiù"],["跳","tiào"],["得","de"],["好","hǎo"],["快","kuài"]]},
-      {"zh":"别问我为什么","en":"Don't ask me why","words":[["别","bié"],["问","wèn"],["我","wǒ"],["为什么","wèi shén me"]]},
-      {"zh":"我也不知道","en":"I don't know either","words":[["我","wǒ"],["也","yě"],["不","bù"],["知道","zhī dào"]]},
-      {"zh":"我只知道","en":"I only know","words":[["我","wǒ"],["只","zhǐ"],["知道","zhī dào"]]},
-      {"zh":"我喜欢你笑","en":"I love it when you smile","words":[["我","wǒ"],["喜欢","xǐ huan"],["你","nǐ"],["笑","xiào"]]}
+      {"zh":"你笑起来","en":"When you smile","words":[["你","nǐ","you","you (informal, as opposed to courteous 您)"],["笑","xiào","to smile","to laugh; to smile"],["起来","qǐ lai","(starting and continuing)","(after a verb) indicating the beginning and continuation of an action or a state"]],"phrases":[["笑起来","to smile, when smiling"]]},
+      {"zh":"真的很可爱","en":"you're truly adorable","words":[["真的","zhēn de","really","really, truly, indeed"],["很","hěn","very","very"],["可爱","kě ài","adorable","adorable"]]},
+      {"zh":"你笑起来","en":"When you smile","words":[["你","nǐ","you","you (informal, as opposed to courteous 您)"],["笑","xiào","to smile","to laugh; to smile"],["起来","qǐ lai","(starting and continuing)","(after a verb) indicating the beginning and continuation of an action or a state"]],"phrases":[["笑起来","to smile, when smiling"]]},
+      {"zh":"我的心就跳得好快","en":"my heart beats so fast","words":[["我","wǒ","I","I; me; my"],["的","de","(possessive)","of; ~'s (possessive particle)"],["心","xīn","heart","heart"],["就","jiù","then","(after a clause of action) as soon as; immediately after"],["跳","tiào","to beat","to palpitate"],["得","de","(links verb to its description)","structural particle: used after a verb (or adjective as main verb), linking it to following phrase indicating effect, degree, possibility etc"],["好","hǎo","so","(before an adjective for exclamatory effect) so"],["快","kuài","fast","rapid"]]},
+      {"zh":"别问我为什么","en":"Don't ask me why","words":[["别","bié","don't","don't ...!"],["问","wèn","to ask","to ask; to inquire"],["我","wǒ","me","I; me; my"],["为什么","wèi shén me","why","why?"]]},
+      {"zh":"我也不知道","en":"I don't know either","words":[["我","wǒ","I","I; me; my"],["也","yě","also","(adverb) also; both ... and ... (before predicates only)"],["不","bù","not","(bound form) not; un-"],["知道","zhī dào","to know","to know; to become aware of"]]},
+      {"zh":"我只知道","en":"I only know","words":[["我","wǒ","I","I; me; my"],["只","zhǐ","only","only"],["知道","zhī dào","to know","to know; to become aware of"]]},
+      {"zh":"我喜欢你笑","en":"I love it when you smile","words":[["我","wǒ","I","I; me; my"],["喜欢","xǐ huan","to like","to like; to be fond of"],["你","nǐ","you","you (informal, as opposed to courteous 您)"],["笑","xiào","to smile","to laugh; to smile"]]}
     ]
   ],
   "notes": [

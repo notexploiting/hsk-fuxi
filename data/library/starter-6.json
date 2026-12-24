@@ -1,0 +1,39 @@
+{
+  "id": "starter-6",
+  "level": 6,
+  "style": "story",
+  "topic": "地图上的空白",
+  "title": "地图上的空白",
+  "english": "A blank on the map",
+  "agents": {
+    "writer": "codex",
+    "translator": "claude",
+    "pinyin": [
+      "local",
+      "codex-personal"
+    ],
+    "pinyinJudge": "codex",
+    "auditor": "claude",
+    "meanings": [
+      "claude",
+      "codex",
+      "codex-personal"
+    ]
+  },
+  "paragraphs": [
+    [
+      {"zh":"整理旧地图时，我发现河边的一块空地始终没有名称。","en":"While sorting old maps, I notice a vacant lot beside the river that has always lacked a name.","words":[["整理","zhěng lǐ","to sort","to sort out"],["旧","jiù","old","old"],["地图","dì tú","map","map"],["时","shí","when, while","when"],["我","wǒ","I","I; me; my"],["发现","fā xiàn","to notice","to notice; to become aware of"],["河","hé","river","river"],["边","biān","beside","suffix of a noun of locality"],["的","de","(links description to noun)","(used after an attribute)"],["一","yí","a","a (article)"],["块","kuài","(measure word for plots of land)","classifier for pieces of cloth, cake, soap etc"],["空地","kòng dì","vacant lot","vacant land"],["始终","shǐ zhōng","all along","all along"],["没有","méi yǒu","to not have","to not have"],["名称","míng chēng","name","name (of a thing)"]]},
+      {"zh":"附近的居民却能准确地描述那里每一棵树的位置。","en":"Yet the nearby residents can describe the exact location of every tree there.","words":[["附近","fù jìn","nearby","nearby; neighboring"],["的","de","(links description to noun)","(used after an attribute)"],["居民","jū mín","resident","resident; inhabitant"],["却","què","yet","yet"],["能","néng","to be able to","to be able to"],["准确","zhǔn què","exact","accurate; exact; precise"],["地","de","(marks an adverbial modifier)","structural particle: used before a verb or adjective, linking it to preceding modifying adverbial adjunct"],["描述","miáo shù","to describe","to describe"],["那里","nà lǐ","there","there; that place"],["每","měi","every","every"],["一","yì","one","one"],["棵","kē","(measure word for trees)","classifier for trees, cabbages, plants etc"],["树","shù","tree","tree"],["的","de","(possessive)","of; ~'s (possessive particle)"],["位置","wèi zhi","location","position"]]}
+    ],
+    [
+      {"zh":"一位老人建议，与其匆忙命名，不如先记录大家的回忆。","en":"An older resident suggests recording everyone's memories first instead of rushing to name it.","words":[["一","yí","an","a (article)"],["位","wèi","(polite measure word for people)","classifier for people (honorific)"],["老人","lǎo rén","elderly person","old man or woman"],["建议","jiàn yì","to suggest","to propose; to suggest; to recommend"],["与其","yǔ qí","rather than","与其 A 如 B (rather than A, better to B)"],["匆忙","cōng máng","hurriedly","hurried"],["命名","mìng míng","to give a name","to give a name to"],["不如","bù rú","it would be better to","it would be better to"],["先","xiān","first","first"],["记录","jì lù","to record","to record"],["大家","dà jiā","everyone","everyone"],["的","de","(possessive)","of; ~'s (possessive particle)"],["回忆","huí yì","memory","memories"]]},
+      {"zh":"于是，地图的空白处渐渐填满了故事。","en":"And so the blank space on the map gradually fills with stories.","words":[["于是","yú shì","and so","thereupon; as a result; consequently; thus; hence"],["地图","dì tú","map","map"],["的","de","(possessive)","of; ~'s (possessive particle)"],["空白","kòng bái","blank","blank space"],["处","chù","place","place"],["渐渐","jiàn jiàn","gradually","gradually"],["填","tián","to fill","to fill or stuff"],["满","mǎn","full","full"],["了","le","(completed action)","(completed action marker)"],["故事","gù shi","story","narrative; story; tale"]]}
+    ]
+  ],
+  "notes": [
+      {"zh":"与其……不如……","en":"This pattern rejects the first option and recommends the second, like \"rather than A, better to B.\""},
+      {"zh":"却","en":"This word marks a contrast with what came before, and it goes after the subject, not at the start of the sentence."},
+      {"zh":"每一棵树","en":"每 needs a measure word before the noun, and 棵 is the one used for trees and plants."},
+      {"zh":"填满了","en":"满 after the verb 填 shows the result, so the phrase means filled until full."}
+  ]
+}

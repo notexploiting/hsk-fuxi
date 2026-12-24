@@ -3,7 +3,6 @@ import { mkdirSync, rmSync } from "node:fs";
 import { join } from "node:path";
 import { fsrs, createEmptyCard } from "ts-fsrs";
 import {
-  read,
   dictionary,
   editions,
   library,
@@ -191,11 +190,6 @@ PRAGMA user_version=1`);
       countCharacters(body),
     );
   }
-  read("readings.json").forEach(([title, en, p], i) => {
-    const id = "starter-" + (i + 1);
-    if (!one("select id from readings where id=?", id))
-      addReading(id, title, en, i + 1, "2.0", p);
-  });
   // Library files can be corrected after installation. Replace a changed reading
   // and keep the learner's status and place. Delete and insert so that the search
   // index triggers run.

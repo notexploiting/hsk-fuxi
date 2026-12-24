@@ -14,30 +14,35 @@
       "claude"
     ],
     "pinyinJudge": "codex",
-    "auditor": "codex"
+    "auditor": "codex",
+    "meanings": [
+      "claude",
+      "codex",
+      "codex-personal"
+    ]
   },
   "paragraphs": [
     [
-      {"speaker":"小雨","zh":"老师，这个字怎么读？","en":"Mr. Wang, how do you read this character?","words":[["老师","lǎo shī"],["这","zhè"],["个","ge"],["字","zì"],["怎么","zěn me"],["读","dú"]]},
-      {"speaker":"王老师","zh":"哪个？","en":"Which one?","words":[["哪","nǎ"],["个","ge"]]},
-      {"speaker":"小雨","zh":"这个，“大”后面的。","en":"This one, the one after \"big.\"","words":[["这","zhè"],["个","ge"],["大","dà"],["后面","hòu mian"],["的","de"]]},
-      {"speaker":"王老师","zh":"我看看，“回家的时候买六个大……”","en":"Let me see. \"On your way home, buy six big...\"","words":[["我","wǒ"],["看","kàn"],["看","kan"],["回家","huí jiā"],["的","de"],["时候","shí hou"],["买","mǎi"],["六","liù"],["个","ge"],["大","dà"]]},
-      {"speaker":"王老师","zh":"是不是“杯子”的“杯”？","en":"Is it the \"bēi\" in \"bēizi,\" the word for \"cup\"?","words":[["是不是","shì bu shì"],["杯子","bēi zi"],["的","de"],["杯","bēi"]]},
-      {"speaker":"小雨","zh":"后面没有“子”。","en":"There's no \"zǐ\" after it.","words":[["后面","hòu mian"],["没有","méi yǒu"],["子","zǐ"]]}
+      {"speaker":"小雨","zh":"老师，这个字怎么读？","en":"Mr. Wang, how do you read this character?","words":[["老师","lǎo shī","teacher","teacher"],["这","zhè","this","(bound form) this; these (followed by a classifier) (in this sense, commonly pr. [zhèi], esp. in Beijing)"],["个","ge","(measure word for characters)","(classifier used before a noun that has no specific classifier)"],["字","zì","character","character"],["怎么","zěn me","how","how?"],["读","dú","to pronounce","to pronounce"]]},
+      {"speaker":"王老师","zh":"哪个？","en":"Which one?","words":[["哪","nǎ","which","which? (interrogative, followed by classifier or numeral-classifier)"],["个","ge","(measure word for characters)","(classifier used before a noun that has no specific classifier)"]]},
+      {"speaker":"小雨","zh":"这个，“大”后面的。","en":"This one, the one after \"big.\"","words":[["这","zhè","this","(bound form) this; these (followed by a classifier) (in this sense, commonly pr. [zhèi], esp. in Beijing)"],["个","ge","(measure word for characters)","(classifier used before a noun that has no specific classifier)"],["大","dà","big","big; large; great"],["后面","hòu mian","after","behind; near the end; at the back"],["的","de","the one that is","(used to form a nominal expression)"]]},
+      {"speaker":"王老师","zh":"我看看，“回家的时候买六个大……”","en":"Let me see. \"On your way home, buy six big...\"","words":[["我","wǒ","I","I; me; my"],["看","kàn","to look at","to see; to look at"],["看","kan","to look","to see; to look at"],["回家","huí jiā","to return home","to return home"],["的","de","(links description to noun)","(used after an attribute)"],["时候","shí hou","time","time"],["买","mǎi","to buy","to buy"],["六","liù","six","six"],["个","ge","(measure word for things)","(classifier used before a noun that has no specific classifier)"],["大","dà","big","big; large; great"]],"phrases":[["的时候","when"],["看看","to take a quick look"]]},
+      {"speaker":"王老师","zh":"是不是“杯子”的“杯”？","en":"Is it the \"bēi\" in \"bēizi,\" the word for \"cup\"?","words":[["是不是","shì bu shì","is it or not","is or isn't"],["杯子","bēi zi","cup","cup"],["的","de","(belonging to)","of; ~'s (possessive particle)"],["杯","bēi","cup","cup"]]},
+      {"speaker":"小雨","zh":"后面没有“子”。","en":"There's no \"zǐ\" after it.","words":[["后面","hòu mian","after it","behind; near the end; at the back"],["没有","méi yǒu","there is not","doesn't exist"],["子","zǐ","(noun ending, as in 杯子)","(noun suffix)"]]}
     ],
     [
-      {"speaker":"王老师","zh":"这是谁写的？","en":"Who wrote this?","words":[["这","zhè"],["是","shì"],["谁","shéi"],["写","xiě"],["的","de"]]},
-      {"speaker":"小雨","zh":"我爸爸。","en":"My dad.","words":[["我","wǒ"],["爸爸","bà ba"]]},
-      {"speaker":"王老师","zh":"你爸爸是医生吗？","en":"Is your dad a doctor?","words":[["你","nǐ"],["爸爸","bà ba"],["是","shì"],["医生","yī shēng"],["吗","ma"]]},
-      {"speaker":"小雨","zh":"是，老师怎么看出来的？","en":"Yes. How could you tell?","words":[["是","shì"],["老师","lǎo shī"],["怎么","zěn me"],["看","kàn"],["出来","chū lai"],["的","de"]]},
-      {"speaker":"王老师","zh":"看字看出来的。","en":"From the handwriting.","words":[["看","kàn"],["字","zì"],["看","kàn"],["出来","chū lai"],["的","de"]]},
-      {"speaker":"王老师","zh":"你打电话问问他。","en":"Give him a call and ask him.","words":[["你","nǐ"],["打电话","dǎ diàn huà"],["问","wèn"],["问","wen"],["他","tā"]]},
-      {"speaker":"小雨","zh":"老师，你看，爸爸来了！","en":"Look, Mr. Wang, my dad's here!","words":[["老师","lǎo shī"],["你","nǐ"],["看","kàn"],["爸爸","bà ba"],["来","lái"],["了","le"]]}
+      {"speaker":"王老师","zh":"这是谁写的？","en":"Who wrote this?","words":[["这","zhè","this","(pronoun) this; these"],["是","shì","(emphasizes who did it)","(adverb for emphatic assertion)"],["谁","shéi","who","who"],["写","xiě","to write","to write"],["的","de","(closes the focus construction)","(used at the end of a declarative sentence for emphasis)"]],"phrases":[["是谁写的","who wrote it"]]},
+      {"speaker":"小雨","zh":"我爸爸。","en":"My dad.","words":[["我","wǒ","my","I; me; my"],["爸爸","bà ba","dad","(coll.) father; dad"]]},
+      {"speaker":"王老师","zh":"你爸爸是医生吗？","en":"Is your dad a doctor?","words":[["你","nǐ","your","you (informal, as opposed to courteous 您)"],["爸爸","bà ba","dad","(coll.) father; dad"],["是","shì","to be","to be (followed by substantives only)"],["医生","yī shēng","doctor","doctor"],["吗","ma","(yes-no question)","(question particle for \"yes-no\" questions)"]]},
+      {"speaker":"小雨","zh":"是，老师怎么看出来的？","en":"Yes. How could you tell?","words":[["是","shì","yes","correct; right; true"],["老师","lǎo shī","teacher","teacher"],["怎么","zěn me","how","how?"],["看","kàn","to look at","to see; to look at"],["出来","chū lai","(shows figuring something out)","(after a verb, indicates coming out, completion of an action, or ability to discern or detect)"],["的","de","(stresses how it happened)","(used at the end of a declarative sentence for emphasis)"]],"phrases":[["看出来","to tell by looking"]]},
+      {"speaker":"王老师","zh":"看字看出来的。","en":"From the handwriting.","words":[["看","kàn","to look at","to see; to look at"],["字","zì","handwriting","character"],["看","kàn","to look at","to see; to look at"],["出来","chū lai","(shows figuring something out)","(after a verb, indicates coming out, completion of an action, or ability to discern or detect)"],["的","de","(stresses how it happened)","(used at the end of a declarative sentence for emphasis)"]],"phrases":[["看出来","to tell by looking"]]},
+      {"speaker":"王老师","zh":"你打电话问问他。","en":"Give him a call and ask him.","words":[["你","nǐ","you","you (informal, as opposed to courteous 您)"],["打电话","dǎ diàn huà","to make a phone call","to make a telephone call"],["问","wèn","to ask","to ask; to inquire"],["问","wen","(repeated: softens the suggestion)","to ask; to inquire"],["他","tā","him","he; him (used for either sex when the sex is unknown or unimportant)"]],"phrases":[["问问","to ask briefly"]]},
+      {"speaker":"小雨","zh":"老师，你看，爸爸来了！","en":"Look, Mr. Wang, my dad's here!","words":[["老师","lǎo shī","teacher","teacher"],["你","nǐ","you","you (informal, as opposed to courteous 您)"],["看","kàn","to look","to see; to look at"],["爸爸","bà ba","dad","(coll.) father; dad"],["来","lái","to come","to come"],["了","le","(new situation)","(modal particle indicating change of state, situation now)"]]}
     ],
     [
-      {"speaker":"爸爸","zh":"小雨，回家了！","en":"Xiaoyu, time to go home!","words":[["小雨","xiǎo yǔ"],["回家","huí jiā"],["了","le"]]},
-      {"speaker":"小雨","zh":"爸爸，你来看看，这个字怎么读？","en":"Dad, come take a look. How do you read this character?","words":[["爸爸","bà ba"],["你","nǐ"],["来","lái"],["看","kàn"],["看","kan"],["这","zhè"],["个","ge"],["字","zì"],["怎么","zěn me"],["读","dú"]]},
-      {"speaker":"爸爸","zh":"这……这是我写的吗？","en":"Did... did I write this?","words":[["这","zhè"],["这","zhè"],["是","shì"],["我","wǒ"],["写","xiě"],["的","de"],["吗","ma"]]}
+      {"speaker":"爸爸","zh":"小雨，回家了！","en":"Xiaoyu, time to go home!","words":[["小雨","xiǎo yǔ","Xiaoyu (name)"],["回家","huí jiā","to return home","to return home"],["了","le","(new situation: time to go)","(modal particle indicating change of state, situation now)"]]},
+      {"speaker":"小雨","zh":"爸爸，你来看看，这个字怎么读？","en":"Dad, come take a look. How do you read this character?","words":[["爸爸","bà ba","dad","(coll.) father; dad"],["你","nǐ","you","you (informal, as opposed to courteous 您)"],["来","lái","to come","to come"],["看","kàn","to look at","to see; to look at"],["看","kan","(repeated verb: a quick look)","to see; to look at"],["这","zhè","this","(bound form) this; these (followed by a classifier) (in this sense, commonly pr. [zhèi], esp. in Beijing)"],["个","ge","(measure word for characters)","(classifier used before a noun that has no specific classifier)"],["字","zì","character","character"],["怎么","zěn me","how","how?"],["读","dú","to pronounce","to pronounce"]],"phrases":[["看看","to take a look"]]},
+      {"speaker":"爸爸","zh":"这……这是我写的吗？","en":"Did... did I write this?","words":[["这","zhè","this","(pronoun) this; these"],["这","zhè","this","(pronoun) this; these"],["是","shì","to be","to be (followed by substantives only)"],["我","wǒ","I","I; me; my"],["写","xiě","to write","to write"],["的","de","(with 是, stresses who did it)","(used at the end of a declarative sentence for emphasis)"],["吗","ma","(yes-no question)","(question particle for \"yes-no\" questions)"]]}
     ]
   ],
   "notes": [

@@ -14,36 +14,40 @@
       "codex-personal"
     ],
     "pinyinJudge": "codex",
-    "auditor": "codex"
+    "auditor": "codex",
+    "meanings": [
+      "claude",
+      "codex-personal"
+    ]
   },
   "paragraphs": [
     [
-      {"zh":"我以为自己很聪明","en":"I thought I was so smart","words":[["我","wǒ"],["以为","yǐ wéi"],["自己","zì jǐ"],["很","hěn"],["聪明","cōng ming"]]},
-      {"zh":"不会为了谁哭","en":"I'd never cry over anyone","words":[["不","bú"],["会","huì"],["为了","wèi le"],["谁","shéi"],["哭","kū"]]},
-      {"zh":"可是遇到你以后","en":"But after I met you","words":[["可是","kě shì"],["遇到","yù dào"],["你","nǐ"],["以后","yǐ hòu"]]},
-      {"zh":"我还是为你哭了","en":"I ended up crying over you","words":[["我","wǒ"],["还是","hái shi"],["为","wèi"],["你","nǐ"],["哭","kū"],["了","le"]]}
+      {"zh":"我以为自己很聪明","en":"I thought I was so smart","words":[["我","wǒ","I","I; me; my"],["以为","yǐ wéi","to think (mistakenly)","to think (i.e. to take it to be true that ...) (Usually there is an implication that the notion is mistaken – except when expressing one's own current opinion.)"],["自己","zì jǐ","myself","oneself"],["很","hěn","very","very"],["聪明","cōng ming","smart","smart"]]},
+      {"zh":"不会为了谁哭","en":"I'd never cry over anyone","words":[["不","bú","not","(bound form) not; un-"],["会","huì","would","to be likely to; to be sure to"],["为了","wèi le","for, because of","for; for the purpose of; in order to"],["谁","shéi","anyone","who"],["哭","kū","to cry","to cry; to weep"]]},
+      {"zh":"可是遇到你以后","en":"But after I met you","words":[["可是","kě shì","but","but; however"],["遇到","yù dào","to meet","to meet; to run into; to come across"],["你","nǐ","you","you (informal, as opposed to courteous 您)"],["以后","yǐ hòu","after","after"]]},
+      {"zh":"我还是为你哭了","en":"I ended up crying over you","words":[["我","wǒ","I","I; me; my"],["还是","hái shi","still, in the end","still (as before)"],["为","wèi","because of","because of"],["你","nǐ","you","you (informal, as opposed to courteous 您)"],["哭","kū","to cry","to cry; to weep"],["了","le","(completed action)","(completed action marker)"]]}
     ],
     [
-      {"zh":"你说你很忙","en":"You say you're busy","words":[["你","nǐ"],["说","shuō"],["你","nǐ"],["很","hěn"],["忙","máng"]]},
-      {"zh":"我说没关系","en":"I say it's fine","words":[["我","wǒ"],["说","shuō"],["没关系","méi guān xi"]]},
-      {"zh":"你说你要走","en":"You say you have to go","words":[["你","nǐ"],["说","shuō"],["你","nǐ"],["要","yào"],["走","zǒu"]]},
-      {"zh":"我说我等你","en":"I say I'll wait for you","words":[["我","wǒ"],["说","shuō"],["我","wǒ"],["等","děng"],["你","nǐ"]]}
+      {"zh":"你说你很忙","en":"You say you're busy","words":[["你","nǐ","you","you (informal, as opposed to courteous 您)"],["说","shuō","to say","to speak; to talk; to say"],["你","nǐ","you","you (informal, as opposed to courteous 您)"],["很","hěn","(links subject to adjective)","(adverb of degree)"],["忙","máng","busy","busy"]]},
+      {"zh":"我说没关系","en":"I say it's fine","words":[["我","wǒ","I","I; me; my"],["说","shuō","to say","to speak; to talk; to say"],["没关系","méi guān xi","it's fine","it doesn't matter"]]},
+      {"zh":"你说你要走","en":"You say you have to go","words":[["你","nǐ","you","you (informal, as opposed to courteous 您)"],["说","shuō","to say","to speak; to talk; to say"],["你","nǐ","you","you (informal, as opposed to courteous 您)"],["要","yào","to have to","need to; should"],["走","zǒu","to leave","to leave"]]},
+      {"zh":"我说我等你","en":"I say I'll wait for you","words":[["我","wǒ","I","I; me; my"],["说","shuō","to say","to speak; to talk; to say"],["我","wǒ","I","I; me; my"],["等","děng","to wait for","to wait for"],["你","nǐ","you","you (informal, as opposed to courteous 您)"]]}
     ],
     [
-      {"zh":"没办法不爱你","en":"I can't help loving you","words":[["没","méi"],["办法","bàn fǎ"],["不","bú"],["爱","ài"],["你","nǐ"]]},
-      {"zh":"没有办法","en":"I can't help it","words":[["没有","méi yǒu"],["办法","bàn fǎ"]]},
-      {"zh":"我选择相信你","en":"I choose to believe you","words":[["我","wǒ"],["选择","xuǎn zé"],["相信","xiāng xìn"],["你","nǐ"]]},
-      {"zh":"相信你会回来","en":"I believe that you'll come back","words":[["相信","xiāng xìn"],["你","nǐ"],["会","huì"],["回来","huí lái"]]},
-      {"zh":"没办法不爱你","en":"I can't help loving you","words":[["没","méi"],["办法","bàn fǎ"],["不","bú"],["爱","ài"],["你","nǐ"]]},
-      {"zh":"真的没有办法","en":"I really can't help it","words":[["真的","zhēn de"],["没有","méi yǒu"],["办法","bàn fǎ"]]},
-      {"zh":"其实我也知道","en":"Actually I know too","words":[["其实","qí shí"],["我","wǒ"],["也","yě"],["知道","zhī dào"]]},
-      {"zh":"有些话不用说","en":"some words don't need saying","words":[["有些","yǒu xiē"],["话","huà"],["不用","bú yòng"],["说","shuō"]]}
+      {"zh":"没办法不爱你","en":"I can't help loving you","words":[["没","méi","to not have","(negative prefix for verbs) have not; not"],["办法","bàn fǎ","way","way (of doing sth)"],["不","bú","not","(bound form) not; un-"],["爱","ài","to love","to love; to be fond of; to like"],["你","nǐ","you","you (informal, as opposed to courteous 您)"]],"phrases":[["没办法不","to be unable to help (doing something)"]]},
+      {"zh":"没有办法","en":"I can't help it","words":[["没有","méi yǒu","to not have","to not have"],["办法","bàn fǎ","way","way (of doing sth)"]],"phrases":[["没有办法","to be unable to help it"]]},
+      {"zh":"我选择相信你","en":"I choose to believe you","words":[["我","wǒ","I","I; me; my"],["选择","xuǎn zé","to choose","to select"],["相信","xiāng xìn","to believe","to be convinced (that sth is true); to believe; to accept sth as true"],["你","nǐ","you","you (informal, as opposed to courteous 您)"]]},
+      {"zh":"相信你会回来","en":"I believe that you'll come back","words":[["相信","xiāng xìn","to believe","to be convinced (that sth is true); to believe; to accept sth as true"],["你","nǐ","you","you (informal, as opposed to courteous 您)"],["会","huì","will","to be likely to; to be sure to"],["回来","huí lái","to come back","to return; to come back"]]},
+      {"zh":"没办法不爱你","en":"I can't help loving you","words":[["没","méi","to not have","(negative prefix for verbs) have not; not"],["办法","bàn fǎ","way","way (of doing sth)"],["不","bú","not","(bound form) not; un-"],["爱","ài","to love","to love; to be fond of; to like"],["你","nǐ","you","you (informal, as opposed to courteous 您)"]],"phrases":[["没办法不","to be unable to help (doing something)"]]},
+      {"zh":"真的没有办法","en":"I really can't help it","words":[["真的","zhēn de","really","really, truly, indeed"],["没有","méi yǒu","to not have","to not have"],["办法","bàn fǎ","way","way (of doing sth)"]],"phrases":[["没有办法","to be unable to help it"]]},
+      {"zh":"其实我也知道","en":"Actually I know too","words":[["其实","qí shí","actually","actually; in fact; really"],["我","wǒ","I","I; me; my"],["也","yě","too","(adverb) also; both ... and ... (before predicates only)"],["知道","zhī dào","to know","to know; to become aware of"]]},
+      {"zh":"有些话不用说","en":"some words don't need saying","words":[["有些","yǒu xiē","some","some"],["话","huà","words","words"],["不用","bú yòng","to not need to","need not"],["说","shuō","to say","to speak; to talk; to say"]]}
     ],
     [
-      {"zh":"别人都说","en":"Everyone else says","words":[["别人","bié ren"],["都","dōu"],["说","shuō"]]},
-      {"zh":"你只是想玩玩","en":"You just want to play around","words":[["你","nǐ"],["只是","zhǐ shì"],["想","xiǎng"],["玩","wán"],["玩","wan"]]},
-      {"zh":"可是我愿意","en":"But I'm willing","words":[["可是","kě shì"],["我","wǒ"],["愿意","yuàn yì"]]},
-      {"zh":"为你再试一次","en":"to try once more for you","words":[["为","wèi"],["你","nǐ"],["再","zài"],["试","shì"],["一","yí"],["次","cì"]]}
+      {"zh":"别人都说","en":"Everyone else says","words":[["别人","bié ren","other people","other people; others; other person"],["都","dōu","all","all; both; entirely"],["说","shuō","to say","to speak; to talk; to say"]]},
+      {"zh":"你只是想玩玩","en":"You just want to play around","words":[["你","nǐ","you","you (informal, as opposed to courteous 您)"],["只是","zhǐ shì","just","merely; only; just; nothing but"],["想","xiǎng","to want to","to desire; to want (to)"],["玩","wán","to fool around","to trifle with"],["玩","wan","(repeated verb: casually, a bit)","to trifle with"]],"phrases":[["玩玩","to play around, not be serious about love"]]},
+      {"zh":"可是我愿意","en":"But I'm willing","words":[["可是","kě shì","but","but; however"],["我","wǒ","I","I; me; my"],["愿意","yuàn yì","to be willing","willing (to do sth)"]]},
+      {"zh":"为你再试一次","en":"to try once more for you","words":[["为","wèi","for","for"],["你","nǐ","you","you (informal, as opposed to courteous 您)"],["再","zài","again","again; once more; re-"],["试","shì","to try","to try"],["一","yí","one","one"],["次","cì","(measure word for times)","classifier for enumerated events: time"]]}
     ]
   ],
   "notes": [

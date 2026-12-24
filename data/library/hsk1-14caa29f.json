@@ -14,19 +14,24 @@
       "codex-personal"
     ],
     "pinyinJudge": "claude",
-    "auditor": "codex-personal"
+    "auditor": "codex-personal",
+    "meanings": [
+      "claude",
+      "codex",
+      "codex-personal"
+    ]
   },
   "paragraphs": [
     [
-      {"speaker":"小雨","zh":"在哪儿呢？","en":"Where are you?","words":[["在","zài"],["哪儿","nǎ r"],["呢","ne"]]},
-      {"speaker":"我","zh":"对不起对不起，在出租车上呢！","en":"Sorry, sorry, I'm in a taxi!","words":[["对不起","duì bu qǐ"],["对不起","duì bu qǐ"],["在","zài"],["出租车","chū zū chē"],["上","shàng"],["呢","ne"]]},
-      {"speaker":"我","zh":"下雨，车太多了。","en":"It's raining, and there's too much traffic.","words":[["下雨","xià yǔ"],["车","chē"],["太","tài"],["多","duō"],["了","le"]]},
-      {"speaker":"小雨","zh":"十二点能来吗？","en":"Can you get here by twelve?","words":[["十","shí"],["二","èr"],["点","diǎn"],["能","néng"],["来","lái"],["吗","ma"]]},
-      {"speaker":"我","zh":"来不了，得十二点二十。","en":"I can't make it by then. It'll have to be twelve twenty.","words":[["来","lái"],["不","bu"],["了","liǎo"],["得","děi"],["十","shí"],["二","èr"],["点","diǎn"],["二","èr"],["十","shí"]]},
-      {"speaker":"我","zh":"你先点菜，今天我请！","en":"You go ahead and order. Lunch is on me today!","words":[["你","nǐ"],["先","xiān"],["点","diǎn"],["菜","cài"],["今天","jīn tiān"],["我","wǒ"],["请","qǐng"]]},
-      {"speaker":"小雨","zh":"点不了，我在家呢。","en":"I can't order. I'm at home.","words":[["点","diǎn"],["不","bu"],["了","liǎo"],["我","wǒ"],["在","zài"],["家","jiā"],["呢","ne"]]},
-      {"speaker":"小雨","zh":"下雨，打不上车。","en":"It's raining, and I can't get a taxi.","words":[["下雨","xià yǔ"],["打","dǎ"],["不","bu"],["上","shàng"],["车","chē"]]},
-      {"speaker":"我","zh":"那今天你请！","en":"Then it's your treat today!","words":[["那","nà"],["今天","jīn tiān"],["你","nǐ"],["请","qǐng"]]}
+      {"speaker":"小雨","zh":"在哪儿呢？","en":"Where are you?","words":[["在","zài","to be at","(of sb or sth) to be (located) at"],["哪儿","nǎ r","where","where?"],["呢","ne","(question about location)","particle for inquiring about location (\"Where is ...?\")"]]},
+      {"speaker":"我","zh":"对不起对不起，在出租车上呢！","en":"Sorry, sorry, I'm in a taxi!","words":[["对不起","duì bu qǐ","sorry","I'm sorry; excuse me; I beg your pardon"],["对不起","duì bu qǐ","sorry","I'm sorry; excuse me; I beg your pardon"],["在","zài","to be at","(of sb or sth) to be (located) at"],["出租车","chū zū chē","taxi","taxi"],["上","shàng","in, on (a vehicle)","(noun suffix) on; above"],["呢","ne","(ongoing state)","(at the end of a declarative sentence) particle indicating continuation of a state or action"]]},
+      {"speaker":"我","zh":"下雨，车太多了。","en":"It's raining, and there's too much traffic.","words":[["下雨","xià yǔ","to rain","to rain"],["车","chē","car","car"],["太","tài","too","too (much)"],["多","duō","many","many; much"],["了","le","(emphasis, with 太)","(modal particle intensifying preceding clause)"]]},
+      {"speaker":"小雨","zh":"十二点能来吗？","en":"Can you get here by twelve?","words":[["十","shí","ten","ten"],["二","èr","two","two"],["点","diǎn","o'clock","o'clock"],["能","néng","to be able to","to be able to"],["来","lái","to come","to come"],["吗","ma","(yes-no question)","(question particle for \"yes-no\" questions)"]]},
+      {"speaker":"我","zh":"来不了，得十二点二十。","en":"I can't make it by then. It'll have to be twelve twenty.","words":[["来","lái","to come","to come"],["不","bu","not (able to)","(bound form) not; un-"],["了","liǎo","to manage to","to achieve"],["得","děi","to have to","to have to"],["十","shí","ten","ten"],["二","èr","two","two"],["点","diǎn","o'clock","o'clock"],["二","èr","two","two"],["十","shí","ten","ten"]],"phrases":[["来不了","to be unable to make it by then"]]},
+      {"speaker":"我","zh":"你先点菜，今天我请！","en":"You go ahead and order. Lunch is on me today!","words":[["你","nǐ","you","you (informal, as opposed to courteous 您)"],["先","xiān","first","first"],["点","diǎn","to order (food)","to order (food in a restaurant)"],["菜","cài","dish","dish (type of food)"],["今天","jīn tiān","today","today"],["我","wǒ","I","I; me; my"],["请","qǐng","to treat (pay for others)","to treat (to a meal etc)"]]},
+      {"speaker":"小雨","zh":"点不了，我在家呢。","en":"I can't order. I'm at home.","words":[["点","diǎn","to order (food)","to order (food in a restaurant)"],["不","bu","not (able to)","(bound form) not; un-"],["了","liǎo","to manage to","to achieve"],["我","wǒ","I","I; me; my"],["在","zài","to be at","(of sb or sth) to be (located) at"],["家","jiā","home","home"],["呢","ne","(ongoing state)","(at the end of a declarative sentence) particle indicating continuation of a state or action"]],"phrases":[["点不了","to be unable to order"]]},
+      {"speaker":"小雨","zh":"下雨，打不上车。","en":"It's raining, and I can't get a taxi.","words":[["下雨","xià yǔ","to rain","to rain"],["打","dǎ","to hail"],["不","bu","not (able to)","(bound form) not; un-"],["上","shàng","(complement marking success)"],["车","chē","taxi","car"]],"phrases":[["打不上车","to be unable to get a taxi"]]},
+      {"speaker":"我","zh":"那今天你请！","en":"Then it's your treat today!","words":[["那","nà","then, in that case","then (in that case)"],["今天","jīn tiān","today","today"],["你","nǐ","you","you (informal, as opposed to courteous 您)"],["请","qǐng","to treat (pay for others)","to treat (to a meal etc)"]]}
     ]
   ],
   "notes": [

@@ -14,46 +14,50 @@
       "codex-personal"
     ],
     "pinyinJudge": "codex",
-    "auditor": "codex-personal"
+    "auditor": "codex-personal",
+    "meanings": [
+      "claude",
+      "codex-personal"
+    ]
   },
   "paragraphs": [
     [
-      {"zh":"春天的花开了","en":"In spring the flowers bloomed","words":[["春天","chūn tiān"],["的","de"],["花","huā"],["开","kāi"],["了","le"]]},
-      {"zh":"草也绿了","en":"and the grass turned green","words":[["草","cǎo"],["也","yě"],["绿","lǜ"],["了","le"]]},
-      {"zh":"你说等到树上的鸟","en":"You said once the birds in the trees","words":[["你","nǐ"],["说","shuō"],["等到","děng dào"],["树","shù"],["上","shang"],["的","de"],["鸟","niǎo"]]},
-      {"zh":"都唱起了歌","en":"all started singing","words":[["都","dōu"],["唱","chàng"],["起","qǐ"],["了","le"],["歌","gē"]]},
-      {"zh":"你就回来","en":"you'd come back","words":[["你","nǐ"],["就","jiù"],["回来","huí lái"]]}
+      {"zh":"春天的花开了","en":"In spring the flowers bloomed","words":[["春天","chūn tiān","spring","spring (season)"],["的","de","(links spring to flowers)","(used after an attribute)"],["花","huā","flower","flower"],["开","kāi","to bloom","to open (transitive or intransitive)"],["了","le","(change of state)","(modal particle indicating change of state, situation now)"]]},
+      {"zh":"草也绿了","en":"and the grass turned green","words":[["草","cǎo","grass","grass"],["也","yě","also","(adverb) also; both ... and ... (before predicates only)"],["绿","lǜ","to turn green","green"],["了","le","(change of state)","(modal particle indicating change of state, situation now)"]]},
+      {"zh":"你说等到树上的鸟","en":"You said once the birds in the trees","words":[["你","nǐ","you","you (informal, as opposed to courteous 您)"],["说","shuō","to say","to speak; to talk; to say"],["等到","děng dào","once, by the time","by the time when (sth is ready etc)"],["树","shù","tree","tree"],["上","shang","in, on","(noun suffix) on; above"],["的","de","(links description to noun)","(used after an attribute)"],["鸟","niǎo","bird","bird"]]},
+      {"zh":"都唱起了歌","en":"all started singing","words":[["都","dōu","all","all; both; entirely"],["唱","chàng","to sing","to sing"],["起","qǐ","to start (after a verb)","verb suffix, to start"],["了","le","(completed action)","(completed action marker)"],["歌","gē","song","song"]],"phrases":[["唱起","to start singing"]]},
+      {"zh":"你就回来","en":"you'd come back","words":[["你","nǐ","you","you (informal, as opposed to courteous 您)"],["就","jiù","then, right after that","(after a clause of action) as soon as; immediately after"],["回来","huí lái","to come back","to return; to come back"]]}
     ],
     [
-      {"zh":"夏天的雨来了","en":"In summer the rain arrived","words":[["夏天","xià tiān"],["的","de"],["雨","yǔ"],["来","lái"],["了","le"]]},
-      {"zh":"天还是很热","en":"it was still very hot","words":[["天","tiān"],["还是","hái shì"],["很","hěn"],["热","rè"]]},
-      {"zh":"我一个人站在路口","en":"I stood alone at the crossroads","words":[["我","wǒ"],["一","yí"],["个","ge"],["人","rén"],["站","zhàn"],["在","zài"],["路口","lù kǒu"]]},
-      {"zh":"看着车","en":"watching the cars","words":[["看","kàn"],["着","zhe"],["车","chē"]]},
-      {"zh":"一辆一辆开过去","en":"go by one by one","words":[["一","yí"],["辆","liàng"],["一","yí"],["辆","liàng"],["开","kāi"],["过去","guò qu"]]}
+      {"zh":"夏天的雨来了","en":"In summer the rain arrived","words":[["夏天","xià tiān","summer","summer"],["的","de","(links summer to rain)","(used after an attribute)"],["雨","yǔ","rain","rain"],["来","lái","to come","to come"],["了","le","(change of state)","(modal particle indicating change of state, situation now)"]]},
+      {"zh":"天还是很热","en":"it was still very hot","words":[["天","tiān","weather"],["还是","hái shì","still","still (as before)"],["很","hěn","very","very"],["热","rè","hot","hot (of weather)"]]},
+      {"zh":"我一个人站在路口","en":"I stood alone at the crossroads","words":[["我","wǒ","I","I; me; my"],["一","yí","one","one"],["个","ge","(measure word for people)","(classifier used before a noun that has no specific classifier)"],["人","rén","person","person; people"],["站","zhàn","to stand","to stand"],["在","zài","at","(of sb or sth) to be (located) at"],["路口","lù kǒu","crossroads","intersection (of roads)"]],"phrases":[["一个人","alone, by oneself"]]},
+      {"zh":"看着车","en":"watching the cars","words":[["看","kàn","to watch","to watch"],["着","zhe","(ongoing action)","aspect particle indicating action in progress or ongoing state"],["车","chē","car","car"]]},
+      {"zh":"一辆一辆开过去","en":"go by one by one","words":[["一","yí","one","one"],["辆","liàng","(measure word for vehicles)","classifier for vehicles"],["一","yí","one","one"],["辆","liàng","(measure word for vehicles)","classifier for vehicles"],["开","kāi","to drive","(of ships, vehicles, troops etc) to start"],["过去","guò qu","past, by","(verb suffix)"]],"phrases":[["一辆一辆","one after another (of vehicles)"],["开过去","to drive past"]]}
     ],
     [
-      {"zh":"春 夏 秋 冬","en":"Spring, summer, autumn, winter","words":[["春","chūn"],["夏","xià"],["秋","qiū"],["冬","dōng"]]},
-      {"zh":"一年四个季节","en":"four seasons in a year","words":[["一","yì"],["年","nián"],["四","sì"],["个","ge"],["季节","jì jié"]]},
-      {"zh":"我每天都在想你","en":"I think of you every day","words":[["我","wǒ"],["每","měi"],["天","tiān"],["都","dōu"],["在","zài"],["想","xiǎng"],["你","nǐ"]]},
-      {"zh":"从来没有忘记","en":"I have never once forgotten","words":[["从来","cóng lái"],["没有","méi yǒu"],["忘记","wàng jì"]]},
-      {"zh":"春 夏 秋 冬","en":"Spring, summer, autumn, winter","words":[["春","chūn"],["夏","xià"],["秋","qiū"],["冬","dōng"]]},
-      {"zh":"时间过得太快","en":"time goes by too fast","words":[["时间","shí jiān"],["过","guò"],["得","de"],["太","tài"],["快","kuài"]]},
-      {"zh":"你在哪里","en":"Where are you?","words":[["你","nǐ"],["在","zài"],["哪里","nǎ lǐ"]]},
-      {"zh":"你记得我吗","en":"Do you remember me?","words":[["你","nǐ"],["记得","jì de"],["我","wǒ"],["吗","ma"]]}
+      {"zh":"春 夏 秋 冬","en":"Spring, summer, autumn, winter","words":[["春","chūn","spring","spring (season)"],["夏","xià","summer","summer"],["秋","qiū","autumn","autumn"],["冬","dōng","winter","winter"]]},
+      {"zh":"一年四个季节","en":"four seasons in a year","words":[["一","yì","one","one"],["年","nián","year","year"],["四","sì","four","four"],["个","ge","(measure word for seasons)","(classifier used before a noun that has no specific classifier)"],["季节","jì jié","season","season"]]},
+      {"zh":"我每天都在想你","en":"I think of you every day","words":[["我","wǒ","I","I; me; my"],["每","měi","every","every"],["天","tiān","day","day"],["都","dōu","(stresses every day, without exception)","all; both; entirely"],["在","zài","(action in progress)","(used before a verb to indicate an action in progress)"],["想","xiǎng","to miss","to miss (feel wistful about the absence of)"],["你","nǐ","you","you (informal, as opposed to courteous 您)"]]},
+      {"zh":"从来没有忘记","en":"I have never once forgotten","words":[["从来","cóng lái","ever, at any time","never (if used in negative sentence)"],["没有","méi yǒu","have not","haven't"],["忘记","wàng jì","to forget","to forget"]],"phrases":[["从来没有","never (up to now)"]]},
+      {"zh":"春 夏 秋 冬","en":"Spring, summer, autumn, winter","words":[["春","chūn","spring","spring (season)"],["夏","xià","summer","summer"],["秋","qiū","autumn","autumn"],["冬","dōng","winter","winter"]]},
+      {"zh":"时间过得太快","en":"time goes by too fast","words":[["时间","shí jiān","time","time"],["过","guò","to pass","to pass (time)"],["得","de","(links verb to description)","structural particle: used after a verb (or adjective as main verb), linking it to following phrase indicating effect, degree, possibility etc"],["太","tài","too","too (much)"],["快","kuài","fast","rapid"]]},
+      {"zh":"你在哪里","en":"Where are you?","words":[["你","nǐ","you","you (informal, as opposed to courteous 您)"],["在","zài","to be at","(of sb or sth) to be (located) at"],["哪里","nǎ lǐ","where","where?"]]},
+      {"zh":"你记得我吗","en":"Do you remember me?","words":[["你","nǐ","you","you (informal, as opposed to courteous 您)"],["记得","jì de","to remember","to remember"],["我","wǒ","me","I; me; my"],["吗","ma","(yes-no question)","(question particle for \"yes-no\" questions)"]]}
     ],
     [
-      {"zh":"秋天的月亮","en":"The autumn moon","words":[["秋天","qiū tiān"],["的","de"],["月亮","yuè liang"]]},
-      {"zh":"又圆又亮","en":"so round and bright","words":[["又","yòu"],["圆","yuán"],["又","yòu"],["亮","liàng"]]},
-      {"zh":"它说你在很远的地方","en":"It says you're somewhere far away","words":[["它","tā"],["说","shuō"],["你","nǐ"],["在","zài"],["很","hěn"],["远","yuǎn"],["的","de"],["地方","dì fang"]]},
-      {"zh":"也在看着它","en":"looking at it too","words":[["也","yě"],["在","zài"],["看","kàn"],["着","zhe"],["它","tā"]]}
+      {"zh":"秋天的月亮","en":"The autumn moon","words":[["秋天","qiū tiān","autumn","autumn"],["的","de","(links modifier to noun)","of; ~'s (possessive particle)"],["月亮","yuè liang","moon","the moon"]]},
+      {"zh":"又圆又亮","en":"so round and bright","words":[["又","yòu","both","both... and..."],["圆","yuán","round, full","(of the moon) full"],["又","yòu","and","both... and..."],["亮","liàng","bright","bright"]],"phrases":[["又圆又亮","both round and bright"]]},
+      {"zh":"它说你在很远的地方","en":"It says you're somewhere far away","words":[["它","tā","it","it"],["说","shuō","to say","to speak; to talk; to say"],["你","nǐ","you","you (informal, as opposed to courteous 您)"],["在","zài","to be at","(of sb or sth) to be (located) at"],["很","hěn","very","very"],["远","yuǎn","far away","far"],["的","de","(links description to noun)","(used after an attribute)"],["地方","dì fang","place","place"]]},
+      {"zh":"也在看着它","en":"looking at it too","words":[["也","yě","also","(adverb) also; both ... and ... (before predicates only)"],["在","zài","(action in progress)","(used before a verb to indicate an action in progress)"],["看","kàn","to look at","to see; to look at"],["着","zhe","(ongoing action)","aspect particle indicating action in progress or ongoing state"],["它","tā","it","it"]]}
     ],
     [
-      {"zh":"冬天刮风了","en":"In winter the wind began to blow","words":[["冬天","dōng tiān"],["刮风","guā fēng"],["了","le"]]},
-      {"zh":"下雪了","en":"the snow came down","words":[["下雪","xià xuě"],["了","le"]]},
-      {"zh":"我穿上你送的衣服","en":"I put on the clothes you gave me","words":[["我","wǒ"],["穿上","chuān shàng"],["你","nǐ"],["送","sòng"],["的","de"],["衣服","yī fu"]]},
-      {"zh":"一点儿也不冷","en":"and I'm not cold at all","words":[["一点儿","yì diǎn r"],["也","yě"],["不","bù"],["冷","lěng"]]},
-      {"zh":"因为我知道","en":"because I know","words":[["因为","yīn wèi"],["我","wǒ"],["知道","zhī dào"]]},
-      {"zh":"你一定会回来","en":"you'll surely come back","words":[["你","nǐ"],["一定","yí dìng"],["会","huì"],["回来","huí lái"]]}
+      {"zh":"冬天刮风了","en":"In winter the wind began to blow","words":[["冬天","dōng tiān","winter","winter"],["刮风","guā fēng","to be windy","to be windy"],["了","le","(new situation)","(modal particle indicating change of state, situation now)"]]},
+      {"zh":"下雪了","en":"the snow came down","words":[["下雪","xià xuě","to snow","to snow"],["了","le","(new situation)","(modal particle indicating change of state, situation now)"]]},
+      {"zh":"我穿上你送的衣服","en":"I put on the clothes you gave me","words":[["我","wǒ","I","I; me; my"],["穿上","chuān shàng","to put on","to put on (clothes etc)"],["你","nǐ","you","you (informal, as opposed to courteous 您)"],["送","sòng","to give as a present","to give (as a present)"],["的","de","(links description to noun)","(used after an attribute)"],["衣服","yī fu","clothes","clothes"]]},
+      {"zh":"一点儿也不冷","en":"and I'm not cold at all","words":[["一点儿","yì diǎn r","the least bit","(used in negative expressions) (not) the least bit"],["也","yě","(emphasis before a negative)","(adverb) also; both ... and ... (before predicates only)"],["不","bù","not","no; not so"],["冷","lěng","cold","cold"]],"phrases":[["一点儿也不","not at all"]]},
+      {"zh":"因为我知道","en":"because I know","words":[["因为","yīn wèi","because","because"],["我","wǒ","I","I; me; my"],["知道","zhī dào","to know","to know; to become aware of"]]},
+      {"zh":"你一定会回来","en":"you'll surely come back","words":[["你","nǐ","you","you (informal, as opposed to courteous 您)"],["一定","yí dìng","surely","surely"],["会","huì","will","to be likely to; to be sure to"],["回来","huí lái","to come back","to return; to come back"]]}
     ]
   ],
   "notes": [
