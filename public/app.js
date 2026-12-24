@@ -165,7 +165,7 @@ function language() {
 function shell() {
   document.documentElement.lang = p.immersion === "中文" ? "zh-CN" : "en";
   $("nav").replaceChildren(
-    ...["Library", "Vocabulary", "Review", "Settings"].map((s) =>
+    ...["Library", "Vocabulary", "Settings"].map((s) =>
       btn(s, () => go(s), page === s ? "active" : ""),
     ),
   );
@@ -191,7 +191,6 @@ function render() {
     : {
         Library: library,
         Vocabulary: vocabulary,
-        Review: review,
         Settings: settings,
       }[page]();
 }
@@ -231,7 +230,7 @@ function filters(kind) {
   );
 }
 const statuses = ["Unread", "In progress", "Read"],
-  states = ["New", "Learning", "Review", "Relearning", "Known"];
+  states = ["New", "Known"];
 function pages(rows) {
   return row(
     pageNo
@@ -749,11 +748,20 @@ async function gloss(target, token, s) {
   if (!target.classList.contains("selected")) return;
   const [form] = likelyFirst(x.forms, token.py);
   const found = inSentence(token, s);
-  const common = form && t("Common meanings") + ": " + form[1].slice(0, 2).join("; ");
+  const common = form && t("Common meanings") + ": " + commonMeaning(form);
   const box = $("#gloss");
   const translation = quiet("译", "Show translation", () =>
     translation.replaceWith(el("p", "", s.en)),
   );
+  const save = quiet("", "Save for Anki", async () => {
+    await toggleSaved(x, form, token.py, s.zh, found);
+    showSaved();
+  });
+  const showSaved = () => {
+    save.textContent = x.saved ? "已存" : "存";
+    save.setAttribute("aria-pressed", x.saved);
+  };
+  showSaved();
   box.replaceChildren(
     el(
       "p",
@@ -766,6 +774,7 @@ async function gloss(target, token, s) {
     row(
       quiet("听", "Play word", () => play([{ zh: token.w }], 0)),
       translation,
+      save,
       quiet("更多", "Word details", () => {
         closeGloss();
         return word(token.w, s.zh, token.py, false, found);
@@ -804,13 +813,6 @@ window.addEventListener("scroll", () => {
     if (s && s.id !== active) position(s).catch((e) => notice(e.message));
   }, 800);
 });
-const descriptions = {
-  New: "No reviews yet",
-  Learning: "Practising for the first time",
-  Review: "Scheduled for review",
-  Relearning: "Practising after a lapse",
-  Known: "Marked familiar by you",
-};
 // Several dictionary entries can share a pronunciation. Put the likely one
 // first: 只 zhī is far more often a measure word than "grain".
 function likelyFirst(forms, py) {
@@ -824,12 +826,27 @@ function likelyFirst(forms, py) {
 }
 // What a library reading says about a word in its sentence.
 const inSentence = (token, s) => ({
+  translation: s.en,
   en: token.en,
   sense: token.sense,
   phrases: (s.phrases ?? []).filter((x) => x.at <= token.at && x.end >= token.end),
 });
 const phraseLines = ({ phrases = [] }) =>
   phrases.map((x) => el("p", "", x.w + " = " + x.en));
+const commonMeaning = (form) => form?.[1].slice(0, 2).join("; ") ?? "";
+// Adds the word and its sentence to the Anki list, or takes it off again.
+async function toggleSaved(x, form, py, zh, found) {
+  if (x.saved) await api("unsaveWord", { w: x.w });
+  else
+    await api("saveWord", {
+      w: x.w,
+      py: py || form?.[0] || "",
+      en: found.en ?? commonMeaning(form),
+      zh,
+      translation: found.translation ?? "",
+    });
+  x.saved = !x.saved;
+}
 // All dictionary entries, with the sense used in the sentence marked.
 function senseList(forms, sense) {
   const used = forms.find(([, senses]) => senses.includes(sense));
@@ -852,10 +869,9 @@ async function word(w, context = "", py = "", exposure = true, found = {}) {
     if (r) {
       const known = await api("word", { w });
       r.familiar = r.familiar.filter((k) => k !== w);
-      if (["Review", "Known"].includes(known.familiarity)) r.familiar.push(w);
+      if (known.familiarity === "Known") r.familiar.push(w);
       drawReader();
     } else if (page === "Vocabulary") await vocabulary();
-    else if (page === "Review") await review();
     await word(w, context, py, false, found);
   }
   const senses = el(
@@ -896,52 +912,25 @@ async function word(w, context = "", py = "", exposure = true, found = {}) {
       ),
     ),
     el("hr"),
-    el("p", "", t(s) + " · " + t(descriptions[s])),
+    el("p", "", t(s)),
     el(
       "small",
       "",
-      t("Encounters") +
-        " " +
-        (x.encounters || 0) +
-        (x.due
-          ? " · " + t("Due") + " " + new Date(x.due).toLocaleString()
-          : ""),
+      t("Encounters") + " " + (x.encounters || 0),
+      x.seen
+        ? " · " + t("Last seen") + " " + new Date(x.seen).toLocaleString()
+        : null,
     ),
     row(
-      ...["Again", "Hard", "Good", "Easy"].map((v, i) =>
-        btn(v, async () => {
-          await api("rate", { w, rating: i + 1 });
-          await refresh();
-        }),
-      ),
+      btn(s === "Known" ? "Undo known" : "I know this word", async () => {
+        await api("known", { w, known: s !== "Known" });
+        await refresh();
+      }),
+      btn(x.saved ? "Remove from Anki list" : "Save for Anki", async () => {
+        await toggleSaved(x, forms[0], py, context, found);
+        await refresh();
+      }),
     ),
-    x.seen
-      ? el(
-          "small",
-          "",
-          t("Last seen") + " " + new Date(x.seen).toLocaleString(),
-        )
-      : null,
-    x.reviews.length
-      ? el(
-          "details",
-          "",
-          head("summary", "Recent ratings"),
-          ...x.reviews.map((review) =>
-            el(
-              "p",
-              "",
-              t(["", "Again", "Hard", "Good", "Easy"][review.rating]) +
-                " · " +
-                new Date(review.time).toLocaleString(),
-            ),
-          ),
-        )
-      : null,
-    btn(x.known ? "Undo known" : "I know this word", async () => {
-      await api("known", { w, known: !x.known });
-      await refresh();
-    }),
   );
 }
 async function character(c, back) {
@@ -984,6 +973,7 @@ async function vocabulary() {
         " / " +
         d.chars,
     ),
+    ...(d.saved.length ? [savedWords(d.saved)] : []),
     filters("Vocabulary"),
   );
   const list = el("div", "list bar");
@@ -1005,26 +995,46 @@ async function vocabulary() {
   main.append(list, pages(d.rows));
   if (!d.rows.length) main.append(head("p", "No matching words"));
 }
-async function review() {
-  const rows = await api("review");
-  main.replaceChildren(
-    head("h1", "Review"),
-    head(
-      "p",
-      rows.length
-        ? "Due for review"
-        : "No words due. Rate a word while reading to schedule it.",
+function savedWords(saved) {
+  return el(
+    "details",
+    "",
+    el("summary", "", t("Saved for Anki") + " · " + saved.length),
+    ...saved.map((x) =>
+      row(
+        el("span", "", [x.w, x.py, x.en, x.zh].filter(Boolean).join(" · ")),
+        btn("Remove", async () => {
+          await api("unsaveWord", { w: x.w });
+          await vocabulary();
+          main.querySelector("details")?.setAttribute("open", "");
+        }),
+      ),
+    ),
+    head("p", "In Anki, choose File → Import and select the downloaded file."),
+    row(
+      btn("Download for Anki", async () =>
+        download((await api("exportAnki")).text, "text/plain", "fuxi-anki.txt"),
+      ),
+      btn("Clear list", () =>
+        modal(
+          head("h2", "Remove all words from the Anki list?"),
+          btn("Clear list", async () => {
+            await api("clearSaved");
+            dialog.close();
+            await vocabulary();
+          }),
+        ),
+      ),
     ),
   );
-  for (const x of rows)
-    main.append(
-      el(
-        "div",
-        "card",
-        btn(x.w, () => word(x.w, x.context)),
-        el("p", "", x.context),
-      ),
-    );
+}
+function download(text, type, name) {
+  const url = URL.createObjectURL(new Blob([text], { type })),
+    a = el("a");
+  a.href = url;
+  a.download = name;
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
 }
 let epoch = 0,
   audio = null,
@@ -1243,18 +1253,13 @@ async function settings() {
   );
   const file = input("", "Restore backup", "file");
   file.accept = ".json";
-  const backup = btn("Export backup", async () => {
-    const url = URL.createObjectURL(
-        new Blob([JSON.stringify(await api("backup"))], {
-          type: "application/json",
-        }),
-      ),
-      a = el("a");
-    a.href = url;
-    a.download = "fuxi-backup.json";
-    a.click();
-    setTimeout(() => URL.revokeObjectURL(url), 1000);
-  });
+  const backup = btn("Export backup", async () =>
+    download(
+      JSON.stringify(await api("backup")),
+      "application/json",
+      "fuxi-backup.json",
+    ),
+  );
   const engine = () => choose("engine", ["Device", "Azure"], "Speech engine");
   const services = el(
     "details",
@@ -1262,7 +1267,7 @@ async function settings() {
     el("summary", "", t("AI and speech services")),
     head(
       "p",
-      "Optional. The library, reviews and device voices work without these.",
+      "Optional. The library and device voices work without these.",
     ),
     group(
       "Reading generation",
@@ -1324,6 +1329,7 @@ async function settings() {
         btn("Stop", stop),
       ),
     ),
+    importAnki(group),
     group(
       "Learner backup",
       backup,
@@ -1346,6 +1352,41 @@ async function settings() {
   ];
   if (page !== "Settings") return;
   main.replaceChildren(...sections.filter(Boolean));
+}
+function importAnki(group) {
+  const file = input("", "Anki file", "file");
+  file.accept = ".txt";
+  return group(
+    "Import known words from Anki",
+    head(
+      "p",
+      "In Anki, open Browse and search for your deck with -is:new, which leaves out cards you have not studied. Select all the cards, then choose Notes → Export Notes and Notes in Plain Text.",
+    ),
+    file,
+    btn("Import", async () => {
+      if (!file.files.length)
+        return notice("Choose a text file exported from Anki");
+      const text = await file.files[0].text();
+      const x = await api("importAnki", { text });
+      const count = (name, n) => el("p", "", t(name) + ": " + n);
+      modal(
+        el("h2", "", t("Words to mark as known") + ": " + x.added),
+        ...Object.entries(x.levels).map(([level, n]) =>
+          count(level === "0" ? "Outside this edition" : "HSK " + level, n),
+        ),
+        count("Already known", x.already),
+        count("Not in the dictionary", x.missing),
+        x.added
+          ? btn("Mark as known", async () => {
+              await api("importAnki", { text, apply: true });
+              dialog.close();
+              file.value = "";
+              notice("Saved");
+            })
+          : null,
+      );
+    }),
+  );
 }
 // Shows a message only after the server accepts the change.
 function account(group) {
@@ -1417,7 +1458,7 @@ async function users(group) {
   });
   return group(
     "Users",
-    head("p", "Each person has their own settings, progress and reviews."),
+    head("p", "Each person has their own settings and progress."),
     ...list,
     field("Username", name),
     field("Password", password),

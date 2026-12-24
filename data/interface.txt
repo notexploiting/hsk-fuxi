@@ -1,6 +1,5 @@
 Library|我的书
 Vocabulary|词语
-Review|复习
 Settings|设置
 Start reading|开始读
 Open reading|读文章
@@ -52,20 +51,8 @@ Outside this edition|本版本未收录
 No dictionary entry|词典未收录
 Play word|听读音
 New|新词
-Learning|学习中
-Relearning|重新学习
 Known|已掌握
-No reviews yet|还没复习过
-Practising for the first time|初次练习中
-Scheduled for review|已安排复习
-Practising after a lapse|忘记后重新练习
-Marked familiar by you|你已标为熟悉
 Encounters|遇见次数
-Due|复习时间
-Again|再来
-Hard|难
-Good|好
-Easy|容易
 Undo known|撤销已掌握
 I know this word|我认识这个词
 I know this character|我认识这个字
@@ -75,8 +62,6 @@ Back|返回
 Familiar words|熟悉的词
 Known characters|认识的字
 No matching words|没有找到词语
-Due for review|待复习
-No words due. Rate a word while reading to schedule it.|暂时没有要复习的词。阅读时给词语评分，就能安排复习。
 Reading preferences|阅读偏好
 Reading level|阅读级别
 HSK edition|HSK 版本
@@ -138,7 +123,6 @@ Invalid Ollama URL|Ollama 地址无效
 Generation history|生成记录
 All readings and senses|所有读音和释义
 Last seen|上次遇见
-Recent ratings|最近的评分
 Notes|注释
 Sign in|登录
 Sign out|退出登录
@@ -154,7 +138,7 @@ Change password|修改密码
 Password changed. Your other devices are signed out.|密码已修改，其他设备已退出登录。
 Password changed. Their devices are signed out.|密码已修改，对方的设备已退出登录。
 Users|用户
-Each person has their own settings, progress and reviews.|每个人都有自己的设置、学习进度和复习记录。
+Each person has their own settings and progress.|每个人都有自己的设置和学习进度。
 Can use AI|可以使用 AI
 Reset password|重设密码
 Remove|删除
@@ -162,7 +146,7 @@ Remove this person?|删除这个用户吗？
 Their progress and readings will be deleted.|对方的学习进度和文章会被删除。
 Add user|添加用户
 AI and speech services|AI 和语音服务
-Optional. The library, reviews and device voices work without these.|可以不设置。不用这些服务，也可以阅读、复习和使用设备语音。
+Optional. The library and device voices work without these.|可以不设置。不用这些服务，也可以阅读和使用设备语音。
 Use at least 8 characters|密码至少要有八个字符
 Choose a username|请填写用户名
 That username is taken|这个用户名已经有人用了
@@ -188,3 +172,19 @@ Songs|歌曲
 characters|字
 In this sentence|在这句话里
 Common meanings|常用意思
+Save for Anki|存到 Anki 词表
+Remove from Anki list|从 Anki 词表删除
+Saved for Anki|Anki 词表
+Download for Anki|下载 Anki 文件
+Clear list|清空词表
+Remove all words from the Anki list?|删除 Anki 词表里的所有词吗？
+In Anki, choose File → Import and select the downloaded file.|在 Anki 里选择“文件 → 导入”，然后打开下载的文件。
+Import known words from Anki|从 Anki 导入认识的词
+Anki file|Anki 文件
+In Anki, open Browse and search for your deck with -is:new, which leaves out cards you have not studied. Select all the cards, then choose Notes → Export Notes and Notes in Plain Text.|在 Anki 里打开“浏览”，用 -is:new 搜索你的牌组，这样不会包括没学过的卡片。全选卡片，再选择“笔记 → 导出笔记”和“纯文本笔记”。
+Import|导入
+Choose a text file exported from Anki|请选择从 Anki 导出的文本文件
+Words to mark as known|要标为已掌握的词
+Already known|早已掌握
+Not in the dictionary|词典未收录
+Mark as known|标为已掌握

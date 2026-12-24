@@ -1,5 +1,6 @@
 const { chromium } = require("playwright-core"),
-  assert = require("node:assert/strict");
+  assert = require("node:assert/strict"),
+  { readFileSync } = require("node:fs");
 (async () => {
   const browser = await chromium.launch({
     executablePath: process.env.CHROMIUM,
@@ -122,8 +123,12 @@ const { chromium } = require("playwright-core"),
         return res.json();
       });
       assert.equal(
-        restored.learning.find((x) => x.w === "可是").state,
-        "Learning",
+        restored.learning.find((x) => x.w === "司机").known,
+        1,
+      );
+      assert.deepEqual(
+        restored.saved.map((x) => x.w),
+        ["闻"],
       );
       assert.equal(restored.characters.find((x) => x.c === "可").known, 1);
       assert.equal(
@@ -158,7 +163,7 @@ const { chromium } = require("playwright-core"),
       .locator("#gloss")
       .getByRole("button", { name: "Word details" })
       .click();
-    await button("Good").waitFor();
+    await button("I know this word").waitFor();
     await button("Close").click();
     await button("Text and view").click();
     await sel("Background").selectOption("Dark");
@@ -187,7 +192,11 @@ const { chromium } = require("playwright-core"),
     assert.ok(word.y + word.height <= (await smell.boundingBox()).y);
     assert.match(await smell.locator("p").first().innerText(), /smell/);
     assert.doesNotMatch(await smell.innerText(), /news/);
+    const save = smell.getByRole("button", { name: "Save for Anki" });
+    await save.click();
+    await smell.getByText("已存").waitFor();
     await smell.getByRole("button", { name: "Word details" }).click();
+    await button("Remove from Anki list").waitFor();
     assert.equal(await page.locator("dialog mark").innerText(), "to smell");
     await button("Close").click();
     await button("Text and view").click();
@@ -235,8 +244,6 @@ const { chromium } = require("playwright-core"),
     await second.getByRole("button", { name: "Show translation" }).click();
     await page.getByText("But my bicycle is broken.").waitFor();
     await second.locator(".token").first().click();
-    await button("Good").click();
-    await page.getByText("Learning · Practising for the first time").waitFor();
     await button("I know this word").click();
     await button("Undo known").waitFor();
     await button("Undo known").click();
@@ -259,7 +266,23 @@ const { chromium } = require("playwright-core"),
     );
     await button("Mark as read").click();
     await page.getByText("HSK 3 · Read").waitFor();
+    await button("Vocabulary").click();
+    assert.equal(await button("Review").count(), 0);
+    await page.getByText("Saved for Anki · 1").click();
+    const downloading = page.waitForEvent("download");
+    await button("Download for Anki").click();
+    const cards = readFileSync(await (await downloading).path(), "utf8");
+    assert.match(cards, /^闻\twén<br>to smell<br>.*闻起来很香.*<br>.+$/m);
     await button("Settings").click();
+    await page.locator('input[aria-label="Anki file"]').setInputFiles({
+      name: "deck.txt",
+      mimeType: "text/plain",
+      buffer: Buffer.from("#separator:tab\n#html:true\n司机\tdriver\n"),
+    });
+    await button("Import").click();
+    await page.getByText("Words to mark as known: 1").waitFor();
+    await button("Mark as known").click();
+    await page.getByText("Saved", { exact: true }).waitFor();
     await sel("Voice").selectOption("other");
     await button("Preview voice").click();
     await page.waitForFunction(() => window.selected.at(-1) === "other");
