@@ -30,7 +30,7 @@ docker compose up --pull never -d --wait
 - Readings open in Page view, set like a printed Chinese article without pinyin, English or study labels. Select a word for its pinyin and meaning at the bottom of the screen. 译 translates the sentence and 更多 opens the full entry and review ratings. 版式 changes the text size, background and audio, and switches to Study view.
 - Study view shows one sentence at a time with pinyin and translation options. The points below about pinyin and translation apply to it. The app remembers the view.
 - Open a reading to start it. Selecting a word, revealing a translation, selecting a sentence, or playing a sentence saves your place. **Mark as read** records exposure to the words in the reading. Reopening a finished reading preserves its status. The Library state dropdown also changes status.
-- Pinyin can appear over all words, unfamiliar words, or no words. Each definition shows contextual pinyin and available dictionary senses. Some pronunciation choices depend on context, and automatic analysis can make mistakes. Punctuation retains its original position.
+- Pinyin can appear over all words, unfamiliar words, or no words. Each definition shows contextual pinyin and the meaning in that sentence, and highlights it among the dictionary senses. Readings generated in the app show common meanings instead. Some pronunciation choices depend on context, and automatic analysis can make mistakes. Punctuation retains its original position.
 - **New** means no ratings yet. **Learning** means initial practice. **Review** means scheduled recall following initial practice. **Relearning** means practice after a lapse. **I know this word** temporarily overrides the schedule and is reversible. Review and explicitly known words count as familiar. All other states receive ruby in unfamiliar mode regardless of selected level.
 - Opening definitions records encounters. Only the four rating buttons update FSRS. Review shows due cards with sentence context. Character shortcuts have their own records. Vocabulary progress counts distinct words and distinct Hanzi separately.
 - The language selector stays labeled **English / 中文**. Choose English, a graded interface from HSK 1 to 6, or full Chinese. Graded modes show English when any word in a Chinese message exceeds the interface level. Reading level is independent.
@@ -60,6 +60,7 @@ npm run generate -- --level 2 --count 20
 npm run generate -- --level 3 --topic 租房子 --style chat --length long
 npm run generate -- --resume
 npm run generate -- --audit READING-ID
+npm run generate -- --explain READING-ID
 ```
 
 | Step | Who | Result |
@@ -69,11 +70,12 @@ npm run generate -- --audit READING-ID
 | Translate | A writer | English for each sentence, and notes |
 | Pinyin | Two agents separately | Word boundaries and pinyin. A third agent settles any difference |
 | Audit | A different model family than the writer | Checks Chinese, pinyin, English and notes. Corrected Chinese, pinyin or meaning is checked again |
+| Meanings | Two agents from different model families separately | The meaning of each word in its sentence, the matching dictionary sense, and phrases. A further agent settles differences and checks the phrases |
 | Check | Code | Vocabulary level, one valid syllable for each character, no missing translation |
 
 Topics come from scripts/topics.txt, least used first. Styles are chat, dialogue, story, diary, drama, article, essay and post. Lengths are short, medium, long and full. A full reading is a page of prose in paragraphs, from 200–300 characters at HSK 1 to 1,500–2,000 at HSK 6. Use it with story, essay, article or diary. `--jobs` sets how many readings run at once. The default is 1, which suits a computer with 8 GB of memory, because each reading starts up to two Claude or Codex processes.
 
-A run can be stopped at any time. `--resume` continues from the last finished step. When an account fails or reaches its limit, another agent takes over for 15 minutes. If no suitable agent is left, the reading waits for `--resume`. Finished states in var/finished list every correction and its reason. Rejected readings are in var/rejected.
+A run can be stopped at any time. `--resume` continues from the last finished step. `--explain` adds meanings to an existing reading, or to every reading without them when given `all`. When an account fails or reaches its limit, another agent takes over for 15 minutes. If no suitable agent is left, the reading waits for `--resume`. Finished states in var/finished list every correction and its reason. Rejected readings are in var/rejected.
 
 Set models, accounts and roles in scripts/agents.json. For the local model, set `OLLAMA_URL` in .env. AI review reduces errors but does not replace a native reader. Review new files before committing them, then rebuild the image or restart the server. A corrected file replaces the installed text and keeps the learner's status and place.
 

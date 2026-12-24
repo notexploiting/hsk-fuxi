@@ -186,3 +186,5 @@ Reading|文章
 Dialogues|对话
 Songs|歌曲
 characters|字
+In this sentence|在这句话里
+Common meanings|常用意思

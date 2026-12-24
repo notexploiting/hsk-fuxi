@@ -115,11 +115,19 @@ export function align(sentence, words) {
         word: false,
       });
   };
-  for (const [w, py] of words) {
+  for (const [w, py, en, sense] of words) {
     gap();
     if (!w || !sentence.startsWith(w, at))
       throw Error("Words do not match sentence: " + sentence);
-    tokens.push({ w, at, end: at + w.length, py, word: true });
+    tokens.push({
+      w,
+      at,
+      end: at + w.length,
+      py,
+      word: true,
+      ...(en ? { en } : {}),
+      ...(sense ? { sense } : {}),
+    });
     at += w.length;
   }
   gap();
@@ -127,14 +135,33 @@ export function align(sentence, words) {
     throw Error("Words do not match sentence: " + sentence);
   return tokens;
 }
-// A sentence is [zh, en] or a library object {zh, en, speaker, words}.
+// Every place where a phrase covers two or more whole words.
+export function findPhrase(sentence, tokens, phrase) {
+  const places = [];
+  for (
+    let at = sentence.indexOf(phrase);
+    at !== -1;
+    at = sentence.indexOf(phrase, at + 1)
+  ) {
+    const end = at + phrase.length;
+    const inside = tokens.filter((t) => t.word && t.at >= at && t.end <= end);
+    if (
+      inside.length > 1 &&
+      inside[0].at === at &&
+      inside.at(-1).end === end
+    )
+      places.push({ at, end });
+  }
+  return places;
+}
+// A sentence is [zh, en] or a library object {zh, en, speaker, words, phrases}.
 export function prepare(id, paras, levels, level) {
   let n = 0,
     total = 0,
     inside = 0;
   const body = paras.map((p) =>
     p.map((sentence) => {
-      const { zh, en, speaker, words } = Array.isArray(sentence)
+      const { zh, en, speaker, words, phrases = [] } = Array.isArray(sentence)
         ? { zh: sentence[0], en: sentence[1] }
         : sentence;
       const tokens = words ? align(zh, words) : tokenize(zh);
@@ -148,6 +175,17 @@ export function prepare(id, paras, levels, level) {
         en,
         tokens,
         ...(speaker ? { speaker } : {}),
+        ...(phrases.length
+          ? {
+              phrases: phrases.flatMap(([w, meaning]) =>
+                findPhrase(zh, tokens, w).map((place) => ({
+                  w,
+                  en: meaning,
+                  ...place,
+                })),
+              ),
+            }
+          : {}),
       };
     }),
   );

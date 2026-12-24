@@ -166,6 +166,32 @@ const { chromium } = require("playwright-core"),
     await button("Study view").click();
     await button("Page view").waitFor();
     assert.equal(await page.locator("body.page").count(), 0);
+    await button("Page view").click();
+    await button("Back to library").click();
+    // 闻 means smell here. Its first dictionary senses are "to hear" and "news".
+    await page
+      .getByRole("textbox", { name: "Search title or text" })
+      .fill("闻起来很香");
+    await button("Search").click();
+    await page
+      .locator(".card.spread", { hasText: "女儿六岁生日" })
+      .getByRole("button", { name: "Open reading" })
+      .click();
+    await page
+      .locator(".line", { hasText: "闻起来" })
+      .locator(".word", { hasText: "闻" })
+      .click();
+    const smell = page.locator("#gloss");
+    await smell.getByText("闻起来 = ").waitFor();
+    const word = await page.locator(".word.selected").boundingBox();
+    assert.ok(word.y + word.height <= (await smell.boundingBox()).y);
+    assert.match(await smell.locator("p").first().innerText(), /smell/);
+    assert.doesNotMatch(await smell.innerText(), /news/);
+    await smell.getByRole("button", { name: "Word details" }).click();
+    assert.equal(await page.locator("dialog mark").innerText(), "to smell");
+    await button("Close").click();
+    await button("Text and view").click();
+    await button("Study view").click();
     await button("Back to library").click();
     await page.getByRole("textbox", { name: "Search title or text" }).fill("");
     await button("Search").click();
@@ -214,6 +240,8 @@ const { chromium } = require("playwright-core"),
     await button("I know this word").click();
     await button("Undo known").waitFor();
     await button("Undo known").click();
+    // The dialog is drawn again. Opening a character before that would be undone.
+    await button("I know this word").waitFor();
     await page
       .getByRole("dialog")
       .getByRole("button", { name: "可", exact: true })

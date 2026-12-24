@@ -2,6 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync, readdirSync } from "node:fs";
 import {
+  checkMeanings,
   checkReading,
   checkWords,
   format,
@@ -22,6 +23,7 @@ const config = {
   writers: ["claude", "codex"],
   reviewers: ["codex", "claude"],
   annotators: ["local", "codex", "claude"],
+  explainers: [["claude"], ["codex"]],
 };
 const words = (...pairs) => pairs.map(([w, py]) => ({ w, py }));
 const right = words(["我", "wǒ"], ["还", "huán"], ["了", "le"], ["钱", "qián"]);
@@ -38,6 +40,17 @@ const newState = () => ({
     avoid: [],
   },
 });
+// Gives every listed word its first sense.
+const explainAll = (prompt) =>
+  [...prompt.split("Answer for these sentences.")[1].matchAll(/^(\d+)\. .*\n   words: (.*)$/gm)].map(
+    ([, n, listed]) => ({
+      n: +n,
+      words: listed
+        .split(") ")
+        .map((x) => ({ w: x.split("(")[0], sense: 1, en: "meaning" })),
+      phrases: [],
+    }),
+  );
 // Answers each step by recognising its schema.
 function fakeAgent(overrides = {}) {
   const calls = [];
@@ -46,6 +59,7 @@ function fakeAgent(overrides = {}) {
     const key = Object.keys(schema.properties)[0];
     calls.push([key, name]);
     if (overrides[key]) return overrides[key](name, prompt);
+    if (key === "meanings") return { meanings: explainAll(prompt) };
     return {
       title: {
         title: "还钱",
@@ -112,6 +126,75 @@ test("the level check allows names and words made of listed characters", () => {
   const sentences = [{ zh: "小林说他喜欢经济。" }];
   assert.deepEqual(wordsAboveLevel(sentences, 1, ["小林"]).above, ["经济"]);
 });
+test("a word meaning two agents disagree on goes to a third, and phrases are checked", async () => {
+  const state = newState();
+  state.done = ["write", "edit", "annotate", "audit"];
+  // An existing reading has no request.
+  delete state.request;
+  state.agents = { writer: "claude" };
+  Object.assign(state.reading, {
+    title: "蛋糕",
+    english: "Cake",
+    notes: [],
+    paragraphs: [
+      [
+        {
+          zh: "闻起来很香。",
+          en: "It smells great.",
+          words: [["闻", "wén"], ["起来", "qǐ lai"], ["很", "hěn"], ["香", "xiāng"]],
+        },
+      ],
+    ],
+  });
+  const answer = (smell, phrases) => ({
+    meanings: [
+      {
+        n: 1,
+        words: [
+          { w: "闻", sense: smell, en: smell === 7 ? "to smell" : "news" },
+          { w: "起来", sense: 0, en: "seems" },
+          { w: "很", sense: 1, en: "very" },
+          { w: "香", sense: 1, en: "fragrant" },
+        ],
+        phrases,
+      },
+    ],
+  });
+  let judged;
+  const { calls, result } = produceWith(
+    {
+      meanings: (name) =>
+        name === "claude"
+          ? answer(7, [{ zh: "闻起来", en: "smells" }])
+          : answer(2, [{ zh: "很香", en: "very fragrant" }]),
+      words: (name, prompt) => {
+        judged = prompt;
+        return {
+          words: [{ id: 1, sense: 7, en: "to smell" }],
+          phrases: [
+            { id: 1, keep: true, en: "smells (a certain way)" },
+            { id: 2, keep: false, en: "" },
+          ],
+        };
+      },
+    },
+    state,
+  );
+  const [s] = (await result).paragraphs[0];
+  assert.deepEqual(s.words[0], ["闻", "wén", "to smell", "to smell"]);
+  assert.deepEqual(s.words[1], ["起来", "qǐ lai", "seems"]);
+  assert.deepEqual(s.phrases, [["闻起来", "smells (a certain way)"]]);
+  assert.match(judged, /A: sense 7, to smell\n   B: sense 2, news/);
+  assert.equal(calls.filter(([key]) => key === "words").length, 1);
+});
+test("meanings must be complete and use senses from the dictionary", () => {
+  const check = (words, phrases) => () => checkMeanings({ zh: "很香", words, phrases });
+  const very = ["很", "hěn", "very", "very"];
+  check([very, ["香", "xiāng", "fragrant", "fragrant"]], [["很香", "x"]])();
+  assert.throws(check([very, ["香", "xiāng"]]), /no meaning/);
+  assert.throws(check([very, ["香", "xiāng", "news", "news"]]), /no such sense/);
+  assert.throws(check([very, ["香", "xiāng", "fragrant"]], [["香很", "x"]]), /phrase/);
+});
 test("a disputed pinyin reading goes to a third agent", async () => {
   const { calls, result } = produceWith({
     sentences: (name) => ({
@@ -119,7 +202,7 @@ test("a disputed pinyin reading goes to a third agent", async () => {
     }),
   });
   const reading = await result;
-  assert.deepEqual(reading.paragraphs[0][0].words[1], ["还", "huán"]);
+  assert.deepEqual(reading.paragraphs[0][0].words[1].slice(0, 2), ["还", "huán"]);
   assert.deepEqual(
     calls.filter(([key]) => key === "sentences").map(([, name]) => name),
     ["local", "codex", "claude"],
@@ -148,7 +231,7 @@ test("the auditor's correction is applied and checked again", async () => {
           : [],
     }),
   });
-  assert.deepEqual((await result).paragraphs[0][0].words[1], ["还", "huán"]);
+  assert.deepEqual((await result).paragraphs[0][0].words[1].slice(0, 2), ["还", "huán"]);
   assert.equal(audits, 2);
 });
 test("an edited line loses its old translation and pinyin", async () => {

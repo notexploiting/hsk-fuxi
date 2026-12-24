@@ -1,7 +1,7 @@
 // Produces one reading. Each step saves the state, so a stopped run continues
 // from the last finished step.
 //
-//   write -> edit -> translate + pinyin -> audit -> checkReading
+//   write -> edit -> translate + pinyin -> audit -> explain -> checkReading
 //
 // The editor and auditor come from a different model family than the writer.
 import {
@@ -16,6 +16,7 @@ import {
   restoreWords,
   wordsAboveLevel,
 } from "./check.js";
+import { explain } from "./meanings.js";
 
 const text = { type: "string" };
 const list = (items) => ({ type: "array", items });
@@ -479,6 +480,7 @@ const steps = {
     await Promise.all([translate(state, tools), annotate(state, tools)]);
   },
   audit,
+  explain,
 };
 // tools: {ask, config, save}. save stores the state after each step.
 export async function produce(state, tools) {
@@ -507,11 +509,12 @@ export async function produce(state, tools) {
     ...rest,
     agents: state.agents,
     paragraphs: paragraphs.map((p) =>
-      p.map(({ speaker, zh, en, words }) => ({
+      p.map(({ speaker, zh, en, words, phrases }) => ({
         ...(speaker ? { speaker } : {}),
         zh,
         en,
         words,
+        ...(phrases?.length ? { phrases } : {}),
       })),
     ),
     notes: notes.filter((note) => noteMatches(note, state.reading)),

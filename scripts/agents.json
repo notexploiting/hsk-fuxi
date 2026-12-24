@@ -28,5 +28,6 @@
   },
   "writers": ["claude", "codex", "codex-personal"],
   "reviewers": ["codex", "codex-personal", "claude"],
-  "annotators": ["local", "codex-personal", "claude", "codex"]
+  "annotators": ["local", "codex-personal", "claude", "codex"],
+  "explainers": [["claude"], ["codex", "codex-personal"]]
 }

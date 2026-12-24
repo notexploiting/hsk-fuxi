@@ -355,3 +355,10 @@ nav .active { text-decoration: underline; }
 .tabs {
   margin: 16px 0;
 }
+
+/* The underline marks the sense without relying on color. */
+mark {
+  background: var(--mark, #e4e4e4);
+  color: inherit;
+  text-decoration: underline;
+}
