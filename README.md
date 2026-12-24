@@ -2,13 +2,13 @@
 
 A self-hosted Mandarin guided reader for simplified Chinese. It starts with a library of original bilingual readings, an offline dictionary and 5,000 HSK 2.0 vocabulary entries. Choose HSK 3 in Library and open **吃饭了吗？**. Tap any word to see its pronunciation and meanings. The default interface is English.
 
-## Install v0.8.0
+## Install v0.9.0
 
 After the image is published and made public, Docker can retrieve the release Compose file directly from it. For a locally delivered image archive, use the offline installation below.
 
 ```sh
 mkdir -p hsk-fuxi-reader && cd hsk-fuxi-reader
-docker run --rm --entrypoint cat ghcr.io/notexploiting/hsk-fuxi-reader:0.8.0 /app/compose.yaml > compose.yaml
+docker run --rm --entrypoint cat ghcr.io/notexploiting/hsk-fuxi-reader:0.9.0 /app/compose.yaml > compose.yaml
 docker compose pull
 docker compose up -d --wait
 ```
@@ -20,21 +20,35 @@ Open <http://localhost:3000>. From a terminal use `open http://localhost:3000` o
 Place the matching architecture's image archive and release compose.yaml in the same directory. Run these commands there, substituting arm64 for amd64 on Apple Silicon or ARM Linux.
 
 ```sh
-docker load -i hsk-fuxi-reader-0.8.0-amd64.tar.gz
+docker load -i hsk-fuxi-reader-0.9.0-amd64.tar.gz
 docker compose up --pull never -d --wait
 ```
 
-## Reading and reviewing
+## Reading
 
 - The Library has three tabs. Reading holds prose, Dialogues holds conversations and chats, and Songs holds lyrics. The number on each tab follows the search, level and state.
-- Readings open in Page view, set like a printed Chinese article without pinyin, English or study labels. Select a word for its pinyin and meaning at the bottom of the screen. 译 translates the sentence and 更多 opens the full entry and review ratings. 版式 changes the text size, background and audio, and switches to Study view.
+- Readings open in Page view, set like a printed Chinese article without pinyin, English or study labels. Select a word for its pinyin and meaning at the bottom of the screen. 译 translates the sentence and 更多 opens the full entry. 存 saves the word for Anki. 版式 changes the text size, background and audio, and switches to Study view.
 - Study view shows one sentence at a time with pinyin and translation options. The points below about pinyin and translation apply to it. The app remembers the view.
 - Open a reading to start it. Selecting a word, revealing a translation, selecting a sentence, or playing a sentence saves your place. **Mark as read** records exposure to the words in the reading. Reopening a finished reading preserves its status. The Library state dropdown also changes status.
 - Pinyin can appear over all words, unfamiliar words, or no words. Each definition shows contextual pinyin and the meaning in that sentence, and highlights it among the dictionary senses. Readings generated in the app show common meanings instead. Some pronunciation choices depend on context, and automatic analysis can make mistakes. Punctuation retains its original position.
-- **New** means no ratings yet. **Learning** means initial practice. **Review** means scheduled recall following initial practice. **Relearning** means practice after a lapse. **I know this word** temporarily overrides the schedule and is reversible. Review and explicitly known words count as familiar. All other states receive ruby in unfamiliar mode regardless of selected level.
-- Opening definitions records encounters. Only the four rating buttons update FSRS. Review shows due cards with sentence context. Character shortcuts have their own records. Vocabulary progress counts distinct words and distinct Hanzi separately.
+- A word is **Known** after you select **I know this word** or import it from Anki. **Undo known** reverses this. All other words are **New** and receive ruby in unfamiliar mode regardless of selected level. Words that reached scheduled review in 0.8.0 or earlier also count as known.
+- Opening definitions records encounters. Characters have their own records. Vocabulary progress counts distinct words and distinct Hanzi separately.
 - The language selector stays labeled **English / 中文**. Choose English, a graded interface from HSK 1 to 6, or full Chinese. Graded modes show English when any word in a Chinese message exceeds the interface level. Reading level is independent.
 - Level coverage counts occurrences of segmented Hanzi words at or below the selected level divided by all segmented Hanzi-word occurrences. Unknown words are included in the denominator. Punctuation is excluded. The stored fraction uses the edition selected at creation.
+
+## Use with Anki
+
+The reader does not schedule reviews. Anki does that, and files move words between the two.
+
+To mark words you already study as known:
+
+1. In Anki, open Browse and search for your deck with `-is:new`, for example `deck:Mandarin* -is:new`. Without `-is:new` the file also contains cards you have not studied.
+2. Select all the cards, choose Notes → Export Notes, and choose Notes in Plain Text.
+3. In the reader, open Settings → Import known words from Anki and choose the file. Check the counts, then select **Mark as known**.
+
+The reader uses the column with the most words from its dictionary. Import a newer file at any time. Importing only adds known words.
+
+To make cards from readings, select a word and then 存, or **Save for Anki** in the word details. Vocabulary → Saved for Anki lists these words and downloads them as a file. In Anki, choose File → Import. Each word becomes a Basic card with its pinyin, meaning, sentence and translation, tagged `fuxi`. A word that is already in another deck gets a second card.
 
 ## Generate readings
 
@@ -99,7 +113,7 @@ The server stores scrypt hashes of passwords and hashes of session tokens in /da
 
 ### More people
 
-The owner adds people under Settings → Users. Each person has their own settings, progress, reviews, generated readings and backups, stored in a separate database under /data/users. The library is the same for everyone. Removing a person deletes their database.
+The owner adds people under Settings → Users. Each person has their own settings, progress, generated readings and backups, stored in a separate database under /data/users. The library is the same for everyone. Removing a person deletes their database.
 
 People you add need no keys or setup. AI use is off until the owner allows it for that person. They then generate readings and use Azure speech with the owner's provider and keys, which they cannot see or change. The owner can read everyone's data in the volume.
 
@@ -148,7 +162,7 @@ docker compose pull
 docker compose up -d --wait
 ```
 
-For a compatible rollback, restore the previous Compose file and repeat pull and up. If the previous release cannot read the migrated database, restore the **matching pre-upgrade volume backup** into a fresh named volume. Keep the upgraded volume for recovery. Going back from 0.8.0 to 0.3.0 always needs that backup, because 0.3.0 cannot read the list of users. In a POSIX shell, choose a previously unused volume name and retain it in the project's .env file for subsequent Compose commands.
+For a compatible rollback, restore the previous Compose file and repeat pull and up. If the previous release cannot read the migrated database, restore the **matching pre-upgrade volume backup** into a fresh named volume. Keep the upgraded volume for recovery. Going back from 0.9.0 to 0.3.0 always needs that backup, because 0.3.0 cannot read the list of users. In a POSIX shell, choose a previously unused volume name and retain it in the project's .env file for subsequent Compose commands.
 
 ```sh
 docker compose stop
@@ -183,7 +197,7 @@ Pull requests run the backend and browser suites. A semantic version tag runs th
 ```sh
 export DOCKER_CONFIG="$(mktemp -d)"
 export FUXI_VOLUME="hsk-fuxi-release-check-$(date +%s)"
-docker pull ghcr.io/notexploiting/hsk-fuxi-reader:0.8.0
+docker pull ghcr.io/notexploiting/hsk-fuxi-reader:0.9.0
 docker compose up -d --wait
 curl --fail http://127.0.0.1:3000/health
 ```

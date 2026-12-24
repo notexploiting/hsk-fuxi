@@ -71,6 +71,7 @@ before(async () => {
   const app = join(tmp, "app");
   mkdirSync(app);
   for (const f of [
+    "anki.js",
     "core.js",
     "language.js",
     "login.js",
@@ -454,6 +455,66 @@ test("the library separates prose, dialogues and songs", async () => {
   assert.equal(rows.length, 0);
   assert.deepEqual(counts, { Reading: 1 });
   await assert.rejects(list("Poems"));
+});
+test("words from Anki become known after confirmation", async () => {
+  const text = [
+    "#separator:tab",
+    "#html:true",
+    "#notetype column:1",
+    "#tags column:6",
+    // The third column holds dictionary words too, but fewer of them.
+    'HSK\t<b>踢</b>\t\ttī\t"kick ""a"" ball\n<div>他\t踢球</div>"\t',
+    "HSK\t司机\t死记\tsījī\tdriver\t",
+    "HSK\t弟弟&nbsp;\t是\tdìdi\tyounger brother\ttag",
+    "HSK\t踢足球\t\ttī zúqiú\tplay football\t",
+    "Basic\tto smell\t闻\t\t\t",
+  ].join("\r\n");
+  await api("known", { w: "弟弟", known: true });
+  const plan = await api("importAnki", { text });
+  assert.deepEqual(
+    [plan.added, plan.already, plan.missing],
+    [3, 1, 1],
+  );
+  assert.equal(Object.values(plan.levels).reduce((a, b) => a + b), 3);
+  assert.equal((await api("word", { w: "踢" })).familiarity, undefined);
+  await api("importAnki", { text, apply: true });
+  for (const w of ["踢", "司机", "弟弟", "闻"])
+    assert.equal((await api("word", { w })).familiarity, "Known", w);
+  assert.equal((await api("word", { w: "是" })).known, undefined);
+  assert.equal((await api("importAnki", { text })).added, 0);
+  for (const bad of ["", "hello\tworld", "PK\u0003\u0004\r\u0000", undefined])
+    await assert.rejects(api("importAnki", { text: bad }));
+});
+test("saved words are exported as Anki cards and kept in backups", async () => {
+  const entry = {
+    w: "闻",
+    py: "wén",
+    en: 'to smell <"a & b">',
+    zh: "可是闻起来很香。",
+    translation: "But it\tsmells good.",
+  };
+  await api("saveWord", { ...entry, en: "old" });
+  await api("saveWord", entry);
+  await api("saveWord", { w: "踢", py: "tī", en: "to kick", zh: "", translation: "" });
+  assert.equal((await api("word", { w: "闻" })).saved, true);
+  const { text } = await api("exportAnki");
+  assert.equal(
+    text,
+    "#separator:tab\n#html:true\n#notetype:Basic\n#tags:fuxi\n" +
+      "闻\twén<br>to smell &lt;&quot;a &amp; b&quot;&gt;<br>可是闻起来很香。<br>But it smells good.\n" +
+      "踢\ttī<br>to kick\n",
+  );
+  const backup = await api("backup");
+  await api("unsaveWord", { w: "踢" });
+  assert.equal((await api("word", { w: "踢" })).saved, false);
+  await api("clearSaved");
+  await api("restore", backup);
+  assert.equal((await api("exportAnki")).text, text);
+  const older = structuredClone(backup);
+  delete older.saved;
+  await api("restore", older);
+  assert.deepEqual((await api("backup")).saved, []);
+  await assert.rejects(api("saveWord", { w: "闻" }));
 });
 test("a backup made before readings had a kind can be restored", async () => {
   const now = await api("backup");

@@ -148,6 +148,10 @@ PRAGMA user_version=1`);
         "ALTER TABLE readings ADD COLUMN kind TEXT; ALTER TABLE readings ADD COLUMN characters INTEGER",
       ),
     );
+  // Words to export to Anki. Older releases ignore this table.
+  db.exec(
+    "CREATE TABLE IF NOT EXISTS saved(w TEXT PRIMARY KEY,py TEXT,en TEXT,zh TEXT,translation TEXT)",
+  );
   // Readings from an older release or an older backup have no kind yet.
   function fillKinds() {
     for (const { id, body } of all("select id,body from readings where kind is null")) {

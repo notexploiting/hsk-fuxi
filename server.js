@@ -21,6 +21,7 @@ import {
   provider,
   azure,
 } from "./providers.js";
+import { wordsFromAnki, ankiFile } from "./anki.js";
 import * as accounts from "./login.js";
 const statuses = ["Unread", "In progress", "Read"];
 const choices = {
@@ -98,12 +99,21 @@ function withMatchingChoices(current, changes) {
   }
   return result;
 }
-const tables = ["readings", "learning", "history", "characters", "settings"];
+const tables = [
+  "readings",
+  "learning",
+  "history",
+  "characters",
+  "settings",
+  "saved",
+];
 // Settings a person may not change are skipped, so that a backup from another
 // installation can still be restored.
 function restore(store, user, data) {
   const { all, run, tx } = store;
   check(data?.version === 1);
+  // Backups from before 0.9.0 have no saved words.
+  data.saved ??= [];
   tx(() => {
     for (const table of tables) {
       check(Array.isArray(data[table]));
@@ -190,7 +200,8 @@ async function api(action, b, user) {
   const p = prefsOf(user),
     ed = p.edition,
     offset = Math.max(0, Math.floor(+b.page || 0)) * 25;
-  const state = "case when known=1 then 'Known' else coalesce(state,'New') end";
+  // Words that reached the review stage before 0.9.0 also count as known.
+  const state = "case when known=1 or state='Review' then 'Known' else 'New' end";
   switch (action) {
     case "settings":
       return {
@@ -369,6 +380,7 @@ async function api(action, b, user) {
           "select *, " + state + " familiarity from learning where w=?",
           w,
         ),
+        saved: !!one("select 1 from saved where w=?", w),
       };
     }
     case "rate":
@@ -380,6 +392,60 @@ async function api(action, b, user) {
         b.w,
         +!!b.known,
       );
+      if (!b.known)
+        run(
+          "update learning set state='Relearning' where w=? and state='Review'",
+          b.w,
+        );
+      break;
+    // The page asks once to show what would change, then again with apply.
+    case "importAnki": {
+      check(typeof b.text === "string");
+      const { words, missing } = wordsFromAnki(b.text);
+      check(words.length, "Choose a text file exported from Anki");
+      const known = new Set(
+        all("select w from learning where known=1 or state='Review'").map(
+          (x) => x.w,
+        ),
+      );
+      const added = words.filter((w) => !known.has(w));
+      const levels = {};
+      for (const w of added) {
+        const level =
+          one("select level from members where edition=? and w=?", ed, w)
+            ?.level ?? 0;
+        levels[level] = (levels[level] ?? 0) + 1;
+      }
+      if (b.apply)
+        tx(() =>
+          added.forEach((w) =>
+            run(
+              "insert into learning(w,known) values(?,1) on conflict(w) do update set known=1",
+              w,
+            ),
+          ),
+        );
+      return {
+        added: added.length,
+        already: words.length - added.length,
+        missing: missing.length,
+        levels,
+      };
+    }
+    case "saveWord": {
+      const values = [b.w, b.py, b.en, b.zh, b.translation];
+      check(values.every((v) => typeof v === "string" && v.length <= 4000));
+      check(b.w);
+      run("insert or replace into saved values(?,?,?,?,?)", ...values);
+      break;
+    }
+    case "unsaveWord":
+      run("delete from saved where w=?", b.w);
+      break;
+    case "exportAnki":
+      return { text: ankiFile(all("select * from saved order by rowid")) };
+    case "clearSaved":
+      run("delete from saved");
       break;
     case "character":
       return {
@@ -422,9 +488,10 @@ async function api(action, b, user) {
         scope.flatMap((r) => [...r.w].filter((c) => /\p{Script=Han}/u.test(c))),
       );
       return {
+        saved: all("select w,py,en,zh from saved order by rowid"),
         rows: rows.map((r) => ({ ...r, form: dictionary[r.w]?.[0] })),
         words: scope.length,
-        known: scope.filter((r) => ["Known", "Review"].includes(r.s)).length,
+        known: scope.filter((r) => r.s === "Known").length,
         chars: chars.size,
         charKnown: all("select c from characters where known=1").filter((r) =>
           chars.has(r.c),

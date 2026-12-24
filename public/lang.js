@@ -7,10 +7,6 @@ export const strings={
     "词语",
     3
   ],
-  "Review": [
-    "复习",
-    3
-  ],
   "Settings": [
     "设置",
     6
@@ -215,61 +211,13 @@ export const strings={
     "新词",
     7
   ],
-  "Learning": [
-    "学习中",
-    7
-  ],
-  "Relearning": [
-    "重新学习",
-    4
-  ],
   "Known": [
     "已掌握",
-    7
-  ],
-  "No reviews yet": [
-    "还没复习过",
-    4
-  ],
-  "Practising for the first time": [
-    "初次练习中",
-    7
-  ],
-  "Scheduled for review": [
-    "已安排复习",
-    7
-  ],
-  "Practising after a lapse": [
-    "忘记后重新练习",
-    7
-  ],
-  "Marked familiar by you": [
-    "你已标为熟悉",
     7
   ],
   "Encounters": [
     "遇见次数",
     7
-  ],
-  "Due": [
-    "复习时间",
-    3
-  ],
-  "Again": [
-    "再来",
-    2
-  ],
-  "Hard": [
-    "难",
-    3
-  ],
-  "Good": [
-    "好",
-    1
-  ],
-  "Easy": [
-    "容易",
-    3
   ],
   "Undo known": [
     "撤销已掌握",
@@ -305,14 +253,6 @@ export const strings={
   ],
   "No matching words": [
     "没有找到词语",
-    7
-  ],
-  "Due for review": [
-    "待复习",
-    7
-  ],
-  "No words due. Rate a word while reading to schedule it.": [
-    "暂时没有要复习的词。阅读时给词语评分，就能安排复习。",
     7
   ],
   "Reading preferences": [
@@ -559,10 +499,6 @@ export const strings={
     "上次遇见",
     7
   ],
-  "Recent ratings": [
-    "最近的评分",
-    7
-  ],
   "Notes": [
     "注释",
     6
@@ -623,8 +559,8 @@ export const strings={
     "用户",
     6
   ],
-  "Each person has their own settings, progress and reviews.": [
-    "每个人都有自己的设置、学习进度和复习记录。",
+  "Each person has their own settings and progress.": [
+    "每个人都有自己的设置和学习进度。",
     7
   ],
   "Can use AI": [
@@ -655,8 +591,8 @@ export const strings={
     "AI 和语音服务",
     7
   ],
-  "Optional. The library, reviews and device voices work without these.": [
-    "可以不设置。不用这些服务，也可以阅读、复习和使用设备语音。",
+  "Optional. The library and device voices work without these.": [
+    "可以不设置。不用这些服务，也可以阅读和使用设备语音。",
     7
   ],
   "Use at least 8 characters": [
@@ -757,6 +693,70 @@ export const strings={
   ],
   "Common meanings": [
     "常用意思",
+    7
+  ],
+  "Save for Anki": [
+    "存到 Anki 词表",
+    7
+  ],
+  "Remove from Anki list": [
+    "从 Anki 词表删除",
+    7
+  ],
+  "Saved for Anki": [
+    "Anki 词表",
+    7
+  ],
+  "Download for Anki": [
+    "下载 Anki 文件",
+    5
+  ],
+  "Clear list": [
+    "清空词表",
+    7
+  ],
+  "Remove all words from the Anki list?": [
+    "删除 Anki 词表里的所有词吗？",
+    7
+  ],
+  "In Anki, choose File → Import and select the downloaded file.": [
+    "在 Anki 里选择“文件 → 导入”，然后打开下载的文件。",
+    7
+  ],
+  "Import known words from Anki": [
+    "从 Anki 导入认识的词",
+    7
+  ],
+  "Anki file": [
+    "Anki 文件",
+    5
+  ],
+  "In Anki, open Browse and search for your deck with -is:new, which leaves out cards you have not studied. Select all the cards, then choose Notes → Export Notes and Notes in Plain Text.": [
+    "在 Anki 里打开“浏览”，用 -is:new 搜索你的牌组，这样不会包括没学过的卡片。全选卡片，再选择“笔记 → 导出笔记”和“纯文本笔记”。",
+    7
+  ],
+  "Import": [
+    "导入",
+    7
+  ],
+  "Choose a text file exported from Anki": [
+    "请选择从 Anki 导出的文本文件",
+    7
+  ],
+  "Words to mark as known": [
+    "要标为已掌握的词",
+    7
+  ],
+  "Already known": [
+    "早已掌握",
+    7
+  ],
+  "Not in the dictionary": [
+    "词典未收录",
+    7
+  ],
+  "Mark as known": [
+    "标为已掌握",
     7
   ]
 };
