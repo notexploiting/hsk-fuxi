@@ -1,0 +1,40 @@
+{
+  "id": "starter-4",
+  "level": 4,
+  "style": "story",
+  "topic": "换一个位置",
+  "title": "换一个位置",
+  "english": "A change of seat",
+  "agents": {
+    "writer": "codex",
+    "translator": "codex",
+    "pinyin": [
+      "local",
+      "codex-personal"
+    ],
+    "pinyinJudge": "codex",
+    "auditor": "claude",
+    "meanings": [
+      "claude",
+      "codex",
+      "codex-personal"
+    ]
+  },
+  "paragraphs": [
+    [
+      {"zh":"会议开始前，我发现最后一排看不清屏幕。","en":"Before the meeting I realize I cannot see the screen clearly from the back row.","words":[["会议","huì yì","meeting","meeting"],["开始","kāi shǐ","to begin","to begin"],["前","qián","before","before"],["我","wǒ","I","I; me; my"],["发现","fā xiàn","to notice","to notice; to become aware of"],["最后","zuì hòu","last","last"],["一","yì","one","one"],["排","pái","row","a row"],["看","kàn","to see","to see; to look at"],["不","bu","(marks an unattainable result)","(bound form) not; un-"],["清","qīng","clear","clear; distinct"],["屏幕","píng mù","screen","screen (TV, computer or movie)"]],"phrases":[["看不清","to be unable to see clearly"]]},
+      {"zh":"我问前面的同事能不能换个位置。","en":"I ask a colleague up front whether we can switch seats.","words":[["我","wǒ","I","I; me; my"],["问","wèn","to ask","to ask; to inquire"],["前面","qián mian","in front","in front"],["的","de","(links description to noun)","(used after an attribute)"],["同事","tóng shì","colleague","colleague; co-worker"],["能","néng","can","can"],["不","bu","not","(bound form) not; un-"],["能","néng","can","can"],["换","huàn","to switch","to switch"],["个","ge","(measure word for seats)","(classifier used before a noun that has no specific classifier)"],["位置","wèi zhi","seat","seat"]],"phrases":[["能不能","whether one can"]]}
+    ],
+    [
+      {"zh":"她把椅子往旁边一拉，说：“这里还有地方。”","en":"She pulls her chair to one side and says, “There's room here.”","words":[["她","tā","she","she"],["把","bǎ","(before the object)","(used to put the object before the verb: 把 + {noun} + {verb})"],["椅子","yǐ zi","chair","chair"],["往","wǎng","towards","towards"],["旁边","páng biān","side","side; adjacent place"],["一","yì","(marks a single quick action)"],["拉","lā","to pull","to pull"],["说","shuō","to say","to speak; to talk; to say"],["这里","zhè lǐ","here","here"],["还有","hái yǒu","to still have","still"],["地方","dì fang","room","room"]],"phrases":[["一拉","to give a quick pull"]]},
+      {"zh":"我们坐在一起，很快就解决了问题。","en":"We sit together and quickly solve the problem.","words":[["我们","wǒ men","we","we"],["坐","zuò","to sit","to sit"],["在","zài","at","(of sb or sth) to be (located) at"],["一起","yì qǐ","together","together"],["很","hěn","very","very"],["快","kuài","soon","soon"],["就","jiù","(marks what happens soon afterward)","(after a clause of action) as soon as; immediately after"],["解决","jiě jué","to solve","to solve; to resolve; to settle (a problem)"],["了","le","(completed action)","(completed action marker)"],["问题","wèn tí","problem","problem"]]}
+    ]
+  ],
+  "notes": [
+      {"zh":"看不清","en":"The 不 between 看 and 清 shows that the speaker can't see clearly."},
+      {"zh":"我问……能不能","en":"After 问, 能不能 introduces an indirect question about whether something is possible."},
+      {"zh":"把椅子往旁边一拉","en":"The 把 construction puts the chair before the verb, and 一拉 presents the pull as a single quick motion."},
+      {"zh":"这里还有地方","en":"地方 means available space here, so she's saying there's room for another person."},
+      {"zh":"很快就","en":"The 就 emphasizes how little time passes before they solve the problem."}
+  ]
+}

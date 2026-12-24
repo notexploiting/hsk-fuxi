@@ -1,0 +1,40 @@
+{
+  "id": "starter-5",
+  "level": 5,
+  "style": "story",
+  "topic": "楼下的修理店",
+  "title": "楼下的修理店",
+  "english": "The repair shop downstairs",
+  "agents": {
+    "writer": "codex",
+    "translator": "codex-personal",
+    "pinyin": [
+      "local",
+      "codex-personal"
+    ],
+    "pinyinJudge": "codex",
+    "auditor": "claude",
+    "meanings": [
+      "claude",
+      "codex",
+      "codex-personal"
+    ]
+  },
+  "paragraphs": [
+    [
+      {"zh":"我准备扔掉旧台灯，却在楼下发现一家修理店。","en":"I am about to throw away my old desk lamp when I discover a repair shop downstairs.","words":[["我","wǒ","I","I; me; my"],["准备","zhǔn bèi","to be about to","to be about to"],["扔","rēng","to discard","to throw away"],["掉","diào","(removal, after a verb)","(used after certain verbs to express completion, fulfillment, removal etc)"],["旧","jiù","old","old"],["台灯","tái dēng","desk lamp","desk lamp"],["却","què","but","but"],["在","zài","at","(of sb or sth) to be (located) at"],["楼下","lóu xià","downstairs","downstairs"],["发现","fā xiàn","to discover","to discover; to find; to detect"],["一","yì","a","a (article)"],["家","jiā","(measure word for businesses)","classifier for families or businesses"],["修理","xiū lǐ","to repair","to repair"],["店","diàn","shop","(bound form) shop; store"]],"phrases":[["扔掉","to throw away"]]},
+      {"zh":"师傅仔细检查后，只换了一根电线。","en":"After inspecting it carefully, the repairman replaces just one wire.","words":[["师傅","shī fu","repairman","qualified worker"],["仔细","zǐ xì","carefully","careful; attentive; cautious"],["检查","jiǎn chá","to inspect","to inspect"],["后","hòu","after","after"],["只","zhǐ","only","only"],["换","huàn","to replace","to substitute"],["了","le","(completed action)","(completed action marker)"],["一","yì","one","one"],["根","gēn","(measure word for long thin objects)","classifier for long slender objects, e.g. cigarettes, guitar strings"],["电线","diàn xiàn","wire","wire"]]}
+    ],
+    [
+      {"zh":"灯光亮起来的时候，我想起第一次在这盏灯下写信的夜晚。","en":"When the light comes on, I remember the first evening I wrote a letter by this lamp.","words":[["灯光","dēng guāng","lamplight","light"],["亮","liàng","to shine","to shine"],["起来","qǐ lai","(start of a state)","(after a verb) indicating the beginning and continuation of an action or a state"],["的","de","(links description to noun)","(used after an attribute)"],["时候","shí hou","time","time"],["我","wǒ","I","I; me; my"],["想起","xiǎng qǐ","to recall","to recall"],["第一","dì yī","first","first"],["次","cì","(measure word for occurrences)","classifier for enumerated events: time"],["在","zài","at","(of sb or sth) to be (located) at"],["这","zhè","this","(bound form) this; these (followed by a classifier) (in this sense, commonly pr. [zhèi], esp. in Beijing)"],["盏","zhǎn","(measure word for lamps)","classifier for lamps"],["灯","dēng","lamp","lamp"],["下","xià","under","below"],["写","xiě","to write","to write"],["信","xìn","letter","letter"],["的","de","(links description to noun)","(used after an attribute)"],["夜晚","yè wǎn","night","night"]],"phrases":[["亮起来","to come on"],["的时候","when"]]},
+      {"zh":"有些东西值得再给一次机会。","en":"Some things deserve another chance.","words":[["有些","yǒu xiē","some","some"],["东西","dōng xi","thing","thing"],["值得","zhí de","to deserve","to deserve"],["再","zài","again","again; once more; re-"],["给","gěi","to give","to give"],["一","yí","one","one"],["次","cì","(measure word for occurrences)","classifier for enumerated events: time"],["机会","jī huì","chance","chance"]]}
+    ]
+  ],
+  "notes": [
+      {"zh":"准备……却","en":"却 introduces an unexpected turn in someone's original plan."},
+      {"zh":"师傅","en":"A respectful way to refer to a skilled worker, such as a repairman."},
+      {"zh":"仔细检查后","en":"后 can follow an entire action to mean 'after doing something.'"},
+      {"zh":"亮起来","en":"起来 marks the beginning of a change, here the light coming on."},
+      {"zh":"值得再给一次机会","en":"值得 introduces an action worth taking, here giving something another chance."}
+  ]
+}

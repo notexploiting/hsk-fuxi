@@ -14,40 +14,44 @@
       "codex-personal"
     ],
     "pinyinJudge": "codex",
-    "auditor": "codex-personal"
+    "auditor": "codex-personal",
+    "meanings": [
+      "claude",
+      "codex-personal"
+    ]
   },
   "paragraphs": [
     [
-      {"zh":"离开家的那天","en":"The day I left home","words":[["离开","lí kāi"],["家","jiā"],["的","de"],["那","nà"],["天","tiān"]]},
-      {"zh":"妈妈站在门口","en":"Mom stood at the door","words":[["妈妈","mā ma"],["站","zhàn"],["在","zài"],["门口","mén kǒu"]]},
-      {"zh":"她说，走吧","en":"She said, go on,","words":[["她","tā"],["说","shuō"],["走","zǒu"],["吧","ba"]]},
-      {"zh":"别回头","en":"don't look back","words":[["别","bié"],["回头","huí tóu"]]}
+      {"zh":"离开家的那天","en":"The day I left home","words":[["离开","lí kāi","to leave","to depart; to leave"],["家","jiā","home","home"],["的","de","(links description to noun)","(used after an attribute)"],["那","nà","that","(specifier) that; the; those (colloquial pr. [nèi])"],["天","tiān","day","day"]]},
+      {"zh":"妈妈站在门口","en":"Mom stood at the door","words":[["妈妈","mā ma","mom","mother"],["站","zhàn","to stand","to stand"],["在","zài","at","(of sb or sth) to be (located) at"],["门口","mén kǒu","doorway","doorway"]]},
+      {"zh":"她说，走吧","en":"She said, go on,","words":[["她","tā","she","she"],["说","shuō","to say","to speak; to talk; to say"],["走","zǒu","to leave","to leave"],["吧","ba","(gentle suggestion)","(modal particle indicating suggestion or surmise)"]]},
+      {"zh":"别回头","en":"don't look back","words":[["别","bié","don't","don't ...!"],["回头","huí tóu","to look back","to turn round; to turn one's head"]]}
     ],
     [
-      {"zh":"我坐上火车","en":"I got on the train","words":[["我","wǒ"],["坐","zuò"],["上","shàng"],["火车","huǒ chē"]]},
-      {"zh":"经过一个又一个城市","en":"and passed through one city after another","words":[["经过","jīng guò"],["一","yí"],["个","gè"],["又","yòu"],["一","yí"],["个","gè"],["城市","chéng shì"]]},
-      {"zh":"地图上的路","en":"The roads on the map","words":[["地图","dì tú"],["上","shang"],["的","de"],["路","lù"]]},
-      {"zh":"那么长","en":"so long","words":[["那么","nà me"],["长","cháng"]]}
+      {"zh":"我坐上火车","en":"I got on the train","words":[["我","wǒ","I","I; me; my"],["坐","zuò","to take (a train)","to take (a bus, airplane etc)"],["上","shàng","(getting on board)","(directional complement) up"],["火车","huǒ chē","train","train"]],"phrases":[["坐上","to get on, to board"]]},
+      {"zh":"经过一个又一个城市","en":"and passed through one city after another","words":[["经过","jīng guò","to pass through","to pass"],["一","yí","one","one"],["个","gè","(measure word for cities)","(classifier used before a noun that has no specific classifier)"],["又","yòu","again","(once) again"],["一","yí","one","one"],["个","gè","(measure word for cities)","(classifier used before a noun that has no specific classifier)"],["城市","chéng shì","city","city; town"]],"phrases":[["一个又一个","one after another"]]},
+      {"zh":"地图上的路","en":"The roads on the map","words":[["地图","dì tú","map","map"],["上","shang","on","(noun suffix) on; above"],["的","de","(links description to noun)","(used after an attribute)"],["路","lù","road","road"]]},
+      {"zh":"那么长","en":"so long","words":[["那么","nà me","so","so very much"],["长","cháng","long","long"]]}
     ],
     [
-      {"zh":"我走过东边的街道","en":"I've walked the streets of the east","words":[["我","wǒ"],["走","zǒu"],["过","guo"],["东边","dōng bian"],["的","de"],["街道","jiē dào"]]},
-      {"zh":"西边的小桥","en":"the little bridges of the west","words":[["西边","xī bian"],["的","de"],["小","xiǎo"],["桥","qiáo"]]},
-      {"zh":"也看过南方的船","en":"I've also seen the boats of the south","words":[["也","yě"],["看","kàn"],["过","guo"],["南方","nán fāng"],["的","de"],["船","chuán"]]},
-      {"zh":"北方的雪","en":"the snow of the north","words":[["北方","běi fāng"],["的","de"],["雪","xuě"]]},
-      {"zh":"遇到过很多人","en":"I've met so many people","words":[["遇到","yù dào"],["过","guo"],["很","hěn"],["多","duō"],["人","rén"]]},
-      {"zh":"听过很多歌","en":"heard so many songs","words":[["听","tīng"],["过","guo"],["很","hěn"],["多","duō"],["歌","gē"]]}
+      {"zh":"我走过东边的街道","en":"I've walked the streets of the east","words":[["我","wǒ","I","I; me; my"],["走","zǒu","to walk","to walk"],["过","guo","(past experience)","(experienced action marker)"],["东边","dōng bian","east","east"],["的","de","(links description to noun)","(used after an attribute)"],["街道","jiē dào","street","street"]]},
+      {"zh":"西边的小桥","en":"the little bridges of the west","words":[["西边","xī bian","west","west"],["的","de","(links description to noun)","(used after an attribute)"],["小","xiǎo","little","small"],["桥","qiáo","bridge","bridge"]]},
+      {"zh":"也看过南方的船","en":"I've also seen the boats of the south","words":[["也","yě","also","(adverb) also; both ... and ... (before predicates only)"],["看","kàn","to see","to see; to look at"],["过","guo","(past experience)","(experienced action marker)"],["南方","nán fāng","the south","south"],["的","de","(links description to noun)","(used after an attribute)"],["船","chuán","boat","boat"]]},
+      {"zh":"北方的雪","en":"the snow of the north","words":[["北方","běi fāng","the north","north"],["的","de","(links description to noun)","(used after an attribute)"],["雪","xuě","snow","snow"]]},
+      {"zh":"遇到过很多人","en":"I've met so many people","words":[["遇到","yù dào","to meet","to meet; to run into; to come across"],["过","guo","(past experience)","(experienced action marker)"],["很","hěn","very","very"],["多","duō","many","many; much"],["人","rén","person","person; people"]]},
+      {"zh":"听过很多歌","en":"heard so many songs","words":[["听","tīng","to listen to","to listen to; to hear"],["过","guo","(past experience)","(experienced action marker)"],["很","hěn","very","very"],["多","duō","many","many; much"],["歌","gē","song","song"]]}
     ],
     [
-      {"zh":"可是最好听的","en":"But the sweetest sound of all","words":[["可是","kě shì"],["最","zuì"],["好听","hǎo tīng"],["的","de"]]},
-      {"zh":"还是妈妈那句“回家吃饭”","en":"is still Mom saying, “Come home and eat”","words":[["还是","hái shi"],["妈妈","mā ma"],["那","nà"],["句","jù"],["回家","huí jiā"],["吃饭","chī fàn"]]},
-      {"zh":"可是最好看的","en":"And the loveliest sight of all","words":[["可是","kě shì"],["最","zuì"],["好看","hǎo kàn"],["的","de"]]},
-      {"zh":"还是家门口那棵老树","en":"is still that old tree by our door","words":[["还是","hái shi"],["家","jiā"],["门口","mén kǒu"],["那","nà"],["棵","kē"],["老","lǎo"],["树","shù"]]}
+      {"zh":"可是最好听的","en":"But the sweetest sound of all","words":[["可是","kě shì","but","but; however"],["最","zuì","most","most"],["好听","hǎo tīng","pleasant to hear","pleasant to hear"],["的","de","(makes a noun: the ... one)","(used to form a nominal expression)"]]},
+      {"zh":"还是妈妈那句“回家吃饭”","en":"is still Mom saying, “Come home and eat”","words":[["还是","hái shi","still is","still (as before)"],["妈妈","mā ma","mom","mother"],["那","nà","that","(specifier) that; the; those (colloquial pr. [nèi])"],["句","jù","(measure word for spoken lines)","classifier for phrases or lines of verse"],["回家","huí jiā","to come home","to return home"],["吃饭","chī fàn","to eat","to eat"]]},
+      {"zh":"可是最好看的","en":"And the loveliest sight of all","words":[["可是","kě shì","but","but; however"],["最","zuì","most","most"],["好看","hǎo kàn","lovely to look at","nice-looking"],["的","de","(makes a noun: the ... one)","(used to form a nominal expression)"]]},
+      {"zh":"还是家门口那棵老树","en":"is still that old tree by our door","words":[["还是","hái shi","still is","still (as before)"],["家","jiā","home","home"],["门口","mén kǒu","doorway","doorway"],["那","nà","that","(specifier) that; the; those (colloquial pr. [nèi])"],["棵","kē","(measure word for trees)","classifier for trees, cabbages, plants etc"],["老","lǎo","old","of long standing"],["树","shù","tree","tree"]]}
     ],
     [
-      {"zh":"回家的路","en":"The road home","words":[["回家","huí jiā"],["的","de"],["路","lù"]]},
-      {"zh":"有多远","en":"how far is it?","words":[["有","yǒu"],["多","duō"],["远","yuǎn"]]},
-      {"zh":"不管多远","en":"However far","words":[["不管","bù guǎn"],["多","duō"],["远","yuǎn"]]},
-      {"zh":"我都要回去","en":"I'm going back","words":[["我","wǒ"],["都","dōu"],["要","yào"],["回去","huí qu"]]}
+      {"zh":"回家的路","en":"The road home","words":[["回家","huí jiā","to return home","to return home"],["的","de","(links description to noun)","(used after an attribute)"],["路","lù","road","road"]]},
+      {"zh":"有多远","en":"how far is it?","words":[["有","yǒu","(introduces a distance)","to have; there is"],["多","duō","how","how (to what extent) (Taiwan pr. [duó])"],["远","yuǎn","far","far"]],"phrases":[["有多远","how far is it"]]},
+      {"zh":"不管多远","en":"However far","words":[["不管","bù guǎn","no matter","no matter"],["多","duō","how","how (to what extent) (Taiwan pr. [duó])"],["远","yuǎn","far","far"]]},
+      {"zh":"我都要回去","en":"I'm going back","words":[["我","wǒ","I","I; me; my"],["都","dōu","in every case","all; both; entirely"],["要","yào","will","will; shall; about to"],["回去","huí qu","to go back","to go back"]]}
     ]
   ],
   "notes": [

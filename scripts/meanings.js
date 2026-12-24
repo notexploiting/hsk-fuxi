@@ -93,7 +93,11 @@ ${part.map((s, i) => `${i + 1}. ${s.zh}\n   words: ${s.words.map(([w, py]) => w 
       const expected = s.words.map(([w]) => w).join(" ");
       if (found.words.map(({ w }) => w).join(" ") !== expected)
         throw Error(`The words of sentence ${i + 1} must be exactly: ${expected}`);
-      found.words.forEach(checkWord);
+      for (const word of found.words) {
+        // Without a valid number the word is likely to go to the further agent.
+        if (word.sense > sensesOf(word.w).length) word.sense = 0;
+        checkWord(word);
+      }
       return {
         words: found.words,
         phrases: found.phrases.filter(({ zh, en }) => en.trim() && isPhrase(s, zh)),

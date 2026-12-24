@@ -14,32 +14,37 @@
       "codex-personal"
     ],
     "pinyinJudge": "codex",
-    "auditor": "codex-personal"
+    "auditor": "codex-personal",
+    "meanings": [
+      "claude",
+      "codex",
+      "codex-personal"
+    ]
   },
   "paragraphs": [
     [
-      {"speaker":"客人","zh":"老板，苹果多少钱一斤？","en":"Hi, how much are the apples per jin?","words":[["老板","lǎo bǎn"],["苹果","píng guǒ"],["多少","duō shao"],["钱","qián"],["一","yì"],["斤","jīn"]]},
-      {"speaker":"老板","zh":"大的八块，小的五块。","en":"Eight yuan for the big ones, five for the small ones.","words":[["大","dà"],["的","de"],["八","bā"],["块","kuài"],["小","xiǎo"],["的","de"],["五","wǔ"],["块","kuài"]]},
-      {"speaker":"客人","zh":"小的甜吗？","en":"Are the small ones sweet?","words":[["小","xiǎo"],["的","de"],["甜","tián"],["吗","ma"]]},
-      {"speaker":"老板","zh":"甜，我女儿天天吃小的。","en":"They are. My daughter eats the small ones every day.","words":[["甜","tián"],["我","wǒ"],["女儿","nǚ ér"],["天","tiān"],["天","tiān"],["吃","chī"],["小","xiǎo"],["的","de"]]}
+      {"speaker":"客人","zh":"老板，苹果多少钱一斤？","en":"Hi, how much are the apples per jin?","words":[["老板","lǎo bǎn","shopkeeper","business proprietor"],["苹果","píng guǒ","apple","apple"],["多少","duō shao","how much","how much?"],["钱","qián","money","money"],["一","yì","one","one"],["斤","jīn","jin (500 grams)","(PRC) weight equal to 500 g"]]},
+      {"speaker":"老板","zh":"大的八块，小的五块。","en":"Eight yuan for the big ones, five for the small ones.","words":[["大","dà","big","big; large; great"],["的","de","(makes \"the ... ones\")","(used to form a nominal expression)"],["八","bā","eight","eight; 8"],["块","kuài","yuan","(coll.) classifier for money and currency units"],["小","xiǎo","small","small"],["的","de","(makes \"the ... ones\")","(used to form a nominal expression)"],["五","wǔ","five","five"],["块","kuài","yuan","(coll.) classifier for money and currency units"]]},
+      {"speaker":"客人","zh":"小的甜吗？","en":"Are the small ones sweet?","words":[["小","xiǎo","small","small"],["的","de","(makes \"the ... ones\")","(used to form a nominal expression)"],["甜","tián","sweet","sweet"],["吗","ma","(yes-no question)","(question particle for \"yes-no\" questions)"]]},
+      {"speaker":"老板","zh":"甜，我女儿天天吃小的。","en":"They are. My daughter eats the small ones every day.","words":[["甜","tián","sweet","sweet"],["我","wǒ","my","I; me; my"],["女儿","nǚ ér","daughter","daughter"],["天","tiān","day","day"],["天","tiān","day (repeated: every day)","day"],["吃","chī","to eat","to eat; to consume"],["小","xiǎo","small","small"],["的","de","(makes \"the ... ones\")","(used to form a nominal expression)"]],"phrases":[["天天","every day"]]}
     ],
     [
-      {"speaker":"女儿","zh":"爸爸，我昨天吃的是大的呀。","en":"Dad, the one I had yesterday was a big one.","words":[["爸爸","bà ba"],["我","wǒ"],["昨天","zuó tiān"],["吃","chī"],["的","de"],["是","shì"],["大","dà"],["的","de"],["呀","ya"]]},
-      {"speaker":"老板","zh":"你不是在后面写字吗？","en":"Aren't you supposed to be in the back doing your writing?","words":[["你","nǐ"],["不","bú"],["是","shì"],["在","zài"],["后面","hòu mian"],["写","xiě"],["字","zì"],["吗","ma"]]},
-      {"speaker":"女儿","zh":"写好了。","en":"I've finished.","words":[["写","xiě"],["好","hǎo"],["了","le"]]},
-      {"speaker":"客人","zh":"小朋友，那你说，哪个好吃？","en":"So you tell me, sweetie, which ones taste better?","words":[["小朋友","xiǎo péng you"],["那","nà"],["你","nǐ"],["说","shuō"],["哪","nǎ"],["个","ge"],["好吃","hǎo chī"]]},
-      {"speaker":"女儿","zh":"都好吃，大的水多。","en":"They're both good. The big ones are juicier.","words":[["都","dōu"],["好吃","hǎo chī"],["大","dà"],["的","de"],["水","shuǐ"],["多","duō"]]}
+      {"speaker":"女儿","zh":"爸爸，我昨天吃的是大的呀。","en":"Dad, the one I had yesterday was a big one.","words":[["爸爸","bà ba","dad","(coll.) father; dad"],["我","wǒ","I","I; me; my"],["昨天","zuó tiān","yesterday","yesterday"],["吃","chī","to eat","to eat; to consume"],["的","de","(makes \"the one that ...\")","(used to form a nominal expression)"],["是","shì","to be","to be (followed by substantives only)"],["大","dà","big","big; large; great"],["的","de","(makes \"a ... one\")","(used to form a nominal expression)"],["呀","ya","(mild surprise, correcting him)","(particle equivalent to 啊 after a vowel, expressing surprise or doubt)"]]},
+      {"speaker":"老板","zh":"你不是在后面写字吗？","en":"Aren't you supposed to be in the back doing your writing?","words":[["你","nǐ","you","you (informal, as opposed to courteous 您)"],["不","bú","not","(bound form) not; un-"],["是","shì","to be (the case)","(adverb for emphatic assertion)"],["在","zài","at, in","(of sb or sth) to be (located) at"],["后面","hòu mian","the back","the back; the rear; the last bit"],["写","xiě","to write","to write"],["字","zì","Chinese character","character"],["吗","ma","(question)","(question particle for \"yes-no\" questions)"]]},
+      {"speaker":"女儿","zh":"写好了。","en":"I've finished.","words":[["写","xiě","to write","to write"],["好","hǎo","(finished doing)","(verb complement indicating completion)"],["了","le","(completed action)","(completed action marker)"]],"phrases":[["写好","to finish writing"]]},
+      {"speaker":"客人","zh":"小朋友，那你说，哪个好吃？","en":"So you tell me, sweetie, which ones taste better?","words":[["小朋友","xiǎo péng you","child (friendly address)","child"],["那","nà","then, in that case","then (in that case)"],["你","nǐ","you","you (informal, as opposed to courteous 您)"],["说","shuō","to say","to speak; to talk; to say"],["哪","nǎ","which","which? (interrogative, followed by classifier or numeral-classifier)"],["个","ge","(general measure word, for apples)","(classifier used before a noun that has no specific classifier)"],["好吃","hǎo chī","tasty","tasty"]]},
+      {"speaker":"女儿","zh":"都好吃，大的水多。","en":"They're both good. The big ones are juicier.","words":[["都","dōu","both","all; both; entirely"],["好吃","hǎo chī","tasty","tasty"],["大","dà","big","big; large; great"],["的","de","(makes \"the ... ones\")","(used to form a nominal expression)"],["水","shuǐ","moisture","water"],["多","duō","plentiful","many; much"]]}
     ],
     [
-      {"speaker":"客人","zh":"好，听你的，来五个大的。","en":"OK, I'll take your word for it. Five big ones, please.","words":[["好","hǎo"],["听","tīng"],["你","nǐ"],["的","de"],["来","lái"],["五","wǔ"],["个","gè"],["大","dà"],["的","de"]]},
-      {"speaker":"老板","zh":"三斤，二十四块。","en":"That's three jin, so twenty-four yuan.","words":[["三","sān"],["斤","jīn"],["二","èr"],["十","shí"],["四","sì"],["块","kuài"]]},
-      {"speaker":"客人","zh":"好了，你看一下。","en":"Done. Have a look.","words":[["好","hǎo"],["了","le"],["你","nǐ"],["看","kàn"],["一","yí"],["下","xià"]]},
-      {"speaker":"老板","zh":"看见了，谢谢啊。","en":"Yep, I see it. Thanks!","words":[["看见","kàn jiàn"],["了","le"],["谢谢","xiè xie"],["啊","a"]]}
+      {"speaker":"客人","zh":"好，听你的，来五个大的。","en":"OK, I'll take your word for it. Five big ones, please.","words":[["好","hǎo","OK","all right!"],["听","tīng","to heed","to heed; to obey"],["你","nǐ","you","you (informal, as opposed to courteous 您)"],["的","de","(makes \"yours\": your advice)","(used to form a nominal expression)"],["来","lái","to give me (when ordering)","(used as a substitute for a more specific verb)"],["五","wǔ","five","five"],["个","gè","(measure word for apples)","(classifier used before a noun that has no specific classifier)"],["大","dà","big","big; large; great"],["的","de","(makes \"... ones\")","(used to form a nominal expression)"]],"phrases":[["听你的","to take your word for it"]]},
+      {"speaker":"老板","zh":"三斤，二十四块。","en":"That's three jin, so twenty-four yuan.","words":[["三","sān","three","three"],["斤","jīn","jin (500 grams)","(PRC) weight equal to 500 g"],["二","èr","two","two"],["十","shí","ten","ten"],["四","sì","four","four"],["块","kuài","yuan","(coll.) classifier for money and currency units"]]},
+      {"speaker":"客人","zh":"好了，你看一下。","en":"Done. Have a look.","words":[["好","hǎo","done"],["了","le","(new situation)","(modal particle indicating change of state, situation now)"],["你","nǐ","you","you (informal, as opposed to courteous 您)"],["看","kàn","to look at","to see; to look at"],["一","yí","one","one"],["下","xià","(measure word for brief actions)","measure word to show the frequency of an action"]],"phrases":[["好了","all done"],["看一下","to take a quick look"]]},
+      {"speaker":"老板","zh":"看见了，谢谢啊。","en":"Yep, I see it. Thanks!","words":[["看见","kàn jiàn","to see","to see"],["了","le","(completed action)","(completed action marker)"],["谢谢","xiè xie","thank you","thank you"],["啊","a","(friendly tone)","modal particle ending sentence, showing affirmation, approval, or consent"]]}
     ],
     [
-      {"speaker":"女儿","zh":"爸爸，我现在能吃一个吗？","en":"Dad, can I have an apple now?","words":[["爸爸","bà ba"],["我","wǒ"],["现在","xiàn zài"],["能","néng"],["吃","chī"],["一","yí"],["个","gè"],["吗","ma"]]},
-      {"speaker":"老板","zh":"吃吧，吃小的。","en":"Go ahead. Have a small one.","words":[["吃","chī"],["吧","ba"],["吃","chī"],["小","xiǎo"],["的","de"]]},
-      {"speaker":"女儿","zh":"那我不吃了。","en":"Then I don't want one anymore.","words":[["那","nà"],["我","wǒ"],["不","bù"],["吃","chī"],["了","le"]]}
+      {"speaker":"女儿","zh":"爸爸，我现在能吃一个吗？","en":"Dad, can I have an apple now?","words":[["爸爸","bà ba","dad","(coll.) father; dad"],["我","wǒ","I","I; me; my"],["现在","xiàn zài","now","now"],["能","néng","can, may","can"],["吃","chī","to eat","to eat; to consume"],["一","yí","one","one"],["个","gè","(measure word for apples)","(classifier used before a noun that has no specific classifier)"],["吗","ma","(yes-no question)","(question particle for \"yes-no\" questions)"]]},
+      {"speaker":"老板","zh":"吃吧，吃小的。","en":"Go ahead. Have a small one.","words":[["吃","chī","to eat","to eat; to consume"],["吧","ba","(giving permission, softens the command)","(modal particle indicating suggestion or surmise)"],["吃","chī","to eat","to eat; to consume"],["小","xiǎo","small","small"],["的","de","one (the noun is left out)","(used to form a nominal expression)"]]},
+      {"speaker":"女儿","zh":"那我不吃了。","en":"Then I don't want one anymore.","words":[["那","nà","in that case","then (in that case)"],["我","wǒ","I","I; me; my"],["不","bù","not","(bound form) not; un-"],["吃","chī","to eat","to eat; to consume"],["了","le","(change of mind)","(modal particle indicating change of state, situation now)"]],"phrases":[["不吃了","to decide not to eat"]]}
     ]
   ],
   "notes": [

@@ -14,33 +14,38 @@
       "codex-personal"
     ],
     "pinyinJudge": "claude",
-    "auditor": "codex-personal"
+    "auditor": "codex-personal",
+    "meanings": [
+      "claude",
+      "codex",
+      "codex-personal"
+    ]
   },
   "paragraphs": [
     [
-      {"speaker":"我","zh":"谁看见我新买的杯子了？","en":"Has anyone seen the cup I just bought?","words":[["谁","shéi"],["看见","kàn jiàn"],["我","wǒ"],["新","xīn"],["买","mǎi"],["的","de"],["杯子","bēi zi"],["了","le"]]},
-      {"speaker":"我","zh":"说是昨天下午送来的，家里怎么没有呢？","en":"It was supposedly delivered yesterday afternoon, so why isn't it here at home?","words":[["说","shuō"],["是","shì"],["昨天","zuó tiān"],["下午","xià wǔ"],["送","sòng"],["来","lái"],["的","de"],["家里","jiā li"],["怎么","zěn me"],["没有","méi yǒu"],["呢","ne"]]}
+      {"speaker":"我","zh":"谁看见我新买的杯子了？","en":"Has anyone seen the cup I just bought?","words":[["谁","shéi","who","who"],["看见","kàn jiàn","to see","to see"],["我","wǒ","I","I; me; my"],["新","xīn","newly","newly"],["买","mǎi","to buy","to buy"],["的","de","(links description to noun)","(used after an attribute)"],["杯子","bēi zi","cup","cup"],["了","le","(completed action)","(completed action marker)"]]},
+      {"speaker":"我","zh":"说是昨天下午送来的，家里怎么没有呢？","en":"It was supposedly delivered yesterday afternoon, so why isn't it here at home?","words":[["说","shuō","to say","to speak; to talk; to say"],["是","shì","(emphasizes the delivery time)","(adverb for emphatic assertion)"],["昨天","zuó tiān","yesterday","yesterday"],["下午","xià wǔ","afternoon","afternoon"],["送","sòng","to deliver","to send; to deliver; to transmit"],["来","lái","here (toward the speaker)","hither (directional complement for motion toward the speaker, as in 回来)"],["的","de","(stresses when it happened)","(used at the end of a declarative sentence for emphasis)"],["家里","jiā li","home","home"],["怎么","zěn me","why","why?"],["没有","méi yǒu","to not be there","doesn't exist"],["呢","ne","(adds a puzzled tone)"]],"phrases":[["说是","supposedly"]]}
     ],
     [
-      {"speaker":"小雨","zh":"什么杯子？","en":"What cup?","words":[["什么","shén me"],["杯子","bēi zi"]]},
-      {"speaker":"我","zh":"喝茶的，四十八块钱呢！","en":"A teacup. It cost me forty-eight yuan!","words":[["喝","hē"],["茶","chá"],["的","de"],["四","sì"],["十","shí"],["八","bā"],["块","kuài"],["钱","qián"],["呢","ne"]]}
+      {"speaker":"小雨","zh":"什么杯子？","en":"What cup?","words":[["什么","shén me","what","what?"],["杯子","bēi zi","cup","cup"]]},
+      {"speaker":"我","zh":"喝茶的，四十八块钱呢！","en":"A teacup. It cost me forty-eight yuan!","words":[["喝","hē","to drink","to drink"],["茶","chá","tea","tea"],["的","de","one (for doing something)","(used to form a nominal expression)"],["四","sì","four","four"],["十","shí","ten","ten"],["八","bā","eight","eight; 8"],["块","kuài","yuan","(coll.) classifier for money and currency units"],["钱","qián","money","money"],["呢","ne","(stresses the high price)","particle indicating strong affirmation"]]}
     ],
     [
-      {"speaker":"大明","zh":"打电话了吗？","en":"Did you call them?","words":[["打","dǎ"],["电话","diàn huà"],["了","le"],["吗","ma"]]},
-      {"speaker":"我","zh":"打了，人家说昨天三点送的。","en":"Yeah, they said it was delivered at three yesterday.","words":[["打","dǎ"],["了","le"],["人家","rén jia"],["说","shuō"],["昨天","zuó tiān"],["三","sān"],["点","diǎn"],["送","sòng"],["的","de"]]},
-      {"speaker":"小雨","zh":"送谁家了？","en":"Delivered to whose place?","words":[["送","sòng"],["谁","shéi"],["家","jiā"],["了","le"]]},
-      {"speaker":"我","zh":"我家呀，不是我家能是谁家？","en":"Mine, of course. Whose else would it be?","words":[["我","wǒ"],["家","jiā"],["呀","ya"],["不","bú"],["是","shì"],["我","wǒ"],["家","jiā"],["能","néng"],["是","shì"],["谁","shéi"],["家","jiā"]]}
+      {"speaker":"大明","zh":"打电话了吗？","en":"Did you call them?","words":[["打","dǎ","to make","to make"],["电话","diàn huà","phone call","phone call"],["了","le","(completed action)","(completed action marker)"],["吗","ma","(yes-no question)","(question particle for \"yes-no\" questions)"]],"phrases":[["打电话","to make a phone call"]]},
+      {"speaker":"我","zh":"打了，人家说昨天三点送的。","en":"Yeah, they said it was delivered at three yesterday.","words":[["打","dǎ","to call","to make"],["了","le","(completed action)","(completed action marker)"],["人家","rén jia","they","he, she or they"],["说","shuō","to say","to speak; to talk; to say"],["昨天","zuó tiān","yesterday","yesterday"],["三","sān","three","three"],["点","diǎn","o'clock","o'clock"],["送","sòng","to deliver","to send; to deliver; to transmit"],["的","de","(stresses when it happened)","(used at the end of a declarative sentence for emphasis)"]]},
+      {"speaker":"小雨","zh":"送谁家了？","en":"Delivered to whose place?","words":[["送","sòng","to deliver","to send; to deliver; to transmit"],["谁","shéi","whose","who"],["家","jiā","home","home"],["了","le","(completed action)","(completed action marker)"]]},
+      {"speaker":"我","zh":"我家呀，不是我家能是谁家？","en":"Mine, of course. Whose else would it be?","words":[["我","wǒ","my","I; me; my"],["家","jiā","home","home"],["呀","ya","(shows it is obvious)","(particle equivalent to 啊 after a vowel, expressing surprise or doubt)"],["不","bú","not","(bound form) not; un-"],["是","shì","to be","to be (followed by substantives only)"],["我","wǒ","my","I; me; my"],["家","jiā","home","home"],["能","néng","could possibly","might possibly"],["是","shì","to be","to be (followed by substantives only)"],["谁","shéi","whose","who"],["家","jiā","home","home"]]}
     ],
     [
-      {"speaker":"妈妈","zh":"杯子上是不是有个小猫？","en":"Does the cup have a little cat on it?","words":[["杯子","bēi zi"],["上","shang"],["是不是","shì bu shì"],["有","yǒu"],["个","gè"],["小","xiǎo"],["猫","māo"]]},
-      {"speaker":"我","zh":"是是是，妈，你看见了？","en":"Yes, yes, yes! Mom, have you seen it?","words":[["是","shì"],["是","shì"],["是","shì"],["妈","mā"],["你","nǐ"],["看见","kàn jiàn"],["了","le"]]},
-      {"speaker":"妈妈","zh":"在我们这儿呢，你爸都喝上茶了。","en":"It's here at our place. Your dad's already drinking tea out of it.","words":[["在","zài"],["我们","wǒ men"],["这儿","zhè r"],["呢","ne"],["你","nǐ"],["爸","bà"],["都","dōu"],["喝","hē"],["上","shàng"],["茶","chá"],["了","le"]]},
-      {"speaker":"我","zh":"上星期买苹果，写的是你们家，这回我没看！","en":"When I bought apples last week, I put down your address, and this time I didn't check!","words":[["上","shàng"],["星期","xīng qī"],["买","mǎi"],["苹果","píng guǒ"],["写","xiě"],["的","de"],["是","shì"],["你们","nǐ men"],["家","jiā"],["这","zhè"],["回","huí"],["我","wǒ"],["没","méi"],["看","kàn"]]}
+      {"speaker":"妈妈","zh":"杯子上是不是有个小猫？","en":"Does the cup have a little cat on it?","words":[["杯子","bēi zi","cup","cup"],["上","shang","on","(noun suffix) on; above"],["是不是","shì bu shì","(asks for confirmation)","yes or no"],["有","yǒu","there is","to have; there is"],["个","gè","(measure word for the cat)","(classifier used before a noun that has no specific classifier)"],["小","xiǎo","little","small"],["猫","māo","cat","cat"]]},
+      {"speaker":"我","zh":"是是是，妈，你看见了？","en":"Yes, yes, yes! Mom, have you seen it?","words":[["是","shì","yes","correct; right; true"],["是","shì","yes","correct; right; true"],["是","shì","yes","correct; right; true"],["妈","mā","Mom","mom"],["你","nǐ","you","you (informal, as opposed to courteous 您)"],["看见","kàn jiàn","to see","to see"],["了","le","(completed action)","(completed action marker)"]]},
+      {"speaker":"妈妈","zh":"在我们这儿呢，你爸都喝上茶了。","en":"It's here at our place. Your dad's already drinking tea out of it.","words":[["在","zài","to be at","(of sb or sth) to be (located) at"],["我们","wǒ men","our","our"],["这儿","zhè r","place here","here"],["呢","ne","(continuing state)","(at the end of a declarative sentence) particle indicating continuation of a state or action"],["你","nǐ","your","you (informal, as opposed to courteous 您)"],["爸","bà","dad","dad"],["都","dōu","already","already"],["喝","hē","to drink","to drink"],["上","shàng","(marks the start of an action)"],["茶","chá","tea","tea"],["了","le","(new situation)","(modal particle indicating change of state, situation now)"]],"phrases":[["喝上","to start drinking"]]},
+      {"speaker":"我","zh":"上星期买苹果，写的是你们家，这回我没看！","en":"When I bought apples last week, I put down your address, and this time I didn't check!","words":[["上","shàng","last","(bound form) up; upper; above; previous"],["星期","xīng qī","week","week"],["买","mǎi","to buy","to buy"],["苹果","píng guǒ","apple","apple"],["写","xiě","to write","to write"],["的","de","what (was written)","(used to form a nominal expression)"],["是","shì","to be","to be (followed by substantives only)"],["你们","nǐ men","your (plural)","you (plural)"],["家","jiā","home","home"],["这","zhè","this","(bound form) this; these (followed by a classifier) (in this sense, commonly pr. [zhèi], esp. in Beijing)"],["回","huí","time (occasion)","time"],["我","wǒ","I","I; me; my"],["没","méi","did not","(negative prefix for verbs) have not; not"],["看","kàn","to look","to see; to look at"]]}
     ],
     [
-      {"speaker":"爸爸","zh":"杯子好看，谢谢女儿！","en":"Nice cup. Thanks, my dear daughter!","words":[["杯子","bēi zi"],["好看","hǎo kàn"],["谢谢","xiè xie"],["女儿","nǚ ér"]]},
-      {"speaker":"我","zh":"不客气……爸，你喝你的，我再买一个。","en":"You're welcome… Dad, you go ahead and enjoy your tea. I'll buy another one.","words":[["不客气","bú kè qi"],["爸","bà"],["你","nǐ"],["喝","hē"],["你","nǐ"],["的","de"],["我","wǒ"],["再","zài"],["买","mǎi"],["一","yí"],["个","gè"]]},
-      {"speaker":"大明","zh":"这回写你家！","en":"Put your own address this time!","words":[["这","zhè"],["回","huí"],["写","xiě"],["你","nǐ"],["家","jiā"]]}
+      {"speaker":"爸爸","zh":"杯子好看，谢谢女儿！","en":"Nice cup. Thanks, my dear daughter!","words":[["杯子","bēi zi","cup","cup"],["好看","hǎo kàn","nice-looking","nice-looking"],["谢谢","xiè xie","to thank","to thank"],["女儿","nǚ ér","daughter","daughter"]]},
+      {"speaker":"我","zh":"不客气……爸，你喝你的，我再买一个。","en":"You're welcome… Dad, you go ahead and enjoy your tea. I'll buy another one.","words":[["不客气","bú kè qi","you're welcome","you're welcome"],["爸","bà","Dad","dad"],["你","nǐ","you","you (informal, as opposed to courteous 您)"],["喝","hē","to drink","to drink"],["你","nǐ","your","you (informal, as opposed to courteous 您)"],["的","de","(makes \"your\" into \"yours\")","(used to form a nominal expression)"],["我","wǒ","I","I; me; my"],["再","zài","again","again; once more; re-"],["买","mǎi","to buy","to buy"],["一","yí","one","one"],["个","gè","(measure word for the cup)","(classifier used before a noun that has no specific classifier)"]],"phrases":[["你喝你的","to go ahead and drink your tea"]]},
+      {"speaker":"大明","zh":"这回写你家！","en":"Put your own address this time!","words":[["这","zhè","this","(bound form) this; these (followed by a classifier) (in this sense, commonly pr. [zhèi], esp. in Beijing)"],["回","huí","time, occasion","time"],["写","xiě","to write","to write"],["你","nǐ","your","you (informal, as opposed to courteous 您)"],["家","jiā","home","home"]]}
     ]
   ],
   "notes": [

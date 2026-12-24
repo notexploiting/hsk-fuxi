@@ -14,32 +14,36 @@
       "codex-personal"
     ],
     "pinyinJudge": "claude",
-    "auditor": "codex-personal"
+    "auditor": "codex-personal",
+    "meanings": [
+      "claude",
+      "codex-personal"
+    ]
   },
   "paragraphs": [
     [
-      {"speaker":"小雨","zh":"下午在家吗？","en":"Are you home this afternoon?","words":[["下午","xià wǔ"],["在家","zài jiā"],["吗","ma"]]},
-      {"speaker":"我","zh":"在啊，怎么了？","en":"Yeah, what's up?","words":[["在","zài"],["啊","a"],["怎么","zěn me"],["了","le"]]},
-      {"speaker":"小雨","zh":"来我家看电影吧，我买了个大电视！","en":"Come watch a movie at my place. I bought a big TV!","words":[["来","lái"],["我","wǒ"],["家","jiā"],["看","kàn"],["电影","diàn yǐng"],["吧","ba"],["我","wǒ"],["买","mǎi"],["了","le"],["个","ge"],["大","dà"],["电视","diàn shì"]]},
-      {"speaker":"我","zh":"今天太冷了，想在家睡觉。","en":"It's too cold today. I want to stay home and sleep.","words":[["今天","jīn tiān"],["太","tài"],["冷","lěng"],["了","le"],["想","xiǎng"],["在家","zài jiā"],["睡觉","shuì jiào"]]}
+      {"speaker":"小雨","zh":"下午在家吗？","en":"Are you home this afternoon?","words":[["下午","xià wǔ","afternoon","afternoon"],["在家","zài jiā","to be at home","to be at home"],["吗","ma","(yes-no question)","(question particle for \"yes-no\" questions)"]]},
+      {"speaker":"我","zh":"在啊，怎么了？","en":"Yeah, what's up?","words":[["在","zài","to be (at home)","(of sb or sth) to be (located) at"],["啊","a","(casual, affirming tone)","modal particle ending sentence, showing affirmation, approval, or consent"],["怎么","zěn me","what","what?"],["了","le","(new situation)","(modal particle indicating change of state, situation now)"]],"phrases":[["怎么了","what's up?"]]},
+      {"speaker":"小雨","zh":"来我家看电影吧，我买了个大电视！","en":"Come watch a movie at my place. I bought a big TV!","words":[["来","lái","to come to","to come"],["我","wǒ","my","I; me; my"],["家","jiā","home","home"],["看","kàn","to watch","to watch"],["电影","diàn yǐng","movie","movie; film"],["吧","ba","(suggestion)","(modal particle indicating suggestion or surmise)"],["我","wǒ","I","I; me; my"],["买","mǎi","to buy","to buy"],["了","le","(completed action)","(completed action marker)"],["个","ge","(measure word for a TV)","(classifier used before a noun that has no specific classifier)"],["大","dà","big","big; large; great"],["电视","diàn shì","TV","television; TV"]]},
+      {"speaker":"我","zh":"今天太冷了，想在家睡觉。","en":"It's too cold today. I want to stay home and sleep.","words":[["今天","jīn tiān","today","today"],["太","tài","too","too (much)"],["冷","lěng","cold","cold"],["了","le","(emphasis, with 太)","(modal particle intensifying preceding clause)"],["想","xiǎng","to want to","to desire; to want (to)"],["在家","zài jiā","to be at home","to be at home"],["睡觉","shuì jiào","to sleep","to sleep"]]}
     ],
     [
-      {"speaker":"小雨","zh":"来嘛，你爱吃的菜我都买好了。","en":"Oh, come on! I've already bought all the food you love.","words":[["来","lái"],["嘛","ma"],["你","nǐ"],["爱","ài"],["吃","chī"],["的","de"],["菜","cài"],["我","wǒ"],["都","dōu"],["买","mǎi"],["好","hǎo"],["了","le"]]},
-      {"speaker":"我","zh":"都有什么菜？","en":"What food did you get?","words":[["都","dōu"],["有","yǒu"],["什么","shén me"],["菜","cài"]]},
-      {"speaker":"小雨","zh":"来了再说。","en":"I'll tell you when you get here.","words":[["来","lái"],["了","le"],["再说","zài shuō"]]},
-      {"speaker":"我","zh":"那我三点去？","en":"So should I come at three?","words":[["那","nà"],["我","wǒ"],["三","sān"],["点","diǎn"],["去","qù"]]}
+      {"speaker":"小雨","zh":"来嘛，你爱吃的菜我都买好了。","en":"Oh, come on! I've already bought all the food you love.","words":[["来","lái","to come","to come"],["嘛","ma","(gentle urging)"],["你","nǐ","you","you (informal, as opposed to courteous 您)"],["爱","ài","to love","to love; to be fond of; to like"],["吃","chī","to eat","to eat; to consume"],["的","de","(links description to noun)","(used after an attribute)"],["菜","cài","dish","dish (type of food)"],["我","wǒ","I","I; me; my"],["都","dōu","all","all; both; entirely"],["买","mǎi","to buy","to buy"],["好","hǎo","(finished and ready)","(verb complement indicating completion)"],["了","le","(situation now)","(modal particle indicating change of state, situation now)"]],"phrases":[["买好","to have bought and ready"]]},
+      {"speaker":"我","zh":"都有什么菜？","en":"What food did you get?","words":[["都","dōu","all (expects several items)","all; both; entirely"],["有","yǒu","there is","to have; there is"],["什么","shén me","what","what?"],["菜","cài","dish","dish (type of food)"]]},
+      {"speaker":"小雨","zh":"来了再说。","en":"I'll tell you when you get here.","words":[["来","lái","to come","to come"],["了","le","(completed action)","(completed action marker)"],["再说","zài shuō","to talk about it later","to put off a discussion until later"]],"phrases":[["来了再说","to talk about it once you're here"]]},
+      {"speaker":"我","zh":"那我三点去？","en":"So should I come at three?","words":[["那","nà","then, in that case","then (in that case)"],["我","wǒ","I","I; me; my"],["三","sān","three","three"],["点","diǎn","o'clock","o'clock"],["去","qù","to go","to go"]]}
     ],
     [
-      {"speaker":"小雨","zh":"现在能来吗？","en":"Can you come now?","words":[["现在","xiàn zài"],["能","néng"],["来","lái"],["吗","ma"]]},
-      {"speaker":"我","zh":"现在啊，我饭都没吃呢。","en":"Now? I haven't even eaten yet.","words":[["现在","xiàn zài"],["啊","a"],["我","wǒ"],["饭","fàn"],["都","dōu"],["没","méi"],["吃","chī"],["呢","ne"]]},
-      {"speaker":"小雨","zh":"电视还在楼下呢。","en":"The TV's still downstairs.","words":[["电视","diàn shì"],["还","hái"],["在","zài"],["楼下","lóu xià"],["呢","ne"]]},
-      {"speaker":"小雨","zh":"太大了，我一个人搬不上去。","en":"It's too big. I can't get it up there by myself.","words":[["太","tài"],["大","dà"],["了","le"],["我","wǒ"],["一","yí"],["个","gè"],["人","rén"],["搬","bān"],["不","bu"],["上去","shàng qu"]]}
+      {"speaker":"小雨","zh":"现在能来吗？","en":"Can you come now?","words":[["现在","xiàn zài","now","now"],["能","néng","can","to be able to"],["来","lái","to come","to come"],["吗","ma","(yes-no question)","(question particle for \"yes-no\" questions)"]]},
+      {"speaker":"我","zh":"现在啊，我饭都没吃呢。","en":"Now? I haven't even eaten yet.","words":[["现在","xiàn zài","now","now"],["啊","a","(surprised, hesitant tone)","interjection of surprise or doubt"],["我","wǒ","I","I; me; my"],["饭","fàn","meal","meal"],["都","dōu","even","(used for emphasis) even"],["没","méi","have not","(negative prefix for verbs) have not; not"],["吃","chī","to eat","to eat; to consume"],["呢","ne","(situation still continuing)","(at the end of a declarative sentence) particle indicating continuation of a state or action"]]},
+      {"speaker":"小雨","zh":"电视还在楼下呢。","en":"The TV's still downstairs.","words":[["电视","diàn shì","TV","television; TV"],["还","hái","still","still"],["在","zài","to be at","(of sb or sth) to be (located) at"],["楼下","lóu xià","downstairs","downstairs"],["呢","ne","(situation still continuing)","(at the end of a declarative sentence) particle indicating continuation of a state or action"]]},
+      {"speaker":"小雨","zh":"太大了，我一个人搬不上去。","en":"It's too big. I can't get it up there by myself.","words":[["太","tài","too","too (much)"],["大","dà","big","big; large; great"],["了","le","(emphasis, with 太)","(modal particle intensifying preceding clause)"],["我","wǒ","I","I; me; my"],["一","yí","one","one"],["个","gè","(measure word for people)","(classifier used before a noun that has no specific classifier)"],["人","rén","person","person; people"],["搬","bān","to carry","to move (sth relatively heavy or bulky)"],["不","bu","cannot (between verb and result)","(bound form) not; un-"],["上去","shàng qu","up (there)","to go up"]],"phrases":[["一个人","alone, by oneself"],["搬不上去","to be unable to carry upstairs"]]}
     ],
     [
-      {"speaker":"我","zh":"你这是请我看电影吗？","en":"And you call this inviting me to watch a movie?","words":[["你","nǐ"],["这","zhè"],["是","shì"],["请","qǐng"],["我","wǒ"],["看","kàn"],["电影","diàn yǐng"],["吗","ma"]]},
-      {"speaker":"小雨","zh":"看啊，搬上去了再看嘛。","en":"We'll watch one! Once we've got it upstairs.","words":[["看","kàn"],["啊","a"],["搬","bān"],["上去","shàng qu"],["了","le"],["再","zài"],["看","kàn"],["嘛","ma"]]},
-      {"speaker":"我","zh":"那菜呢，买了没？","en":"What about the food? Did you buy it?","words":[["那","nà"],["菜","cài"],["呢","ne"],["买","mǎi"],["了","le"],["没","méi"]]},
-      {"speaker":"小雨","zh":"买了买了，都在楼下呢。","en":"I did, I did. It's all downstairs.","words":[["买","mǎi"],["了","le"],["买","mǎi"],["了","le"],["都","dōu"],["在","zài"],["楼下","lóu xià"],["呢","ne"]]}
+      {"speaker":"我","zh":"你这是请我看电影吗？","en":"And you call this inviting me to watch a movie?","words":[["你","nǐ","you","you (informal, as opposed to courteous 您)"],["这","zhè","this","(pronoun) this; these"],["是","shì","to be","to be (followed by substantives only)"],["请","qǐng","to invite","to invite"],["我","wǒ","me","I; me; my"],["看","kàn","to watch","to watch"],["电影","diàn yǐng","movie","movie; film"],["吗","ma","(yes-no question)","(question particle for \"yes-no\" questions)"]]},
+      {"speaker":"小雨","zh":"看啊，搬上去了再看嘛。","en":"We'll watch one! Once we've got it upstairs.","words":[["看","kàn","to watch","to watch"],["啊","a","(affirming tone)","modal particle ending sentence, showing affirmation, approval, or consent"],["搬","bān","to carry","to move (sth relatively heavy or bulky)"],["上去","shàng qu","up (there)","to go up"],["了","le","(completed action)","(completed action marker)"],["再","zài","then, only after that","then (after sth, and not until then)"],["看","kàn","to watch","to watch"],["嘛","ma","(as if obvious)","modal particle indicating that sth is obvious"]]},
+      {"speaker":"我","zh":"那菜呢，买了没？","en":"What about the food? Did you buy it?","words":[["那","nà","then, in that case","then (in that case)"],["菜","cài","food","dish (type of food)"],["呢","ne","(what about ...?)","particle indicating that a previously asked question is to be applied to the preceding word (\"What about ...?\", \"And ...?\")"],["买","mǎi","to buy","to buy"],["了","le","(completed action)","(completed action marker)"],["没","méi","(or not? – makes a question)","(negative prefix for verbs) have not; not"]],"phrases":[["买了没","did (you) buy it or not?"]]},
+      {"speaker":"小雨","zh":"买了买了，都在楼下呢。","en":"I did, I did. It's all downstairs.","words":[["买","mǎi","to buy","to buy"],["了","le","(completed action)","(completed action marker)"],["买","mǎi","to buy","to buy"],["了","le","(completed action)","(completed action marker)"],["都","dōu","all","all; both; entirely"],["在","zài","to be at","(of sb or sth) to be (located) at"],["楼下","lóu xià","downstairs","downstairs"],["呢","ne","(ongoing situation)","(at the end of a declarative sentence) particle indicating continuation of a state or action"]]}
     ]
   ],
   "notes": [

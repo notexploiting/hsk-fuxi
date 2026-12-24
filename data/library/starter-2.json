@@ -1,0 +1,40 @@
+{
+  "id": "starter-2",
+  "level": 2,
+  "style": "story",
+  "topic": "雨中的车站",
+  "title": "雨中的车站",
+  "english": "The Bus Stop in the Rain",
+  "agents": {
+    "writer": "codex",
+    "translator": "codex-personal",
+    "pinyin": [
+      "local",
+      "codex-personal"
+    ],
+    "pinyinJudge": "codex",
+    "auditor": "claude",
+    "meanings": [
+      "claude",
+      "codex",
+      "codex-personal"
+    ]
+  },
+  "paragraphs": [
+    [
+      {"zh":"下雨了，我在车站等朋友。","en":"It starts raining while I wait for my friend at the bus stop.","words":[["下雨","xià yǔ","to rain","to rain"],["了","le","(change of situation)","(modal particle indicating change of state, situation now)"],["我","wǒ","I","I; me; my"],["在","zài","at","(of sb or sth) to be (located) at"],["车站","chē zhàn","bus stop","bus stop"],["等","děng","to wait for","to wait for"],["朋友","péng you","friend","friend"]]},
+      {"zh":"她打电话说：“我到了，你在哪儿？”","en":"She calls and says, “I'm here. Where are you?”","words":[["她","tā","she","she"],["打","dǎ","to make (a call)","to make"],["电话","diàn huà","phone call","phone call"],["说","shuō","to say","to speak; to talk; to say"],["我","wǒ","I","I; me; my"],["到","dào","to arrive","to reach; to arrive"],["了","le","(completed action)","(completed action marker)"],["你","nǐ","you","you (informal, as opposed to courteous 您)"],["在","zài","to be at","(of sb or sth) to be (located) at"],["哪儿","nǎ r","where","where?"]],"phrases":[["打电话","to make a phone call"]]}
+    ],
+    [
+      {"zh":"我看见她的红衣服，笑了。","en":"I see her red clothes and smile.","words":[["我","wǒ","I","I; me; my"],["看见","kàn jiàn","to see","to see"],["她","tā","her","she"],["的","de","(possessive)","of; ~'s (possessive particle)"],["红","hóng","red","red"],["衣服","yī fu","clothes","clothes"],["笑","xiào","to smile","to laugh; to smile"],["了","le","(completed action)","(completed action marker)"]]},
+      {"zh":"我们一起走回家。","en":"We walk home together.","words":[["我们","wǒ men","we","we"],["一起","yì qǐ","together","together"],["走","zǒu","to walk","to walk"],["回家","huí jiā","to return home","to return home"]]}
+    ]
+  ],
+  "notes": [
+      {"zh":"下雨了","en":"The particle 了 indicates that it has started raining."},
+      {"zh":"在车站等朋友","en":"The location of an action usually comes before the action itself."},
+      {"zh":"我到了","en":"This is a common way to say you've arrived at an agreed meeting place."},
+      {"zh":"笑了","en":"Here, 了 shows that the action has happened: the speaker broke into a smile. The context tells us why."},
+      {"zh":"走回家","en":"走 expresses how you travel, while 回 expresses returning to a place."}
+  ]
+}

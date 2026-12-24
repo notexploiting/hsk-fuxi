@@ -14,24 +14,29 @@
       "codex-personal"
     ],
     "pinyinJudge": "codex",
-    "auditor": "claude"
+    "auditor": "claude",
+    "meanings": [
+      "claude",
+      "codex",
+      "codex-personal"
+    ]
   },
   "paragraphs": [
     [
-      {"speaker":"小雨","zh":"妈，火车几点开？","en":"Mom, what time does the train leave?","words":[["妈","mā"],["火车","huǒ chē"],["几","jǐ"],["点","diǎn"],["开","kāi"]]},
-      {"speaker":"妈妈","zh":"五点。","en":"Five o’clock.","words":[["五","wǔ"],["点","diǎn"]]},
-      {"speaker":"妈妈","zh":"你们到哪儿了？","en":"Where are you two now?","words":[["你们","nǐ men"],["到","dào"],["哪儿","nǎ r"],["了","le"]]},
-      {"zh":"（小雨一看，车到建国门了。）","en":"(Xiaoyu looks and sees they’re at Jianguomen.)","words":[["小雨","xiǎo yǔ"],["一","yí"],["看","kàn"],["车","chē"],["到","dào"],["建国门","jiàn guó mén"],["了","le"]]},
-      {"speaker":"小雨","zh":"妈，坐过站了。","en":"Mom, we missed our stop.","words":[["妈","mā"],["坐","zuò"],["过","guò"],["站","zhàn"],["了","le"]]},
-      {"speaker":"妈妈","zh":"你爸呢？","en":"Where’s your dad?","words":[["你","nǐ"],["爸","bà"],["呢","ne"]]}
+      {"speaker":"小雨","zh":"妈，火车几点开？","en":"Mom, what time does the train leave?","words":[["妈","mā","mom","mom"],["火车","huǒ chē","train","train"],["几","jǐ","which (number)","how many"],["点","diǎn","o'clock","o'clock"],["开","kāi","to depart","(of ships, vehicles, troops etc) to start"]]},
+      {"speaker":"妈妈","zh":"五点。","en":"Five o’clock.","words":[["五","wǔ","five","five"],["点","diǎn","o'clock","o'clock"]]},
+      {"speaker":"妈妈","zh":"你们到哪儿了？","en":"Where are you two now?","words":[["你们","nǐ men","you (plural)","you (plural)"],["到","dào","to get to","to reach; to arrive"],["哪儿","nǎ r","where","where?"],["了","le","(new situation)","(modal particle indicating change of state, situation now)"]]},
+      {"zh":"（小雨一看，车到建国门了。）","en":"(Xiaoyu looks and sees they’re at Jianguomen.)","words":[["小雨","xiǎo yǔ","Xiaoyu (name)"],["一","yí","as soon as","as soon as"],["看","kàn","to look","to see; to look at"],["车","chē","subway train","vehicle"],["到","dào","to arrive at","to reach; to arrive"],["建国门","jiàn guó mén","Jianguomen (Beijing subway station)"],["了","le","(new situation)","(modal particle indicating change of state, situation now)"]],"phrases":[["一看","upon taking a look"]]},
+      {"speaker":"小雨","zh":"妈，坐过站了。","en":"Mom, we missed our stop.","words":[["妈","mā","mom","mom"],["坐","zuò","to ride","to take (a bus, airplane etc)"],["过","guò","past","to go over"],["站","zhàn","stop","station"],["了","le","(new situation)","(modal particle indicating change of state, situation now)"]],"phrases":[["坐过站","to miss one's stop"]]},
+      {"speaker":"妈妈","zh":"你爸呢？","en":"Where’s your dad?","words":[["你","nǐ","your","you (informal, as opposed to courteous 您)"],["爸","bà","dad","dad"],["呢","ne","(asks where someone is)","particle for inquiring about location (\"Where is ...?\")"]]}
     ],
     [
-      {"zh":"（爸爸在小雨后面睡觉呢。）","en":"(Dad is asleep behind Xiaoyu.)","words":[["爸爸","bà ba"],["在","zài"],["小雨","xiǎo yǔ"],["后面","hòu mian"],["睡觉","shuì jiào"],["呢","ne"]]},
-      {"speaker":"小雨","zh":"爸，下车了！","en":"Dad, time to get off!","words":[["爸","bà"],["下车","xià chē"],["了","le"]]},
-      {"speaker":"爸爸","zh":"到北京站了？","en":"Are we at Beijing Station?","words":[["到","dào"],["北京站","běi jīng zhàn"],["了","le"]]},
-      {"speaker":"小雨","zh":"建国门。","en":"Jianguomen.","words":[["建国门","jiàn guó mén"]]},
-      {"speaker":"爸爸","zh":"哪儿？","en":"Where?","words":[["哪儿","nǎ r"]]},
-      {"speaker":"小雨","zh":"下车再说。","en":"Let’s get off first, then we’ll talk.","words":[["下车","xià chē"],["再说","zài shuō"]]}
+      {"zh":"（爸爸在小雨后面睡觉呢。）","en":"(Dad is asleep behind Xiaoyu.)","words":[["爸爸","bà ba","dad","(coll.) father; dad"],["在","zài","at","(of sb or sth) to be (located) at"],["小雨","xiǎo yǔ","Xiaoyu (name)"],["后面","hòu mian","behind","behind; near the end; at the back"],["睡觉","shuì jiào","to sleep","to sleep"],["呢","ne","(ongoing action)","(at the end of a declarative sentence) particle indicating continuation of a state or action"]]},
+      {"speaker":"小雨","zh":"爸，下车了！","en":"Dad, time to get off!","words":[["爸","bà","dad","dad"],["下车","xià chē","to get off","to get off or out of (a bus, train, car etc)"],["了","le","(time to do something)","(modal particle indicating change of state, situation now)"]]},
+      {"speaker":"爸爸","zh":"到北京站了？","en":"Are we at Beijing Station?","words":[["到","dào","to arrive at","to reach; to arrive"],["北京站","běi jīng zhàn","Beijing Railway Station"],["了","le","(new situation)","(modal particle indicating change of state, situation now)"]]},
+      {"speaker":"小雨","zh":"建国门。","en":"Jianguomen.","words":[["建国门","jiàn guó mén","Jianguomen (Beijing subway station)"]]},
+      {"speaker":"爸爸","zh":"哪儿？","en":"Where?","words":[["哪儿","nǎ r","where","where?"]]},
+      {"speaker":"小雨","zh":"下车再说。","en":"Let’s get off first, then we’ll talk.","words":[["下车","xià chē","to get off","to get off or out of (a bus, train, car etc)"],["再说","zài shuō","to talk about it later","to put off a discussion until later"]],"phrases":[["下车再说","to get off first and talk later"]]}
     ]
   ],
   "notes": [
