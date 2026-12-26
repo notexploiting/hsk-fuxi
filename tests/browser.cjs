@@ -107,6 +107,8 @@ async function recordedPlayback(page, button) {
       };
     });
     await page.goto(process.env.READER_URL || "http://127.0.0.1:3000");
+    assert.equal(await page.title(), "LuluDu · 鹿鹿读");
+    assert.equal(await page.locator(".brand").textContent(), "LuluDu · 鹿鹿读");
     const button = (s) =>
         page.getByRole("button", { name: s, exact: true }).first(),
       sel = (s) => page.getByRole("combobox", { name: s, exact: true }).first();
@@ -360,7 +362,9 @@ async function recordedPlayback(page, button) {
     await page.getByText("Saved for Anki · 1").click();
     const downloading = page.waitForEvent("download");
     await button("Download for Anki").click();
-    const cards = readFileSync(await (await downloading).path(), "utf8");
+    const download = await downloading;
+    assert.equal(download.suggestedFilename(), "luludu-anki.txt");
+    const cards = readFileSync(await download.path(), "utf8");
     assert.match(cards, /^闻\twén<br>to smell<br>.*闻起来很香.*<br>.+$/m);
     await button("Settings").click();
     await page.locator('input[aria-label="Anki file"]').setInputFiles({

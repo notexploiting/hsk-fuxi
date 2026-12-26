@@ -19,7 +19,7 @@ import { once } from "node:events";
 import { setTimeout as delay } from "node:timers/promises";
 import http from "node:http";
 
-const tmp = mkdtempSync(join(tmpdir(), "fuxi-tests-"));
+const tmp = mkdtempSync(join(tmpdir(), "luludu-tests-"));
 process.env.DATA_DIR = join(tmp, "unit");
 const { editions, membership, dictionary, tokenize, fold, align, prepare } =
   await import("../core.js");
@@ -579,7 +579,7 @@ test("saved words are exported as Anki cards and kept in backups", async () => {
   const { text } = await api("exportAnki");
   assert.equal(
     text,
-    "#separator:tab\n#html:true\n#notetype:Basic\n#tags:fuxi\n" +
+    "#separator:tab\n#html:true\n#notetype:Basic\n#tags:luludu\n" +
       "闻\twén<br>to smell &lt;&quot;a &amp; b&quot;&gt;<br>可是闻起来很香。<br>But it smells good.\n" +
       "踢\ttī<br>to kick\n",
   );

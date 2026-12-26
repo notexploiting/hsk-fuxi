@@ -69,7 +69,7 @@ export function ankiFile(saved) {
       [x.py, x.en, x.zh, x.translation].filter(Boolean).map(escape).join("<br>"),
   );
   return (
-    ["#separator:tab", "#html:true", "#notetype:Basic", "#tags:fuxi", ...lines].join(
+    ["#separator:tab", "#html:true", "#notetype:Basic", "#tags:luludu", ...lines].join(
       "\n",
     ) + "\n"
   );

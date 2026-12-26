@@ -1,11 +1,7 @@
-# HSK Fuxi Reader v0.10.1
+# LuluDu · 鹿鹿读 v0.11.0
 
-## Changes
+HSK Fuxi Reader is now LuluDu. New backups download as `luludu-backup.json`. Anki exports use `luludu-anki.txt` and the tag `luludu`. Existing Anki cards keep their tags.
 
-Choose a speed from 0.5× to 2× beside **Play reading**. The speed changes immediately for recordings and is saved for readings, words and characters. The device voice uses the new speed the next time it speaks. In Study view, the controls are above the text. In Page view, open the 版式 menu.
+## Upgrade
 
-## Install or upgrade
-
-Back up the volume before upgrading. Download compose.yaml, then run `docker compose pull` and `docker compose up -d --wait`. Open http://localhost:3000. Existing people, passwords, readings, progress and settings are kept.
-
-The Compose file pins 0.10.1, binds to loopback and mounts a persistent volume. To prevent the download, set `RECORDINGS_URL=off` in the .env file next to it. See the README for backups and rollback.
+Back up the volume, then set the image in your existing Compose file to `ghcr.io/notexploiting/hsk-fuxi-reader:0.11.0`. Keep the project name, volume and any `FUXI_VOLUME` setting. Run `docker compose pull` and `docker compose up -d --wait`. Existing backups, accounts, progress and recordings still work.

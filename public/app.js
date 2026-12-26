@@ -103,7 +103,7 @@ async function api(a, b = {}) {
     method: "POST",
     headers: {
       "Content-Type": "application/json",
-      ...(user ? { "X-Fuxi-User": user.id } : {}),
+      ...(user ? { "X-LuluDu-User": user.id } : {}),
     },
     body: JSON.stringify(b),
   });
@@ -1029,7 +1029,7 @@ function savedWords(saved) {
     head("p", "In Anki, choose File → Import and select the downloaded file."),
     row(
       btn("Download for Anki", async () =>
-        download((await api("exportAnki")).text, "text/plain", "fuxi-anki.txt"),
+        download((await api("exportAnki")).text, "text/plain", "luludu-anki.txt"),
       ),
       btn("Clear list", () =>
         modal(
@@ -1298,7 +1298,7 @@ async function settings() {
     download(
       JSON.stringify(await api("backup")),
       "application/json",
-      "fuxi-backup.json",
+      "luludu-backup.json",
     ),
   );
   const services = el(

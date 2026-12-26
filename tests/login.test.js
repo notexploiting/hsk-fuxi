@@ -8,7 +8,7 @@ import { once } from "node:events";
 import { setTimeout as delay } from "node:timers/promises";
 import http from "node:http";
 
-const data = mkdtempSync(join(tmpdir(), "fuxi-login-"));
+const data = mkdtempSync(join(tmpdir(), "luludu-login-"));
 const env = { ...process.env, DATA_DIR: data, RECORDINGS_URL: "off" };
 delete env.REQUIRE_LOGIN;
 const password = "correct horse battery";

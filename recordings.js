@@ -35,7 +35,7 @@ export function recording(file) {
 export const packsFile = new URL("./data/recordings.json", import.meta.url);
 export const packs = JSON.parse(readFileSync(packsFile));
 const release =
-  "https://github.com/notexploiting/hsk-fuxi/releases/download/recordings";
+  "https://github.com/notexploiting/luludu/releases/download/recordings";
 // Written after a pack is unpacked. It lists the files in the pack.
 export const packList = (pack) => join(recordingsDir, pack.file + ".txt");
 

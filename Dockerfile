@@ -11,7 +11,7 @@ RUN chmod -R a+rX /app
 
 FROM ${BASE}
 ARG VCS_REF=local
-LABEL org.opencontainers.image.revision=$VCS_REF org.opencontainers.image.source="https://github.com/notexploiting/hsk-fuxi"
+LABEL org.opencontainers.image.title="LuluDu" org.opencontainers.image.revision=$VCS_REF org.opencontainers.image.source="https://github.com/notexploiting/luludu"
 WORKDIR /app
 COPY --from=build /app /app
 COPY --from=build --chown=node:node /data /data

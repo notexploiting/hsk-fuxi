@@ -27,7 +27,7 @@ function execute(command, args, input, options) {
 // Each call runs in an empty folder without tools, so project instructions and
 // files cannot affect the writing.
 async function inEmptyFolder(run) {
-  const folder = mkdtempSync(join(tmpdir(), "fuxi-agent-"));
+  const folder = mkdtempSync(join(tmpdir(), "luludu-agent-"));
   try {
     return await run(folder);
   } finally {

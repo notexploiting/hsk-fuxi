@@ -22,10 +22,8 @@ header {
   padding: 14px max(4vw, 16px);
   flex-wrap: wrap;
 }
-header strong {
-  display: flex;
-  align-items: center;
-  gap: 10px;
+.brand {
+  white-space: nowrap;
   font-size: 20px;
 }
 main {
@@ -212,7 +210,7 @@ hr {
     order: 3;
     width: 100%;
   }
-  header strong {
+  .brand {
     font-size: 16px;
   }
   main {

@@ -579,7 +579,7 @@ const files = {
 // with the same browser, so the page says whose it is.
 function personOf(req) {
   const user = accounts.userOf(req),
-    page = req.headers["x-fuxi-user"];
+    page = req.headers["x-luludu-user"] ?? req.headers["x-fuxi-user"];
   return user && (!page || page === user.id) ? user : null;
 }
 function refuse(res) {

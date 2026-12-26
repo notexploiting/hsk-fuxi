@@ -15,7 +15,7 @@ import { once } from "node:events";
 import { setTimeout as delay } from "node:timers/promises";
 import http from "node:http";
 
-const data = mkdtempSync(join(tmpdir(), "fuxi-users-"));
+const data = mkdtempSync(join(tmpdir(), "luludu-users-"));
 const env = { ...process.env, DATA_DIR: data, RECORDINGS_URL: "off" };
 delete env.REQUIRE_LOGIN;
 const ownerPassword = "owner password",
@@ -238,16 +238,18 @@ test("removing a person during generation deletes everything and keeps the serve
 });
 
 test("a page opened by one person cannot act for another", async () => {
-  const res = await fetch(url + "/api/save", {
-    method: "POST",
-    headers: {
-      "Content-Type": "application/json",
-      "X-Fuxi-User": annaId,
-      Cookie: owner,
-    },
-    body: JSON.stringify({ level: 6 }),
-  });
-  assert.equal(res.status, 401);
+  for (const header of ["X-LuluDu-User", "X-Fuxi-User"]) {
+    const res = await fetch(url + "/api/save", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        [header]: annaId,
+        Cookie: owner,
+      },
+      body: JSON.stringify({ level: 6 }),
+    });
+    assert.equal(res.status, 401);
+  }
   assert.equal((await ok("settings", {}, owner)).p.level, 4);
 });
 

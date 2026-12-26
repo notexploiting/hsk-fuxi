@@ -21,11 +21,11 @@ These are the pinned source's assignments, including its 299/601 split. Duplicat
 From the repository root, reproduce the artifacts with Python 3 and Git:
 
 ```sh
-git clone https://github.com/clem109/hsk-vocabulary /tmp/fuxi-levels
-git -C /tmp/fuxi-levels checkout f3dc9d12ae00d04fa3676b0bd4c43cd58de2c264
-git clone https://github.com/drkameleon/complete-hsk-vocabulary /tmp/fuxi-dictionary
-git -C /tmp/fuxi-dictionary checkout 7ac65bf1a6387d35f1ade478906172a19311c7f9
-python3 scripts/import.py /tmp/fuxi-levels /tmp/fuxi-dictionary
+git clone https://github.com/clem109/hsk-vocabulary /tmp/luludu-levels
+git -C /tmp/luludu-levels checkout f3dc9d12ae00d04fa3676b0bd4c43cd58de2c264
+git clone https://github.com/drkameleon/complete-hsk-vocabulary /tmp/luludu-dictionary
+git -C /tmp/luludu-dictionary checkout 7ac65bf1a6387d35f1ade478906172a19311c7f9
+python3 scripts/import.py /tmp/luludu-levels /tmp/luludu-dictionary
 sha256sum -c data/SHA256SUMS
 ```
 
