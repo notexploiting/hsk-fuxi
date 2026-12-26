@@ -183,3 +183,7 @@ Words to mark as known|要标为已掌握的词
 Already known|早已掌握
 Not in the dictionary|词典未收录
 Mark as known|标为已掌握
+Cannot reach the server|连不上服务器
+Try again|再试一次
+Previous sentence|上一句
+Next sentence|下一句

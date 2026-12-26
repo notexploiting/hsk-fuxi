@@ -19,7 +19,14 @@ let p,
   reveals = new Set(),
   jobTimer,
   servicesOpen = false,
-  noticeTimer;
+  noticeTimer,
+  noticeText = "",
+  // Counts screens. An answer for an earlier screen is dropped.
+  visit = 0,
+  // Counts dialogs opened and closed, for the same reason.
+  dialogs = 0,
+  // Where the Library was when a reading opened.
+  libraryScroll = 0;
 function t(s) {
   if (p?.immersion === "中文" && /^Provider HTTP [0-9]+$/.test(s))
     return "服务返回 HTTP " + s.split(" ").pop();
@@ -36,14 +43,50 @@ function el(tag, cls, ...kids) {
 }
 const row = (...kids) => el("div", "row", ...kids),
   head = (tag, s) => el(tag, "", t(s));
+// Runs an action and shows its error, if any.
+const attempt = (fn) =>
+  Promise.resolve()
+    .then(fn)
+    .catch((err) => {
+      if (!err.signIn) notice(err.message);
+    });
 const btn = (s, fn, cls = "") => {
   const b = el("button", cls, t(s));
-  b.onclick = () =>
-    Promise.resolve()
-      .then(fn)
-      .catch((err) => notice(err.message));
+  let busy = false;
+  // A second press while the first still runs does nothing.
+  b.onclick = async () => {
+    if (busy) return;
+    busy = true;
+    await attempt(fn);
+    busy = false;
+  };
   return b;
 };
+// Chinese text needs its language for the right glyphs and voice.
+function hanzi(tag, s, cls) {
+  const e = el(tag, cls, s);
+  e.lang = "zh-CN";
+  return e;
+}
+// Redrawing replaces the focused control. Returns a function that focuses the
+// new copy, found by its name.
+function rememberFocus(parent) {
+  const old = document.activeElement;
+  if (!parent.contains(old)) return () => {};
+  const name = (e) => e.getAttribute("aria-label") ?? e.textContent;
+  const same = () =>
+    [...parent.querySelectorAll(old.tagName)].filter(
+      (e) => name(e) === name(old),
+    );
+  const at = same().indexOf(old),
+    caret = [old.selectionStart, old.selectionEnd];
+  return () => {
+    if (parent.contains(document.activeElement)) return;
+    const e = same()[at];
+    e?.focus({ preventScroll: true });
+    if (e?.type === "search") e.setSelectionRange(...caret);
+  };
+}
 // This preference also applies before anyone signs in.
 let showLulu = true;
 try {
@@ -73,34 +116,61 @@ function mascotSetting() {
 }
 function notice(s) {
   clearTimeout(noticeTimer);
-  const n = $("#notice");
-  (dialog.open ? panel : document.body).append(n);
-  n.textContent = t(s);
-  noticeTimer = setTimeout(() => (n.textContent = ""), 6500);
+  noticeText = t(s);
+  showNotice();
+  noticeTimer = setTimeout(() => {
+    noticeText = "";
+    showNotice();
+  }, 6500);
 }
-let tokenFocus;
+// A dialog covers the page, so it has a notice of its own.
+function showNotice() {
+  for (const n of document.querySelectorAll(".notice"))
+    n.textContent = dialog.contains(n) === dialog.open ? noticeText : "";
+}
+// Finds the control to focus after the dialog closes, when the one that opened
+// it has been redrawn.
+let returnFocus = null;
 dialog.onclose = () => {
-  if (tokenFocus) {
-    document
-      .getElementById(tokenFocus.id)
-      ?.querySelector('[data-offset="' + tokenFocus.at + '"]')
-      ?.focus({ preventScroll: true });
-    tokenFocus = null;
-  }
-  if (panel.contains($("#notice"))) document.body.append($("#notice"));
+  dialogs++;
+  showNotice();
+  returnFocus?.()?.focus({ preventScroll: true });
+  returnFocus = null;
 };
-function modal(...kids) {
-  if (panel.contains($("#notice"))) document.body.append($("#notice"));
+const wordAt = (id, at) => () =>
+  document.getElementById(id)?.querySelector('[data-offset="' + at + '"]');
+dialog.onclick = (e) => {
+  const box = dialog.getBoundingClientRect();
+  const inside =
+    e.clientX >= box.left &&
+    e.clientX <= box.right &&
+    e.clientY >= box.top &&
+    e.clientY <= box.bottom;
+  // The keyboard and some menus report a click at 0, 0.
+  if (e.target === dialog && !inside && e.detail) dialog.close();
+};
+function modal(heading, ...kids) {
+  dialogs++;
   panel.replaceChildren(
+    heading,
     ...kids.filter((x) => x != null),
     el("hr"),
     btn("Close", () => dialog.close()),
   );
+  dialog.setAttribute("aria-label", heading.textContent);
   if (!dialog.open) dialog.showModal();
+  dialog.scrollTop = 0;
+  heading.tabIndex = -1;
+  heading.focus();
+  showNotice();
 }
-function select(values, value, change, label) {
+// The subject tells apart controls that repeat in a list.
+function select(values, value, change, label, subject) {
   const e = el("select");
-  e.setAttribute("aria-label", t(label));
+  e.setAttribute(
+    "aria-label",
+    t(label) + (subject ? " · " + subject : ""),
+  );
   for (let v of values) {
     const [key, name] = Array.isArray(v) ? v : [v, v];
     const o = el("option", "", t(String(name)));
@@ -109,7 +179,16 @@ function select(values, value, change, label) {
   }
   e.value = value;
   e.onchange = () =>
-    Promise.resolve(change(e.value)).catch((x) => notice(x.message));
+    attempt(async () => {
+      try {
+        await change(e.value);
+        value = e.value;
+      } catch (err) {
+        // The choice was not saved, so do not show it.
+        e.value = value;
+        throw err;
+      }
+    });
   return e;
 }
 function input(value, label, type = "text") {
@@ -126,6 +205,9 @@ const field = (s, e, ...rest) => {
   return rest.length ? row(label, ...rest) : label;
 };
 async function api(a, b = {}) {
+  const unreachable = () => {
+    throw Error("Cannot reach the server");
+  };
   const res = await fetch("/api/" + a, {
     method: "POST",
     headers: {
@@ -133,15 +215,19 @@ async function api(a, b = {}) {
       ...(user ? { "X-LuluDu-User": user.id } : {}),
     },
     body: JSON.stringify(b),
-  });
+  }).catch(unreachable);
   if (res.status === 401) {
     // Reload after a session ends, so nothing still running can show or change
     // the last person's data.
     if (user) location.reload();
     else signIn();
   }
-  if (!res.ok) throw Error((await res.json()).error);
-  return a === "speech" ? res.blob() : res.json();
+  if (!res.ok) {
+    // A proxy in front of the server answers with a page of its own.
+    const { error } = await res.json().catch(unreachable);
+    throw Object.assign(Error(error), { signIn: res.status === 401 });
+  }
+  return a === "speech" ? res.blob() : res.json().catch(unreachable);
 }
 function signIn() {
   $("#lang").replaceChildren();
@@ -199,48 +285,108 @@ function shell() {
   $("#lang").replaceChildren("English / 中文 ", language());
 }
 async function go(s) {
-  stop();
-  leavePage();
-  page = s;
-  r = null;
   pageNo = 0;
   query = "";
   filter = "";
   filterLevel = p.level;
-  shell();
-  await render();
+  await show(s);
   window.scrollTo(0, 0);
 }
-function render() {
-  clearTimeout(jobTimer);
-  return r
-    ? drawReader()
-    : {
-        Library: library,
-        Vocabulary: vocabulary,
-        Settings: settings,
-      }[page]();
+// Leaving a reading keeps the search, filters and place in the Library.
+async function backToLibrary() {
+  await show("Library");
+  window.scrollTo(0, libraryScroll);
 }
+function show(s) {
+  stop();
+  leavePage();
+  if (dialog.open) dialog.close();
+  page = s;
+  r = null;
+  $("#filters")?.remove();
+  remember();
+  shell();
+  return render();
+}
+async function render() {
+  clearTimeout(jobTimer);
+  if (r) return drawReader();
+  const drawing = {
+    Library: library,
+    Vocabulary: vocabulary,
+    Settings: settings,
+  }[page]();
+  // The function above has already counted this visit.
+  const v = visit;
+  try {
+    await drawing;
+  } catch (err) {
+    if (v === visit && !err.signIn) failed(err, render);
+  }
+}
+function failed(err, again) {
+  main.replaceChildren(head("p", err.message), btn("Try again", again));
+}
+// The address shows the open screen, so that Back, Forward and reload work.
+function address() {
+  if (r) return "#read/" + encodeURIComponent(r.id);
+  return page === "Library" ? "" : "#" + page.toLowerCase();
+}
+function remember() {
+  if (location.hash !== address())
+    history.pushState(null, "", location.pathname + address());
+}
+async function openAddress() {
+  const [name, id] = location.hash.slice(1).split("/");
+  if (name === "read" && id) {
+    page = "Library";
+    filterLevel ??= p.level;
+    shell();
+    return openRead(decodeURIComponent(id)).catch(async (err) => {
+      if (err.signIn) return;
+      // Replace the address, or Back would only return here.
+      history.replaceState(null, "", location.pathname);
+      await go("Library");
+      notice(err.message);
+    });
+  }
+  const s = ["Vocabulary", "Settings"].find((x) => x.toLowerCase() === name);
+  if (!s && r) return backToLibrary();
+  return go(s ?? "Library");
+}
+window.onpopstate = () => {
+  if (!p) return;
+  // Back closes what is open on top of the screen first.
+  if (dialog.open || !$("#gloss").hidden) {
+    dialog.close();
+    closeGloss();
+    remember();
+  } else attempt(openAddress);
+};
 function filters(kind) {
+  // Keep what was typed while the list was loading.
   const q = input(
-    query,
+    $("#filters input")?.value ?? query,
     kind === "Library" ? "Search title or text" : "Hanzi, pinyin or English",
   );
+  q.type = "search";
   const apply = () => {
-    query = q.value;
+    // Phone keyboards add a space after a word.
+    query = q.value.trim();
     pageNo = 0;
     return render();
   };
   q.onkeydown = (e) => {
-    if (e.key === "Enter") apply();
+    // Enter can also accept a suggestion of a Chinese keyboard.
+    if (e.key === "Enter" && !e.isComposing) attempt(apply);
   };
   const change = async (v) => {
     filterLevel = Number(v);
-    pageNo = 0;
-    if (filterLevel) await save({ level: filterLevel });
-    await render();
+    // The Library opens at this level next time.
+    if (filterLevel && kind === "Library") await save({ level: filterLevel });
+    await apply();
   };
-  return row(
+  const bar = row(
     q,
     btn("Search", apply),
     select([[0, "All levels"], ...levels], filterLevel, change, "Level"),
@@ -249,29 +395,25 @@ function filters(kind) {
       filter,
       (v) => {
         filter = v;
-        pageNo = 0;
-        return render();
+        return apply();
       },
       "State",
     ),
   );
+  bar.id = "filters";
+  return bar;
 }
 const statuses = ["Unread", "In progress", "Read"],
   states = ["New", "Known"];
 function pages(rows) {
+  const turn = (by) => async () => {
+    pageNo += by;
+    await render();
+    $("#filters")?.scrollIntoView();
+  };
   return row(
-    pageNo
-      ? btn("Previous", () => {
-          pageNo--;
-          return render();
-        })
-      : null,
-    rows.length > 25
-      ? btn("Next", () => {
-          pageNo++;
-          return render();
-        })
-      : null,
+    pageNo ? btn("Previous", turn(-1)) : null,
+    rows.length > 25 ? btn("Next", turn(1)) : null,
   );
 }
 const kinds = ["Reading", "Dialogues", "Songs"];
@@ -298,6 +440,7 @@ function kindTabs(counts) {
 }
 let finishedReading = false;
 async function library() {
+  const v = ++visit;
   const { rows, resume, counts } = await api("library", {
     kind,
     q: query,
@@ -305,7 +448,14 @@ async function library() {
     status: filter,
     page: pageNo,
   });
-  if (page !== "Library" || r) return;
+  if (v !== visit) return;
+  // The last reading on a page can leave the list when its status changes.
+  if (!rows.length && pageNo) {
+    pageNo--;
+    return library();
+  }
+  const refocus = rememberFocus(main),
+    search = filters("Library");
   main.replaceChildren(
     el(
       "div",
@@ -322,7 +472,7 @@ async function library() {
         "card continue",
         rows.length ? lulu(finishedReading ? "finished" : resume ? "books" : "hello") : null,
         head("h3", resume ? "Continue reading" : "Start reading"),
-        head("h2", first.title),
+        hanzi("h2", first.title),
         el("p", "muted", first.en),
         btn(
           resume ? "Continue reading" : "Open reading",
@@ -332,7 +482,7 @@ async function library() {
       ),
     );
   finishedReading = false;
-  main.append(kindTabs(counts), filters("Library"));
+  main.append(kindTabs(counts), search);
   for (const x of rows.slice(0, 25))
     main.append(
       el(
@@ -346,7 +496,7 @@ async function library() {
             "",
             ["HSK " + x.level, t(x.status), x.characters + " " + t("characters")].join(" · "),
           ),
-          head("h2", x.title),
+          hanzi("h2", x.title),
           el("div", "muted", x.en),
         ),
         row(
@@ -356,9 +506,10 @@ async function library() {
             x.status,
             async (status) => {
               await api("status", { id: x.id, status });
-              await library();
+              await render();
             },
             "Reading status",
+            x.title,
           ),
         ),
       ),
@@ -370,11 +521,20 @@ async function library() {
   main.append(pages(rows));
   const box = el("section");
   main.append(box);
-  updateJobs(box);
+  refocus();
+  attempt(() => updateJobs(box));
 }
 async function updateJobs(box) {
-  const jobs = await api("jobs");
+  const jobs = await api("jobs").catch(() => null);
   if (!box.isConnected) return;
+  clearTimeout(jobTimer);
+  // Keep trying, because the connection may come back.
+  if (!jobs) {
+    jobTimer = setTimeout(() => updateJobs(box), 5000);
+    return;
+  }
+  const refocus = rememberFocus(box);
+  const before = box.querySelector("details")?.open;
   box.replaceChildren();
   if (!jobs.length) return;
   const summary = el(
@@ -390,7 +550,7 @@ async function updateJobs(box) {
         t("Saved"),
     ),
   );
-  summary.open = jobs.some((j) => j.status !== "Saved");
+  summary.open = before ?? jobs.some((j) => j.status !== "Saved");
   box.append(summary);
   for (const [index, j] of jobs.entries()) {
     const line = row(el("small", "", String(index + 1) + ". " + t(j.status)));
@@ -414,12 +574,9 @@ async function updateJobs(box) {
   }
   if (jobs.some((j) => ["Generating", "Queued"].includes(j.status))) {
     if (showLulu) summary.firstChild.after(lulu("thinking"));
-    clearTimeout(jobTimer);
-    jobTimer = setTimeout(
-      () => updateJobs(box).catch((e) => notice(e.message)),
-      1500,
-    );
+    jobTimer = setTimeout(() => updateJobs(box), 1500);
   }
+  refocus();
 }
 function generate() {
   const level = select(levels, p.level, () => {}, "Level"),
@@ -456,7 +613,7 @@ function generate() {
             length: +length.value,
           });
           dialog.close();
-          await library();
+          await render();
         },
         "primary",
       ),
@@ -464,13 +621,30 @@ function generate() {
   );
 }
 async function openRead(id) {
+  const v = ++visit;
+  if (page === "Library" && !r) libraryScroll = window.scrollY;
   stop();
-  r = await api("read", { id });
+  const next = await api("read", { id });
+  if (v !== visit) return;
+  r = next;
   active = r.position;
   reveals = new Set();
+  remember();
   drawReader();
+  showPlace();
+}
+// The reading bar stays at the top of Page view.
+const barBottom = () =>
+  $("#bar") ? $("#bar").getBoundingClientRect().height : 0;
+// Puts the saved sentence at the top of the screen. The scroll handler then
+// leaves the saved place alone until the reader scrolls.
+let placed = null;
+function showPlace() {
   window.scrollTo(0, 0);
-  if (active !== r.body[0][0].id) scrollActive();
+  const line = document.getElementById(active);
+  if (active !== r.body[0][0].id && line)
+    window.scrollBy(0, line.getBoundingClientRect().top - barBottom() - 8);
+  placed = window.scrollY;
 }
 function scrollActive() {
   requestAnimationFrame(() =>
@@ -485,8 +659,11 @@ async function position(s) {
   await api("position", { id: r.id, position: active });
 }
 async function pref(k, v) {
+  const before = r;
   await save({ [k]: v });
+  if (r !== before) return;
   drawReader();
+  if (k === "view") showPlace();
 }
 function leavePage() {
   clearTimeout(scrollTimer);
@@ -499,9 +676,10 @@ let scrollTimer;
 function drawReader() {
   if (p.view === "Page") return drawPage();
   leavePage();
+  const refocus = rememberFocus(main);
   main.replaceChildren(
     row(
-      btn("Back to library", () => go("Library")),
+      btn("Back to library", backToLibrary),
       btn("Page view", () => pref("view", "Page")),
     ),
     el(
@@ -512,7 +690,7 @@ function drawReader() {
         "",
         "HSK " + r.edition + " · HSK " + r.level + " · " + t(r.status),
       ),
-      head("h1", r.title),
+      hanzi("h1", r.title),
       el("p", "muted", r.en),
       el(
         "small",
@@ -553,22 +731,32 @@ function drawReader() {
         ),
       ),
     ),
-    playbackControls(r),
+    btn("Play reading", playReading),
   );
   for (const para of r.body) {
     const article = el("article");
     for (const s of para) {
       const line = el("div", "han");
       line.lang = "zh-CN";
+      // A line must not start with a closing mark or end with an opening one, so
+      // each word is kept together with the marks beside it.
+      let group = null,
+        opening = "";
       for (const token of s.tokens) {
         if (!token.word) {
-          line.append(token.w);
+          const [, closing, between, next] = token.w.match(
+            /^([\p{Pe}\p{Pf}\p{Po}]*)(.*?)([\p{Ps}\p{Pi}]*)$/su,
+          );
+          (group ?? line).append(closing);
+          line.append(between);
+          opening = next;
+          group = null;
           continue;
         }
         const b = btn(
           "",
           async () => {
-            tokenFocus = { id: s.id, at: token.at };
+            returnFocus = wordAt(s.id, token.at);
             playWord(token.w, token.py);
             await position(s);
             await word(token.w, s.zh, token.py, true, inSentence(token, s));
@@ -583,8 +771,11 @@ function drawReader() {
             ? el("ruby", "", token.w, el("rt", "", token.py))
             : token.w,
         );
-        line.append(b);
+        group = el("span", "group", opening, b);
+        opening = "";
+        line.append(group);
       }
+      line.append(opening);
       const section = el(
         "section",
         "sentence" + (active === s.id ? " current" : ""),
@@ -610,7 +801,7 @@ function drawReader() {
       );
       section.id = s.id;
       section.onclick = (e) => {
-        if (!e.target.closest("button")) position(s);
+        if (!e.target.closest("button")) attempt(() => position(s));
       };
       if (
         p.translation === "Shown" ||
@@ -634,15 +825,19 @@ function drawReader() {
     btn(
       "Mark as read",
       async () => {
-        await api("status", { id: r.id, status: "Read" });
+        const finished = r;
+        await api("status", { id: finished.id, status: "Read" });
         finishedReading = true;
-        r.status = "Read";
+        finished.status = "Read";
+        if (r !== finished) return;
         drawReader();
         notice("Read");
       },
       "primary",
     ),
   );
+  showPlayer();
+  refocus();
 }
 // Page view. Nothing on the page shows that it is study material. Its few
 // controls have Chinese text, with labels for screen readers in the chosen
@@ -654,7 +849,9 @@ function quiet(zh, label, fn) {
   return b;
 }
 function drawPage() {
-  const top = window.scrollY;
+  // Changing the text size moves every line, so find the place by sentence.
+  const before = window.scrollY && topLine();
+  const top = before && before.getBoundingClientRect().top;
   document.body.className =
     "page theme-" +
     p.theme.toLowerCase() +
@@ -700,40 +897,77 @@ function drawPage() {
         }
         // A button cannot sit inside a line of justified text.
         const w = el("span", "word", token.w);
-        w.tabIndex = 0;
+        w.tabIndex = -1;
+        w.dataset.offset = token.at;
         w.setAttribute("role", "button");
-        w.onclick = () => gloss(w, token, s).catch((e) => notice(e.message));
-        w.onkeydown = (e) => {
+        w.onclick = () => attempt(() => gloss(w, token, s));
+        w.onkeydown = async (e) => {
           if (e.key !== "Enter" && e.key !== " ") return;
           e.preventDefault();
-          w.click();
+          await attempt(() => gloss(w, token, s));
+          $("#gloss button")?.focus();
         };
         sentence.append(w);
       }
       block.append(sentence);
     }
   }
-  main.replaceChildren(
+  // Tab stops at one word. The arrow keys move between words.
+  const words = [...article.querySelectorAll(".word")];
+  if (words[0]) words[0].tabIndex = 0;
+  article.onfocusin = (e) => {
+    article.querySelector('[tabindex="0"]').tabIndex = -1;
+    e.target.tabIndex = 0;
+  };
+  article.onkeydown = (e) => {
+    const step = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
+    if (!step || e.altKey || e.ctrlKey || e.metaKey) return;
+    e.preventDefault();
+    words[words.indexOf(e.target) + step]?.focus();
+  };
+  const refocus = rememberFocus(main);
+  const bar = row(
+    quiet("返回", "Back to library", backToLibrary),
     row(
-      quiet("返回", "Back to library", () => go("Library")),
+      quiet("听", "Play reading", playReading),
       quiet("版式", "Text and view", pageMenu),
     ),
+  );
+  bar.id = "bar";
+  bar.classList.add("spread");
+  main.replaceChildren(
+    bar,
     article,
     row(quiet(r.status === "Read" ? "下一篇" : "读完", "Finish", finish)),
   );
-  main.firstChild.classList.add("spread");
   main.lastChild.classList.add("ending");
-  window.scrollTo(0, top);
+  const after = before && document.getElementById(before.id);
+  if (after) {
+    window.scrollBy(0, after.getBoundingClientRect().top - top);
+    placed = window.scrollY;
+  }
+  showPlayer();
+  refocus();
 }
+// The first sentence on screen in Page view.
+const topLine = () =>
+  [...document.querySelectorAll(".page .line")].find(
+    (e) => e.getBoundingClientRect().bottom > barBottom() + 4,
+  );
 async function finish() {
-  if (r.status !== "Read") await api("status", { id: r.id, status: "Read" });
+  const v = visit,
+    finished = r;
+  if (finished.status !== "Read")
+    await api("status", { id: finished.id, status: "Read" });
+  finished.status = "Read";
   const { rows } = await api("library", {
-    kind: r.kind,
+    kind: finished.kind,
     q: "",
-    level: r.level,
+    level: finished.level,
     status: "Unread",
     page: 0,
   });
+  if (v !== visit) return;
   if (!rows.length) {
     finishedReading = true;
     return go("Library");
@@ -742,6 +976,8 @@ async function finish() {
 }
 function pageMenu() {
   closeGloss();
+  returnFocus = () =>
+    [...document.querySelectorAll("#bar button")].at(-1);
   const option = (k, values, name) =>
     field(
       name,
@@ -755,11 +991,10 @@ function pageMenu() {
       "Text size",
     ),
     option("theme", ["Light", "Paper", "Dark"], "Background"),
-    playbackControls(r),
+    field("Speed", speedSelector()),
     btn("Study view", async () => {
       dialog.close();
       await pref("view", "Study");
-      scrollActive();
     }),
   );
 }
@@ -772,15 +1007,24 @@ async function gloss(target, token, s) {
   const [x] = await Promise.all([
     api("word", { w: token.w, context: s.zh, exposure: true }),
     position(s),
-  ]);
+  ]).catch((err) => {
+    // Otherwise the next tap would only clear the selection.
+    if (target.classList.contains("selected")) closeGloss();
+    throw err;
+  });
   if (!target.classList.contains("selected")) return;
   const [form] = likelyFirst(x.forms, token.py);
   const found = inSentence(token, s);
   const common = form && t("Common meanings") + ": " + commonMeaning(form);
   const box = $("#gloss");
-  const translation = quiet("译", "Show translation", () =>
-    translation.replaceWith(el("p", "", s.en)),
-  );
+  const english = el("p", "", s.en);
+  english.hidden = true;
+  const translation = quiet("译", "Show translation", () => {
+    english.hidden = !english.hidden;
+    translation.setAttribute("aria-pressed", String(!english.hidden));
+    uncover();
+  });
+  translation.setAttribute("aria-pressed", "false");
   const save = quiet("", "Save for Anki", async () => {
     await toggleSaved(x, form, token.py, s.zh, found);
     showSaved();
@@ -794,7 +1038,7 @@ async function gloss(target, token, s) {
     el(
       "p",
       "",
-      el("strong", "", token.w),
+      hanzi("strong", token.w),
       " " + (token.py || form?.[0] || "") + " ",
       found.en ?? common ?? t("No dictionary entry"),
     ),
@@ -807,25 +1051,35 @@ async function gloss(target, token, s) {
         listen(token.w, other[0]),
       ),
     ),
+    english,
     row(
       quiet("听", "Play word", () => playWord(token.w, token.py)),
       translation,
       save,
       quiet("更多", "Word details", () => {
         closeGloss();
+        returnFocus = wordAt(s.id, token.at);
         return word(token.w, s.zh, token.py, false, found);
       }),
     ),
   );
+  box.lastChild.classList.add("actions");
   box.hidden = false;
   // Keep the selected word above the note.
-  const covered =
-    target.getBoundingClientRect().bottom - box.getBoundingClientRect().top;
-  if (covered > 0) window.scrollBy(0, covered + 16);
+  function uncover() {
+    const covered =
+      target.getBoundingClientRect().bottom - box.getBoundingClientRect().top;
+    if (covered > 0) window.scrollBy(0, covered + 16);
+  }
+  uncover();
 }
 function closeGloss() {
-  $("#gloss").hidden = true;
-  document.querySelector(".word.selected")?.classList.remove("selected");
+  const box = $("#gloss"),
+    selected = document.querySelector(".word.selected");
+  if (box.contains(document.activeElement))
+    selected?.focus({ preventScroll: true });
+  box.hidden = true;
+  selected?.classList.remove("selected");
 }
 document.addEventListener("click", (e) => {
   // The path still includes a button that has just been replaced.
@@ -842,24 +1096,18 @@ window.addEventListener("scroll", () => {
   clearTimeout(scrollTimer);
   if (!document.body.classList.contains("page")) return;
   scrollTimer = setTimeout(() => {
-    const line = [...document.querySelectorAll(".line")].find(
-      (e) => e.getBoundingClientRect().bottom > 60,
-    );
-    const s = r?.body.flat().find((s) => s.id === line?.id);
-    if (s && s.id !== active) position(s).catch((e) => notice(e.message));
+    if (placed !== null && Math.abs(window.scrollY - placed) < 4) return;
+    placed = null;
+    // A playing reading saves its own place.
+    if (reading && !paused) return;
+    const s = r?.body.flat().find((s) => s.id === topLine()?.id);
+    if (s && s.id !== active) attempt(() => position(s));
   }, 800);
 });
-// Several dictionary entries can share a pronunciation. Put the likely one
-// first: 只 zhī is far more often a measure word than "grain".
-function likelyFirst(forms, py) {
-  const rare = /^(\w+ )?variant of|^surname |^\(?(old|archaic|literary)/i;
-  const score = ([pron, senses]) =>
-    (pron === py ? 1000 : 0) -
-    (rare.test(senses[0]) ? 500 : 0) +
-    (/^classifier/.test(senses[0]) ? 1.5 : 0) +
-    senses.length;
-  return [...forms].sort((a, b) => score(b) - score(a));
-}
+// The server sends the usual entry first. Put those with the pinyin of the
+// sentence before the others.
+const likelyFirst = (forms, py) =>
+  [...forms].sort((a, b) => (b[0] === py) - (a[0] === py));
 // Plays one reading of a word that has several.
 function listen(w, py) {
   const b = quiet("听", "Play word", () => playWord(w, py));
@@ -915,17 +1163,29 @@ function senseList(w, forms, sense) {
     });
 }
 async function word(w, context = "", py = "", exposure = true, found = {}) {
+  const opening = ++dialogs;
   const x = await api("word", { w, context, exposure }),
     s = x.familiarity || "New";
+  if (opening !== dialogs) return;
   const forms = likelyFirst(x.forms, py);
   async function refresh() {
+    const shown = dialogs,
+      place = dialog.scrollTop,
+      at = [...panel.querySelectorAll("button")].indexOf(document.activeElement);
     if (r) {
+      const open = r;
       const known = await api("word", { w });
-      r.familiar = r.familiar.filter((k) => k !== w);
-      if (known.familiarity === "Known") r.familiar.push(w);
+      open.familiar = open.familiar.filter((k) => k !== w);
+      if (known.familiarity === "Known") open.familiar.push(w);
+      if (r !== open) return;
       drawReader();
-    } else if (page === "Vocabulary") await vocabulary();
+    } else if (page === "Vocabulary") await render();
+    // The dialog may have been closed, or show something else by now.
+    if (shown !== dialogs) return;
     await word(w, context, py, false, found);
+    if (!dialog.open) return;
+    dialog.scrollTop = place;
+    panel.querySelectorAll("button")[at]?.focus({ preventScroll: true });
   }
   const senses = el(
     "details",
@@ -935,7 +1195,7 @@ async function word(w, context = "", py = "", exposure = true, found = {}) {
   );
   senses.open = !!found.en;
   modal(
-    head("h2", w),
+    hanzi("h2", w),
     py ? el("b", "", py + " ") : null,
     el(
       "small",
@@ -957,11 +1217,11 @@ async function word(w, context = "", py = "", exposure = true, found = {}) {
       : null,
     forms.length > 1 || forms[0]?.[1].length > (found.en ? 0 : 3) ? senses : null,
     !forms.length ? head("p", "No dictionary entry") : null,
-    el("p", "", context || x.context || ""),
+    hanzi("p", context || x.context || ""),
     btn("Play word", () => playWord(w, py || forms[0]?.[0])),
     row(
       ...[...new Set(w)].map((c) =>
-        btn(c, () => character(c, () => word(w, context, py, true, found))),
+        btn(c, () => character(c, () => word(w, context, py, false, found))),
       ),
     ),
     el("hr"),
@@ -987,17 +1247,20 @@ async function word(w, context = "", py = "", exposure = true, found = {}) {
   );
 }
 async function character(c, back) {
+  const opening = ++dialogs;
   const x = await api("character", { c });
+  if (opening !== dialogs) return;
   modal(
-    head("h2", c),
+    hanzi("h2", c),
     head("p", "Character familiarity"),
     ...x.forms.map(([py, senses]) =>
       el("p", "", py + " · " + senses.join(", ") + " ", listen(c, py)),
     ),
     btn(x.known ? "Undo known" : "I know this character", async () => {
+      const shown = dialogs;
       await api("charKnow", { c, known: !x.known });
-      if (page === "Vocabulary") await vocabulary();
-      await character(c, back);
+      if (page === "Vocabulary" && !r) await render();
+      if (shown === dialogs) await character(c, back);
     }),
     head("h3", "Words containing this character"),
     row(...x.words.map((x) => btn(x.w + " · " + x.level, () => word(x.w)))),
@@ -1005,12 +1268,19 @@ async function character(c, back) {
   );
 }
 async function vocabulary() {
+  const v = ++visit;
   const d = await api("vocab", {
     q: query,
     level: filterLevel,
     state: filter,
     page: pageNo,
   });
+  if (v !== visit) return;
+  if (!d.rows.length && pageNo) {
+    pageNo--;
+    return vocabulary();
+  }
+  const refocus = rememberFocus(main);
   main.replaceChildren(
     head("h1", "Vocabulary"),
     el(
@@ -1033,9 +1303,9 @@ async function vocabulary() {
   );
   const list = el("div", "list bar");
   for (const x of d.rows.slice(0, 25)) {
-    const b = btn("", () => word(x.w, "", "", true), "entry");
+    const b = btn("", () => word(x.w, "", x.form?.[0]), "entry");
     b.append(
-      el("b", "", x.w),
+      hanzi("b", x.w),
       el(
         "span",
         "",
@@ -1050,6 +1320,7 @@ async function vocabulary() {
   main.append(list, pages(d.rows));
   if (!d.rows.length)
     main.append(row(lulu(query ? "puzzled" : "nap"), head("p", "No matching words")));
+  refocus();
 }
 function savedWords(saved) {
   return el(
@@ -1061,7 +1332,7 @@ function savedWords(saved) {
         el("span", "", [x.w, x.py, x.en, x.zh].filter(Boolean).join(" · ")),
         btn("Remove", async () => {
           await api("unsaveWord", { w: x.w });
-          await vocabulary();
+          await render();
           main.querySelector("details")?.setAttribute("open", "");
         }),
       ),
@@ -1077,7 +1348,7 @@ function savedWords(saved) {
           btn("Clear list", async () => {
             await api("clearSaved");
             dialog.close();
-            await vocabulary();
+            await render();
           }),
         ),
       ),
@@ -1113,11 +1384,14 @@ const deviceVoices = () =>
       !/yue|cantonese|粤/i.test(v.name),
   );
 function stop() {
+  halt();
+  showPlayer();
+}
+function halt() {
   epoch++;
   paused = false;
   reading = null;
   interrupted = null;
-  document.querySelector(".playing")?.classList.remove("playing");
   window.speechSynthesis?.cancel();
   utterance = null;
   if (audio) {
@@ -1136,33 +1410,77 @@ function speedSelector() {
     async (value) => {
       await save({ speed: Number(value) });
       if (audio) audio.playbackRate = p.speed;
+      showPlayer();
     },
     "Speed",
   );
 }
-function playbackControls(r) {
-  return el(
-    "div",
-    "row bar playback",
-    btn("Play reading", () => play(r.body.flat(), 0)),
-    btn("Pause", pause),
-    btn("Resume", resumeAudio),
-    btn("Stop", stop),
-    speedSelector(),
-  );
+// Reads from the open sentence to the end.
+function playReading() {
+  const sentences = r.body.flat(),
+    at = sentences.findIndex((s) => s.id === active);
+  attempt(() => play(sentences, Math.max(0, at)));
+}
+// The player stays on screen while a reading plays or is paused.
+function showPlayer() {
+  const box = $("#player"),
+    current = reading ?? interrupted,
+    playing = !!reading && !paused;
+  document.querySelector(".playing")?.classList.remove("playing");
+  if (reading)
+    document
+      .getElementById(reading.sentences[reading.at].id)
+      ?.classList.add("playing");
+  box.hidden = !current;
+  document.body.classList.toggle("with-player", !!current);
+  if (!current) return box.replaceChildren();
+  const { sentences, at } = current;
+  if (!box.firstChild) {
+    // These do not wait for the sound, so that Pause works while it loads.
+    const skip = (by) => () => {
+      const now = reading ?? interrupted;
+      attempt(() => play(now.sentences, now.at + by));
+    };
+    box.append(
+      btn("Previous sentence", skip(-1)),
+      btn("", () => (reading && !paused ? pause() : resumeAudio()), "toggle"),
+      btn("Next sentence", skip(1)),
+      el("span", "count"),
+      speedSelector(),
+      btn("Stop", stop),
+    );
+    box.setAttribute("aria-label", t("Play reading"));
+  }
+  const [previous, toggle, next] = box.querySelectorAll("button");
+  previous.disabled = at === 0;
+  next.disabled = at === sentences.length - 1;
+  toggle.textContent = t(playing ? "Pause" : "Resume");
+  box.querySelector("select").value = p.speed;
+  box.querySelector(".count").textContent = at + 1 + " / " + sentences.length;
 }
 function pause() {
   paused = true;
   audio?.pause();
   window.speechSynthesis?.pause();
+  showPlayer();
 }
 function resumeAudio() {
-  if (interrupted) return play(interrupted.sentences, interrupted.at);
+  if (interrupted) {
+    const { sentences, at } = interrupted;
+    attempt(() => play(sentences, at));
+    return;
+  }
   paused = false;
+  showPlayer();
   if (audio) audio.play().catch(() => notice("Playback failed"));
   window.speechSynthesis?.resume();
 }
-function speakDevice(text, selected, next) {
+async function speakDevice(text, selected, next) {
+  const token = epoch;
+  // The browser loads its voices after the first request for them.
+  for (let i = 0; i < 10 && !window.speechSynthesis?.getVoices().length; i++)
+    await new Promise((done) => setTimeout(done, 100));
+  if (token !== epoch) return;
   const voices = deviceVoices(),
     voice = voices.find((v) => v.voiceURI === selected) || voices[0];
   if (!voice) {
@@ -1184,10 +1502,12 @@ function speakDevice(text, selected, next) {
 function playWord(w, py) {
   const before = reading ?? interrupted;
   play([{ zh: w, py }], 0).catch((e) => notice(e.message));
-  interrupted = before;
+  // Playing a single sentence is over when a word interrupts it.
+  interrupted = before?.sentences.length > 1 ? before : null;
+  showPlayer();
 }
 async function play(sentences, start) {
-  stop();
+  halt();
   const token = epoch;
   const readingId = r?.id;
   const requests = new Map();
@@ -1204,17 +1524,17 @@ async function play(sentences, start) {
   async function at(i) {
     if (token !== epoch) return;
     if (i >= sentences.length) {
-      reading = null;
+      if (reading) stop();
       return;
     }
     if (sentences[i].id) reading = { sentences, at: i };
     const s = sentences[i],
       next = () => at(i + 1).catch((e) => notice(e.message));
     if (s.id) {
-      await position(s);
+      showPlayer();
+      // A place that cannot be saved must not stop the sound.
+      await position(s).catch(() => {});
       if (token !== epoch) return;
-      document.querySelector(".playing")?.classList.remove("playing");
-      document.getElementById(s.id)?.classList.add("playing");
       scrollActive();
     }
     if (token !== epoch) return;
@@ -1240,14 +1560,16 @@ async function play(sentences, start) {
       audio.onended = next;
       audio.onerror = fallback;
       if (!paused) await audio.play();
-    } catch {
-      fallback();
+    } catch (err) {
+      // Pausing while the sound starts ends the play request.
+      if (err.name !== "AbortError") fallback();
     }
   }
   await at(start);
 }
 const preview = "今天天气很好，我们一起去公园吧。";
 async function settings() {
+  const v = ++visit;
   const group = (name, ...kids) =>
     el("fieldset", "", el("legend", "", t(name)), ...kids);
   const choose = (k, opts, name) =>
@@ -1257,10 +1579,9 @@ async function settings() {
         opts,
         p[k],
         async (v) => {
-          stop();
           await save({ [k]: k === "level" ? +v : v });
-          shell();
-          await settings();
+          // Only the provider changes which fields are shown.
+          if (k === "provider") await render();
         },
         name,
       ),
@@ -1425,8 +1746,10 @@ async function settings() {
     login && user.owner ? await users(group) : null,
     user.owner ? services : null,
   ];
-  if (page !== "Settings") return;
+  if (v !== visit) return;
+  const refocus = rememberFocus(main);
   main.replaceChildren(...sections.filter(Boolean));
+  refocus();
 }
 function importAnki(group) {
   const file = input("", "Anki file", "file");
@@ -1494,7 +1817,8 @@ function account(group) {
     }),
     btn("Sign out", async () => {
       await api("logout");
-      location.reload();
+      // Without the address of this person's screen.
+      location.assign(location.pathname);
     }),
   );
 }
@@ -1525,7 +1849,7 @@ async function users(group) {
           btn("Remove", async () => {
             await api("removeUser", { id: person.id });
             dialog.close();
-            await settings();
+            await render();
           }),
         ),
       ),
@@ -1539,7 +1863,7 @@ async function users(group) {
     field("Password", password),
     btn("Add user", async () => {
       await api("addUser", { name: name.value, password: password.value });
-      await settings();
+      await render();
       notice("Saved");
     }),
   );
@@ -1559,9 +1883,16 @@ function resetPassword(person) {
 }
 async function init() {
   ({ p, editions, login, user, generation } = await api("settings"));
-  await go("Library");
+  // The first request for voices is often empty.
+  window.speechSynthesis?.getVoices();
+  await openAddress();
+}
+function start() {
+  return init().catch((err) => {
+    if (!err.signIn) failed(err, start);
+  });
 }
 const loading = setTimeout(() => {
   if (showLulu && !main.childElementCount) main.append(lulu("peek"));
 }, 350);
-init().catch((e) => notice(e.message)).finally(() => clearTimeout(loading));
+start().finally(() => clearTimeout(loading));

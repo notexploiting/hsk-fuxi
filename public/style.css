@@ -9,8 +9,16 @@
 * {
   box-sizing: border-box;
 }
+html {
+  scrollbar-gutter: stable;
+}
+/* The page behind a dialog stays where it is. */
+html:has(dialog[open]) {
+  overflow: hidden;
+}
 body {
   margin: 0;
+  padding-inline: env(safe-area-inset-left) env(safe-area-inset-right);
 }
 header {
   background: #fff;
@@ -85,7 +93,7 @@ input {
   border: 1px solid #aaa;
   background: white;
   padding: 8px 12px;
-  min-height: 42px;
+  min-height: 44px;
 }
 button {
   cursor: pointer;
@@ -147,7 +155,17 @@ small,
 .muted {
   color: #52665d;
 }
+select {
+  max-width: 100%;
+}
+summary {
+  padding: 10px 0;
+  cursor: pointer;
+}
 label {
+  min-width: 0;
+  max-width: 100%;
+  overflow-wrap: anywhere;
   display: inline-flex;
   align-items: center;
   gap: 8px;
@@ -216,31 +234,62 @@ rt {
 }
 fieldset {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 14px;
 }
 legend {
   font-weight: bold;
 }
-#notice:not(:empty) {
+/* At the top, away from the word note and the player. */
+.notice:not(:empty) {
   position: fixed;
-  bottom: 12px;
+  top: calc(12px + env(safe-area-inset-top));
   left: 50%;
   transform: translateX(-50%);
+  width: max-content;
+  max-width: 94vw;
+  pointer-events: none;
   padding: 12px;
   background: #243d34;
   color: white;
   z-index: 8;
 }
-dialog #notice {
-  position: static;
-  transform: none;
-}
 .light {
   font-weight: normal;
 }
-.playback {
-  border-block: 1px solid var(--line);
-  padding-block: 8px;
+.group {
+  white-space: nowrap;
+}
+dialog label {
+  margin-bottom: 8px;
+}
+dialog h2:focus {
+  outline: none;
+}
+#player {
+  position: fixed;
+  inset: auto 0 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 8px 12px calc(8px + env(safe-area-inset-bottom));
+  background: var(--paper, #fff);
+  border-top: 1px solid var(--faint, var(--line));
+}
+#player[hidden] {
+  display: none;
+}
+#player button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+.with-player main {
+  padding-bottom: 160px;
+}
+#filters {
+  scroll-margin-top: 8px;
 }
 .bar {
   margin: 16px 0;
@@ -277,6 +326,7 @@ nav .active { text-decoration: underline; }
 
 /* Page view: a reading set like a printed article. */
 .page {
+  min-height: 100vh;
   --paper: #fff;
   --ink: #1f1f1f;
   --faint: #767676;
@@ -298,6 +348,23 @@ nav .active { text-decoration: underline; }
   --mark: #3a3a3a;
   color-scheme: dark;
 }
+.theme-dark button,
+.theme-dark select,
+.theme-dark input {
+  background: var(--paper);
+  border-color: var(--faint);
+}
+.theme-dark small,
+.theme-dark .muted {
+  color: var(--faint);
+}
+.theme-dark dialog {
+  background: var(--paper);
+  border-color: var(--faint);
+}
+.theme-dark button:hover {
+  background: var(--mark);
+}
 .text-small {
   --size: 17px;
 }
@@ -312,7 +379,14 @@ nav .active { text-decoration: underline; }
 }
 .page main {
   max-width: 760px;
-  padding: 12px 24px 160px;
+  padding: 0 24px 160px;
+}
+#bar {
+  position: sticky;
+  top: 0;
+  flex-wrap: nowrap;
+  background: var(--paper);
+  padding: calc(4px + env(safe-area-inset-top)) 0 4px;
 }
 .page article,
 .page h1 {
@@ -375,6 +449,7 @@ nav .active { text-decoration: underline; }
   background: none;
   color: var(--faint, inherit);
   padding: 8px;
+  min-width: 44px;
 }
 .quiet:hover {
   background: var(--mark);
@@ -394,6 +469,15 @@ nav .active { text-decoration: underline; }
   background: var(--paper);
   color: var(--ink);
   border-top: 1px solid var(--faint);
+}
+/* The buttons stay in view when a word has many readings. */
+#gloss .actions {
+  position: sticky;
+  bottom: calc(-12px - env(safe-area-inset-bottom));
+  background: var(--paper);
+}
+#gloss {
+  z-index: 2;
 }
 #gloss p {
   margin: 0 0 4px;

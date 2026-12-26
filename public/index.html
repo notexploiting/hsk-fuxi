@@ -2,7 +2,7 @@
 <html lang="en">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
     <title>LuluDu · 鹿鹿读</title>
     <link rel="icon" href="/logo.svg" type="image/svg+xml" />
     <link rel="stylesheet" href="/style.css" />
@@ -15,8 +15,12 @@
     </header>
     <main id="main"></main>
     <aside id="gloss" role="status" hidden></aside>
-    <dialog><section id="panel"></section></dialog>
-    <aside role="status" id="notice"></aside>
+    <section id="player" hidden></section>
+    <dialog>
+      <section id="panel"></section>
+      <aside role="status" class="notice"></aside>
+    </dialog>
+    <aside role="status" class="notice"></aside>
     <script type="module" src="/app.js"></script>
   </body>
 </html>

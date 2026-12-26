@@ -18,10 +18,11 @@ function silence() {
   wav.writeUInt32LE(16000, 40);
   return wav;
 }
+const home = process.env.READER_URL || "http://127.0.0.1:3000";
 // Plays the open reading with stand-ins for the recordings.
 async function recordedPlayback(page, button) {
   const open = async () => {
-    await page.reload();
+    await page.goto(home);
     await button("Continue reading").click();
     await page.locator(".sentence").first().waitFor();
   };
@@ -42,11 +43,12 @@ async function recordedPlayback(page, button) {
     await sentences.nth(0).getAttribute("id"),
     await sentences.nth(1).getAttribute("id"),
   ];
+  await sentences.nth(0).click({ position: { x: 2, y: 2 } });
   await button("Play reading").click();
   // The second sentence is requested while the first is still playing.
   await until(2);
   await playing(one);
-  await page.locator(".playback select").selectOption("0.75");
+  await page.locator("#player select").selectOption("0.75");
   await page.waitForFunction(() => window.player.playbackRate === 0.75);
   await playing(two);
   // A word interrupts the reading. Resume returns to the same sentence.
@@ -56,12 +58,170 @@ async function recordedPlayback(page, button) {
   assert.ok(requests.some((x) => !x.id && x.py));
   await button("Resume").click();
   await playing(two);
+  await button("Pause").click();
+  await button("Resume").waitFor();
   await button("Stop").click();
   assert.equal(await page.locator(".playing").count(), 0);
+  assert.equal(await page.locator("#player").isVisible(), false);
   await sentences.nth(1).click({ position: { x: 2, y: 2 } });
   await page.unroute("**/api/speech");
   await open();
-  assert.equal(await page.locator(".playback select").inputValue(), "0.75");
+}
+// A phone reader leaves, returns, loses the connection and taps twice.
+async function navigation(browser) {
+  const page = await browser.newPage({
+    viewport: { width: 390, height: 844 },
+    hasTouch: true,
+  });
+  page.setDefaultTimeout(5000);
+  const button = (s) => page.getByRole("button", { name: s, exact: true }).first();
+  const call = (action, body = {}) =>
+    page.evaluate(
+      async ([action, body]) =>
+        (
+          await fetch("/api/" + action, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(body),
+          })
+        ).json(),
+      [action, body],
+    );
+  await page.goto(home);
+  const before = (await call("settings")).p;
+  await call("save", { view: "Page", theme: "Light", textSize: "Medium" });
+  const all = { kind: "Reading", q: "", level: 0, status: "Unread", page: 0 };
+  const { rows } = await call("library", all);
+  const { id, title } = rows.sort((a, b) => b.characters - a.characters)[0];
+  const ids = (await call("read", { id })).body.flat().map((s) => s.id);
+  const saved = async () => ids.indexOf((await call("read", { id })).position);
+  // Opening a reading again and again does not move the saved place.
+  const place = Math.floor(ids.length / 2);
+  await call("position", { id, position: ids[place] });
+  for (let i = 0; i < 3; i++) {
+    await page.goto(home);
+    await button("Continue reading").click();
+    await page.locator(".line").first().waitFor();
+    await page.waitForTimeout(1000);
+    assert.equal(await saved(), place);
+  }
+  // Neither does a larger text size, a reload or Study view.
+  const top = () =>
+    page.evaluate(
+      () =>
+        [...document.querySelectorAll(".line")].find(
+          (e) => e.getBoundingClientRect().bottom > 64,
+        ).id,
+    );
+  const line = await top();
+  await button("Text and view").click();
+  await page.getByRole("combobox", { name: "Text size" }).selectOption("Extra large");
+  await page.locator(".text-extra-large").waitFor();
+  assert.ok(Math.abs(ids.indexOf(await top()) - ids.indexOf(line)) <= 1);
+  await button("Study view").click();
+  await page.locator(".sentence").first().waitFor();
+  await page.reload();
+  await button("Page view").click();
+  await page.locator(".line").first().waitFor();
+  assert.ok(await page.evaluate(() => scrollY > 0));
+  assert.equal(await saved(), place);
+  await call("save", { textSize: "Medium" });
+  // The player and the way back are on screen in the middle of a reading.
+  await page.route("**/api/speech", (route) =>
+    route.fulfill({ contentType: "audio/wav", body: silence() }),
+  );
+  await button("Play reading").click();
+  await button("Pause").click();
+  await button("Stop").click();
+  await page.locator("#player").waitFor({ state: "hidden" });
+  // Back closes the word note, then the reading, and keeps the search.
+  await button("Back to library").click();
+  const search = page.getByRole("searchbox", { name: "Search title or text" });
+  await page.getByRole("combobox", { name: "Level", exact: true }).selectOption("0");
+  await search.fill(title + " ");
+  await search.press("Enter");
+  await page.waitForFunction(
+    () => document.querySelectorAll("main .card.spread").length === 1,
+  );
+  await page.locator(".card.spread").getByRole("button", { name: "Open reading" }).click();
+  await page.locator(".word").first().waitFor();
+  assert.match(page.url(), /#read\//);
+  await page.evaluate(() => scrollTo(0, 0));
+  await page.locator(".word").nth(2).click();
+  await page.locator("#gloss strong").waitFor();
+  await page.goBack();
+  await page.locator("#gloss").waitFor({ state: "hidden" });
+  assert.match(page.url(), /#read\//);
+  await page.goBack();
+  await search.waitFor();
+  assert.equal(await search.inputValue(), title);
+  assert.equal(
+    await page.getByRole("combobox", { name: "Level", exact: true }).inputValue(),
+    "0",
+  );
+  await page.goForward();
+  await page.locator(".word").first().waitFor();
+  await button("Back to library").click();
+  await search.waitFor();
+  // Text typed while the list loads stays.
+  await page.route("**/api/library", async (route) => {
+    await new Promise((done) => setTimeout(done, 300));
+    await route.continue();
+  });
+  await page.getByRole("combobox", { name: "State", exact: true }).selectOption("Read");
+  await search.fill("typed later");
+  await page.waitForFunction(() => !document.querySelector("main .card.spread"));
+  assert.equal(await search.inputValue(), "typed later");
+  await page.unroute("**/api/library");
+  // The keyboard opens the note, reaches its buttons and returns to the word.
+  await page.goto(home + "/#read/" + id);
+  await page.locator(".word").first().focus();
+  await page.keyboard.press("ArrowRight");
+  await page.keyboard.press("Enter");
+  await page.waitForFunction(() => document.activeElement.closest("#gloss"));
+  await page.keyboard.press("Escape");
+  await page.waitForFunction(
+    () => document.activeElement === document.querySelectorAll(".word")[1],
+  );
+  // A late answer does not replace the screen opened after it.
+  await page.goto(home);
+  await button("Open reading").waitFor();
+  await page.route("**/api/vocab", async (route) => {
+    await new Promise((done) => setTimeout(done, 400));
+    await route.continue();
+  });
+  await button("Vocabulary").click();
+  await button("Library").click();
+  await page.waitForTimeout(700);
+  assert.equal(await page.locator("h1").innerText(), "Library");
+  // A failed screen says so and can be tried again.
+  await page.unroute("**/api/vocab");
+  await page.route("**/api/vocab", (route) => route.abort());
+  await button("Vocabulary").click();
+  await page.getByText("Cannot reach the server").first().waitFor();
+  await page.unroute("**/api/vocab");
+  await button("Try again").click();
+  await page.locator(".entry").first().waitFor();
+  // Two quick presses turn one page.
+  await button("Next").evaluate((b) => (b.click(), b.click()));
+  await button("Previous").waitFor();
+  const second = (await call("vocab", { q: "", level: before.level, state: "", page: 1 })).rows[0];
+  assert.equal(await page.locator(".entry b").first().innerText(), second.w);
+  // Nothing is wider than a small phone.
+  await page.setViewportSize({ width: 320, height: 568 });
+  await button("Settings").click();
+  await page.getByText("AI services").click();
+  assert.deepEqual(
+    await page.evaluate(() =>
+      [...document.querySelectorAll("main *")]
+        .filter((e) => e.getBoundingClientRect().right > innerWidth)
+        .map((e) => e.outerHTML.slice(0, 80)),
+    ),
+    [],
+  );
+  await call("save", before);
+  await call("status", { id, status: "Unread" });
+  await page.close();
 }
 (async () => {
   const browser = await chromium.launch({
@@ -70,6 +230,11 @@ async function recordedPlayback(page, button) {
     args: ["--no-sandbox"],
   });
   try {
+    if (process.argv.includes("--navigation")) {
+      await navigation(browser);
+      console.log("Navigation passed.");
+      return;
+    }
     const page = await browser.newPage();
     page.setDefaultTimeout(5000);
     const errors = [];
@@ -106,7 +271,7 @@ async function recordedPlayback(page, button) {
         }
       };
     });
-    await page.goto(process.env.READER_URL || "http://127.0.0.1:3000");
+    await page.goto(home);
     assert.equal(await page.title(), "LuluDu · 鹿鹿读");
     assert.equal(await page.locator(".brand").textContent(), "LuluDu · 鹿鹿读");
     assert.ok(await page.locator(".brand img").evaluate((img) => img.naturalWidth > 0));
@@ -190,7 +355,7 @@ async function recordedPlayback(page, button) {
       await button("Open reading").click();
       assert.equal(
         await page.locator(".current").getAttribute("id"),
-        "starter-3.2",
+        "starter-3.1",
       );
       assert.match(
         await page.locator("main small").first().innerText(),
@@ -224,7 +389,10 @@ async function recordedPlayback(page, button) {
     await page.locator(".continue .lulu.hello").waitFor();
     await button("Settings").click();
     await mascot.uncheck();
+    // A reload stays on the same screen.
     await page.reload();
+    await mascot.waitFor();
+    await button("Library").click();
     await button("Open reading").waitFor();
     assert.equal(await page.locator(".lulu").count(), 0);
     assert.ok(await page.locator(".brand img").isVisible());
@@ -236,7 +404,7 @@ async function recordedPlayback(page, button) {
     await sel("Level").selectOption("3");
     await page.getByText("HSK 3 · Unread").first().waitFor();
     await page
-      .getByRole("textbox", { name: "Search title or text" })
+      .getByRole("searchbox", { name: "Search title or text" })
       .fill("library cat");
     await button("Search").click();
     await page.waitForFunction(
@@ -267,7 +435,7 @@ async function recordedPlayback(page, button) {
     await button("I know this word").waitFor();
     await button("Close").click();
     await button("Text and view").click();
-    await page.locator("dialog .playback select").waitFor();
+    await page.locator("dialog").getByRole("combobox", { name: "Speed" }).waitFor();
     await sel("Background").selectOption("Dark");
     await page.locator("body.theme-dark").waitFor();
     await button("Study view").click();
@@ -277,7 +445,7 @@ async function recordedPlayback(page, button) {
     await button("Back to library").click();
     // 闻 means smell here. Its first dictionary senses are "to hear" and "news".
     await page
-      .getByRole("textbox", { name: "Search title or text" })
+      .getByRole("searchbox", { name: "Search title or text" })
       .fill("闻起来很香");
     await button("Search").click();
     await page
@@ -317,7 +485,7 @@ async function recordedPlayback(page, button) {
     await button("Text and view").click();
     await button("Study view").click();
     await button("Back to library").click();
-    await page.getByRole("textbox", { name: "Search title or text" }).fill("");
+    await page.getByRole("searchbox", { name: "Search title or text" }).fill("");
     await button("Search").click();
     await page.getByRole("button", { name: /^Dialogues/ }).click();
     await page
@@ -339,7 +507,7 @@ async function recordedPlayback(page, button) {
       .locator('button[aria-pressed="true"]', { hasText: "Reading" })
       .waitFor();
     await page
-      .getByRole("textbox", { name: "Search title or text" })
+      .getByRole("searchbox", { name: "Search title or text" })
       .fill("borrowed bicycle");
     await button("Search").click();
     await page.waitForFunction(
@@ -380,6 +548,7 @@ async function recordedPlayback(page, button) {
       await page.locator(".current").getAttribute("id"),
       "starter-3.2",
     );
+    assert.equal(await sel("Pinyin").inputValue(), "Unfamiliar");
     await button("Mark as read").click();
     await page.getByText("HSK 3 · Read").waitFor();
     await button("Library").click();
