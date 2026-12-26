@@ -1,4 +1,5 @@
 // Command line for the reading pipeline. See "Generate library readings" in README.md.
+import { spawnSync } from "node:child_process";
 import { parseArgs } from "node:util";
 import { randomBytes } from "node:crypto";
 import {
@@ -197,3 +198,6 @@ console.log(
   `${results.saved} saved, ${results.rejected} rejected, ${results.stopped} stopped`,
 );
 if (results.stopped) process.exitCode = 1;
+// A new process, because this one read the library before the new readings.
+if (results.saved && process.env.RECORD_HOST)
+  spawnSync(process.execPath, ["scripts/record.js"], { stdio: "inherit" });

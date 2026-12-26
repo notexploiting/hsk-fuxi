@@ -26,13 +26,11 @@ export const defaults = {
   provider: "Ollama",
   model: "",
   ollama: "http://host.docker.internal:11434",
-  engine: "Device",
+  // The device voice, for text that has no recording.
   voice: "",
   speed: 1,
-  region: "",
-  // The last model used with each provider and voice used with each engine.
+  // The last model used with each provider.
   models: {},
-  voices: {},
 };
 const scheduler = fsrs();
 

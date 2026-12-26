@@ -16,6 +16,8 @@ jobs:
       - run: npm ci && npm test
       - run: npx playwright-core install --with-deps chromium
       - run: |
+          # The browser test uses stand-ins for the recordings.
+          export RECORDINGS_URL=off
           docker build -t "$(docker compose config --images)" .
           docker compose up -d --pull never --wait
           node tests/browser.cjs
@@ -25,6 +27,16 @@ jobs:
           export READER_PASSWORD="$(openssl rand -hex 16)"
           echo "$READER_PASSWORD" | docker compose exec -T reader node password.js
           node tests/browser.cjs --login
+      - name: Download the published recordings in the image
+        run: |
+          docker run --rm "$(docker compose config --images)" node --input-type=module -e '
+            import { readdirSync } from "node:fs";
+            import { downloadRecordings, packs, recordingsDir } from "./recordings.js";
+            await downloadRecordings();
+            const count = readdirSync(recordingsDir).filter((f) => f.endsWith(".m4a")).length;
+            console.log(count + " recordings");
+            if (packs.length && !count) process.exit(1);
+          '
   publish:
     if: startsWith(github.ref, 'refs/tags/v')
     needs: test
@@ -61,7 +73,7 @@ jobs:
         run: |
           export DOCKER_CONFIG="$(mktemp -d)"
           docker pull "$IMAGE"
-          docker compose up -d --wait
+          RECORDINGS_URL=off docker compose up -d --wait
           curl --fail http://127.0.0.1:3000/health
           test "$(docker inspect --format '{{ index .Config.Labels "org.opencontainers.image.revision" }}' "$IMAGE")" = "$GITHUB_SHA"
       - run: gh release create "$GITHUB_REF_NAME" compose.yaml --verify-tag --notes-file RELEASE.md

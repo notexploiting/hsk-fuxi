@@ -5,14 +5,13 @@ import {
   existsSync,
   mkdirSync,
 } from "node:fs";
-import { createHash, randomUUID } from "node:crypto";
+import { randomUUID } from "node:crypto";
 import { join } from "node:path";
 import { dir, stores } from "./core.js";
 const file = join(dir, "credentials.json");
 const secrets = () => (existsSync(file) ? JSON.parse(readFileSync(file)) : {});
-export const hasKey = (provider) => !!secrets()[provider];
 export function saveKey(provider, key) {
-  if (!["Azure", "OpenAI", "Gemini", "Claude"].includes(provider))
+  if (!["OpenAI", "Gemini", "Claude"].includes(provider))
     throw Error("Invalid provider");
   const values = secrets();
   if (key) values[provider] = key;
@@ -20,7 +19,7 @@ export function saveKey(provider, key) {
   writeFileSync(file + ".tmp", JSON.stringify(values), { mode: 0o600 });
   renameSync(file + ".tmp", file);
 }
-export async function request(url, headers = {}, body, signal, raw = false) {
+export async function request(url, headers = {}, body, signal) {
   let res;
   try {
     res = await fetch(url, {
@@ -40,7 +39,7 @@ export async function request(url, headers = {}, body, signal, raw = false) {
     throw Error(
       res.status === 429 ? "Rate limit reached" : "Provider HTTP " + res.status,
     );
-  return raw ? Buffer.from(await res.arrayBuffer()) : res.json();
+  return res.json();
 }
 export async function provider(p, prompt, signal) {
   const key = secrets()[p.provider],
@@ -309,65 +308,4 @@ export function batch({ run, tx }, p, n) {
   });
   drain();
   return id;
-}
-const xml = (s) =>
-  String(s).replace(
-    /[&<>"']/g,
-    (c) =>
-      ({
-        "&": "&amp;",
-        "<": "&lt;",
-        ">": "&gt;",
-        '"': "&quot;",
-        "'": "&apos;",
-      })[c],
-  );
-export async function azure(p, text) {
-  if (!/^[a-z0-9]{2,32}$/.test(p.region) || !secrets().Azure)
-    throw Error("Configure Azure region and key");
-  const base =
-      "https://" + p.region + ".tts.speech.microsoft.com/cognitiveservices/",
-    h = { "Ocp-Apim-Subscription-Key": secrets().Azure };
-  if (!text)
-    return (await request(base + "voices/list", h))
-      .filter((v) => /^zh-(CN|TW|SG)/i.test(v.Locale))
-      .map((v) => ({ name: v.ShortName, locale: v.Locale }));
-  if (
-    !strVoice(p.voice) ||
-    !Number.isFinite(+p.speed) ||
-    p.speed < 0.5 ||
-    p.speed > 2
-  )
-    throw Error("Select a Mandarin voice");
-  const cache = join(dir, "audio");
-  mkdirSync(cache, { recursive: true });
-  const path = join(
-    cache,
-    createHash("sha256")
-      .update(JSON.stringify(["Azure", p.region, p.voice, p.speed, text]))
-      .digest("hex") + ".mp3",
-  );
-  if (existsSync(path)) return readFileSync(path);
-  const bytes = await request(
-    base + "v1",
-    {
-      ...h,
-      "Content-Type": "application/ssml+xml",
-      "X-Microsoft-OutputFormat": "audio-24khz-48kbitrate-mono-mp3",
-    },
-    '<speak version="1.0" xmlns="http://www.w3.org/2001/10/synthesis" xml:lang="zh-CN"><voice name="' +
-      xml(p.voice) +
-      '"><prosody rate="' +
-      Math.round(p.speed * 100) +
-      '%">' +
-      xml(text) +
-      "</prosody></voice></speak>",
-    undefined,
-    true,
-  );
-  writeFileSync(path, bytes);
-  return bytes;
-}
-function strVoice(s) {
-  return typeof s === "string" && /^zh-[\w-]+$/.test(s);
 }

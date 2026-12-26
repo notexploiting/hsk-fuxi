@@ -8,7 +8,6 @@ let p,
   login,
   user,
   generation,
-  azure,
   page = "Library",
   kind = "Reading",
   r = null,
@@ -542,6 +541,7 @@ function drawReader() {
           "",
           async () => {
             tokenFocus = { id: s.id, at: token.at };
+            playWord(token.w, token.py);
             await position(s);
             await word(token.w, s.zh, token.py, true, inSentence(token, s));
           },
@@ -741,6 +741,7 @@ async function gloss(target, token, s) {
   if (target.classList.contains("selected")) return closeGloss();
   closeGloss();
   target.classList.add("selected");
+  playWord(token.w, token.py);
   const [x] = await Promise.all([
     api("word", { w: token.w, context: s.zh, exposure: true }),
     position(s),
@@ -771,8 +772,16 @@ async function gloss(target, token, s) {
       found.en ?? common ?? t("No dictionary entry"),
     ),
     ...phraseLines(found),
+    ...otherReadings(x.forms, token.py).map((other) =>
+      el(
+        "p",
+        "",
+        t("Also") + " " + other[0] + " · " + commonMeaning(other) + " ",
+        listen(token.w, other[0]),
+      ),
+    ),
     row(
-      quiet("听", "Play word", () => play([{ zh: token.w }], 0)),
+      quiet("听", "Play word", () => playWord(token.w, token.py)),
       translation,
       save,
       quiet("更多", "Word details", () => {
@@ -824,6 +833,22 @@ function likelyFirst(forms, py) {
     senses.length;
   return [...forms].sort((a, b) => score(b) - score(a));
 }
+// Plays one reading of a word that has several.
+function listen(w, py) {
+  const b = quiet("听", "Play word", () => playWord(w, py));
+  b.setAttribute("aria-label", t("Play word") + " " + py);
+  return b;
+}
+// One entry for each pronunciation other than the one in the sentence.
+function otherReadings(forms, py) {
+  const plain = (s) => s.toLowerCase().replaceAll(" ", "");
+  const seen = new Set([plain(py || forms[0]?.[0] || "")]);
+  return likelyFirst(forms, py).filter(([other]) => {
+    if (seen.has(plain(other))) return false;
+    seen.add(plain(other));
+    return true;
+  });
+}
 // What a library reading says about a word in its sentence.
 const inSentence = (token, s) => ({
   translation: s.en,
@@ -848,7 +873,7 @@ async function toggleSaved(x, form, py, zh, found) {
   x.saved = !x.saved;
 }
 // All dictionary entries, with the sense used in the sentence marked.
-function senseList(forms, sense) {
+function senseList(w, forms, sense) {
   const used = forms.find(([, senses]) => senses.includes(sense));
   return [...forms]
     .sort((a, b) => (b === used) - (a === used))
@@ -858,6 +883,7 @@ function senseList(forms, sense) {
         if (i) line.append(" / ");
         line.append(form === used && s === sense ? el("mark", "", s) : s);
       });
+      line.append(" ", listen(w, form[0]));
       return line;
     });
 }
@@ -878,7 +904,7 @@ async function word(w, context = "", py = "", exposure = true, found = {}) {
     "details",
     "",
     head("summary", "All readings and senses"),
-    ...senseList(forms, found.sense),
+    ...senseList(w, forms, found.sense),
   );
   senses.open = !!found.en;
   modal(
@@ -905,7 +931,7 @@ async function word(w, context = "", py = "", exposure = true, found = {}) {
     forms.length > 1 || forms[0]?.[1].length > (found.en ? 0 : 3) ? senses : null,
     !forms.length ? head("p", "No dictionary entry") : null,
     el("p", "", context || x.context || ""),
-    btn("Play word", () => play([{ zh: w }], 0)),
+    btn("Play word", () => playWord(w, py || forms[0]?.[0])),
     row(
       ...[...new Set(w)].map((c) =>
         btn(c, () => character(c, () => word(w, context, py, true, found))),
@@ -938,7 +964,9 @@ async function character(c, back) {
   modal(
     head("h2", c),
     head("p", "Character familiarity"),
-    el("p", "", x.forms.map(([p, g]) => p + " · " + g.join(", ")).join(" / ")),
+    ...x.forms.map(([py, senses]) =>
+      el("p", "", py + " · " + senses.join(", ") + " ", listen(c, py)),
+    ),
     btn(x.known ? "Undo known" : "I know this character", async () => {
       await api("charKnow", { c, known: !x.known });
       if (page === "Vocabulary") await vocabulary();
@@ -1040,7 +1068,13 @@ let epoch = 0,
   audio = null,
   audioUrl = "",
   paused = false,
-  utterance = null;
+  utterance = null,
+  // The reading now playing, and one that a word interrupted.
+  reading = null,
+  interrupted = null;
+// One player for everything. Phone browsers may block sound from a new one that
+// was not started by a tap.
+const player = new Audio();
 const deviceVoices = () =>
   (window.speechSynthesis?.getVoices() || []).filter(
     (v) =>
@@ -1053,6 +1087,8 @@ const deviceVoices = () =>
 function stop() {
   epoch++;
   paused = false;
+  reading = null;
+  interrupted = null;
   document.querySelector(".playing")?.classList.remove("playing");
   window.speechSynthesis?.cancel();
   utterance = null;
@@ -1071,6 +1107,7 @@ function pause() {
   window.speechSynthesis?.pause();
 }
 function resumeAudio() {
+  if (interrupted) return play(interrupted.sentences, interrupted.at);
   paused = false;
   if (audio) audio.play().catch(() => notice("Playback failed"));
   window.speechSynthesis?.resume();
@@ -1093,11 +1130,34 @@ function speakDevice(text, selected, next) {
   };
   speechSynthesis.speak(utterance);
 }
+// Resume goes back to the start of the sentence that the word interrupted.
+function playWord(w, py) {
+  const before = reading ?? interrupted;
+  play([{ zh: w, py }], 0).catch((e) => notice(e.message));
+  interrupted = before;
+}
 async function play(sentences, start) {
   stop();
   const token = epoch;
+  const readingId = r?.id;
+  const requests = new Map();
+  function speech(i) {
+    if (!requests.has(i)) {
+      const { id, speaker, zh, py } = sentences[i];
+      const request = id
+        ? { id: readingId, speaker, text: zh }
+        : { text: zh, py };
+      requests.set(i, api("speech", request));
+    }
+    return requests.get(i);
+  }
   async function at(i) {
-    if (token !== epoch || i >= sentences.length) return;
+    if (token !== epoch) return;
+    if (i >= sentences.length) {
+      reading = null;
+      return;
+    }
+    if (sentences[i].id) reading = { sentences, at: i };
     const s = sentences[i],
       next = () => at(i + 1).catch((e) => notice(e.message));
     if (s.id) {
@@ -1108,28 +1168,25 @@ async function play(sentences, start) {
       scrollActive();
     }
     if (token !== epoch) return;
-    if (p.engine === "Device") {
-      speakDevice(s.zh, p.voice, next);
-      return;
-    }
     let failed = false;
     function fallback() {
       if (token !== epoch || failed) return;
       failed = true;
-      if (deviceVoices().length) {
-        notice("Azure unavailable. Playing a device voice.");
-        speakDevice(s.zh, "", next);
-      } else
-        notice(
-          "Azure unavailable. Install a Mandarin device voice for fallback.",
-        );
+      audio = null;
+      speakDevice(s.zh, p.voice, next);
     }
     try {
-      const blob = await api("speech", { text: s.zh });
+      const blob = await speech(i);
       if (token !== epoch) return;
+      requests.delete(i);
+      // Request the next sentence now, so there is no gap before it. If this
+      // fails, the error is handled when that sentence is due.
+      if (i + 1 < sentences.length) speech(i + 1).catch(() => {});
       if (audioUrl) URL.revokeObjectURL(audioUrl);
       audioUrl = URL.createObjectURL(blob);
-      audio = new Audio(audioUrl);
+      audio = player;
+      audio.src = audioUrl;
+      audio.playbackRate = p.speed;
       audio.onended = next;
       audio.onerror = fallback;
       if (!paused) await audio.play();
@@ -1199,21 +1256,22 @@ async function settings() {
     model.focus();
   });
   const voices = el("div", "row");
-  function showVoices(list) {
+  function devices() {
+    const list = deviceVoices();
     voices.replaceChildren(
       field(
-        "Voice",
+        "Device voice",
         select(
           [
             ["", "Select a voice"],
-            ...list.map((v) => [v.id, v.name + " · " + v.locale]),
+            ...list.map((v) => [v.voiceURI, v.name + " · " + v.lang]),
           ],
           p.voice,
           async (v) => {
             stop();
             await save({ voice: v });
           },
-          "Voice",
+          "Device voice",
         ),
       ),
     );
@@ -1222,26 +1280,8 @@ async function settings() {
         head("small", "Install a Mandarin speech voice in device settings."),
       );
   }
-  const devices = () =>
-    showVoices(
-      deviceVoices().map((v) => ({
-        id: v.voiceURI,
-        name: v.name,
-        locale: v.lang,
-      })),
-    );
-  if (p.engine === "Device") {
-    devices();
-    if (window.speechSynthesis) speechSynthesis.onvoiceschanged = devices;
-  } else {
-    if (window.speechSynthesis) speechSynthesis.onvoiceschanged = null;
-    voices.append(
-      el("span", "", p.voice),
-      btn("List voices", async () =>
-        showVoices((await api("voices")).map((v) => ({ ...v, id: v.name }))),
-      ),
-    );
-  }
+  devices();
+  if (window.speechSynthesis) speechSynthesis.onvoiceschanged = devices;
   const speed = select(
     [0.5, 0.75, 1, 1.25, 1.5, 2],
     p.speed,
@@ -1260,14 +1300,13 @@ async function settings() {
       "fuxi-backup.json",
     ),
   );
-  const engine = () => choose("engine", ["Device", "Azure"], "Speech engine");
   const services = el(
     "details",
     "",
-    el("summary", "", t("AI and speech services")),
+    el("summary", "", t("AI services")),
     head(
       "p",
-      "Optional. The library and device voices work without these.",
+      "Optional. The library and its recordings work without these.",
     ),
     group(
       "Reading generation",
@@ -1299,12 +1338,6 @@ async function settings() {
       ),
       discovery,
     ),
-    group(
-      "Speech engine",
-      engine(),
-      p.engine === "Azure" ? persist("region", "Azure region") : null,
-      p.engine === "Azure" ? key("Azure") : null,
-    ),
   );
   services.open = servicesOpen;
   services.ontoggle = () => (servicesOpen = services.open);
@@ -1318,14 +1351,14 @@ async function settings() {
     ),
     group(
       "Mandarin audio",
-      azure && !user.owner ? engine() : null,
-      p.engine === "Azure"
-        ? head("p", "Azure receives the text you play.")
-        : null,
-      voices,
       field("Speed", speed),
+      voices,
+      head("small", "Used when there is no recording."),
       row(
-        btn("Preview voice", () => play([{ zh: preview }], 0)),
+        btn("Preview voice", () => {
+          stop();
+          speakDevice(preview, p.voice, null);
+        }),
         btn("Stop", stop),
       ),
     ),
@@ -1483,7 +1516,7 @@ function resetPassword(person) {
   );
 }
 async function init() {
-  ({ p, editions, login, user, generation, azure } = await api("settings"));
+  ({ p, editions, login, user, generation } = await api("settings"));
   await go("Library");
 }
 init().catch((e) => notice(e.message));

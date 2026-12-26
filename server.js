@@ -13,14 +13,19 @@ import {
 } from "./core.js";
 import {
   saveKey,
-  hasKey,
   batch,
   cancel,
   cancelAll,
   drain,
   provider,
-  azure,
 } from "./providers.js";
+import {
+  keepRecordingsCurrent,
+  plainPinyin,
+  recording,
+  sentenceFile,
+  wordFile,
+} from "./recordings.js";
 import { wordsFromAnki, ankiFile } from "./anki.js";
 import * as accounts from "./login.js";
 const statuses = ["Unread", "In progress", "Read"];
@@ -35,11 +40,12 @@ const choices = {
   theme: ["Light", "Paper", "Dark"],
   textSize: ["Small", "Medium", "Large", "Extra large"],
   provider: ["Ollama", "OpenAI", "Gemini", "Claude"],
-  engine: ["Device", "Azure"],
 };
 // Only the owner chooses these. They decide where the server connects and what
 // it costs. Everyone else uses the owner's choices.
-const ownerSettings = ["provider", "model", "models", "ollama", "region"];
+const ownerSettings = ["provider", "model", "models", "ollama"];
+// Backups from before the recordings have these. They are no longer used.
+const retiredSettings = ["engine", "voices", "region"];
 const ownerActions = [
   "key",
   "models",
@@ -48,20 +54,20 @@ const ownerActions = [
   "changeUser",
   "removeUser",
 ];
-const aiActions = ["generate", "retry", "speech", "voices"];
+const aiActions = ["generate", "retry"];
 function check(ok, msg = "Invalid request") {
   if (!ok) throw Error(msg);
 }
 function setting({ run }, k, v) {
   check(Object.hasOwn(defaults, k));
   if (choices[k]) check(choices[k].includes(v));
-  else if (k === "models" || k === "voices")
+  else if (k === "models")
     check(
       v &&
         typeof v === "object" &&
         Object.entries(v).every(
           ([name, value]) =>
-            choices[k === "models" ? "provider" : "engine"].includes(name) &&
+            choices.provider.includes(name) &&
             typeof value === "string" &&
             value.length <= 500,
         ),
@@ -81,23 +87,35 @@ function setting({ run }, k, v) {
   }
   run("insert or replace into settings values(?,?)", k, JSON.stringify(v));
 }
-// A model ID belongs to one provider and a voice to one engine. When either
-// choice changes, remember the old value and bring back the one last used.
-function withMatchingChoices(current, changes) {
-  const result = { ...changes };
-  for (const [owner, value, saved] of [
-    ["provider", "model", "models"],
-    ["engine", "voice", "voices"],
-  ]) {
-    const next = changes[owner];
-    if (next === undefined || next === current[owner]) continue;
-    result[saved] = {
-      ...current[saved],
-      [current[owner]]: current[value],
-    };
-    result[value] ??= current[saved][next] ?? "";
+// A model ID belongs to one provider. When the provider changes, remember the
+// old model and bring back the one last used.
+function withMatchingModel(current, changes) {
+  const next = changes.provider;
+  if (next === undefined || next === current.provider) return changes;
+  return {
+    ...changes,
+    models: { ...current.models, [current.provider]: current.model },
+    model: changes.model ?? current.models[next] ?? "",
+  };
+}
+// A sentence is found by its reading, speaker and text, and a word by its
+// pinyin, so that 长 zhǎng and 长 cháng have different recordings.
+function speech(b) {
+  const text = (s) => typeof s === "string" && s.length <= 4000;
+  if (b.id !== undefined) {
+    check(text(b.id) && text(b.text) && (b.speaker === undefined || text(b.speaker)));
+    return recording(sentenceFile(b.id, b.speaker, b.text));
   }
-  return result;
+  check(text(b.text) && (b.py === undefined || text(b.py)));
+  const readings = new Set(
+    (Object.hasOwn(dictionary, b.text) ? dictionary[b.text] : []).map((f) =>
+      plainPinyin(f[0]),
+    ),
+  );
+  return (
+    recording(wordFile(b.text, b.py ?? "")) ??
+    (readings.size === 1 ? recording(wordFile(b.text, [...readings][0])) : null)
+  );
 }
 const tables = [
   "readings",
@@ -127,7 +145,10 @@ function restore(store, user, data) {
         }
         check(cols.every((k) => Object.hasOwn(row, k)));
         if (table === "settings") {
-          if (user.owner || !ownerSettings.includes(row.k))
+          if (
+            !retiredSettings.includes(row.k) &&
+            (user.owner || !ownerSettings.includes(row.k))
+          )
             setting(store, row.k, JSON.parse(row.v));
         } else {
           if (table === "readings") {
@@ -175,21 +196,13 @@ function prefsOf(user) {
   if (!user.owner) {
     const owner = storeOf("owner").prefs();
     for (const k of ownerSettings) p[k] = owner[k];
-    // Keep the Azure choice stored in case it becomes available again.
-    if (p.engine === "Azure" && !(user.ai && hasKey("Azure"))) {
-      p.engine = "Device";
-      p.voice = p.voices.Device ?? "";
-      p.azureUnavailable = true;
-    }
   }
   return p;
 }
 function visible(user, p) {
   if (user.owner) return p;
   return Object.fromEntries(
-    Object.entries(p).filter(
-      ([k]) => k !== "azureUnavailable" && !ownerSettings.includes(k),
-    ),
+    Object.entries(p).filter(([k]) => !ownerSettings.includes(k)),
   );
 }
 async function api(action, b, user) {
@@ -210,20 +223,14 @@ async function api(action, b, user) {
         login: accounts.loginEnabled(),
         user: { id: user.id, name: user.name, owner: user.owner },
         generation: user.ai && !!p.model,
-        azure: user.ai && hasKey("Azure"),
       };
     case "save": {
       check(
         user.owner || !Object.keys(b).some((k) => ownerSettings.includes(k)),
         "Owner only",
       );
-      if (p.azureUnavailable && b.voice !== undefined) {
-        // The stored voice is still the Azure one.
-        b.voices = { ...p.voices, Device: b.voice };
-        delete b.voice;
-      }
       tx(() =>
-        Object.entries(withMatchingChoices(p, b)).forEach(([k, v]) =>
+        Object.entries(withMatchingModel(p, b)).forEach(([k, v]) =>
           setting(store, k, v),
         ),
       );
@@ -259,11 +266,11 @@ async function api(action, b, user) {
       break;
     case "models":
       return provider(p);
-    case "voices":
-      return azure(p);
-    case "speech":
-      check(typeof b.text === "string" && b.text.length <= 4000);
-      return azure(p, b.text);
+    case "speech": {
+      const audio = speech(b);
+      check(audio, "No recording");
+      return audio;
+    }
     case "library": {
       const cols =
         "id,title,en,level,status,position,inside,total,updated,kind,characters";
@@ -646,7 +653,7 @@ const server = http
       }
       res.setHeader(
         "Content-Type",
-        Buffer.isBuffer(result) ? "audio/mpeg" : "application/json",
+        Buffer.isBuffer(result) ? "audio/mp4" : "application/json",
       );
       res.end(Buffer.isBuffer(result) ? result : JSON.stringify(result));
     } catch (e) {
@@ -654,7 +661,7 @@ const server = http
       res.end(
         JSON.stringify({
           error:
-            /^(Invalid |Configure |Select |Rate limit|Endpoint |Provider HTTP|Save an |Choose |Reading unavailable|Origin rejected|Finish or cancel|Set a password|Too many attempts|Wrong |Use |Choose |That username|Owner only|AI use)/.test(
+            /^(Invalid |Configure |Select |Rate limit|Endpoint |Provider HTTP|Save an |Choose |Reading unavailable|Origin rejected|Finish or cancel|Set a password|Too many attempts|Wrong |Use |Choose |That username|Owner only|AI use|No recording)/.test(
               e.message,
             )
               ? e.message
@@ -665,4 +672,5 @@ const server = http
   })
   .listen(Number(process.env.PORT || 3000), process.env.HOST || "127.0.0.1");
 
+keepRecordingsCurrent();
 process.on("SIGTERM", () => server.close(() => process.exit(0)));

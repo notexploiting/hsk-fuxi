@@ -1,17 +1,17 @@
-# HSK Fuxi Reader v0.9.0
+# HSK Fuxi Reader v0.10.0
 
 ## Changes
 
-- Settings → Import known words from Anki marks the words in an Anki text export as known. It shows the number of words at each HSK level before changing anything.
-- 存 in the word lookup, or **Save for Anki** in the word details, collects a word with its pinyin, meaning, sentence and translation. Vocabulary downloads the list as a file of Basic cards for Anki.
-- The Review page and the rating buttons are hidden. Words are New or Known. Existing review data is kept, and words that had reached scheduled review count as known.
-- Backups include the saved words. Older backups can still be restored.
-- Settings no longer extends past the edge of a phone screen.
+- Readings, words and characters are played from recordings made with Qwen3-TTS instead of the device voice. Words with several readings, such as 长, are played as the pinyin shows.
+- Selecting a word plays it. **Play reading** reads the whole text. **Resume** continues from the start of the sentence that was interrupted.
+- The lookup lists the other readings of a word with their meanings, and each can be played.
+- The app downloads the recordings after it starts. This is about 210 MB and happens once. Later versions download only what is new.
+- Azure speech is removed, with its key and region settings. Older backups can still be restored.
 
-See "Use with Anki" in the README for the steps. When exporting from Anki, search with `-is:new` to leave out cards you have not studied.
+A few rare words, and readings generated in the app, have no recording and use the device voice.
 
 ## Install or upgrade
 
 Back up the volume before upgrading. Download compose.yaml, then run `docker compose pull` and `docker compose up -d --wait`. Open http://localhost:3000. Existing people, passwords, readings, progress and settings are kept.
 
-The Compose file pins 0.9.0, binds to loopback and mounts a persistent volume. See the README for backups and rollback.
+The Compose file pins 0.10.0, binds to loopback and mounts a persistent volume. To prevent the download, set `RECORDINGS_URL=off` in the .env file next to it. See the README for backups and rollback.

@@ -16,7 +16,7 @@ import { setTimeout as delay } from "node:timers/promises";
 import http from "node:http";
 
 const data = mkdtempSync(join(tmpdir(), "fuxi-users-"));
-const env = { ...process.env, DATA_DIR: data };
+const env = { ...process.env, DATA_DIR: data, RECORDINGS_URL: "off" };
 delete env.REQUIRE_LOGIN;
 const ownerPassword = "owner password",
   annaPassword = "anna password";
@@ -161,9 +161,9 @@ test("other people cannot use owner actions, owner settings or AI", async () => 
     "removeUser",
   ])
     await refused(action, { id: annaId, ai: true }, anna, /Owner only/);
-  for (const k of ["provider", "model", "models", "ollama", "region"])
+  for (const k of ["provider", "model", "models", "ollama"])
     await refused("save", { [k]: "x" }, anna, /Owner only/);
-  for (const action of ["generate", "retry", "speech", "voices"])
+  for (const action of ["generate", "retry"])
     await refused(action, { text: "你好" }, anna, /AI use/);
 
   await ok("save", { model: "owner-model" }, owner);
@@ -262,25 +262,6 @@ test("signing out during a password change does not sign the device back in", as
   await ok("logout", {}, here);
   assert.equal((await pending).status, 400);
   owner = await signIn("Chris", ownerPassword);
-});
-
-test("a saved Azure voice survives while Azure is unavailable", async () => {
-  await ok("addUser", { name: "Cai", password: "cai password" }, owner);
-  const { id } = (await ok("users", {}, owner)).find((u) => u.name === "Cai");
-  const cai = await signIn("Cai", "cai password");
-  await ok("key", { provider: "Azure", key: "fixture" }, owner);
-  await ok("changeUser", { id, ai: true }, owner);
-  await ok("save", { engine: "Azure" }, cai);
-  await ok("save", { voice: "zh-CN-XiaoxiaoNeural" }, cai);
-  await ok("changeUser", { id, ai: false }, owner);
-  const p = await ok("save", { voice: "device-id" }, cai);
-  assert.deepEqual([p.engine, p.voice], ["Device", "device-id"]);
-  await ok("changeUser", { id, ai: true }, owner);
-  const back = (await ok("settings", {}, cai)).p;
-  assert.deepEqual(
-    [back.engine, back.voice],
-    ["Azure", "zh-CN-XiaoxiaoNeural"],
-  );
 });
 
 test("a damaged database does not stop the owner removing someone", async () => {

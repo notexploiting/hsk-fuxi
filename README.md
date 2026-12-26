@@ -2,13 +2,13 @@
 
 A self-hosted Mandarin guided reader for simplified Chinese. It starts with a library of original bilingual readings, an offline dictionary and 5,000 HSK 2.0 vocabulary entries. Choose HSK 3 in Library and open **吃饭了吗？**. Tap any word to see its pronunciation and meanings. The default interface is English.
 
-## Install v0.9.0
+## Install v0.10.0
 
 After the image is published and made public, Docker can retrieve the release Compose file directly from it. For a locally delivered image archive, use the offline installation below.
 
 ```sh
 mkdir -p hsk-fuxi-reader && cd hsk-fuxi-reader
-docker run --rm --entrypoint cat ghcr.io/notexploiting/hsk-fuxi-reader:0.9.0 /app/compose.yaml > compose.yaml
+docker run --rm --entrypoint cat ghcr.io/notexploiting/hsk-fuxi-reader:0.10.0 /app/compose.yaml > compose.yaml
 docker compose pull
 docker compose up -d --wait
 ```
@@ -20,7 +20,7 @@ Open <http://localhost:3000>. From a terminal use `open http://localhost:3000` o
 Place the matching architecture's image archive and release compose.yaml in the same directory. Run these commands there, substituting arm64 for amd64 on Apple Silicon or ARM Linux.
 
 ```sh
-docker load -i hsk-fuxi-reader-0.9.0-amd64.tar.gz
+docker load -i hsk-fuxi-reader-0.10.0-amd64.tar.gz
 docker compose up --pull never -d --wait
 ```
 
@@ -95,9 +95,30 @@ Set models, accounts and roles in scripts/agents.json. For the local model, set 
 
 ## Listen
 
-Settings → Mandarin audio lists available local Mandarin speech-synthesis voices. Changing the selected voice changes subsequent playback. Use the same preview sentence to compare voices and speed. If no voice is listed, install a Chinese (Mandarin) speech voice in the operating system and restart the browser, or configure Azure. Some browsers expose a different subset of installed voices.
+Selecting a word plays it. **Play reading** reads the whole text, one sentence after another. It is in the 版式 menu in Page view and above the text in Study view. A word selected during a reading interrupts it, and **Resume** continues from the start of that sentence. Words with several readings, such as 长, have a recording for each one, and the lookup lists them all.
 
-For neural speech, select Azure, enter the region and key for your Azure Speech resource, and select **List voices**. Select a Mandarin voice, then **Preview voice**. Word, sentence and reading playback send the requested text to Azure. Audio is cached under /data/audio by engine, region, voice, speed and text. When Azure fails the reader uses an available local Mandarin voice and reports the fallback. Text generation and speech use independent settings.
+The library sentences, words and characters are recorded with [Qwen3-TTS](https://github.com/QwenLM/Qwen3-TTS), an open source voice model. The recordings are not in the repository or the image. When the app starts, it downloads the ones it does not have from the [recordings release](https://github.com/notexploiting/hsk-fuxi/releases/tag/recordings) into DATA_DIR/recordings (var/recordings when run from this folder, /data/recordings in the container). The first download is about 210 MB and needs twice that much free space while it is unpacked. The app can be used meanwhile. `docker compose logs reader` shows when it is finished. If it fails, the app tries again every 10 minutes.
+
+To prevent downloads, set `RECORDINGS_URL=off` in the .env file next to compose.yaml. To download from another server, set it to the address of the folder with the packs.
+
+Text without a recording, such as a reading generated in the app, uses the device voice chosen in Settings → Mandarin audio. Device voices cannot follow the pinyin.
+
+### Make recordings
+
+`npm run record` finds everything in the library and dictionary that has no recording, records it on another computer and copies the results to var/recordings. A corrected sentence is recorded again. `npm run generate` does this after saving new readings when `RECORD_HOST` is set. If a run is interrupted, start it again to continue. `npm run record -- --collect` only copies finished recordings.
+
+The recording computer needs a Mac with Apple silicon and about 16 GB of free memory. In ~/Projects/hsk-fuxi-recordings on that computer, create a Python 3.12 environment in .venv with qwen-tts, qwen-asr and pypinyin. They ask for different versions of transformers. 4.57.6 works for both. Then set these in .env here:
+
+```sh
+RECORD_HOST=user@recording-computer
+RECORD_SSH="ssh -i /path/to/key"
+```
+
+Each recording is checked with speech recognition and made again if the sounds differ from the text. Single characters are also checked for tone by pitch. report.jsonl on the recording computer lists the result for each one. Voices for speakers are in scripts/voices.json.
+
+### Publish recordings
+
+`npm run publish-recordings` puts the recordings that no pack contains, or that were made again, in a new pack. It attaches the pack to the recordings release and adds it to data/recordings.json. Commit that file. Installations download the new pack after they are upgraded. It runs on macOS and needs the `gh` command with write access to the repository. Do not remove or replace a published pack, because released versions of the app still download it.
 
 ## Sign-in and public access
 
@@ -115,7 +136,7 @@ The server stores scrypt hashes of passwords and hashes of session tokens in /da
 
 The owner adds people under Settings → Users. Each person has their own settings, progress, generated readings and backups, stored in a separate database under /data/users. The library is the same for everyone. Removing a person deletes their database.
 
-People you add need no keys or setup. AI use is off until the owner allows it for that person. They then generate readings and use Azure speech with the owner's provider and keys, which they cannot see or change. The owner can read everyone's data in the volume.
+People you add need no keys or setup. AI use is off until the owner allows it for that person. They then generate readings with the owner's provider and keys, which they cannot see or change. The owner can read everyone's data in the volume.
 
 ### Public access
 
@@ -140,7 +161,7 @@ services:
 
 ## Persistence and backup
 
-The named volume contains the owner's data in /data/reader.sqlite, other people's in /data/users, /data/audio, /data/credentials.json and /data/login.json if a password is set. Keys are stored server-side in an owner-only file (0600). The host and volume administrators can read them. Settings never returns saved keys to the browser. Saving an empty key removes it. Use Settings → Learner backup to export or restore a JSON snapshot of readings, positions, settings, exposures, cards, ratings and characters. A restore replaces learner data in a single SQLite transaction. Keys, cached audio and generation jobs are excluded.
+The named volume contains the owner's data in /data/reader.sqlite, other people's in /data/users, /data/recordings, /data/credentials.json and /data/login.json if a password is set. Keys are stored server-side in an owner-only file (0600). The host and volume administrators can read them. Settings never returns saved keys to the browser. Saving an empty key removes it. Use Settings → Learner backup to export or restore a JSON snapshot of readings, positions, settings, exposures, cards, ratings and characters. A restore replaces learner data in a single SQLite transaction. Keys, recordings and generation jobs are excluded.
 
 For a complete volume backup, stop the app first. **This archive contains credentials**. Store it privately.
 
@@ -197,7 +218,7 @@ Pull requests run the backend and browser suites. A semantic version tag runs th
 ```sh
 export DOCKER_CONFIG="$(mktemp -d)"
 export FUXI_VOLUME="hsk-fuxi-release-check-$(date +%s)"
-docker pull ghcr.io/notexploiting/hsk-fuxi-reader:0.9.0
+docker pull ghcr.io/notexploiting/hsk-fuxi-reader:0.10.0
 docker compose up -d --wait
 curl --fail http://127.0.0.1:3000/health
 ```
