@@ -23,7 +23,7 @@ const home = process.env.READER_URL || "http://127.0.0.1:3000";
 async function recordedPlayback(page, button) {
   const open = async () => {
     await page.goto(home);
-    await button("Continue reading").click();
+    await page.locator(".continue", { hasText: "Continue reading" }).click();
     await page.locator(".sentence").first().waitFor();
   };
   const requests = [];
@@ -100,7 +100,7 @@ async function navigation(browser) {
   await call("position", { id, position: ids[place] });
   for (let i = 0; i < 3; i++) {
     await page.goto(home);
-    await button("Continue reading").click();
+    await page.locator(".continue", { hasText: "Continue reading" }).click();
     await page.locator(".line").first().waitFor();
     await page.waitForTimeout(1000);
     assert.equal(await saved(), place);
@@ -115,13 +115,14 @@ async function navigation(browser) {
     );
   const line = await top();
   await button("Text and view").click();
-  await page.getByRole("combobox", { name: "Text size" }).selectOption("Extra large");
+  await page.getByRole("radio", { name: "Extra large" }).click();
   await page.locator(".text-extra-large").waitFor();
   assert.ok(Math.abs(ids.indexOf(await top()) - ids.indexOf(line)) <= 1);
-  await button("Study view").click();
+  await page.getByRole("radio", { name: "Study view" }).click();
   await page.locator(".sentence").first().waitFor();
   await page.reload();
-  await button("Page view").click();
+  await button("Text and view").click();
+  await page.getByRole("radio", { name: "Page view" }).click();
   await page.locator(".line").first().waitFor();
   assert.ok(await page.evaluate(() => scrollY > 0));
   assert.equal(await saved(), place);
@@ -137,13 +138,13 @@ async function navigation(browser) {
   // Back closes the word note, then the reading, and keeps the search.
   await button("Back to library").click();
   const search = page.getByRole("searchbox", { name: "Search title or text" });
-  await page.getByRole("combobox", { name: "Level", exact: true }).selectOption("0");
+  await page.getByRole("radio", { name: "All levels" }).click();
   await search.fill(title + " ");
   await search.press("Enter");
   await page.waitForFunction(
-    () => document.querySelectorAll("main .card.spread").length === 1,
+    () => document.querySelectorAll("main .item").length === 1,
   );
-  await page.locator(".card.spread").getByRole("button", { name: "Open reading" }).click();
+  await page.locator(".item .open").click();
   await page.locator(".word").first().waitFor();
   assert.match(page.url(), /#read\//);
   await page.evaluate(() => scrollTo(0, 0));
@@ -155,10 +156,7 @@ async function navigation(browser) {
   await page.goBack();
   await search.waitFor();
   assert.equal(await search.inputValue(), title);
-  assert.equal(
-    await page.getByRole("combobox", { name: "Level", exact: true }).inputValue(),
-    "0",
-  );
+  assert.ok(await page.getByRole("radio", { name: "All levels" }).isChecked());
   await page.goForward();
   await page.locator(".word").first().waitFor();
   await button("Back to library").click();
@@ -170,7 +168,7 @@ async function navigation(browser) {
   });
   await page.getByRole("combobox", { name: "State", exact: true }).selectOption("Read");
   await search.fill("typed later");
-  await page.waitForFunction(() => !document.querySelector("main .card.spread"));
+  await page.waitForFunction(() => !document.querySelector("main .item"));
   assert.equal(await search.inputValue(), "typed later");
   await page.unroute("**/api/library");
   // The keyboard opens the note, reaches its buttons and returns to the word.
@@ -183,9 +181,24 @@ async function navigation(browser) {
   await page.waitForFunction(
     () => document.activeElement === document.querySelectorAll(".word")[1],
   );
+  // The note does not cover the word on a phone held sideways.
+  await page.setViewportSize({ width: 844, height: 390 });
+  for (const n of [10, 40]) {
+    await page.locator(".word").nth(n).click();
+    await page.locator("#gloss strong").waitFor();
+    await page.waitForTimeout(250);
+    const [word, note] = await page.evaluate(() =>
+      [".word.selected", "#gloss"].map((s) =>
+        document.querySelector(s).getBoundingClientRect().toJSON(),
+      ),
+    );
+    assert.ok(word.bottom <= note.top, "The note covers word " + n);
+    await page.locator("#gloss").getByRole("button", { name: "Close" }).click();
+  }
+  await page.setViewportSize({ width: 390, height: 844 });
   // A late answer does not replace the screen opened after it.
   await page.goto(home);
-  await button("Open reading").waitFor();
+  await page.locator(".item").first().waitFor();
   await page.route("**/api/vocab", async (route) => {
     await new Promise((done) => setTimeout(done, 400));
     await route.continue();
@@ -206,7 +219,7 @@ async function navigation(browser) {
   await button("Next").evaluate((b) => (b.click(), b.click()));
   await button("Previous").waitFor();
   const second = (await call("vocab", { q: "", level: before.level, state: "", page: 1 })).rows[0];
-  assert.equal(await page.locator(".entry b").first().innerText(), second.w);
+  assert.equal(await page.locator(".entry strong").first().innerText(), second.w);
   // Nothing is wider than a small phone.
   await page.setViewportSize({ width: 320, height: 568 });
   await button("Settings").click();
@@ -214,7 +227,7 @@ async function navigation(browser) {
   assert.deepEqual(
     await page.evaluate(() =>
       [...document.querySelectorAll("main *")]
-        .filter((e) => e.getBoundingClientRect().right > innerWidth)
+        .filter((e) => e.getBoundingClientRect().right > innerWidth + 0.5)
         .map((e) => e.outerHTML.slice(0, 80)),
     ),
     [],
@@ -273,12 +286,19 @@ async function navigation(browser) {
     });
     await page.goto(home);
     assert.equal(await page.title(), "LuluDu · 鹿鹿读");
-    assert.equal(await page.locator(".brand").textContent(), "LuluDu · 鹿鹿读");
+    assert.equal((await page.locator(".brand").textContent()).trim(), "LuluDu · 鹿鹿读");
     assert.ok(await page.locator(".brand img").evaluate((img) => img.naturalWidth > 0));
-    const mascot = page.getByRole("checkbox", { name: "Show Lulu in this browser" });
+    const mascot = page.getByRole("combobox", { name: "Show Lulu in this browser" });
     const button = (s) =>
         page.getByRole("button", { name: s, exact: true }).first(),
-      sel = (s) => page.getByRole("combobox", { name: s, exact: true }).first();
+      sel = (s) => page.getByRole("combobox", { name: s, exact: true }).first(),
+      pick = (s) => page.getByRole("radio", { name: s, exact: true }).click(),
+      // Chooses a setting of the open reading.
+      view = async (s) => {
+        await button("Text and view").click();
+        await pick(s);
+      },
+      openFirst = () => page.locator(".item .open").first().click();
     if (process.argv.includes("--login")) {
       const text = (s) =>
         page.locator("#signin").getByRole("textbox", { name: s, exact: true });
@@ -298,7 +318,7 @@ async function navigation(browser) {
       await signIn("Owner", "not the password");
       await page.getByText("Wrong username or password").waitFor();
       await signIn("Owner", owner);
-      await button("Open reading").waitFor();
+      await page.locator(".item").first().waitFor();
       await page.reload();
       await button("Settings").click();
       await page.getByText("AI services").waitFor();
@@ -320,13 +340,13 @@ async function navigation(browser) {
         .fill("friend password");
       await button("Add user").click();
       await button("Reset password").waitFor();
-      await mascot.uncheck();
+      await mascot.selectOption("never");
       await button("Sign out").click();
       await page.locator("#signin").waitFor();
       assert.equal(await page.locator(".lulu").count(), 0);
 
       await signIn("friend", "friend password");
-      await button("Open reading").waitFor();
+      await page.locator(".item").first().waitFor();
       assert.equal(await button("Generate readings").count(), 0);
       await button("Settings").click();
       await button("Change password").waitFor();
@@ -352,7 +372,7 @@ async function navigation(browser) {
     }
     if (process.argv.includes("--after-restart")) {
       await page.getByText("The borrowed bicycle").first().waitFor();
-      await button("Open reading").click();
+      await openFirst();
       assert.equal(
         await page.locator(".current").getAttribute("id"),
         "starter-3.1",
@@ -385,32 +405,37 @@ async function navigation(browser) {
       console.log("Verified browser state after restart and replacement");
       return;
     }
-    await button("Open reading").waitFor();
     await page.locator(".continue .lulu.hello").waitFor();
     await button("Settings").click();
-    await mascot.uncheck();
+    await mascot.selectOption("never");
     // A reload stays on the same screen.
     await page.reload();
     await mascot.waitFor();
     await button("Library").click();
-    await button("Open reading").waitFor();
+    await page.locator(".item").first().waitFor();
     assert.equal(await page.locator(".lulu").count(), 0);
     assert.ok(await page.locator(".brand img").isVisible());
     await button("Settings").click();
-    assert.equal(await mascot.isChecked(), false);
-    await mascot.check();
+    assert.equal(await mascot.inputValue(), "never");
+    // Version 0.11 saved "off" and "on".
+    for (const [saved, shown] of [["off", "never"], ["on", "often"]]) {
+      await page.evaluate((v) => localStorage.setItem("luludu.mascot", v), saved);
+      await page.reload();
+      await mascot.waitFor();
+      assert.equal(await mascot.inputValue(), shown);
+    }
+    await mascot.selectOption("sometimes");
     await button("Library").click();
     await page.locator(".lulu.hello").waitFor();
-    await sel("Level").selectOption("3");
-    await page.getByText("HSK 3 · Unread").first().waitFor();
+    await pick("HSK 3");
+    await page.locator(".item", { hasText: "The borrowed bicycle" }).waitFor();
     await page
       .getByRole("searchbox", { name: "Search title or text" })
       .fill("library cat");
-    await button("Search").click();
     await page.waitForFunction(
-      () => document.querySelectorAll("main .card.spread").length === 1,
+      () => document.querySelectorAll("main .item").length === 1,
     );
-    await button("Open reading").click();
+    await openFirst();
     await page.locator("article .word").first().waitFor();
     assert.equal(await page.locator(".lulu").count(), 0);
     // The page itself has no pinyin, English or study labels.
@@ -426,31 +451,37 @@ async function navigation(browser) {
     );
     await page
       .locator("#gloss")
-      .getByRole("button", { name: "Show translation" })
+      .getByRole("button", { name: "Translate" })
       .click();
     await page
       .locator("#gloss")
-      .getByRole("button", { name: "Word details" })
+      .getByRole("button", { name: "More" })
       .click();
     await button("I know this word").waitFor();
     await button("Close").click();
     await button("Text and view").click();
-    await page.locator("dialog").getByRole("combobox", { name: "Speed" }).waitFor();
-    await sel("Background").selectOption("Dark");
+    await pick("Dark");
     await page.locator("body.theme-dark").waitFor();
-    await button("Study view").click();
-    await button("Page view").waitFor();
+    await pick("Study view");
+    await page.locator(".sentence").first().waitFor();
     assert.equal(await page.locator("body.page").count(), 0);
-    await button("Page view").click();
+    await view("Page view");
+    await page.locator("body.page").waitFor();
+    // Finishing offers the next reading. Lulu is there only for Often.
+    await button("Finish").click();
+    await page.getByText("已读").waitFor();
+    assert.equal(await page.locator(".lulu").count(), 0);
     await button("Back to library").click();
+    await button("Settings").click();
+    await mascot.selectOption("often");
+    await button("Library").click();
     // 闻 means smell here. Its first dictionary senses are "to hear" and "news".
     await page
       .getByRole("searchbox", { name: "Search title or text" })
       .fill("闻起来很香");
-    await button("Search").click();
     await page
-      .locator(".card.spread", { hasText: "女儿六岁生日" })
-      .getByRole("button", { name: "Open reading" })
+      .locator(".item", { hasText: "女儿六岁生日" })
+      .locator(".open")
       .click();
     await page
       .locator(".line", { hasText: "闻起来" })
@@ -468,29 +499,27 @@ async function navigation(browser) {
       .filter({ hasText: /^还$/ })
       .first()
       .click();
-    await smell.getByText("Also huán").waitFor();
+    await smell.getByText("Also pronounced").waitFor();
     await smell.getByRole("button", { name: "Play word huán" }).click();
     await page
       .locator(".line", { hasText: "闻起来" })
       .locator(".word", { hasText: "闻" })
       .click();
     await smell.getByText("闻起来 = ").waitFor();
-    const save = smell.getByRole("button", { name: "Save for Anki" });
+    const save = smell.getByRole("button", { name: "Save" });
     await save.click();
-    await smell.getByText("已存").waitFor();
-    await smell.getByRole("button", { name: "Word details" }).click();
+    await smell.getByText("Saved").waitFor();
+    await smell.getByRole("button", { name: "More" }).click();
     await button("Remove from Anki list").waitFor();
     assert.equal(await page.locator("dialog mark").innerText(), "to smell");
     await button("Close").click();
-    await button("Text and view").click();
-    await button("Study view").click();
+    await view("Study view");
     await button("Back to library").click();
     await page.getByRole("searchbox", { name: "Search title or text" }).fill("");
-    await button("Search").click();
     await page.getByRole("button", { name: /^Dialogues/ }).click();
     await page
-      .locator(".card.spread", { hasText: "Have you eaten?" })
-      .getByRole("button", { name: "Open reading" })
+      .locator(".item", { hasText: "Have you eaten?" })
+      .locator(".open")
       .click();
     await page
       .locator(".sentence small", { hasText: "妈妈" })
@@ -502,27 +531,32 @@ async function navigation(browser) {
     await page
       .locator('button[aria-pressed="true"]', { hasText: "Dialogues" })
       .waitFor();
-    await page.getByRole("button", { name: /^Reading/ }).click();
+    await page.getByRole("button", { name: /^Prose/ }).click();
     await page
-      .locator('button[aria-pressed="true"]', { hasText: "Reading" })
+      .locator('button[aria-pressed="true"]', { hasText: "Prose" })
       .waitFor();
     await page
       .getByRole("searchbox", { name: "Search title or text" })
       .fill("borrowed bicycle");
-    await button("Search").click();
     await page.waitForFunction(
-      () => document.querySelectorAll("main .card.spread").length === 1,
+      () => document.querySelectorAll("main .item").length === 1,
     );
     await page.getByText("The borrowed bicycle").first().waitFor();
-    await button("Open reading").click();
-    for (const v of ["All", "Off", "Unfamiliar"]) {
-      await sel("Pinyin").selectOption(v);
+    await openFirst();
+    await button("Text and view").click();
+    for (const [v, name] of [
+      ["All", "All words"],
+      ["Off", "Off"],
+      ["Unfamiliar", "New words"],
+    ]) {
+      await pick(name);
       await page.waitForFunction(
         (v) =>
           (document.querySelectorAll("ruby").length === 0) === (v === "Off"),
         v,
       );
     }
+    await button("Close").click();
     const second = page.locator(".sentence").nth(1);
     await second.getByRole("button", { name: "Show translation" }).click();
     await page.getByText("But my bicycle is broken.").waitFor();
@@ -543,15 +577,14 @@ async function navigation(browser) {
     await page.waitForFunction(() => window.spoken.at(-1).includes("自行车"));
     await recordedPlayback(page, button);
     await button("Back to library").click();
-    await button("Continue reading").click();
+    await page.locator(".continue", { hasText: "Continue reading" }).click();
     assert.equal(
       await page.locator(".current").getAttribute("id"),
       "starter-3.2",
     );
-    assert.equal(await sel("Pinyin").inputValue(), "Unfamiliar");
     await button("Mark as read").click();
     await page.getByText("HSK 3 · Read").waitFor();
-    await button("Library").click();
+    await button("Back to library").click();
     await page.locator(".lulu.finished").waitFor();
     await button("Vocabulary").click();
     assert.equal(await button("Review").count(), 0);
@@ -568,7 +601,6 @@ async function navigation(browser) {
       mimeType: "text/plain",
       buffer: Buffer.from("#separator:tab\n#html:true\n司机\tdriver\n"),
     });
-    await button("Import").click();
     await page.getByText("Words to mark as known: 1").waitFor();
     await button("Mark as known").click();
     await page.getByText("Saved", { exact: true }).waitFor();

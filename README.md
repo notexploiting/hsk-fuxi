@@ -2,7 +2,7 @@
 
 A self-hosted Mandarin guided reader for simplified Chinese. It starts with a library of original bilingual readings, an offline dictionary and 5,000 HSK 2.0 vocabulary entries. Choose HSK 3 in Library and open **吃饭了吗？**. Tap any word to see its pronunciation and meanings. The default interface is English.
 
-To hide the deer illustrations, uncheck **Settings → Reading preferences → Show Lulu in this browser**. The choice applies to the sign-in screen and everyone using this browser. The logo stays visible.
+Choose how much of Lulu the deer to see in **Settings → Reading preferences → Show Lulu in this browser**. **Often** also shows her in the Library and after a finished reading. **Sometimes** keeps her to sign-in, a first visit, empty lists and errors. **Never** hides her. The choice applies to everyone using this browser. The logo stays visible.
 
 ## Install v0.11.1
 
@@ -30,14 +30,14 @@ docker compose up --pull never -d --wait
 
 ## Reading
 
-- The Library has three tabs. Reading holds prose, Dialogues holds conversations and chats, and Songs holds lyrics. The number on each tab follows the search, level and state.
-- Readings open in Page view, set like a printed Chinese article without pinyin, English or study labels. Select a word for its pinyin and meaning at the bottom of the screen. 译 translates the sentence and 更多 opens the full entry. 存 saves the word for Anki. 听 reads the text aloud. 版式 changes the text size, background and speed, and switches to Study view. The left and right arrow keys move between words, and Enter opens one.
+- The Library has three tabs. Prose holds stories and articles, Dialogues holds conversations and chats, and Songs holds lyrics. The number on each tab follows the search, level and state.
+- Readings open in Page view, set like a printed Chinese article without pinyin, English or study labels. Select a word for its pinyin and meaning at the bottom of the screen. **Translate** shows the sentence in English, **Save** keeps the word for Anki and **More** opens the full entry. 听 reads the text aloud. 版式 changes the text size and background, and switches to Study view. The left and right arrow keys move between words, and Enter opens one.
 - Study view shows one sentence at a time with pinyin and translation options. The points below about pinyin and translation apply to it. The app remembers the view.
-- Open a reading to start it. Selecting a word, revealing a translation, selecting a sentence, or playing a sentence saves your place. **Mark as read** records exposure to the words in the reading. A finished reading opens at the start and keeps its status. The Library state dropdown also changes status.
+- Open a reading to start it. Selecting a word, revealing a translation, selecting a sentence, or playing a sentence saves your place. **Mark as read** records exposure to the words in the reading. A finished reading opens at the start and keeps its status. The icon beside a reading in the Library also changes its status.
 - Pinyin can appear over all words, unfamiliar words, or no words. Each definition shows contextual pinyin and the meaning in that sentence, and highlights it among the dictionary senses. Readings generated in the app show common meanings instead. Some pronunciation choices depend on context, and automatic analysis can make mistakes. Punctuation retains its original position.
 - A word is **Known** after you select **I know this word** or import it from Anki. **Undo known** reverses this. All other words are **New** and receive ruby in unfamiliar mode regardless of selected level. Words that reached scheduled review in 0.8.0 or earlier also count as known.
 - Opening definitions records encounters. Characters have their own records. Vocabulary progress counts distinct words and distinct Hanzi separately.
-- The language selector stays labeled **English / 中文**. Choose English, a graded interface from HSK 1 to 6, or full Chinese. Graded modes show English when any word in a Chinese message exceeds the interface level. Reading level is independent.
+- The language selector in Settings stays labeled **English / 中文**. Choose English, a graded interface from HSK 1 to 6, or full Chinese. Graded modes show English when any word in a Chinese message exceeds the interface level. Reading level is independent.
 - Level coverage counts occurrences of segmented Hanzi words at or below the selected level divided by all segmented Hanzi-word occurrences. Unknown words are included in the denominator. Punctuation is excluded. The stored fraction uses the edition selected at creation.
 
 ## Use with Anki
@@ -48,11 +48,11 @@ To mark words you already study as known:
 
 1. In Anki, open Browse and search for your deck with `-is:new`, for example `deck:Mandarin* -is:new`. Without `-is:new` the file also contains cards you have not studied.
 2. Select all the cards, choose Notes → Export Notes, and choose Notes in Plain Text.
-3. In the reader, open Settings → Import known words from Anki and choose the file. Check the counts, then select **Mark as known**.
+3. In the reader, open Settings → Import known words from Anki and choose the file. A summary opens. Check the counts, then select **Mark as known**.
 
 The reader uses the column with the most words from its dictionary. Import a newer file at any time. Importing only adds known words.
 
-To make cards from readings, select a word and then 存, or **Save for Anki** in the word details. Vocabulary → Saved for Anki lists these words and downloads them as a file. In Anki, choose File → Import. Each word becomes a Basic card with its pinyin, meaning, sentence and translation, tagged `luludu`. A word that is already in another deck gets a second card.
+To make cards from readings, select a word and then **Save**, or **Save for Anki** in the word details. Vocabulary → Saved for Anki lists these words and downloads them as a file. In Anki, choose File → Import. Each word becomes a Basic card with its pinyin, meaning, sentence and translation, tagged `luludu`. A word that is already in another deck gets a second card.
 
 ## Generate readings
 

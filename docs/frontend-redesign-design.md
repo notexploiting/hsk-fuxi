@@ -12,7 +12,7 @@ LuluDu is a public project. It should feel finished on phones and computers. The
 - The address shows the open screen (`#read/ID`, `#vocabulary`, `#settings`), so Back, Forward and reload work. Back closes an open dialog or word panel first.
 - A Library level choice is still saved as the reading level, because the first visit starts there. A Vocabulary level choice is not saved.
 - A reading marked Read or Unread opens at the start.
-- Lulu has three settings in each browser. **Often** is the default. She is then on the Continue block, beside a finished reading and where Sometimes shows her. **Sometimes** shows her at sign-in, on a first visit, in empty results and on errors. **Never** hides her. She is never in a reading, the player, dialogs or navigation. The older values `on` and `off` mean Often and Never.
+- Lulu has three settings in each browser. **Often** is the default. She is then on the Continue block, at the end of a reading that was just finished and where Sometimes shows her. **Sometimes** shows her at sign-in, on a first visit, in empty results and on errors. **Never** hides her. She is never beside text being read, in the player, dialogs or navigation. The older values `on` and `off` mean Often and Never.
 - Plain wording, and never using color as the only cue, stay as rules in AGENTS.md.
 
 ## Order of work

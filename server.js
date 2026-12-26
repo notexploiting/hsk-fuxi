@@ -576,9 +576,13 @@ async function api(action, b, user) {
 }
 const files = {
   "/logo.svg": ["logo.svg", "image/svg+xml"],
-  "/lulu.png": ["lulu.png", "image/png"],
+  "/lulu.webp": ["lulu.webp", "image/webp"],
+  "/icon-180.png": ["icon-180.png", "image/png"],
+  "/icon-512.png": ["icon-512.png", "image/png"],
+  "/manifest.webmanifest": ["manifest.webmanifest", "application/manifest+json"],
   "/": ["index.html", "text/html"],
   "/app.js": ["app.js", "text/javascript"],
+  "/icons.js": ["icons.js", "text/javascript"],
   "/lang.js": ["lang.js", "text/javascript"],
   "/style.css": ["style.css", "text/css"],
 };
