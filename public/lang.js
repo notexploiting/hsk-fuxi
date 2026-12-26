@@ -15,10 +15,6 @@ export const strings={
     "开始读",
     2
   ],
-  "Open reading": [
-    "读文章",
-    4
-  ],
   "Continue reading": [
     "继续读",
     4
@@ -26,10 +22,6 @@ export const strings={
   "Generate readings": [
     "生成文章",
     7
-  ],
-  "Search": [
-    "找",
-    2
   ],
   "Search title or text": [
     "查找标题或正文",
@@ -139,10 +131,6 @@ export const strings={
     "所有词语",
     4
   ],
-  "New or unfamiliar words": [
-    "新词或不熟悉的词",
-    7
-  ],
   "Off": [
     "关",
     3
@@ -231,20 +219,12 @@ export const strings={
     "我认识这个字",
     1
   ],
-  "Character familiarity": [
-    "汉字熟悉程度",
-    7
-  ],
   "Words containing this character": [
     "含这个字的词",
     7
   ],
   "Back": [
     "返回",
-    7
-  ],
-  "Familiar words": [
-    "熟悉的词",
     7
   ],
   "Known characters": [
@@ -335,7 +315,7 @@ export const strings={
     "没有录音时使用。",
     7
   ],
-  "Also": [
+  "Also pronounced": [
     "也读",
     2
   ],
@@ -647,14 +627,6 @@ export const strings={
     "读完",
     2
   ],
-  "Word details": [
-    "词语详情",
-    7
-  ],
-  "Reading": [
-    "文章",
-    4
-  ],
   "Dialogues": [
     "对话",
     4
@@ -715,10 +687,6 @@ export const strings={
     "在 Anki 里打开“浏览”，用 -is:new 搜索你的牌组，这样不会包括没学过的卡片。全选卡片，再选择“笔记 → 导出笔记”和“纯文本笔记”。",
     7
   ],
-  "Import": [
-    "导入",
-    7
-  ],
   "Choose a text file exported from Anki": [
     "请选择从 Anki 导出的文本文件",
     7
@@ -753,6 +721,58 @@ export const strings={
   ],
   "Next sentence": [
     "下一句",
+    7
+  ],
+  "Often": [
+    "经常",
+    3
+  ],
+  "Sometimes": [
+    "有时候",
+    7
+  ],
+  "Never": [
+    "从不",
+    7
+  ],
+  "Prose": [
+    "文章",
+    4
+  ],
+  "Show all": [
+    "看全部",
+    4
+  ],
+  "All": [
+    "全部",
+    4
+  ],
+  "Play": [
+    "听",
+    1
+  ],
+  "Translate": [
+    "翻译",
+    4
+  ],
+  "More": [
+    "更多",
+    3
+  ],
+  "Characters": [
+    "汉字",
+    7
+  ],
+  "Known words": [
+    "会的词",
+    7
+  ],
+  "New words": [
+    "新词",
+    7
+  ],
+  "View": [
+    "视图",
     7
   ]
 };

@@ -1,3 +1,4 @@
+import { icon } from "./icons.js";
 import { strings } from "./lang.js";
 const $ = (s) => document.querySelector(s),
   main = $("main"),
@@ -18,6 +19,8 @@ let p,
   filter = "",
   reveals = new Set(),
   jobTimer,
+  searchTimer,
+  groups = 0,
   servicesOpen = false,
   noticeTimer,
   noticeText = "",
@@ -62,6 +65,19 @@ const btn = (s, fn, cls = "") => {
   };
   return b;
 };
+// A button with an icon, and its name in words or only for screen readers.
+function iconButton(name, label, fn, cls = "") {
+  const b = btn("", fn, "icon-button " + cls);
+  b.append(icon(name));
+  b.setAttribute("aria-label", t(label));
+  b.title = t(label);
+  return b;
+}
+function labelled(name, label, fn, cls = "") {
+  const b = btn(label, fn, cls);
+  b.prepend(icon(name));
+  return b;
+}
 // Chinese text needs its language for the right glyphs and voice.
 function hanzi(tag, s, cls) {
   const e = el(tag, cls, s);
@@ -78,41 +94,45 @@ function rememberFocus(parent) {
     [...parent.querySelectorAll(old.tagName)].filter(
       (e) => name(e) === name(old),
     );
-  const at = same().indexOf(old),
-    caret = [old.selectionStart, old.selectionEnd];
+  const at = same().indexOf(old);
   return () => {
-    if (parent.contains(document.activeElement)) return;
-    const e = same()[at];
-    e?.focus({ preventScroll: true });
-    if (e?.type === "search") e.setSelectionRange(...caret);
+    if (!parent.contains(document.activeElement))
+      same()[at]?.focus({ preventScroll: true });
   };
 }
-// This preference also applies before anyone signs in.
-let showLulu = true;
+// How much of Lulu to show. This also applies before anyone signs in.
+const mascotChoices = [
+  ["often", "Often"],
+  ["sometimes", "Sometimes"],
+  ["never", "Never"],
+];
+let mascot = "often";
 try {
-  showLulu = localStorage.getItem("luludu.mascot") !== "off";
+  const saved = localStorage.getItem("luludu.mascot");
+  // Version 0.11 had only on and off.
+  if (saved === "off") mascot = "never";
+  else if (mascotChoices.some(([key]) => key === saved)) mascot = saved;
 } catch {
   // Storage may be blocked in private browsing.
 }
-function lulu(pose) {
-  if (!showLulu) return null;
+// Poses for daily screens are only for Often.
+function lulu(pose, daily = false) {
+  if (mascot === "never" || (daily && mascot !== "often")) return null;
   const art = el("span", "lulu " + pose);
   art.setAttribute("aria-hidden", "true");
   return art;
 }
 function mascotSetting() {
-  const toggle = el("input");
-  toggle.type = "checkbox";
-  toggle.checked = showLulu;
-  toggle.onchange = () => {
-    showLulu = toggle.checked;
+  const change = (v) => {
+    mascot = v;
     try {
-      localStorage.setItem("luludu.mascot", showLulu ? "on" : "off");
+      localStorage.setItem("luludu.mascot", v);
     } catch {
       notice("Mascot setting only applies until reload");
     }
   };
-  return field("Show Lulu in this browser", toggle);
+  const label = "Show Lulu in this browser";
+  return field(label, select(mascotChoices, mascot, change, label));
 }
 function notice(s) {
   clearTimeout(noticeTimer);
@@ -151,18 +171,49 @@ dialog.onclick = (e) => {
 };
 function modal(heading, ...kids) {
   dialogs++;
+  const title = heading.matches("h2") ? heading : heading.querySelector("h2");
   panel.replaceChildren(
-    heading,
+    el(
+      "div",
+      "sheet-head",
+      heading,
+      iconButton("close", "Close", () => dialog.close()),
+    ),
     ...kids.filter((x) => x != null),
-    el("hr"),
-    btn("Close", () => dialog.close()),
   );
-  dialog.setAttribute("aria-label", heading.textContent);
+  dialog.setAttribute("aria-label", title.textContent);
   if (!dialog.open) dialog.showModal();
   dialog.scrollTop = 0;
-  heading.tabIndex = -1;
-  heading.focus();
+  title.tabIndex = -1;
+  title.focus();
   showNotice();
+}
+// A short list of choices, all visible.
+function segments(values, value, change, label) {
+  const box = el("div", "segments"),
+    group = "group" + ++groups;
+  box.setAttribute("role", "radiogroup");
+  box.setAttribute("aria-label", t(label));
+  const radios = values.map(([key, text, name = text]) => {
+    const radio = el("input");
+    radio.type = "radio";
+    radio.name = group;
+    radio.checked = key === value;
+    radio.setAttribute("aria-label", t(name));
+    radio.onchange = () =>
+      attempt(async () => {
+        try {
+          await change(key);
+          value = key;
+        } catch (err) {
+          radios.forEach((x, i) => (x.checked = values[i][0] === value));
+          throw err;
+        }
+      });
+    box.append(el("label", "", radio, el("span", "", t(text))));
+    return radio;
+  });
+  return box;
 }
 // The subject tells apart controls that repeat in a list.
 function select(values, value, change, label, subject) {
@@ -230,32 +281,39 @@ async function api(a, b = {}) {
   return a === "speech" ? res.blob() : res.json().catch(unreachable);
 }
 function signIn() {
-  $("#lang").replaceChildren();
+  document.body.className = "signed-out";
   const name = input("", "Username"),
-    password = input("", "Password", "password");
+    password = input("", "Password", "password"),
+    error = el("p", "error");
+  // The labels are already visible.
+  name.placeholder = password.placeholder = "";
   name.autocomplete = "username";
   name.autocapitalize = "none";
   password.autocomplete = "current-password";
+  error.setAttribute("role", "alert");
   const form = el(
     "form",
     "",
     lulu(matchMedia("(prefers-color-scheme: dark)").matches ? "night" : "reading"),
-    head("h1", "Sign in"),
+    el("h1", "", siteTitle),
     field("Username", name),
     field("Password", password),
-    el("button", "", t("Sign in")),
+    error,
+    el("button", "primary", t("Sign in")),
   );
   form.id = "signin";
   form.onsubmit = async (e) => {
     e.preventDefault();
+    error.textContent = "";
     try {
       await api("login", { name: name.value, password: password.value });
       await init();
     } catch (err) {
-      notice(err.message);
+      error.textContent = t(err.message);
     }
   };
   main.replaceChildren(form);
+  setThemeColor();
   name.focus();
 }
 async function save(v) {
@@ -277,13 +335,26 @@ function language() {
 }
 function shell() {
   document.documentElement.lang = p.immersion === "中文" ? "zh-CN" : "en";
+  $("#title").textContent = t(page);
   $("nav").replaceChildren(
-    ...["Library", "Vocabulary", "Settings"].map((s) =>
-      btn(s, () => go(s), page === s ? "active" : ""),
-    ),
+    ...["Library", "Vocabulary", "Settings"].map((s) => {
+      const b = labelled(s.toLowerCase(), s, () => go(s));
+      if (page === s) b.setAttribute("aria-current", "page");
+      return b;
+    }),
   );
-  $("#lang").replaceChildren("English / 中文 ", language());
+  setThemeColor();
 }
+// Phone browsers color the area around the page to match its top.
+function setThemeColor() {
+  const bar = document.body.className ? document.documentElement : $("#top");
+  $('meta[name="theme-color"]').content =
+    getComputedStyle(bar).backgroundColor;
+}
+matchMedia("(prefers-color-scheme: dark)").addEventListener(
+  "change",
+  setThemeColor,
+);
 async function go(s) {
   pageNo = 0;
   query = "";
@@ -300,6 +371,7 @@ async function backToLibrary() {
 function show(s) {
   stop();
   leavePage();
+  clearTimeout(searchTimer);
   if (dialog.open) dialog.close();
   page = s;
   r = null;
@@ -325,7 +397,15 @@ async function render() {
   }
 }
 function failed(err, again) {
-  main.replaceChildren(head("p", err.message), btn("Try again", again));
+  main.replaceChildren(
+    el(
+      "div",
+      "empty",
+      lulu("puzzled"),
+      head("p", err.message),
+      btn("Try again", again),
+    ),
+  );
 }
 // The address shows the open screen, so that Back, Forward and reload work.
 function address() {
@@ -364,32 +444,56 @@ window.onpopstate = () => {
   } else attempt(openAddress);
 };
 function filters(kind) {
-  // Keep what was typed while the list was loading.
   const q = input(
-    $("#filters input")?.value ?? query,
+    query,
     kind === "Library" ? "Search title or text" : "Hanzi, pinyin or English",
+    "search",
   );
-  q.type = "search";
+  q.enterKeyHint = "search";
   const apply = () => {
+    clearTimeout(searchTimer);
     // Phone keyboards add a space after a word.
     query = q.value.trim();
     pageNo = 0;
     return render();
   };
+  const soon = () => {
+    clearTimeout(searchTimer);
+    searchTimer = setTimeout(() => attempt(apply), 300);
+  };
+  // A Chinese keyboard shows pinyin until the word is chosen.
+  q.oninput = (e) => {
+    if (!e.isComposing) soon();
+  };
+  q.addEventListener("compositionend", soon);
   q.onkeydown = (e) => {
-    // Enter can also accept a suggestion of a Chinese keyboard.
-    if (e.key === "Enter" && !e.isComposing) attempt(apply);
+    if (e.key !== "Enter" || e.isComposing) return;
+    // Close the keyboard of a phone to show the results.
+    if (matchMedia("(pointer: coarse)").matches) q.blur();
+    attempt(apply);
   };
-  const change = async (v) => {
-    filterLevel = Number(v);
+  const change = async (level) => {
+    const v = visit;
+    filterLevel = level;
     // The Library opens at this level next time.
-    if (filterLevel && kind === "Library") await save({ level: filterLevel });
-    await apply();
+    if (level && kind === "Library") await save({ level });
+    if (v === visit) await apply();
   };
-  const bar = row(
-    q,
-    btn("Search", apply),
-    select([[0, "All levels"], ...levels], filterLevel, change, "Level"),
+  const bar = el(
+    "div",
+    "",
+    el(
+      "div",
+      "levels",
+      el("span", "muted", "HSK"),
+      segments(
+        [[0, "All", "All levels"], ...levels.map(([n, s]) => [n, String(n), s])],
+        filterLevel,
+        change,
+        "Level",
+      ),
+    ),
+    el("div", "find", icon("search"), q),
     select(
       [["", "All states"], ...(kind === "Library" ? statuses : states)],
       filter,
@@ -402,6 +506,33 @@ function filters(kind) {
   );
   bar.id = "filters";
   return bar;
+}
+// Draws a list with its filters. The filters stay in place while the list
+// changes, so that typing is not interrupted.
+function listScreen(kind, above, below) {
+  const refocus = rememberFocus(main);
+  if (!$("#filters"))
+    main.replaceChildren(el("div", "above"), filters(kind), el("div", "below"));
+  $(".above").replaceChildren(...above.filter(Boolean));
+  $(".below").replaceChildren(...below.filter(Boolean));
+  refocus();
+}
+function emptyList(pose, text) {
+  return el(
+    "div",
+    "empty",
+    lulu(pose),
+    head("p", text),
+    query || filter || filterLevel
+      ? btn("Show all", () => {
+          query = "";
+          filter = "";
+          filterLevel = 0;
+          $("#filters")?.remove();
+          return render();
+        })
+      : null,
+  );
 }
 const statuses = ["Unread", "In progress", "Read"],
   states = ["New", "Known"];
@@ -416,27 +547,27 @@ function pages(rows) {
     rows.length > 25 ? btn("Next", turn(1)) : null,
   );
 }
-const kinds = ["Reading", "Dialogues", "Songs"];
+const kinds = [
+  ["Reading", "Prose"],
+  ["Dialogues", "Dialogues"],
+  ["Songs", "Songs"],
+];
 // The counts follow the search, level and state, so a match in another tab shows.
 function kindTabs(counts) {
-  const tabs = row(
-    ...kinds.map((k) => {
-      const tab = btn(
-        k,
-        () => {
-          kind = k;
-          pageNo = 0;
-          return render();
-        },
-        k === kind ? "active" : "",
-      );
-      tab.append(" (" + (counts[k] ?? 0) + ")");
+  return el(
+    "div",
+    "tabs",
+    ...kinds.map(([k, name]) => {
+      const tab = btn(name, () => {
+        kind = k;
+        pageNo = 0;
+        return render();
+      });
+      tab.append(" ", el("span", "count", String(counts[k] ?? 0)));
       tab.setAttribute("aria-pressed", String(k === kind));
       return tab;
     }),
   );
-  tabs.classList.add("tabs");
-  return tabs;
 }
 let finishedReading = false;
 async function library() {
@@ -454,75 +585,92 @@ async function library() {
     pageNo--;
     return library();
   }
-  const refocus = rememberFocus(main),
-    search = filters("Library");
-  main.replaceChildren(
+  // Without a reading to continue, the suggestion stays during a search.
+  const suggestion =
+    (!resume && $("#filters") && $(".continue")) ||
+    continueBlock(
+      resume ?? rows.find((x) => x.status === "Unread") ?? rows[0],
+      !!resume,
+    );
+  const jobs = el("section");
+  listScreen(
+    "Library",
+    [
+      generation
+        ? btn("Generate readings", generate, "generate")
+        : null,
+      suggestion,
+      kindTabs(counts),
+    ],
+    [
+      ...rows.slice(0, 25).map(readingRow),
+      rows.length
+        ? null
+        : emptyList(
+            query ? "puzzled" : filter === "Unread" ? "nap" : "books",
+            "No matching readings",
+          ),
+      pages(rows),
+      jobs,
+    ],
+  );
+  attempt(() => updateJobs(jobs));
+}
+function continueBlock(x, started) {
+  if (!x) return null;
+  const pose = finishedReading ? "finished" : started ? "books" : "hello";
+  finishedReading = false;
+  const b = btn("", () => openRead(x.id), "continue");
+  b.append(
     el(
-      "div",
-      "row spread",
-      head("h1", "Library"),
-      generation ? btn("Generate readings", generate, "primary") : null,
+      "span",
+      "",
+      el("small", "", t(started ? "Continue reading" : "Start reading")),
+      hanzi("strong", x.title),
+      el("small", "", x.en),
+    ),
+    lulu(pose, pose !== "hello") ?? "",
+    icon("forward"),
+  );
+  return b;
+}
+function readingRow(x) {
+  const open = btn("", () => openRead(x.id), "open");
+  open.append(
+    hanzi("strong", x.title),
+    el("span", "", x.en),
+    el(
+      "small",
+      "",
+      [
+        filterLevel ? null : "HSK " + x.level,
+        x.characters + " " + t("characters"),
+        // The icon beside it shows Unread.
+        x.status === "Unread" ? null : t(x.status),
+      ]
+        .filter(Boolean)
+        .join(" · "),
     ),
   );
-  const first = resume ?? rows[0];
-  if (first)
-    main.append(
-      el(
-        "section",
-        "card continue",
-        rows.length ? lulu(finishedReading ? "finished" : resume ? "books" : "hello") : null,
-        head("h3", resume ? "Continue reading" : "Start reading"),
-        hanzi("h2", first.title),
-        el("p", "muted", first.en),
-        btn(
-          resume ? "Continue reading" : "Open reading",
-          () => openRead(first.id),
-          "primary",
-        ),
-      ),
-    );
-  finishedReading = false;
-  main.append(kindTabs(counts), search);
-  for (const x of rows.slice(0, 25))
-    main.append(
-      el(
-        "div",
-        "card row spread",
-        el(
-          "div",
-          "",
-          el(
-            "small",
-            "",
-            ["HSK " + x.level, t(x.status), x.characters + " " + t("characters")].join(" · "),
-          ),
-          hanzi("h2", x.title),
-          el("div", "muted", x.en),
-        ),
-        row(
-          btn("Open reading", () => openRead(x.id)),
-          select(
-            statuses,
-            x.status,
-            async (status) => {
-              await api("status", { id: x.id, status });
-              await render();
-            },
-            "Reading status",
-            x.title,
-          ),
-        ),
-      ),
-    );
-  if (!rows.length) {
-    const pose = query ? "puzzled" : filter === "Unread" ? "nap" : "books";
-    main.append(row(lulu(pose), head("p", "No matching readings")));
-  }
-  main.append(pages(rows));
-  const box = el("section");
-  main.append(box);
-  refocus();
-  attempt(() => updateJobs(box));
+  const icons = { Unread: "unread", "In progress": "progress", Read: "read" };
+  const status = el(
+    "label",
+    "status",
+    icon(icons[x.status]),
+    select(
+      statuses,
+      x.status,
+      async (status) => {
+        const v = visit;
+        await api("status", { id: x.id, status });
+        if (v === visit) await render();
+      },
+      "Reading status",
+      x.title,
+    ),
+  );
+  status.title = t(x.status);
+  return el("div", "item", open, status);
 }
 async function updateJobs(box) {
   const jobs = await api("jobs").catch(() => null);
@@ -539,7 +687,7 @@ async function updateJobs(box) {
   if (!jobs.length) return;
   const summary = el(
     "details",
-    "card",
+    "",
     el(
       "summary",
       "",
@@ -573,7 +721,7 @@ async function updateJobs(box) {
     summary.append(line);
   }
   if (jobs.some((j) => ["Generating", "Queued"].includes(j.status))) {
-    if (showLulu) summary.firstChild.after(lulu("thinking"));
+    summary.firstChild.after(lulu("thinking", true) ?? "");
     jobTimer = setTimeout(() => updateJobs(box), 1500);
   }
   refocus();
@@ -596,33 +744,30 @@ function generate() {
   qty.max = 50;
   modal(
     head("h2", "Generate readings"),
-    el(
-      "fieldset",
-      "",
-      field("Level", level),
-      field("Quantity", qty),
-      field("Length", length),
-      field("Optional topic", topic),
-      btn(
-        "Generate",
-        async () => {
-          await api("generate", {
-            level: +level.value,
-            quantity: +qty.value,
-            topic: topic.value,
-            length: +length.value,
-          });
-          dialog.close();
-          await render();
-        },
-        "primary",
-      ),
+    field("Level", level),
+    field("Quantity", qty),
+    field("Length", length),
+    field("Optional topic", topic),
+    btn(
+      "Generate",
+      async () => {
+        await api("generate", {
+          level: +level.value,
+          quantity: +qty.value,
+          topic: topic.value,
+          length: +length.value,
+        });
+        dialog.close();
+        await render();
+      },
+      "primary",
     ),
   );
 }
 async function openRead(id) {
   const v = ++visit;
   if (page === "Library" && !r) libraryScroll = window.scrollY;
+  clearTimeout(searchTimer);
   stop();
   const next = await api("read", { id });
   if (v !== visit) return;
@@ -673,65 +818,51 @@ function leavePage() {
 }
 const siteTitle = document.title;
 let scrollTimer;
+// The bar at the top of both reading views. Page view has Chinese text.
+function readingBar() {
+  const printed = p.view === "Page";
+  const back = printed
+    ? quiet("返回", "Back to library", backToLibrary)
+    : btn("Back to library", backToLibrary, "quiet");
+  const listenTo = printed
+    ? quiet("听", "Play reading", playReading)
+    : iconButton("sound", "Play reading", playReading);
+  back.prepend(icon("back"));
+  if (printed) listenTo.prepend(icon("sound"));
+  const bar = row(
+    back,
+    row(
+      listenTo,
+      printed
+        ? quiet("版式", "Text and view", pageMenu)
+        : iconButton("text", "Text and view", pageMenu),
+    ),
+  );
+  bar.id = "bar";
+  return bar;
+}
 function drawReader() {
   if (p.view === "Page") return drawPage();
   leavePage();
+  document.body.className = "study";
   const refocus = rememberFocus(main);
   main.replaceChildren(
-    row(
-      btn("Back to library", backToLibrary),
-      btn("Page view", () => pref("view", "Page")),
-    ),
+    readingBar(),
+    hanzi("h1", r.title),
+    el("p", "muted", r.en),
     el(
-      "div",
-      "card",
-      el(
-        "small",
-        "",
-        "HSK " + r.edition + " · HSK " + r.level + " · " + t(r.status),
-      ),
-      hanzi("h1", r.title),
-      el("p", "muted", r.en),
-      el(
-        "small",
-        "",
+      "small",
+      "",
+      "HSK " +
+        r.level +
+        " · " +
+        t(r.status) +
+        " · " +
         t("Level coverage") +
-          " " +
-          r.inside +
-          "/" +
-          r.total +
-          " (" +
-          Math.round((100 * r.inside) / r.total) +
-          "%)",
-      ),
+        " " +
+        Math.round((100 * r.inside) / r.total) +
+        "%",
     ),
-  );
-  main.append(
-    row(
-      field(
-        "Pinyin",
-        select(
-          [
-            ["All", "All words"],
-            ["Unfamiliar", "New or unfamiliar words"],
-            ["Off", "Off"],
-          ],
-          p.pinyin,
-          (v) => pref("pinyin", v),
-          "Pinyin",
-        ),
-      ),
-      field(
-        "English translation",
-        select(
-          ["Hidden", "On demand", "Shown"],
-          p.translation,
-          (v) => pref("translation", v),
-          "English translation",
-        ),
-      ),
-    ),
-    btn("Play reading", playReading),
   );
   for (const para of r.body) {
     const article = el("article");
@@ -782,9 +913,10 @@ function drawReader() {
         s.speaker ? el("small", "", s.speaker) : null,
         line,
         row(
-          btn("Play sentence", () => play([s], 0)),
+          iconButton("sound", "Play sentence", () => play([s], 0)),
           p.translation === "On demand"
-            ? btn(
+            ? iconButton(
+                "translate",
                 reveals.has(s.id) ? "Hide translation" : "Show translation",
                 async () => {
                   await position(s);
@@ -816,12 +948,13 @@ function drawReader() {
     main.append(
       el(
         "details",
-        "card",
+        "",
         head("summary", "Notes"),
         ...r.notes.map((note) => el("p", "", note.zh + " · " + note.en)),
       ),
     );
   main.append(
+    (r.status === "Read" && lulu("finished", true)) || "",
     btn(
       "Mark as read",
       async () => {
@@ -837,6 +970,7 @@ function drawReader() {
     ),
   );
   showPlayer();
+  setThemeColor();
   refocus();
 }
 // Page view. Nothing on the page shows that it is study material. Its few
@@ -880,6 +1014,11 @@ function drawPage() {
     // Some texts have straight quotes. Print them as Chinese ones.
     const quotes = (text) =>
       text.replaceAll('"', () => ((open = !open) ? "“" : "”"));
+    // Browsers do not end a line between ” and “, which stretches the text.
+    const punctuation = (text) =>
+      quotes(text)
+        .split(/(?<=[”’」）》])(?=[“‘「（《])/u)
+        .flatMap((part, i) => (i ? [el("wbr"), part] : [part]));
     for (const s of para) {
       // Each spoken line and the text after it start a paragraph. Other
       // sentences run together.
@@ -890,9 +1029,10 @@ function drawPage() {
       if (s.speaker) block.append(el("span", "speaker", s.speaker + "："));
       const sentence = el("span", "line");
       sentence.id = s.id;
+      if (/^[“‘「（《"]/.test(s.zh)) block.append(el("wbr"));
       for (const token of s.tokens) {
         if (!token.word) {
-          sentence.append(quotes(token.w));
+          sentence.append(...punctuation(token.w));
           continue;
         }
         // A button cannot sit inside a line of justified text.
@@ -926,27 +1066,18 @@ function drawPage() {
     words[words.indexOf(e.target) + step]?.focus();
   };
   const refocus = rememberFocus(main);
-  const bar = row(
-    quiet("返回", "Back to library", backToLibrary),
-    row(
-      quiet("听", "Play reading", playReading),
-      quiet("版式", "Text and view", pageMenu),
-    ),
+  const ending = row(
+    quiet(r.status === "Read" ? "下一篇" : "读完", "Finish", finish),
   );
-  bar.id = "bar";
-  bar.classList.add("spread");
-  main.replaceChildren(
-    bar,
-    article,
-    row(quiet(r.status === "Read" ? "下一篇" : "读完", "Finish", finish)),
-  );
-  main.lastChild.classList.add("ending");
+  ending.classList.add("ending");
+  main.replaceChildren(readingBar(), article, ending);
   const after = before && document.getElementById(before.id);
   if (after) {
     window.scrollBy(0, after.getBoundingClientRect().top - top);
     placed = window.scrollY;
   }
   showPlayer();
+  setThemeColor();
   refocus();
 }
 // The first sentence on screen in Page view.
@@ -954,11 +1085,12 @@ const topLine = () =>
   [...document.querySelectorAll(".page .line")].find(
     (e) => e.getBoundingClientRect().bottom > barBottom() + 4,
   );
+// Marks the reading as read and offers the next one in its place.
 async function finish() {
   const v = visit,
-    finished = r;
-  if (finished.status !== "Read")
-    await api("status", { id: finished.id, status: "Read" });
+    finished = r,
+    first = finished.status !== "Read";
+  if (first) await api("status", { id: finished.id, status: "Read" });
   finished.status = "Read";
   const { rows } = await api("library", {
     kind: finished.kind,
@@ -968,34 +1100,80 @@ async function finish() {
     page: 0,
   });
   if (v !== visit) return;
-  if (!rows.length) {
-    finishedReading = true;
-    return go("Library");
-  }
-  await openRead(rows[0].id);
+  finishedReading = true;
+  const [next] = rows;
+  if (!first) return next ? openRead(next.id) : go("Library");
+  const ending = $(".ending");
+  ending.replaceChildren(
+    lulu("finished", true) ?? "",
+    hanzi("p", "已读"),
+    next
+      ? quiet("下一篇：" + next.title, "Next", () => openRead(next.id))
+      : quiet("返回", "Back to library", backToLibrary),
+  );
+  ending.lastChild.setAttribute(
+    "aria-label",
+    next ? t("Next") + ": " + next.title : t("Back to library"),
+  );
+  ending.lastChild.focus({ preventScroll: true });
+  ending.scrollIntoView({ block: "nearest" });
 }
 function pageMenu() {
   closeGloss();
   returnFocus = () =>
     [...document.querySelectorAll("#bar button")].at(-1);
-  const option = (k, values, name) =>
-    field(
-      name,
-      select(values, p[k], (v) => pref(k, v), name),
+  const option = (k, name, values) =>
+    el(
+      "div",
+      "option",
+      el("span", "", t(name)),
+      segments(values, p[k], (v) => pref(k, v), name),
     );
   modal(
     head("h2", "Text and view"),
-    option(
-      "textSize",
-      ["Small", "Medium", "Large", "Extra large"],
-      "Text size",
+    el(
+      "div",
+      "option",
+      el("span", "", t("View")),
+      segments(
+        [
+          ["Page", "Page view"],
+          ["Study", "Study view"],
+        ],
+        p.view,
+        async (v) => {
+          dialog.close();
+          await pref("view", v);
+        },
+        "View",
+      ),
     ),
-    option("theme", ["Light", "Paper", "Dark"], "Background"),
-    field("Speed", speedSelector()),
-    btn("Study view", async () => {
-      dialog.close();
-      await pref("view", "Study");
-    }),
+    ...(p.view === "Page"
+      ? [
+          option("textSize", "Text size", [
+            ["Small", "Small"],
+            ["Medium", "Medium"],
+            ["Large", "Large"],
+            ["Extra large", "Extra large"],
+          ]),
+          option("theme", "Background", [
+            ["Light", "Light"],
+            ["Paper", "Paper"],
+            ["Dark", "Dark"],
+          ]),
+        ]
+      : [
+          option("pinyin", "Pinyin", [
+            ["All", "All words"],
+            ["Unfamiliar", "New words"],
+            ["Off", "Off"],
+          ]),
+          option("translation", "English translation", [
+            ["Hidden", "Hidden"],
+            ["On demand", "On demand"],
+            ["Shown", "Shown"],
+          ]),
+        ]),
   );
 }
 // A small note at the bottom of the screen for the selected word.
@@ -1019,44 +1197,49 @@ async function gloss(target, token, s) {
   const box = $("#gloss");
   const english = el("p", "", s.en);
   english.hidden = true;
-  const translation = quiet("译", "Show translation", () => {
+  const translation = labelled("translate", "Translate", () => {
     english.hidden = !english.hidden;
     translation.setAttribute("aria-pressed", String(!english.hidden));
     uncover();
   });
   translation.setAttribute("aria-pressed", "false");
-  const save = quiet("", "Save for Anki", async () => {
+  const save = btn("", async () => {
     await toggleSaved(x, form, token.py, s.zh, found);
     showSaved();
   });
   const showSaved = () => {
-    save.textContent = x.saved ? "已存" : "存";
-    save.setAttribute("aria-pressed", x.saved);
+    save.replaceChildren(
+      icon(x.saved ? "saved" : "save"),
+      t(x.saved ? "Saved" : "Save"),
+    );
+    save.setAttribute("aria-pressed", String(!!x.saved));
   };
   showSaved();
+  const others = otherReadings(x.forms, token.py);
   box.replaceChildren(
     el(
-      "p",
-      "",
+      "div",
+      "word-head",
       hanzi("strong", token.w),
-      " " + (token.py || form?.[0] || "") + " ",
-      found.en ?? common ?? t("No dictionary entry"),
+      el("span", "", token.py || form?.[0] || ""),
+      iconButton("close", "Close", closeGloss),
     ),
+    el("p", "", found.en ?? common ?? t("No dictionary entry")),
     ...phraseLines(found),
-    ...otherReadings(x.forms, token.py).map((other) =>
-      el(
-        "p",
-        "",
-        t("Also") + " " + other[0] + " · " + commonMeaning(other) + " ",
-        listen(token.w, other[0]),
-      ),
-    ),
+    others.length
+      ? el(
+          "p",
+          "others",
+          t("Also pronounced") + " ",
+          ...others.map(([other]) => listen(token.w, other, other)),
+        )
+      : "",
     english,
     row(
-      quiet("听", "Play word", () => playWord(token.w, token.py)),
+      labelled("sound", "Play", () => playWord(token.w, token.py)),
       translation,
       save,
-      quiet("更多", "Word details", () => {
+      labelled("more", "More", () => {
         closeGloss();
         returnFocus = wordAt(s.id, token.at);
         return word(token.w, s.zh, token.py, false, found);
@@ -1067,9 +1250,11 @@ async function gloss(target, token, s) {
   box.hidden = false;
   // Keep the selected word above the note.
   function uncover() {
+    // The note may still be moving, so measure where it will be.
     const covered =
-      target.getBoundingClientRect().bottom - box.getBoundingClientRect().top;
-    if (covered > 0) window.scrollBy(0, covered + 16);
+      target.getBoundingClientRect().bottom -
+      (window.innerHeight - box.offsetHeight);
+    if (covered > -16) window.scrollBy(0, covered + 16);
   }
   uncover();
 }
@@ -1109,8 +1294,10 @@ window.addEventListener("scroll", () => {
 const likelyFirst = (forms, py) =>
   [...forms].sort((a, b) => (b[0] === py) - (a[0] === py));
 // Plays one reading of a word that has several.
-function listen(w, py) {
-  const b = quiet("听", "Play word", () => playWord(w, py));
+function listen(w, py, text) {
+  const play = () => playWord(w, py);
+  const b = text ? btn("", play, "link") : iconButton("sound", "Play word", play);
+  if (text) b.textContent = text;
   b.setAttribute("aria-label", t("Play word") + " " + py);
   return b;
 }
@@ -1126,6 +1313,7 @@ function otherReadings(forms, py) {
 }
 // What a library reading says about a word in its sentence.
 const inSentence = (token, s) => ({
+  at: token.at,
   translation: s.en,
   en: token.en,
   sense: token.sense,
@@ -1152,15 +1340,29 @@ function senseList(w, forms, sense) {
   const used = forms.find(([, senses]) => senses.includes(sense));
   return [...forms]
     .sort((a, b) => (b === used) - (a === used))
-    .map((form) => {
-      const line = el("p", "", form[0] + " · ");
-      form[1].forEach((s, i) => {
-        if (i) line.append(" / ");
-        line.append(form === used && s === sense ? el("mark", "", s) : s);
-      });
-      line.append(" ", listen(w, form[0]));
-      return line;
-    });
+    .map((form) =>
+      el(
+        "div",
+        "form",
+        el("h3", "", form[0], listen(w, form[0])),
+        el(
+          "ol",
+          "",
+          ...form[1].map((s) =>
+            el("li", "", form === used && s === sense ? el("mark", "", s) : s),
+          ),
+        ),
+      ),
+    );
+}
+// The sentence of a word, with the word marked.
+function example(w, context, at) {
+  const start = at ?? context.indexOf(w);
+  if (!context) return null;
+  if (start < 0) return hanzi("p", context, "example");
+  const line = hanzi("p", context.slice(0, start), "example");
+  line.append(el("strong", "", w), context.slice(start + w.length));
+  return line;
 }
 async function word(w, context = "", py = "", exposure = true, found = {}) {
   const opening = ++dialogs;
@@ -1187,54 +1389,50 @@ async function word(w, context = "", py = "", exposure = true, found = {}) {
     dialog.scrollTop = place;
     panel.querySelectorAll("button")[at]?.focus({ preventScroll: true });
   }
-  const senses = el(
-    "details",
-    "",
-    head("summary", "All readings and senses"),
-    ...senseList(w, forms, found.sense),
-  );
-  senses.open = !!found.en;
+  const shownPinyin = py || forms[0]?.[0];
   modal(
-    hanzi("h2", w),
-    py ? el("b", "", py + " ") : null,
+    el(
+      "div",
+      "word-head",
+      hanzi("h2", w),
+      el("span", "", shownPinyin ?? ""),
+      iconButton("sound", "Play word", () => playWord(w, shownPinyin)),
+    ),
     el(
       "small",
       "",
-      x.level
-        ? "HSK " + p.edition + " · " + x.level
-        : t("Outside this edition"),
+      [
+        x.level ? "HSK " + x.level : t("Outside this edition"),
+        t(s),
+        t("Encounters") + " " + (x.encounters || 0),
+        x.seen
+          ? t("Last seen") + " " + new Date(x.seen).toLocaleDateString()
+          : null,
+      ]
+        .filter(Boolean)
+        .join(" · "),
     ),
-    found.en ? el("p", "", t("In this sentence") + ": " + found.en) : null,
+    found.en ? head("h3", "In this sentence") : null,
+    found.en ? el("p", "meaning", found.en) : null,
     ...phraseLines(found),
-    forms.length && !found.en
-      ? el(
-          "p",
-          "",
-          t("Common meanings") + ": ",
-          el("b", "", forms[0][0]),
-          " · " + forms[0][1].slice(0, 3).join(" / "),
-        )
-      : null,
-    forms.length > 1 || forms[0]?.[1].length > (found.en ? 0 : 3) ? senses : null,
-    !forms.length ? head("p", "No dictionary entry") : null,
-    hanzi("p", context || x.context || ""),
-    btn("Play word", () => playWord(w, py || forms[0]?.[0])),
+    example(w, context || x.context || "", context ? found.at : undefined),
+    found.translation ? el("p", "muted", found.translation) : null,
+    head("h3", forms.length ? "All readings and senses" : "No dictionary entry"),
+    ...senseList(w, forms, found.sense),
+    head("h3", "Characters"),
     row(
-      ...[...new Set(w)].map((c) =>
-        btn(c, () => character(c, () => word(w, context, py, false, found))),
-      ),
+      ...[...new Set(w)].map((c) => {
+        const b = btn("", () =>
+          character(c, () => word(w, context, py, false, found)),
+        );
+        b.append(c);
+        b.lang = "zh-CN";
+        return b;
+      }),
     ),
-    el("hr"),
-    el("p", "", t(s)),
     el(
-      "small",
-      "",
-      t("Encounters") + " " + (x.encounters || 0),
-      x.seen
-        ? " · " + t("Last seen") + " " + new Date(x.seen).toLocaleString()
-        : null,
-    ),
-    row(
+      "div",
+      "sheet-actions",
       btn(s === "Known" ? "Undo known" : "I know this word", async () => {
         await api("known", { w, known: s !== "Known" });
         await refresh();
@@ -1251,20 +1449,27 @@ async function character(c, back) {
   const x = await api("character", { c });
   if (opening !== dialogs) return;
   modal(
-    hanzi("h2", c),
-    head("p", "Character familiarity"),
-    ...x.forms.map(([py, senses]) =>
-      el("p", "", py + " · " + senses.join(", ") + " ", listen(c, py)),
+    el("div", "word-head", hanzi("h2", c)),
+    ...senseList(c, x.forms),
+    x.words.length ? head("h3", "Words containing this character") : null,
+    row(
+      ...x.words.map((x) => {
+        const b = btn("", () => word(x.w));
+        b.append(hanzi("span", x.w), " · " + x.level);
+        return b;
+      }),
     ),
-    btn(x.known ? "Undo known" : "I know this character", async () => {
-      const shown = dialogs;
-      await api("charKnow", { c, known: !x.known });
-      if (page === "Vocabulary" && !r) await render();
-      if (shown === dialogs) await character(c, back);
-    }),
-    head("h3", "Words containing this character"),
-    row(...x.words.map((x) => btn(x.w + " · " + x.level, () => word(x.w)))),
-    btn("Back", back),
+    el(
+      "div",
+      "sheet-actions",
+      btn("Back", back),
+      btn(x.known ? "Undo known" : "I know this character", async () => {
+        const shown = dialogs;
+        await api("charKnow", { c, known: !x.known });
+        if (page === "Vocabulary" && !r) await render();
+        if (shown === dialogs) await character(c, back);
+      }),
+    ),
   );
 }
 async function vocabulary() {
@@ -1280,47 +1485,42 @@ async function vocabulary() {
     pageNo--;
     return vocabulary();
   }
-  const refocus = rememberFocus(main);
-  main.replaceChildren(
-    head("h1", "Vocabulary"),
-    el(
-      "p",
-      "muted",
-      t("Familiar words") +
-        " " +
-        d.known +
-        " / " +
-        d.words +
-        " · " +
-        t("Known characters") +
-        " " +
-        d.charKnown +
-        " / " +
-        d.chars,
-    ),
-    ...(d.saved.length ? [savedWords(d.saved)] : []),
-    filters("Vocabulary"),
-  );
-  const list = el("div", "list bar");
-  for (const x of d.rows.slice(0, 25)) {
-    const b = btn("", () => word(x.w, "", x.form?.[0]), "entry");
-    b.append(
-      hanzi("b", x.w),
+  const part = (label, n, of) => t(label) + " " + n + " / " + of;
+  listScreen(
+    "Vocabulary",
+    [
       el(
-        "span",
-        "",
-        x.form?.[0] || "",
-        " · ",
-        x.form?.[1]?.slice(0, 2).join(", ") || "",
+        "p",
+        "muted",
+        part("Known words", d.known, d.words) +
+          " · " +
+          part("Known characters", d.charKnown, d.chars),
       ),
-      el("small", "", "HSK " + x.level + " · " + t(x.familiarity)),
-    );
-    list.append(b);
-  }
-  main.append(list, pages(d.rows));
-  if (!d.rows.length)
-    main.append(row(lulu(query ? "puzzled" : "nap"), head("p", "No matching words")));
-  refocus();
+      d.saved.length ? savedWords(d.saved) : null,
+    ],
+    [
+      ...d.rows.slice(0, 25).map((x) => {
+        const b = btn("", () => word(x.w, "", x.form?.[0]), "entry");
+        b.append(
+          hanzi("strong", x.w),
+          el("span", "", x.form?.[0] ?? ""),
+          el("span", "", x.form?.[1]?.slice(0, 2).join(", ") ?? ""),
+          el(
+            "small",
+            "",
+            filterLevel ? "" : "HSK " + x.level + " ",
+            x.familiarity === "Known" ? icon("read") : "",
+            x.familiarity === "Known" ? t("Known") : "",
+          ),
+        );
+        return b;
+      }),
+      d.rows.length
+        ? null
+        : emptyList(query ? "puzzled" : "nap", "No matching words"),
+      pages(d.rows),
+    ],
+  );
 }
 function savedWords(saved) {
   return el(
@@ -1329,11 +1529,13 @@ function savedWords(saved) {
     el("summary", "", t("Saved for Anki") + " · " + saved.length),
     ...saved.map((x) =>
       row(
-        el("span", "", [x.w, x.py, x.en, x.zh].filter(Boolean).join(" · ")),
+        hanzi("strong", x.w),
+        el("span", "", [x.py, x.en].filter(Boolean).join(" · ")),
+        hanzi("small", x.zh),
         btn("Remove", async () => {
           await api("unsaveWord", { w: x.w });
           await render();
-          main.querySelector("details")?.setAttribute("open", "");
+          $(".above details")?.setAttribute("open", "");
         }),
       ),
     ),
@@ -1345,11 +1547,15 @@ function savedWords(saved) {
       btn("Clear list", () =>
         modal(
           head("h2", "Remove all words from the Anki list?"),
-          btn("Clear list", async () => {
-            await api("clearSaved");
-            dialog.close();
-            await render();
-          }),
+          btn(
+            "Clear list",
+            async () => {
+              await api("clearSaved");
+              dialog.close();
+              await render();
+            },
+            "danger",
+          ),
         ),
       ),
     ),
@@ -1441,20 +1647,28 @@ function showPlayer() {
       const now = reading ?? interrupted;
       attempt(() => play(now.sentences, now.at + by));
     };
+    const toggle = () => (reading && !paused ? pause() : resumeAudio());
     box.append(
-      btn("Previous sentence", skip(-1)),
-      btn("", () => (reading && !paused ? pause() : resumeAudio()), "toggle"),
-      btn("Next sentence", skip(1)),
+      el("progress"),
+      iconButton("previous", "Previous sentence", skip(-1)),
+      iconButton("pause", "Pause", toggle, "primary"),
+      iconButton("next", "Next sentence", skip(1)),
       el("span", "count"),
       speedSelector(),
-      btn("Stop", stop),
+      iconButton("close", "Stop", stop),
     );
+    box.firstChild.setAttribute("aria-hidden", "true");
     box.setAttribute("aria-label", t("Play reading"));
   }
   const [previous, toggle, next] = box.querySelectorAll("button");
   previous.disabled = at === 0;
   next.disabled = at === sentences.length - 1;
-  toggle.textContent = t(playing ? "Pause" : "Resume");
+  const label = t(playing ? "Pause" : "Resume");
+  toggle.replaceChildren(icon(playing ? "pause" : "play"));
+  toggle.setAttribute("aria-label", label);
+  toggle.title = label;
+  box.firstChild.max = sentences.length;
+  box.firstChild.value = at + 1;
   box.querySelector("select").value = p.speed;
   box.querySelector(".count").textContent = at + 1 + " / " + sentences.length;
 }
@@ -1653,8 +1867,6 @@ async function settings() {
   }
   devices();
   if (window.speechSynthesis) speechSynthesis.onvoiceschanged = devices;
-  const file = input("", "Restore backup", "file");
-  file.accept = ".json";
   const backup = btn("Export backup", async () =>
     download(
       JSON.stringify(await api("backup")),
@@ -1704,7 +1916,6 @@ async function settings() {
   services.open = servicesOpen;
   services.ontoggle = () => (servicesOpen = services.open);
   const sections = [
-    head("h1", "Settings"),
     group(
       "Reading preferences",
       mascotSetting(),
@@ -1729,16 +1940,24 @@ async function settings() {
     group(
       "Learner backup",
       backup,
-      file,
-      btn("Restore backup", () => {
-        if (!file.files.length) return notice("Choose a backup file");
+      fileButton("Restore backup", ".json", "Restore backup", (text) => {
+        let data;
+        try {
+          data = JSON.parse(text);
+        } catch {
+          throw Error("Choose a backup file");
+        }
         modal(
           head("h2", "Replace readings and progress with this backup?"),
-          btn("Restore", async () => {
-            await api("restore", JSON.parse(await file.files[0].text()));
-            dialog.close();
-            await init();
-          }),
+          btn(
+            "Restore",
+            async () => {
+              await api("restore", data);
+              dialog.close();
+              await init();
+            },
+            "danger",
+          ),
         );
       }),
     ),
@@ -1751,20 +1970,30 @@ async function settings() {
   main.replaceChildren(...sections.filter(Boolean));
   refocus();
 }
+// Opens the file picker and passes on the text of the chosen file.
+function fileButton(label, accept, name, use) {
+  const file = input("", name, "file");
+  file.accept = accept;
+  file.onchange = () =>
+    attempt(async () => {
+      const [chosen] = file.files;
+      if (!chosen) return;
+      const text = await chosen.text();
+      // The same file can then be chosen again.
+      file.value = "";
+      await use(text);
+    });
+  return el("label", "button", t(label), file);
+}
 function importAnki(group) {
-  const file = input("", "Anki file", "file");
-  file.accept = ".txt";
+  const label = "Choose a text file exported from Anki";
   return group(
     "Import known words from Anki",
     head(
       "p",
       "In Anki, open Browse and search for your deck with -is:new, which leaves out cards you have not studied. Select all the cards, then choose Notes → Export Notes and Notes in Plain Text.",
     ),
-    file,
-    btn("Import", async () => {
-      if (!file.files.length)
-        return notice("Choose a text file exported from Anki");
-      const text = await file.files[0].text();
+    fileButton(label, ".txt", "Anki file", async (text) => {
       const x = await api("importAnki", { text });
       const count = (name, n) => el("p", "", t(name) + ": " + n);
       modal(
@@ -1775,12 +2004,15 @@ function importAnki(group) {
         count("Already known", x.already),
         count("Not in the dictionary", x.missing),
         x.added
-          ? btn("Mark as known", async () => {
-              await api("importAnki", { text, apply: true });
-              dialog.close();
-              file.value = "";
-              notice("Saved");
-            })
+          ? btn(
+              "Mark as known",
+              async () => {
+                await api("importAnki", { text, apply: true });
+                dialog.close();
+                notice("Saved");
+              },
+              "primary",
+            )
           : null,
       );
     }),
@@ -1846,11 +2078,15 @@ async function users(group) {
         modal(
           el("h2", "", t("Remove this person?") + " " + person.name),
           head("p", "Their progress and readings will be deleted."),
-          btn("Remove", async () => {
-            await api("removeUser", { id: person.id });
-            dialog.close();
-            await render();
-          }),
+          btn(
+            "Remove",
+            async () => {
+              await api("removeUser", { id: person.id });
+              dialog.close();
+              await render();
+            },
+            "danger",
+          ),
         ),
       ),
     );
@@ -1893,6 +2129,6 @@ function start() {
   });
 }
 const loading = setTimeout(() => {
-  if (showLulu && !main.childElementCount) main.append(lulu("peek"));
+  if (!main.childElementCount) main.append(lulu("peek", true) ?? "");
 }, 350);
 start().finally(() => clearTimeout(loading));

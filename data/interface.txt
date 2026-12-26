@@ -2,10 +2,8 @@ Library|我的书
 Vocabulary|词语
 Settings|设置
 Start reading|开始读
-Open reading|读文章
 Continue reading|继续读
 Generate readings|生成文章
-Search|找
 Search title or text|查找标题或正文
 Hanzi, pinyin or English|汉字、拼音或英文
 All levels|所有级别
@@ -33,7 +31,6 @@ Back to library|回到书架
 Level coverage|级别内词语占比
 Pinyin|拼音
 All words|所有词语
-New or unfamiliar words|新词或不熟悉的词
 Off|关
 English translation|英文翻译
 Hidden|隐藏
@@ -56,10 +53,8 @@ Encounters|遇见次数
 Undo known|撤销已掌握
 I know this word|我认识这个词
 I know this character|我认识这个字
-Character familiarity|汉字熟悉程度
 Words containing this character|含这个字的词
 Back|返回
-Familiar words|熟悉的词
 Known characters|认识的字
 No matching words|没有找到词语
 Reading preferences|阅读偏好
@@ -82,7 +77,7 @@ Connection successful|连接成功
 Mandarin audio|普通话语音
 Device voice|设备语音
 Used when there is no recording.|没有录音时使用。
-Also|也读
+Also pronounced|也读
 Select a voice|选择声音
 Speed|语速
 Preview voice|试听声音
@@ -160,8 +155,6 @@ Light|白色
 Paper|米色
 Dark|深色
 Finish|读完
-Word details|词语详情
-Reading|文章
 Dialogues|对话
 Songs|歌曲
 characters|字
@@ -177,7 +170,6 @@ In Anki, choose File → Import and select the downloaded file.|在 Anki 里选�
 Import known words from Anki|从 Anki 导入认识的词
 Anki file|Anki 文件
 In Anki, open Browse and search for your deck with -is:new, which leaves out cards you have not studied. Select all the cards, then choose Notes → Export Notes and Notes in Plain Text.|在 Anki 里打开“浏览”，用 -is:new 搜索你的牌组，这样不会包括没学过的卡片。全选卡片，再选择“笔记 → 导出笔记”和“纯文本笔记”。
-Import|导入
 Choose a text file exported from Anki|请选择从 Anki 导出的文本文件
 Words to mark as known|要标为已掌握的词
 Already known|早已掌握
@@ -187,3 +179,16 @@ Cannot reach the server|连不上服务器
 Try again|再试一次
 Previous sentence|上一句
 Next sentence|下一句
+Often|经常
+Sometimes|有时候
+Never|从不
+Prose|文章
+Show all|看全部
+All|全部
+Play|听
+Translate|翻译
+More|更多
+Characters|汉字
+Known words|会的词
+New words|新词
+View|视图
