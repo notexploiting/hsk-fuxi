@@ -323,7 +323,6 @@ test("exposure, independent characters, FSRS, edition switch, backup restore and
     id = "starter-3",
     r = await api("read", { id }),
     position = r.body[0][1].id;
-  await api("position", { id, position });
   await api("word", { w, context: "学生来了。", exposure: true });
   assert.equal((await api("word", { w })).state, "New");
   for (const c of w) await api("charKnow", { c, known: true });
@@ -333,6 +332,7 @@ test("exposure, independent characters, FSRS, edition switch, backup restore and
   await api("known", { w, known: false });
   assert.equal((await api("word", { w })).state, "Learning");
   await api("status", { id, status: "Read" });
+  await api("position", { id, position });
   await api("save", { edition: "fixture", level: 4 });
   assert.equal((await api("word", { w })).level, 4);
   await api("key", { provider: "OpenAI", key: "NEVER-IN-EXPORT" });
@@ -609,8 +609,8 @@ test("a corrected library file replaces the text and keeps the learner's place",
   const path = join(tmp, "app/data/library/chat-mom-have-you-eaten.json");
   const file = JSON.parse(readFileSync(path));
   const position = file.id + ".3";
-  await api("position", { id: file.id, position });
   await api("status", { id: file.id, status: "Read" });
+  await api("position", { id: file.id, position });
   file.paragraphs[0][0].en = "Corrected zebra translation";
   child.kill();
   await once(child, "exit");
@@ -620,5 +620,42 @@ test("a corrected library file replaces the text and keeps the learner's place",
   assert.deepEqual(
     rows.map((r) => [r.id, r.status, r.position]),
     [[file.id, "Read", position]],
+  );
+});
+test("the usual meaning of a word comes first", async () => {
+  const first = async (w) => {
+    const { rows } = await api("vocab", { q: w, level: 0, state: "", page: 0 });
+    const { form } = rows.find((x) => x.w === w);
+    assert.deepEqual((await api("word", { w })).forms[0], form);
+    return form[0];
+  };
+  assert.equal(await first("比"), "bǐ");
+  assert.equal(await first("上"), "shàng");
+  assert.equal(await first("鸟"), "niǎo");
+  // The library uses these entries, although others have more senses.
+  assert.equal(await first("没"), "méi");
+  assert.equal(await first("东西"), "dōng xi");
+});
+test("a reading marked read or unread opens at the start", async () => {
+  const id = "starter-3";
+  for (const [status, place] of [
+    ["Read", "starter-3.1"],
+    ["In progress", "starter-3.2"],
+    ["Unread", "starter-3.1"],
+  ]) {
+    await api("position", { id, position: "starter-3.2" });
+    await api("status", { id, status });
+    assert.equal((await api("read", { id })).position, place, status);
+  }
+});
+test("restoring an older backup keeps newer library readings", async () => {
+  const backup = await api("backup");
+  const older = structuredClone(backup);
+  older.readings = older.readings.filter((r) => r.id !== "starter-3");
+  await api("restore", older);
+  assert.equal((await api("read", { id: "starter-3" })).status, "In progress");
+  assert.equal(
+    (await api("backup")).readings.length,
+    backup.readings.length,
   );
 });

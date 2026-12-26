@@ -738,5 +738,21 @@ export const strings={
   "Mark as known": [
     "标为已掌握",
     7
+  ],
+  "Cannot reach the server": [
+    "连不上服务器",
+    7
+  ],
+  "Try again": [
+    "再试一次",
+    4
+  ],
+  "Previous sentence": [
+    "上一句",
+    7
+  ],
+  "Next sentence": [
+    "下一句",
+    7
   ]
 };

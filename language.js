@@ -195,3 +195,26 @@ export const library = readdirSync(new URL("library/", data))
   .filter((name) => name.endsWith(".json"))
   .sort()
   .map((name) => read("library/" + name));
+
+// Counts how often the library uses each dictionary entry of a word.
+const uses = new Map();
+for (const { paragraphs } of library)
+  for (const { words = [] } of paragraphs.flat())
+    for (const [w, py, , sense] of words) {
+      const forms = Object.hasOwn(dictionary, w) ? dictionary[w] : [];
+      const form =
+        forms.find((f) => f[0] === py && f[1].includes(sense)) ??
+        forms.find((f) => f[0] === py);
+      if (form) uses.set(form, (uses.get(form) ?? 0) + 1);
+    }
+// The dictionary often lists a rare entry first, such as 比 as a variant of
+// another character. Put the entry the library uses most first, and rare ones
+// last.
+const rare =
+  /^(?!erhua)(\w+ )*variant of |^surname |^used in |^\(?(old|archaic|literary)\b/i;
+const rank = (form) =>
+  uses.get(form) ?? (rare.test(form[1][0]) ? -1 : 0);
+export const formsOf = (w) =>
+  Object.hasOwn(dictionary, w)
+    ? [...dictionary[w]].sort((a, b) => rank(b) - rank(a))
+    : [];

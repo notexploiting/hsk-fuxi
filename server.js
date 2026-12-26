@@ -8,6 +8,7 @@ import {
   dictionary,
   defaults,
   fold,
+  formsOf,
   kinds,
   library,
 } from "./core.js";
@@ -189,6 +190,8 @@ function restore(store, user, data) {
     }
     store.fillKinds();
   });
+  // An older backup does not have readings that were added since.
+  store.updateLibrary();
 }
 // The person's own settings with the owner's provider choices.
 function prefsOf(user) {
@@ -349,9 +352,11 @@ async function api(action, b, user) {
             for (const s of body.flat())
               for (const t of s.tokens.filter((t) => t.word)) expose(t.w, s.zh);
           run(
-            "update readings set status=?,updated=? where id=?",
+            "update readings set status=?,updated=?,position=? where id=?",
             b.status,
             Date.now(),
+            // A finished or reset reading opens at the start next time.
+            b.status === "In progress" ? r.position : body[0][0].id,
             b.id,
           );
         });
@@ -380,7 +385,7 @@ async function api(action, b, user) {
           "select rating,time from history where w=? order by id desc limit 20",
           w,
         ),
-        forms: Object.hasOwn(dictionary, w) ? dictionary[w] : [],
+        forms: formsOf(w),
         level: one("select level from members where edition=? and w=?", ed, w)
           ?.level,
         ...one(
@@ -457,7 +462,7 @@ async function api(action, b, user) {
     case "character":
       return {
         known: one("select known from characters where c=?", b.c)?.known,
-        forms: dictionary[b.c] || [],
+        forms: formsOf(b.c),
         words: all(
           "select w,level from members where edition=? and instr(w,?) order by level,w",
           ed,
@@ -496,7 +501,7 @@ async function api(action, b, user) {
       );
       return {
         saved: all("select w,py,en,zh from saved order by rowid"),
-        rows: rows.map((r) => ({ ...r, form: dictionary[r.w]?.[0] })),
+        rows: rows.map((r) => ({ ...r, form: formsOf(r.w)[0] })),
         words: scope.length,
         known: scope.filter((r) => r.s === "Known").length,
         chars: chars.size,

@@ -31,9 +31,9 @@ docker compose up --pull never -d --wait
 ## Reading
 
 - The Library has three tabs. Reading holds prose, Dialogues holds conversations and chats, and Songs holds lyrics. The number on each tab follows the search, level and state.
-- Readings open in Page view, set like a printed Chinese article without pinyin, English or study labels. Select a word for its pinyin and meaning at the bottom of the screen. 译 translates the sentence and 更多 opens the full entry. 存 saves the word for Anki. 版式 changes the text size, background and audio, and switches to Study view.
+- Readings open in Page view, set like a printed Chinese article without pinyin, English or study labels. Select a word for its pinyin and meaning at the bottom of the screen. 译 translates the sentence and 更多 opens the full entry. 存 saves the word for Anki. 听 reads the text aloud. 版式 changes the text size, background and speed, and switches to Study view. The left and right arrow keys move between words, and Enter opens one.
 - Study view shows one sentence at a time with pinyin and translation options. The points below about pinyin and translation apply to it. The app remembers the view.
-- Open a reading to start it. Selecting a word, revealing a translation, selecting a sentence, or playing a sentence saves your place. **Mark as read** records exposure to the words in the reading. Reopening a finished reading preserves its status. The Library state dropdown also changes status.
+- Open a reading to start it. Selecting a word, revealing a translation, selecting a sentence, or playing a sentence saves your place. **Mark as read** records exposure to the words in the reading. A finished reading opens at the start and keeps its status. The Library state dropdown also changes status.
 - Pinyin can appear over all words, unfamiliar words, or no words. Each definition shows contextual pinyin and the meaning in that sentence, and highlights it among the dictionary senses. Readings generated in the app show common meanings instead. Some pronunciation choices depend on context, and automatic analysis can make mistakes. Punctuation retains its original position.
 - A word is **Known** after you select **I know this word** or import it from Anki. **Undo known** reverses this. All other words are **New** and receive ruby in unfamiliar mode regardless of selected level. Words that reached scheduled review in 0.8.0 or earlier also count as known.
 - Opening definitions records encounters. Characters have their own records. Vocabulary progress counts distinct words and distinct Hanzi separately.
@@ -99,9 +99,9 @@ Set models, accounts and roles in scripts/agents.json. For the local model, set 
 
 ## Listen
 
-Selecting a word plays it. **Play reading** reads the whole text, one sentence after another. It is in the 版式 menu in Page view and above the text in Study view. A word selected during a reading interrupts it, and **Resume** continues from the start of that sentence. Words with several readings, such as 长, have a recording for each one, and the lookup lists them all.
+Selecting a word plays it. **Play reading** reads from the open sentence to the end. It is 听 in Page view and above the text in Study view. While it plays, a player at the bottom of the screen pauses, stops, changes the speed and moves between sentences. A word selected during a reading interrupts it, and **Resume** continues from the start of that sentence. Words with several readings, such as 长, have a recording for each one, and the lookup lists them all.
 
-Choose a speed from 0.5× to 2× beside **Play reading**. The speed changes immediately for recordings and is saved for readings, words and characters. The device voice uses the new speed the next time it speaks.
+Choose a speed from 0.5× to 2× in the player. The speed changes immediately for recordings and is saved for readings, words and characters. The device voice uses the new speed the next time it speaks.
 
 The library sentences, words and characters are recorded with [Qwen3-TTS](https://github.com/QwenLM/Qwen3-TTS), an open source voice model. The recordings are not in the repository or the image. When the app starts, it downloads the ones it does not have from the [recordings release](https://github.com/notexploiting/luludu/releases/tag/recordings) into DATA_DIR/recordings (var/recordings when run from this folder, /data/recordings in the container). The first download is about 210 MB and needs twice that much free space while it is unpacked. The app can be used meanwhile. `docker compose logs reader` shows when it is finished. If it fails, the app tries again every 10 minutes.
 
@@ -217,7 +217,7 @@ npm test
 npm start
 ```
 
-For the browser acceptance test, start a disposable fresh instance and run `npx playwright-core install chromium`, then `node tests/browser.cjs`. After restarting/replacing that container, run `node tests/browser.cjs --after-restart`. READER_URL overrides the server URL and CHROMIUM can point to an existing Chromium executable. These tests change data in that instance.
+For the browser acceptance test, start a disposable fresh instance and run `npx playwright-core install chromium`, then `node tests/browser.cjs --navigation` and `node tests/browser.cjs`. After restarting/replacing that container, run `node tests/browser.cjs --after-restart`. READER_URL overrides the server URL and CHROMIUM can point to an existing Chromium executable. These tests change data in that instance.
 
 Pull requests run the backend and browser suites. A semantic version tag runs the same checks and publishes the versioned GHCR image with its Git revision, plus a GitHub Release and compose.yaml. The repository needs Actions enabled and package/content write permission. GHCR package visibility must allow anonymous pulls. To verify, use a clean Docker credential directory and fresh volume on a Docker host:
 

@@ -195,33 +195,36 @@ PRAGMA user_version=1`);
   // Library files can be corrected after installation. Replace a changed reading
   // and keep the learner's status and place. Delete and insert so that the search
   // index triggers run.
-  for (const x of library) {
-    const old = one("select * from readings where id=?", x.id);
-    if (old) {
-      if (
-        old.body === libraryBody(x) &&
-        old.title === x.title &&
-        old.en === x.english &&
-        old.level === x.level
-      )
-        continue;
+  function updateLibrary() {
+    for (const x of library) {
+      const old = one("select * from readings where id=?", x.id);
+      if (old) {
+        if (
+          old.body === libraryBody(x) &&
+          old.title === x.title &&
+          old.en === x.english &&
+          old.level === x.level
+        )
+          continue;
+      }
+      tx(() => {
+        run("delete from readings where id=?", x.id);
+        addReading(x.id, x.title, x.english, x.level, "2.0", x.paragraphs);
+        if (!old) return;
+        const body = JSON.parse(
+          one("select body from readings where id=?", x.id).body,
+        ).flat();
+        run(
+          "update readings set status=?,updated=?,position=? where id=?",
+          old.status,
+          old.updated,
+          body.some((s) => s.id === old.position) ? old.position : body[0].id,
+          x.id,
+        );
+      });
     }
-    tx(() => {
-      run("delete from readings where id=?", x.id);
-      addReading(x.id, x.title, x.english, x.level, "2.0", x.paragraphs);
-      if (!old) return;
-      const body = JSON.parse(
-        one("select body from readings where id=?", x.id).body,
-      ).flat();
-      run(
-        "update readings set status=?,updated=?,position=? where id=?",
-        old.status,
-        old.updated,
-        body.some((s) => s.id === old.position) ? old.position : body[0].id,
-        x.id,
-      );
-    });
   }
+  updateLibrary();
   const prefs = () => ({
     ...defaults,
     ...Object.fromEntries(
@@ -275,6 +278,7 @@ PRAGMA user_version=1`);
     tx,
     addReading,
     fillKinds,
+    updateLibrary,
     prefs,
     expose,
     rate,
