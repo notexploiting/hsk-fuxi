@@ -2,13 +2,13 @@
 
 A self-hosted Mandarin guided reader for simplified Chinese. It starts with a library of original bilingual readings, an offline dictionary and 5,000 HSK 2.0 vocabulary entries. Choose HSK 3 in Library and open **吃饭了吗？**. Tap any word to see its pronunciation and meanings. The default interface is English.
 
-## Install v0.10.0
+## Install v0.10.1
 
 After the image is published and made public, Docker can retrieve the release Compose file directly from it. For a locally delivered image archive, use the offline installation below.
 
 ```sh
 mkdir -p hsk-fuxi-reader && cd hsk-fuxi-reader
-docker run --rm --entrypoint cat ghcr.io/notexploiting/hsk-fuxi-reader:0.10.0 /app/compose.yaml > compose.yaml
+docker run --rm --entrypoint cat ghcr.io/notexploiting/hsk-fuxi-reader:0.10.1 /app/compose.yaml > compose.yaml
 docker compose pull
 docker compose up -d --wait
 ```
@@ -20,7 +20,7 @@ Open <http://localhost:3000>. From a terminal use `open http://localhost:3000` o
 Place the matching architecture's image archive and release compose.yaml in the same directory. Run these commands there, substituting arm64 for amd64 on Apple Silicon or ARM Linux.
 
 ```sh
-docker load -i hsk-fuxi-reader-0.10.0-amd64.tar.gz
+docker load -i hsk-fuxi-reader-0.10.1-amd64.tar.gz
 docker compose up --pull never -d --wait
 ```
 
@@ -96,6 +96,8 @@ Set models, accounts and roles in scripts/agents.json. For the local model, set 
 ## Listen
 
 Selecting a word plays it. **Play reading** reads the whole text, one sentence after another. It is in the 版式 menu in Page view and above the text in Study view. A word selected during a reading interrupts it, and **Resume** continues from the start of that sentence. Words with several readings, such as 长, have a recording for each one, and the lookup lists them all.
+
+Choose a speed from 0.5× to 2× beside **Play reading**. The speed changes immediately for recordings and is saved for readings, words and characters. The device voice uses the new speed the next time it speaks.
 
 The library sentences, words and characters are recorded with [Qwen3-TTS](https://github.com/QwenLM/Qwen3-TTS), an open source voice model. The recordings are not in the repository or the image. When the app starts, it downloads the ones it does not have from the [recordings release](https://github.com/notexploiting/hsk-fuxi/releases/tag/recordings) into DATA_DIR/recordings (var/recordings when run from this folder, /data/recordings in the container). The first download is about 210 MB and needs twice that much free space while it is unpacked. The app can be used meanwhile. `docker compose logs reader` shows when it is finished. If it fails, the app tries again every 10 minutes.
 
@@ -218,7 +220,7 @@ Pull requests run the backend and browser suites. A semantic version tag runs th
 ```sh
 export DOCKER_CONFIG="$(mktemp -d)"
 export FUXI_VOLUME="hsk-fuxi-release-check-$(date +%s)"
-docker pull ghcr.io/notexploiting/hsk-fuxi-reader:0.10.0
+docker pull ghcr.io/notexploiting/hsk-fuxi-reader:0.10.1
 docker compose up -d --wait
 curl --fail http://127.0.0.1:3000/health
 ```

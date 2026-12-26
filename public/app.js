@@ -518,14 +518,7 @@ function drawReader() {
         ),
       ),
     ),
-    el(
-      "div",
-      "row bar",
-      btn("Play reading", () => play(r.body.flat(), 0)),
-      btn("Pause", pause),
-      btn("Resume", resumeAudio),
-      btn("Stop", stop),
-    ),
+    playbackControls(r),
   );
   for (const para of r.body) {
     const article = el("article");
@@ -723,12 +716,7 @@ function pageMenu() {
       "Text size",
     ),
     option("theme", ["Light", "Paper", "Dark"], "Background"),
-    row(
-      btn("Play reading", () => play(r.body.flat(), 0)),
-      btn("Pause", pause),
-      btn("Resume", resumeAudio),
-      btn("Stop", stop),
-    ),
+    playbackControls(r),
     btn("Study view", async () => {
       dialog.close();
       await pref("view", "Study");
@@ -1101,6 +1089,28 @@ function stop() {
     audioUrl = "";
   }
 }
+function speedSelector() {
+  return select(
+    [0.5, 0.75, 1, 1.25, 1.5, 2].map((rate) => [rate, rate + "×"]),
+    p.speed,
+    async (value) => {
+      await save({ speed: Number(value) });
+      if (audio) audio.playbackRate = p.speed;
+    },
+    "Speed",
+  );
+}
+function playbackControls(r) {
+  return el(
+    "div",
+    "row bar playback",
+    btn("Play reading", () => play(r.body.flat(), 0)),
+    btn("Pause", pause),
+    btn("Resume", resumeAudio),
+    btn("Stop", stop),
+    speedSelector(),
+  );
+}
 function pause() {
   paused = true;
   audio?.pause();
@@ -1282,15 +1292,6 @@ async function settings() {
   }
   devices();
   if (window.speechSynthesis) speechSynthesis.onvoiceschanged = devices;
-  const speed = select(
-    [0.5, 0.75, 1, 1.25, 1.5, 2],
-    p.speed,
-    async (v) => {
-      stop();
-      await save({ speed: +v });
-    },
-    "Speed",
-  );
   const file = input("", "Restore backup", "file");
   file.accept = ".json";
   const backup = btn("Export backup", async () =>
@@ -1351,7 +1352,7 @@ async function settings() {
     ),
     group(
       "Mandarin audio",
-      field("Speed", speed),
+      field("Speed", speedSelector()),
       voices,
       head("small", "Used when there is no recording."),
       row(

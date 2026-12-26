@@ -46,6 +46,8 @@ async function recordedPlayback(page, button) {
   // The second sentence is requested while the first is still playing.
   await until(2);
   await playing(one);
+  await page.locator(".playback select").selectOption("0.75");
+  await page.waitForFunction(() => window.player.playbackRate === 0.75);
   await playing(two);
   // A word interrupts the reading. Resume returns to the same sentence.
   await sentences.nth(1).locator(".token").first().click();
@@ -59,6 +61,7 @@ async function recordedPlayback(page, button) {
   await sentences.nth(1).click({ position: { x: 2, y: 2 } });
   await page.unroute("**/api/speech");
   await open();
+  assert.equal(await page.locator(".playback select").inputValue(), "0.75");
 }
 (async () => {
   const browser = await chromium.launch({
@@ -73,6 +76,12 @@ async function recordedPlayback(page, button) {
     page.on("pageerror", (e) => errors.push(e.message));
     await page.addInitScript(() => {
       window.spoken = [];
+      window.Audio = class extends Audio {
+        constructor() {
+          super();
+          window.player = this;
+        }
+      };
       window.selected = [];
       const voices = [
         { name: "Fixture Mandarin", voiceURI: "fixture", lang: "zh-CN" },
@@ -231,6 +240,7 @@ async function recordedPlayback(page, button) {
     await button("I know this word").waitFor();
     await button("Close").click();
     await button("Text and view").click();
+    await page.locator("dialog .playback select").waitFor();
     await sel("Background").selectOption("Dark");
     await page.locator("body.theme-dark").waitFor();
     await button("Study view").click();
