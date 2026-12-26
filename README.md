@@ -4,7 +4,7 @@ A self-hosted Mandarin guided reader for simplified Chinese. It starts with a li
 
 Choose how much of Lulu the deer to see in **Settings → Reading preferences → Show Lulu in this browser**. **Often** also shows her in the Library and after a finished reading. **Sometimes** keeps her to sign-in, a first visit, empty lists and errors. **Never** hides her. The choice applies to everyone using this browser. The logo stays visible.
 
-## Install v0.11.1
+## Install v0.12.0
 
 LuluDu was previously called HSK Fuxi Reader. The Docker image keeps its original package name so existing installations can upgrade by changing only the version. Keep the Compose project name, data volume and any `FUXI_VOLUME` setting so the app can find existing accounts and progress.
 
@@ -12,19 +12,19 @@ Docker can retrieve the release Compose file directly from the image. For a loca
 
 ```sh
 mkdir -p luludu && cd luludu
-docker run --rm --entrypoint cat ghcr.io/notexploiting/hsk-fuxi-reader:0.11.1 /app/compose.yaml > compose.yaml
+docker run --rm --entrypoint cat ghcr.io/notexploiting/hsk-fuxi-reader:0.12.0 /app/compose.yaml > compose.yaml
 docker compose pull
 docker compose up -d --wait
 ```
 
-Open <http://localhost:3000>. From a terminal use `open http://localhost:3000` on macOS, `xdg-open http://localhost:3000` on Linux, or `Start-Process http://localhost:3000` in PowerShell. Requires Docker with Compose v2. The release image targets linux/amd64 and linux/arm64. The service binds to loopback and has no password by default. See [Sign-in and public access](#sign-in-and-public-access) before opening it to other devices.
+Open <http://localhost:3000>. From a terminal use `open http://localhost:3000` on macOS, `xdg-open http://localhost:3000` on Linux, or `Start-Process http://localhost:3000` in PowerShell. Requires Docker with Compose v2 and a recent browser: about Safari or iOS 17.5, Chrome 123 or Firefox 120, or later. The release image targets linux/amd64 and linux/arm64. The service binds to loopback and has no password by default. See [Sign-in and public access](#sign-in-and-public-access) before opening it to other devices.
 
 ### Install from an image archive
 
 Place the matching architecture's image archive and release compose.yaml in the same directory. Run these commands there, substituting arm64 for amd64 on Apple Silicon or ARM Linux.
 
 ```sh
-docker load -i hsk-fuxi-reader-0.11.1-amd64.tar.gz
+docker load -i hsk-fuxi-reader-0.12.0-amd64.tar.gz
 docker compose up --pull never -d --wait
 ```
 
@@ -224,7 +224,7 @@ Pull requests run the backend and browser suites. A semantic version tag runs th
 ```sh
 export DOCKER_CONFIG="$(mktemp -d)"
 export FUXI_VOLUME="luludu-release-check-$(date +%s)"
-docker pull ghcr.io/notexploiting/hsk-fuxi-reader:0.11.1
+docker pull ghcr.io/notexploiting/hsk-fuxi-reader:0.12.0
 docker compose up -d --wait
 curl --fail http://127.0.0.1:3000/health
 ```
