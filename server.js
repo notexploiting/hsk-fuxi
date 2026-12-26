@@ -570,6 +570,8 @@ async function api(action, b, user) {
   return { ok: true };
 }
 const files = {
+  "/logo.svg": ["logo.svg", "image/svg+xml"],
+  "/lulu.png": ["lulu.png", "image/png"],
   "/": ["index.html", "text/html"],
   "/app.js": ["app.js", "text/javascript"],
   "/lang.js": ["lang.js", "text/javascript"],
@@ -602,7 +604,8 @@ const server = http
       }
       if (req.method === "GET" && Object.hasOwn(files, req.url)) {
         const [file, type] = files[req.url];
-        res.setHeader("Content-Type", type + "; charset=utf-8");
+        res.setHeader("Content-Type", type.startsWith("text/") ? type + "; charset=utf-8" : type);
+        if (type.startsWith("image/")) res.setHeader("Cache-Control", "public, max-age=86400");
         res.end(readFileSync(new URL("./public/" + file, import.meta.url)));
         return;
       }

@@ -259,6 +259,14 @@ export const strings={
     "阅读偏好",
     7
   ],
+  "Mascot setting only applies until reload": [
+    "刷新后吉祥物设置将失效",
+    7
+  ],
+  "Show Lulu in this browser": [
+    "在此浏览器中显示鹿鹿",
+    7
+  ],
   "Reading level": [
     "阅读级别",
     6

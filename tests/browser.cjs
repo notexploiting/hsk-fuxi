@@ -109,6 +109,8 @@ async function recordedPlayback(page, button) {
     await page.goto(process.env.READER_URL || "http://127.0.0.1:3000");
     assert.equal(await page.title(), "LuluDu · 鹿鹿读");
     assert.equal(await page.locator(".brand").textContent(), "LuluDu · 鹿鹿读");
+    assert.ok(await page.locator(".brand img").evaluate((img) => img.naturalWidth > 0));
+    const mascot = page.getByRole("checkbox", { name: "Show Lulu in this browser" });
     const button = (s) =>
         page.getByRole("button", { name: s, exact: true }).first(),
       sel = (s) => page.getByRole("combobox", { name: s, exact: true }).first();
@@ -121,6 +123,13 @@ async function recordedPlayback(page, button) {
         await button("Sign in").click();
       };
       const owner = process.env.READER_PASSWORD;
+      await page.setViewportSize({ width: 375, height: 667 });
+      await page.locator("#signin .lulu.reading").waitFor();
+      assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+      await page.setViewportSize({ width: 1280, height: 720 });
+      await page.emulateMedia({ colorScheme: "dark" });
+      await page.reload();
+      await page.locator("#signin .lulu.night").waitFor();
       await signIn("Owner", "not the password");
       await page.getByText("Wrong username or password").waitFor();
       await signIn("Owner", owner);
@@ -146,7 +155,10 @@ async function recordedPlayback(page, button) {
         .fill("friend password");
       await button("Add user").click();
       await button("Reset password").waitFor();
+      await mascot.uncheck();
       await button("Sign out").click();
+      await page.locator("#signin").waitFor();
+      assert.equal(await page.locator(".lulu").count(), 0);
 
       await signIn("friend", "friend password");
       await button("Open reading").waitFor();
@@ -209,6 +221,18 @@ async function recordedPlayback(page, button) {
       return;
     }
     await button("Open reading").waitFor();
+    await page.locator(".continue .lulu.hello").waitFor();
+    await button("Settings").click();
+    await mascot.uncheck();
+    await page.reload();
+    await button("Open reading").waitFor();
+    assert.equal(await page.locator(".lulu").count(), 0);
+    assert.ok(await page.locator(".brand img").isVisible());
+    await button("Settings").click();
+    assert.equal(await mascot.isChecked(), false);
+    await mascot.check();
+    await button("Library").click();
+    await page.locator(".lulu.hello").waitFor();
     await sel("Level").selectOption("3");
     await page.getByText("HSK 3 · Unread").first().waitFor();
     await page
@@ -220,6 +244,7 @@ async function recordedPlayback(page, button) {
     );
     await button("Open reading").click();
     await page.locator("article .word").first().waitFor();
+    assert.equal(await page.locator(".lulu").count(), 0);
     // The page itself has no pinyin, English or study labels.
     assert.doesNotMatch(await page.locator("main").innerText(), /[a-zāáǎà]/i);
     assert.equal(await page.locator("header").isVisible(), false);
@@ -357,6 +382,8 @@ async function recordedPlayback(page, button) {
     );
     await button("Mark as read").click();
     await page.getByText("HSK 3 · Read").waitFor();
+    await button("Library").click();
+    await page.locator(".lulu.finished").waitFor();
     await button("Vocabulary").click();
     assert.equal(await button("Review").count(), 0);
     await page.getByText("Saved for Anki · 1").click();

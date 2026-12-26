@@ -2,6 +2,8 @@
 
 A self-hosted Mandarin guided reader for simplified Chinese. It starts with a library of original bilingual readings, an offline dictionary and 5,000 HSK 2.0 vocabulary entries. Choose HSK 3 in Library and open **吃饭了吗？**. Tap any word to see its pronunciation and meanings. The default interface is English.
 
+To hide the deer illustrations, uncheck **Settings → Reading preferences → Show Lulu in this browser**. The choice applies to the sign-in screen and everyone using this browser. The logo stays visible.
+
 ## Install v0.11.0
 
 LuluDu was previously called HSK Fuxi Reader. The Docker image keeps its original package name so existing installations can upgrade by changing only the version. Keep the Compose project name, data volume and any `FUXI_VOLUME` setting so the app can find existing accounts and progress.

@@ -44,6 +44,33 @@ const btn = (s, fn, cls = "") => {
       .catch((err) => notice(err.message));
   return b;
 };
+// This preference also applies before anyone signs in.
+let showLulu = true;
+try {
+  showLulu = localStorage.getItem("luludu.mascot") !== "off";
+} catch {
+  // Storage may be blocked in private browsing.
+}
+function lulu(pose) {
+  if (!showLulu) return null;
+  const art = el("span", "lulu " + pose);
+  art.setAttribute("aria-hidden", "true");
+  return art;
+}
+function mascotSetting() {
+  const toggle = el("input");
+  toggle.type = "checkbox";
+  toggle.checked = showLulu;
+  toggle.onchange = () => {
+    showLulu = toggle.checked;
+    try {
+      localStorage.setItem("luludu.mascot", showLulu ? "on" : "off");
+    } catch {
+      notice("Mascot setting only applies until reload");
+    }
+  };
+  return field("Show Lulu in this browser", toggle);
+}
 function notice(s) {
   clearTimeout(noticeTimer);
   const n = $("#notice");
@@ -126,6 +153,7 @@ function signIn() {
   const form = el(
     "form",
     "",
+    lulu(matchMedia("(prefers-color-scheme: dark)").matches ? "night" : "reading"),
     head("h1", "Sign in"),
     field("Username", name),
     field("Password", password),
@@ -268,6 +296,7 @@ function kindTabs(counts) {
   tabs.classList.add("tabs");
   return tabs;
 }
+let finishedReading = false;
 async function library() {
   const { rows, resume, counts } = await api("library", {
     kind,
@@ -291,6 +320,7 @@ async function library() {
       el(
         "section",
         "card continue",
+        rows.length ? lulu(finishedReading ? "finished" : resume ? "books" : "hello") : null,
         head("h3", resume ? "Continue reading" : "Start reading"),
         head("h2", first.title),
         el("p", "muted", first.en),
@@ -301,6 +331,7 @@ async function library() {
         ),
       ),
     );
+  finishedReading = false;
   main.append(kindTabs(counts), filters("Library"));
   for (const x of rows.slice(0, 25))
     main.append(
@@ -332,7 +363,10 @@ async function library() {
         ),
       ),
     );
-  if (!rows.length) main.append(head("p", "No matching readings"));
+  if (!rows.length) {
+    const pose = query ? "puzzled" : filter === "Unread" ? "nap" : "books";
+    main.append(row(lulu(pose), head("p", "No matching readings")));
+  }
   main.append(pages(rows));
   const box = el("section");
   main.append(box);
@@ -379,6 +413,7 @@ async function updateJobs(box) {
     summary.append(line);
   }
   if (jobs.some((j) => ["Generating", "Queued"].includes(j.status))) {
+    if (showLulu) summary.firstChild.after(lulu("thinking"));
     clearTimeout(jobTimer);
     jobTimer = setTimeout(
       () => updateJobs(box).catch((e) => notice(e.message)),
@@ -600,6 +635,7 @@ function drawReader() {
       "Mark as read",
       async () => {
         await api("status", { id: r.id, status: "Read" });
+        finishedReading = true;
         r.status = "Read";
         drawReader();
         notice("Read");
@@ -698,7 +734,10 @@ async function finish() {
     status: "Unread",
     page: 0,
   });
-  if (!rows.length) return go("Library");
+  if (!rows.length) {
+    finishedReading = true;
+    return go("Library");
+  }
   await openRead(rows[0].id);
 }
 function pageMenu() {
@@ -1009,7 +1048,8 @@ async function vocabulary() {
     list.append(b);
   }
   main.append(list, pages(d.rows));
-  if (!d.rows.length) main.append(head("p", "No matching words"));
+  if (!d.rows.length)
+    main.append(row(lulu(query ? "puzzled" : "nap"), head("p", "No matching words")));
 }
 function savedWords(saved) {
   return el(
@@ -1346,6 +1386,7 @@ async function settings() {
     head("h1", "Settings"),
     group(
       "Reading preferences",
+      mascotSetting(),
       choose("level", levels, "Reading level"),
       choose("edition", editions, "HSK edition"),
       field("English / 中文", language()),
@@ -1520,4 +1561,7 @@ async function init() {
   ({ p, editions, login, user, generation } = await api("settings"));
   await go("Library");
 }
-init().catch((e) => notice(e.message));
+const loading = setTimeout(() => {
+  if (showLulu && !main.childElementCount) main.append(lulu("peek"));
+}, 350);
+init().catch((e) => notice(e.message)).finally(() => clearTimeout(loading));

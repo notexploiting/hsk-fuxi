@@ -63,6 +63,8 @@ Familiar words|熟悉的词
 Known characters|认识的字
 No matching words|没有找到词语
 Reading preferences|阅读偏好
+Mascot setting only applies until reload|刷新后吉祥物设置将失效
+Show Lulu in this browser|在此浏览器中显示鹿鹿
 Reading level|阅读级别
 HSK edition|HSK 版本
 Reading generation|文章生成

@@ -23,8 +23,54 @@ header {
   flex-wrap: wrap;
 }
 .brand {
+  display: flex;
+  align-items: center;
+  gap: 6px;
   white-space: nowrap;
   font-size: 20px;
+}
+/* Each pose uses a 370px square of the original 1254px sheet, above its caption. */
+.lulu {
+  display: block;
+  width: 96px;
+  aspect-ratio: 1;
+  background: url("/lulu.png") no-repeat;
+  background-size: 338.919%;
+  mix-blend-mode: multiply;
+}
+.lulu.reading { background-position: 4.75% 0; }
+.lulu.hello { background-position: 48.42% 0; }
+.lulu.books { background-position: 95.02% 0; }
+.lulu.thinking { background-position: 4.75% 44.91%; }
+.lulu.finished { background-position: 48.42% 44.91%; }
+.lulu.nap { background-position: 95.02% 44.91%; }
+.lulu.puzzled { background-position: 4.75% 92.99%; }
+.lulu.night { background-position: 48.42% 92.99%; }
+.lulu.peek { background-position: 95.02% 92.99%; margin: 12vh auto; }
+.continue .lulu {
+  float: right;
+  width: clamp(72px, 16vw, 124px);
+  margin-left: 12px;
+}
+#signin {
+  display: grid;
+  gap: 16px;
+  max-width: 320px;
+  margin: 0 auto;
+}
+#signin h1 {
+  margin: 0;
+}
+#signin label {
+  display: grid;
+  min-width: 0;
+}
+#signin input {
+  min-width: 0;
+}
+#signin .lulu {
+  width: 144px;
+  justify-self: center;
 }
 main {
   max-width: 1040px;
@@ -79,6 +125,7 @@ fieldset {
   margin: 12px 0;
 }
 .continue {
+  display: flow-root;
   background: #fff;
   border-left: 4px solid var(--selection);
 }
