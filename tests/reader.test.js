@@ -4,15 +4,17 @@ import {
   mkdtempSync,
   rmSync,
   readFileSync,
+  readdirSync,
   writeFileSync,
   mkdirSync,
   cpSync,
   symlinkSync,
   statSync,
 } from "node:fs";
-import { spawn } from "node:child_process";
+import { spawn, spawnSync } from "node:child_process";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
+import { createHash } from "node:crypto";
 import { once } from "node:events";
 import { setTimeout as delay } from "node:timers/promises";
 import http from "node:http";
@@ -22,6 +24,17 @@ process.env.DATA_DIR = join(tmp, "unit");
 const { editions, membership, dictionary, tokenize, fold, align, prepare } =
   await import("../core.js");
 const adapters = await import("../providers.js");
+const {
+  downloadRecordings,
+  packs,
+  recording,
+  recordingsDir,
+  sentenceFile,
+  wordFile,
+} = await import("../recordings.js");
+const { castVoices, sentenceJobs, spelling, spokenText } = await import(
+  "../scripts/record.js"
+);
 const article = {
   title: "早上",
   english: "Morning",
@@ -53,7 +66,12 @@ async function start() {
   url = "http://127.0.0.1:" + n;
   child = spawn(process.execPath, ["server.js"], {
     cwd: join(tmp, "app"),
-    env: { ...process.env, DATA_DIR: join(tmp, "volume"), PORT: String(n) },
+    env: {
+      ...process.env,
+      DATA_DIR: join(tmp, "volume"),
+      PORT: String(n),
+      RECORDINGS_URL: "off",
+    },
     stdio: "inherit",
   });
   for (let i = 0; i < 100; i++) {
@@ -76,6 +94,7 @@ before(async () => {
     "language.js",
     "login.js",
     "providers.js",
+    "recordings.js",
     "server.js",
     "data",
     "package.json",
@@ -316,7 +335,7 @@ test("exposure, independent characters, FSRS, edition switch, backup restore and
   await api("status", { id, status: "Read" });
   await api("save", { edition: "fixture", level: 4 });
   assert.equal((await api("word", { w })).level, 4);
-  await api("key", { provider: "Azure", key: "NEVER-IN-EXPORT" });
+  await api("key", { provider: "OpenAI", key: "NEVER-IN-EXPORT" });
   const backup = await api("backup");
   assert.ok(!JSON.stringify(backup).includes("NEVER-IN-EXPORT"));
   assert.equal(
@@ -342,39 +361,104 @@ test("exposure, independent characters, FSRS, edition switch, backup restore and
   assert.equal(again.status, "Read");
   assert.equal((await api("word", { w })).level, 4);
 });
-test("Azure discovery, SSML escaping, voice and speed specific caching", async () => {
-  const original = global.fetch;
+test("recordings are found by reading, speaker and pinyin", async () => {
+  const folder = join(tmp, "volume/recordings");
+  mkdirSync(folder, { recursive: true });
+  const put = (file) => writeFileSync(join(folder, file), file);
+  const speech = async (body) => {
+    const res = await fetch(url + "/api/speech", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(body),
+    });
+    if (!res.ok) return (await res.json()).error;
+    assert.equal(res.headers.get("content-type"), "audio/mp4");
+    return res.text();
+  };
+  const grow = wordFile("长", "zhǎng"),
+    long = wordFile("长", "cháng"),
+    friend = wordFile("朋友", "péng you"),
+    line = sentenceFile("one", "妈妈", "真的。");
+  assert.notEqual(grow, long);
+  [grow, long, friend, line].forEach(put);
+  assert.equal(await speech({ text: "长", py: "zhǎng" }), grow);
+  assert.equal(await speech({ text: "长", py: "cháng" }), long);
+  // Another reading of 长 is never played in place of the one asked for.
+  assert.equal(await speech({ text: "长", py: "zhàng" }), "No recording");
+  assert.equal(await speech({ text: "长" }), "No recording");
+  // 朋友 has one reading, so it does not matter how its pinyin is written.
+  assert.equal(await speech({ text: "朋友", py: "péngyǒu" }), friend);
+  assert.equal(
+    await speech({ id: "one", speaker: "妈妈", text: "真的。" }),
+    line,
+  );
+  assert.equal(await speech({ id: "two", text: "真的。" }), "No recording");
+  assert.equal(await speech({ text: ["长"] }), "Invalid request");
+  assert.equal(wordFile("战略", "zhàn lu:è"), wordFile("战略", "zhànlüè"));
+});
+test("missing packs of recordings are downloaded once and checked", async () => {
+  const folder = join(tmp, "pack");
+  mkdirSync(folder);
+  writeFileSync(join(folder, "a.m4a"), "sound");
+  spawnSync("tar", ["-cf", join(folder, "one.tar"), "-C", folder, "a.m4a"]);
+  const bytes = readFileSync(join(folder, "one.tar"));
   let requests = 0;
+  const files = http.createServer((req, res) => {
+    requests++;
+    res.end(req.url === "/packs/one.tar" ? bytes : "damaged");
+  });
+  process.env.RECORDINGS_URL = `http://127.0.0.1:${await port(files)}/packs`;
+  const sum = createHash("sha256").update(bytes).digest("hex");
+  const saved = packs.splice(0);
   try {
-    adapters.saveKey("Azure", "fixture");
-    const p = { region: "eastus", voice: "zh-CN-XiaoxiaoNeural", speed: 1 };
-    global.fetch = async (url, opts) => {
-      requests++;
-      assert.equal(opts.headers["Ocp-Apim-Subscription-Key"], "fixture");
-      if (url.endsWith("/list"))
-        return Response.json([
-          { ShortName: p.voice, Locale: "zh-CN" },
-          { ShortName: "English", Locale: "en-US" },
-        ]);
-      assert.ok(opts.body.includes("你 &amp; 我"));
-      assert.ok(opts.body.includes(p.voice));
-      return new Response("fixture-mp3");
-    };
-    assert.equal((await adapters.azure(p))[0].name, p.voice);
-    assert.equal(
-      (await adapters.azure(p, "你 & 我")).toString(),
-      "fixture-mp3",
-    );
-    await adapters.azure(p, "你 & 我");
-    assert.equal(requests, 2);
-    p.speed = 0.75;
-    await adapters.azure(p, "你 & 我");
-    p.voice = "zh-CN-YunxiNeural";
-    await adapters.azure(p, "你 & 我");
-    assert.equal(requests, 4);
+    packs.push({ file: "one.tar", size: bytes.length, sha256: sum });
+    await downloadRecordings();
+    await downloadRecordings();
+    assert.equal(requests, 1);
+    assert.equal(String(recording("a.m4a")), "sound");
+    packs.push({ file: "two.tar", size: 7, sha256: sum });
+    await assert.rejects(downloadRecordings(), /differs/);
+    assert.deepEqual(readdirSync(recordingsDir).sort(), [
+      "a.m4a",
+      "one.tar.txt",
+    ]);
   } finally {
-    global.fetch = original;
+    packs.splice(0, packs.length, ...saved);
+    delete process.env.RECORDINGS_URL;
+    files.close();
   }
+});
+test("words to record are spelled so that only one reading is possible", () => {
+  assert.equal(spelling("长", "zhǎng"), "掌");
+  assert.equal(spelling("长", "cháng"), "常");
+  assert.equal(spelling("书", "shū"), "书");
+  assert.equal(spelling("学习", "xué xí"), "学习");
+  assert.equal(spelling("播种", "bō zhòng"), "播众");
+  assert.equal(spelling("朋友", "péng you"), "朋友");
+  assert.equal(spokenText("放进去了 😂[捂脸]"), "放进去了");
+  assert.equal(spokenText("（笑）你好。", "小月"), "你好。");
+  assert.equal(spokenText("她来了（没带伞）。"), "她来了（没带伞）。");
+  const cast = castVoices(["妈妈", "我", "爸爸"]);
+  assert.equal(new Set(cast.values()).size, 3);
+  const [first, second] = sentenceJobs([
+    {
+      id: "x",
+      paragraphs: [[{ zh: "你好。" }, { zh: "你好。", speaker: "爸爸" }]],
+    },
+  ]);
+  assert.equal(first.voice, "Vivian");
+  assert.notEqual(first.file, second.file);
+});
+test("a backup from before the recordings can be restored", async () => {
+  const backup = await api("backup"),
+    old = structuredClone(backup);
+  old.settings.push(
+    { k: "engine", v: '"Azure"' },
+    { k: "region", v: '"eastus"' },
+    { k: "voices", v: '{"Device":"x"}' },
+  );
+  await api("restore", old);
+  assert.deepEqual(await api("backup"), backup);
 });
 test("cancel a running batch without committing a late provider response", async () => {
   await api("save", { edition: "2.0" });
@@ -405,7 +489,7 @@ test("indexed phrase search, short Hanzi search, invalid restore rolls back", as
   await assert.rejects(api("restore", bad));
   assert.deepEqual(await api("backup"), previous);
 });
-test("a model stays with its provider and a voice with its engine", async () => {
+test("a model stays with its provider", async () => {
   await api("save", { provider: "Ollama", model: "qwen", voice: "device-id" });
   let p = await api("save", { provider: "Claude" });
   assert.equal(p.model, "");
@@ -414,11 +498,6 @@ test("a model stays with its provider and a voice with its engine", async () => 
   assert.equal(p.model, "qwen");
   p = await api("save", { provider: "Claude" });
   assert.equal(p.model, "claude-model");
-  p = await api("save", { engine: "Azure" });
-  assert.equal(p.voice, "");
-  await api("save", { voice: "zh-CN-XiaoxiaoNeural" });
-  p = await api("save", { engine: "Device" });
-  assert.equal(p.voice, "device-id");
   p = await api("save", { provider: "Ollama", model: "chosen" });
   assert.equal(p.model, "chosen");
   const backup = await api("backup");

@@ -9,7 +9,7 @@ import { setTimeout as delay } from "node:timers/promises";
 import http from "node:http";
 
 const data = mkdtempSync(join(tmpdir(), "fuxi-login-"));
-const env = { ...process.env, DATA_DIR: data };
+const env = { ...process.env, DATA_DIR: data, RECORDINGS_URL: "off" };
 delete env.REQUIRE_LOGIN;
 const password = "correct horse battery";
 let child, url;

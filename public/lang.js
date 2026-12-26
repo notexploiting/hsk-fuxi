@@ -319,33 +319,21 @@ export const strings={
     "普通话语音",
     7
   ],
-  "Speech engine": [
-    "语音引擎",
-    7
-  ],
-  "Device": [
+  "Device voice": [
     "设备语音",
     7
   ],
-  "Azure receives the text you play.": [
-    "播放的文字会发送到 Azure。",
+  "Used when there is no recording.": [
+    "没有录音时使用。",
     7
   ],
-  "Azure region": [
-    "Azure 区域",
-    6
-  ],
-  "Voice": [
-    "声音",
-    3
+  "Also": [
+    "也读",
+    2
   ],
   "Select a voice": [
     "选择声音",
     3
-  ],
-  "List voices": [
-    "列出声音",
-    7
   ],
   "Speed": [
     "语速",
@@ -381,14 +369,6 @@ export const strings={
   ],
   "Install a Mandarin speech voice in device settings.": [
     "请在设备设置中安装普通话语音。",
-    7
-  ],
-  "Azure unavailable. Playing a device voice.": [
-    "Azure 暂不可用，正在使用设备语音。",
-    7
-  ],
-  "Azure unavailable. Install a Mandarin device voice for fallback.": [
-    "Azure 暂不可用。请安装普通话设备语音以便离线播放。",
     7
   ],
   "Playback failed": [
@@ -445,14 +425,6 @@ export const strings={
   ],
   "Invalid request": [
     "请求无效",
-    7
-  ],
-  "Configure Azure region and key": [
-    "请设置 Azure 区域和密钥",
-    7
-  ],
-  "Select a Mandarin voice": [
-    "请选择普通话语音",
     7
   ],
   "Choose 1–50 readings": [
@@ -587,12 +559,12 @@ export const strings={
     "添加用户",
     7
   ],
-  "AI and speech services": [
-    "AI 和语音服务",
+  "AI services": [
+    "AI 服务",
     7
   ],
-  "Optional. The library and device voices work without these.": [
-    "可以不设置。不用这些服务，也可以阅读和使用设备语音。",
+  "Optional. The library and its recordings work without these.": [
+    "可以不设置。不用这些服务，也可以阅读文章和听录音。",
     7
   ],
   "Use at least 8 characters": [

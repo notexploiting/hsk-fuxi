@@ -1,0 +1,26 @@
+{
+  "narrator": "Vivian",
+  "word": "Vivian",
+  "young": { "female": ["Vivian", "Serena"], "male": ["Dylan", "Uncle_Fu"] },
+  "old": { "female": ["Serena", "Vivian"], "male": ["Uncle_Fu", "Dylan"] },
+  "speakers": {
+    "我": "young female",
+    "妈": "old female", "妈妈": "old female", "陈浩妈": "old female",
+    "奶奶": "old female", "阿姨": "old female", "王姐": "old female",
+    "爸": "old male", "爸爸": "old male", "陈浩爸": "old male",
+    "爷爷": "old male", "老板": "old male", "医生": "old male",
+    "李经理": "old male", "张经理": "old male", "王老师": "old female",
+    "姐姐": "young female", "妹妹": "young female", "女儿": "young female",
+    "小红": "young female", "小美": "young female", "小月": "young female",
+    "小雨": "young female", "小雪": "young female", "白小雪": "young female",
+    "小白": "young female", "小林": "young female", "林悦": "young female",
+    "李月": "young female", "何佳": "young female", "服务员": "young female",
+    "大家": "young female", "大明、小红": "young female",
+    "哥哥": "young male", "弟弟": "young male", "同事": "young male",
+    "客人": "young male", "大明": "young male", "大海": "young male",
+    "大刘": "young male", "大朋": "young male", "小东": "young male",
+    "小马": "young male", "小周": "young male", "小高": "young male",
+    "周宁": "young male", "周明": "young male", "李文": "young male",
+    "王东": "young male", "陈浩": "young male", "马天明": "young male"
+  }
+}

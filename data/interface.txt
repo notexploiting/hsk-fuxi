@@ -78,13 +78,10 @@ Saved|已保存
 Test connection and list models|测试连接并列出模型
 Connection successful|连接成功
 Mandarin audio|普通话语音
-Speech engine|语音引擎
-Device|设备语音
-Azure receives the text you play.|播放的文字会发送到 Azure。
-Azure region|Azure 区域
-Voice|声音
+Device voice|设备语音
+Used when there is no recording.|没有录音时使用。
+Also|也读
 Select a voice|选择声音
-List voices|列出声音
 Speed|语速
 Preview voice|试听声音
 Learner backup|学习数据备份
@@ -94,8 +91,6 @@ Choose a backup file|请先选择备份文件
 Replace readings and progress with this backup?|用此备份替换文章和学习进度吗？
 Restore|恢复
 Install a Mandarin speech voice in device settings.|请在设备设置中安装普通话语音。
-Azure unavailable. Playing a device voice.|Azure 暂不可用，正在使用设备语音。
-Azure unavailable. Install a Mandarin device voice for fallback.|Azure 暂不可用。请安装普通话设备语音以便离线播放。
 Playback failed|播放失败
 Queued|排队中
 Generating|正在生成
@@ -110,8 +105,6 @@ Invalid reading format|文章格式无效
 Interrupted before completion|任务中断
 Request failed|请求失败
 Invalid request|请求无效
-Configure Azure region and key|请设置 Azure 区域和密钥
-Select a Mandarin voice|请选择普通话语音
 Choose 1–50 readings|请选择一到五十篇文章
 Reading unavailable|找不到文章
 Origin rejected|来源不受支持
@@ -145,8 +138,8 @@ Remove|删除
 Remove this person?|删除这个用户吗？
 Their progress and readings will be deleted.|对方的学习进度和文章会被删除。
 Add user|添加用户
-AI and speech services|AI 和语音服务
-Optional. The library and device voices work without these.|可以不设置。不用这些服务，也可以阅读和使用设备语音。
+AI services|AI 服务
+Optional. The library and its recordings work without these.|可以不设置。不用这些服务，也可以阅读文章和听录音。
 Use at least 8 characters|密码至少要有八个字符
 Choose a username|请填写用户名
 That username is taken|这个用户名已经有人用了

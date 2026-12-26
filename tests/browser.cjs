@@ -1,6 +1,65 @@
 const { chromium } = require("playwright-core"),
   assert = require("node:assert/strict"),
   { readFileSync } = require("node:fs");
+// One second of silence.
+function silence() {
+  const wav = Buffer.alloc(44 + 16000);
+  wav.write("RIFF", 0);
+  wav.writeUInt32LE(wav.length - 8, 4);
+  wav.write("WAVEfmt ", 8);
+  wav.writeUInt32LE(16, 16);
+  wav.writeUInt16LE(1, 20);
+  wav.writeUInt16LE(1, 22);
+  wav.writeUInt32LE(8000, 24);
+  wav.writeUInt32LE(16000, 28);
+  wav.writeUInt16LE(2, 32);
+  wav.writeUInt16LE(16, 34);
+  wav.write("data", 36);
+  wav.writeUInt32LE(16000, 40);
+  return wav;
+}
+// Plays the open reading with stand-ins for the recordings.
+async function recordedPlayback(page, button) {
+  const open = async () => {
+    await page.reload();
+    await button("Continue reading").click();
+    await page.locator(".sentence").first().waitFor();
+  };
+  const requests = [];
+  await page.route("**/api/speech", (route) => {
+    requests.push(route.request().postDataJSON());
+    return route.fulfill({ contentType: "audio/wav", body: silence() });
+  });
+  const until = async (n) => {
+    for (let i = 0; i < 100 && requests.length < n; i++)
+      await page.waitForTimeout(20);
+    assert.ok(requests.length >= n, "Speech request " + n + " is missing");
+  };
+  await open();
+  const sentences = page.locator(".sentence");
+  const playing = (id) => page.locator(".playing[id='" + id + "']").waitFor();
+  const [one, two] = [
+    await sentences.nth(0).getAttribute("id"),
+    await sentences.nth(1).getAttribute("id"),
+  ];
+  await button("Play reading").click();
+  // The second sentence is requested while the first is still playing.
+  await until(2);
+  await playing(one);
+  await playing(two);
+  // A word interrupts the reading. Resume returns to the same sentence.
+  await sentences.nth(1).locator(".token").first().click();
+  await page.waitForFunction(() => !document.querySelector(".playing"));
+  await button("Close").click();
+  assert.ok(requests.some((x) => !x.id && x.py));
+  await button("Resume").click();
+  await playing(two);
+  await button("Stop").click();
+  assert.equal(await page.locator(".playing").count(), 0);
+  await sentences.nth(1).click({ position: { x: 2, y: 2 } });
+  await page.unroute("**/api/speech");
+  await open();
+}
 (async () => {
   const browser = await chromium.launch({
     executablePath: process.env.CHROMIUM,
@@ -57,12 +116,12 @@ const { chromium } = require("playwright-core"),
       await button("Open reading").waitFor();
       await page.reload();
       await button("Settings").click();
-      await page.getByText("AI and speech services").waitFor();
+      await page.getByText("AI services").waitFor();
       const account = page.locator("fieldset", { hasText: "Change password" });
       await account.getByRole("textbox", { name: "Username" }).fill("Boss");
       await account.getByRole("button", { name: "Save", exact: true }).click();
       await page.getByText("Saved", { exact: true }).waitFor();
-      await page.getByText("AI and speech services").click();
+      await page.getByText("AI services").click();
       await page.locator('input[aria-label="Model ID"]').fill("test-model");
       await button("Save model").click();
       await sel("Provider").selectOption("OpenAI");
@@ -83,7 +142,7 @@ const { chromium } = require("playwright-core"),
       assert.equal(await button("Generate readings").count(), 0);
       await button("Settings").click();
       await button("Change password").waitFor();
-      assert.equal(await page.getByText("AI and speech services").count(), 0);
+      assert.equal(await page.getByText("AI services").count(), 0);
       assert.equal(await button("Add user").count(), 0);
       await button("Sign out").click();
 
@@ -155,6 +214,12 @@ const { chromium } = require("playwright-core"),
     assert.equal(await page.locator("header").isVisible(), false);
     await page.locator("article .word").nth(3).click();
     await page.locator("#gloss strong").waitFor();
+    // Selecting a word says it, with the device voice when it has no recording.
+    await page.waitForFunction(
+      () =>
+        window.spoken.join() ===
+        document.querySelector("#gloss strong").textContent,
+    );
     await page
       .locator("#gloss")
       .getByRole("button", { name: "Show translation" })
@@ -192,6 +257,19 @@ const { chromium } = require("playwright-core"),
     assert.ok(word.y + word.height <= (await smell.boundingBox()).y);
     assert.match(await smell.locator("p").first().innerText(), /smell/);
     assert.doesNotMatch(await smell.innerText(), /news/);
+    // 还 is hái here. The lookup also gives huán.
+    await page
+      .locator(".word")
+      .filter({ hasText: /^还$/ })
+      .first()
+      .click();
+    await smell.getByText("Also huán").waitFor();
+    await smell.getByRole("button", { name: "Play word huán" }).click();
+    await page
+      .locator(".line", { hasText: "闻起来" })
+      .locator(".word", { hasText: "闻" })
+      .click();
+    await smell.getByText("闻起来 = ").waitFor();
     const save = smell.getByRole("button", { name: "Save for Anki" });
     await save.click();
     await smell.getByText("已存").waitFor();
@@ -257,7 +335,8 @@ const { chromium } = require("playwright-core"),
     await button("Undo known").waitFor();
     await button("Close").click();
     await second.getByRole("button", { name: "Play sentence" }).click();
-    await page.waitForFunction(() => window.spoken.length === 1);
+    await page.waitForFunction(() => window.spoken.at(-1).includes("自行车"));
+    await recordedPlayback(page, button);
     await button("Back to library").click();
     await button("Continue reading").click();
     assert.equal(
@@ -283,18 +362,9 @@ const { chromium } = require("playwright-core"),
     await page.getByText("Words to mark as known: 1").waitFor();
     await button("Mark as known").click();
     await page.getByText("Saved", { exact: true }).waitFor();
-    await sel("Voice").selectOption("other");
+    await sel("Device voice").selectOption("other");
     await button("Preview voice").click();
     await page.waitForFunction(() => window.selected.at(-1) === "other");
-    await page.getByText("AI and speech services").click();
-    await sel("Speech engine").selectOption("Azure");
-    await button("Preview voice").click();
-    await page.waitForFunction(() => window.selected.at(-1) === "fixture");
-    await page
-      .getByText("Azure unavailable. Playing a device voice.")
-      .waitFor();
-    await sel("Speech engine").selectOption("Device");
-    await sel("Voice").waitFor();
     await page.evaluate(() => {
       speechSynthesis.getVoices = () => [];
       speechSynthesis.onvoiceschanged();
