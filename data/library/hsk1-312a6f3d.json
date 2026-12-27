@@ -1,0 +1,43 @@
+{
+  "id": "hsk1-312a6f3d",
+  "level": 1,
+  "style": "story",
+  "topic": "一杯茶",
+  "title": "一杯茶",
+  "english": "A Cup of Tea",
+  "agents": {
+    "writer": "qwen",
+    "editor": "codex",
+    "translator": "codex",
+    "pinyin": [
+      "qwen",
+      "codex"
+    ],
+    "auditor": "claude",
+    "meanings": [
+      "codex",
+      "qwen"
+    ]
+  },
+  "paragraphs": [
+    [
+      {"zh":"今天上午，一个学生去学校看老师。","en":"This morning, a student went to school to see a teacher.","words":[["今天","jīn tiān","today","today"],["上午","shàng wǔ","morning","morning"],["一","yí","a","a (article)"],["个","gè","(measure word for people)","(classifier used before a noun that has no specific classifier)"],["学生","xué sheng","student","student"],["去","qù","to go to","to go to (a place)"],["学校","xué xiào","school","school"],["看","kàn","to visit","to visit; to call on"],["老师","lǎo shī","teacher","teacher"]]},
+      {"zh":"学生买了一杯茶，想请老师喝。","en":"The student bought a cup of tea and wanted to offer it to the teacher.","words":[["学生","xué sheng","student","student"],["买","mǎi","to buy","to buy"],["了","le","(completed action)","(completed action marker)"],["一","yì","a","a (article)"],["杯","bēi","(measure word for cupfuls)","classifier for certain containers of liquids: glass, cup"],["茶","chá","tea","tea"],["想","xiǎng","to want to","to desire; to want (to)"],["请","qǐng","to treat","to treat (to a meal etc)"],["老师","lǎo shī","teacher","teacher"],["喝","hē","to drink","to drink"]]},
+      {"zh":"老师说：“谢谢，我不喝茶，我喜欢喝水。”","en":"The teacher said: \"Thank you, I don't drink tea, I like drinking water.\"","words":[["老师","lǎo shī","teacher","teacher"],["说","shuō","to say","to speak; to talk; to say"],["谢谢","xiè xie","thank you","thank you"],["我","wǒ","I","I; me; my"],["不","bù","not","(bound form) not; un-"],["喝","hē","to drink","to drink"],["茶","chá","tea","tea"],["我","wǒ","I","I; me; my"],["喜欢","xǐ huan","to like","to like; to be fond of"],["喝","hē","to drink","to drink"],["水","shuǐ","water","water"]]},
+      {"zh":"学生没听见老师说什么。他说：“老师，请喝茶！”","en":"The student didn't hear what the teacher said. He said, \"Teacher, please have some tea!\"","words":[["学生","xué sheng","student","student"],["没","méi","(negates a past action)","(negative prefix for verbs) have not; not"],["听见","tīng jiàn","to hear","to hear"],["老师","lǎo shī","teacher","teacher"],["说","shuō","to say","to speak; to talk; to say"],["什么","shén me","what","what?"],["他","tā","he","he; him (used for either sex when the sex is unknown or unimportant)"],["说","shuō","to say","to speak; to talk; to say"],["老师","lǎo shī","teacher","teacher"],["请","qǐng","please","please (do sth)"],["喝","hē","to drink","to drink"],["茶","chá","tea","tea"]]}
+    ],
+    [
+      {"zh":"老师看了看学生，喝了些茶。","en":"The teacher looked at the student for a moment and drank some tea.","words":[["老师","lǎo shī","teacher","teacher"],["看","kàn","to look at","to see; to look at"],["了","le","(completed action)","(completed action marker)"],["看","kan","to look at","to see; to look at"],["学生","xué sheng","student","student"],["喝","hē","to drink","to drink"],["了","le","(completed action)","(completed action marker)"],["些","xiē","some","classifier indicating a small amount or small number greater than 1: some, a few, several"],["茶","chá","tea","tea"]],"phrases":[["看了看","to look briefly at"]]},
+      {"zh":"学生说：“老师，茶好喝吗？”","en":"The student asked, \"Teacher, does the tea taste good?\"","words":[["学生","xué sheng","student","student"],["说","shuō","to say","to speak; to talk; to say"],["老师","lǎo shī","teacher","teacher"],["茶","chá","tea","tea"],["好","hǎo","good to","(before a verb) good to"],["喝","hē","to drink","to drink"],["吗","ma","(yes-or-no question)","(question particle for \"yes-no\" questions)"]],"phrases":[["好喝","to taste good"]]},
+      {"zh":"老师说：“很好喝，谢谢你！”","en":"The teacher said: \"Very good, thank you!\"","words":[["老师","lǎo shī","teacher","teacher"],["说","shuō","to say","to speak; to talk; to say"],["很","hěn","very","very"],["好","hǎo","good to","(before a verb) good to"],["喝","hē","to drink","to drink"],["谢谢","xiè xie","to thank","to thank"],["你","nǐ","you","you (informal, as opposed to courteous 您)"]],"phrases":[["好喝","to taste good"]]},
+      {"zh":"学生很高兴，说：“老师，明天我请你喝两杯茶！”","en":"The student was very happy and said, \"Teacher, tomorrow I'll treat you to two cups of tea!\"","words":[["学生","xué sheng","student","student"],["很","hěn","very","very"],["高兴","gāo xìng","happy","happy"],["说","shuō","to say","to speak; to talk; to say"],["老师","lǎo shī","teacher","teacher"],["明天","míng tiān","tomorrow","tomorrow"],["我","wǒ","I","I; me; my"],["请","qǐng","to treat","to treat (to a meal etc)"],["你","nǐ","you","you (informal, as opposed to courteous 您)"],["喝","hē","to drink","to drink"],["两","liǎng","two","two"],["杯","bēi","(measure word for cupfuls)","classifier for certain containers of liquids: glass, cup"],["茶","chá","tea","tea"]]}
+    ]
+  ],
+  "notes": [
+      {"zh":"去学校看老师","en":"Putting 看老师 after 去学校 tells us why the student went to school."},
+      {"zh":"请老师喝","en":"Here 请 introduces an offer, and the tea is understood from the first half of the sentence."},
+      {"zh":"没听见老师说什么","en":"Here 什么 introduces what the teacher said as the thing the student didn't hear."},
+      {"zh":"看了看","en":"Repeating 看 with 了 in between makes the look brief."},
+      {"zh":"好喝吗","en":"好喝 describes a drink that tastes good, and 吗 turns it into a yes-or-no question."}
+  ]
+}

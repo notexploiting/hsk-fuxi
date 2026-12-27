@@ -1,0 +1,43 @@
+{
+  "id": "hsk2-d693c1df",
+  "level": 2,
+  "style": "dialogue",
+  "topic": "你在看什么？",
+  "title": "你在看什么？",
+  "english": "What are you looking at?",
+  "agents": {
+    "writer": "qwen",
+    "editor": "codex",
+    "translator": "codex",
+    "pinyin": [
+      "qwen",
+      "codex"
+    ],
+    "auditor": "claude",
+    "meanings": [
+      "codex",
+      "qwen"
+    ]
+  },
+  "paragraphs": [
+    [
+      {"speaker":"甲","zh":"今天天气真好，下了公共汽车你想做什么？","en":"The weather is really nice today. What do you want to do after we get off the bus?","words":[["今天","jīn tiān","today","today"],["天气","tiān qì","weather","weather"],["真","zhēn","really","really"],["好","hǎo","nice","good"],["下","xià","to get off"],["了","le","(completed action)","(completed action marker)"],["公共汽车","gōng gòng qì chē","bus","bus"],["你","nǐ","you","you (informal, as opposed to courteous 您)"],["想","xiǎng","to want to","to desire; to want (to)"],["做","zuò","to do","to do; to engage in; to hold (a party etc)"],["什么","shén me","what","what?"]]},
+      {"speaker":"乙","zh":"嗯……","en":"Mm...","words":[["嗯","ǹg","mm (hesitation)","(nonverbal grunt as interjection)"]]},
+      {"speaker":"甲","zh":"你怎么不说话？","en":"Why aren't you talking?","words":[["你","nǐ","you","you (informal, as opposed to courteous 您)"],["怎么","zěn me","why","why?"],["不","bù","not","(bound form) not; un-"],["说话","shuō huà","to talk","to talk"]]},
+      {"speaker":"乙","zh":"我在看……","en":"I'm looking at...","words":[["我","wǒ","I","I; me; my"],["在","zài","(action in progress)","(used before a verb to indicate an action in progress)"],["看","kàn","to look at","to see; to look at"]]}
+    ],
+    [
+      {"speaker":"甲","zh":"看什么呢？我说话你都不回答。","en":"What are you looking at? I'm talking to you and you won't even answer.","words":[["看","kàn","to look at","to see; to look at"],["什么","shén me","what","what?"],["呢","ne","(softens the question)"],["我","wǒ","I","I; me; my"],["说话","shuō huà","to talk","to talk"],["你","nǐ","you","you (informal, as opposed to courteous 您)"],["都","dōu","even","(used for emphasis) even"],["不","bù","not","(bound form) not; un-"],["回答","huí dá","to answer","to reply; to answer"]],"phrases":[["都不","not even"]]},
+      {"speaker":"乙","zh":"对不起，我在看那只白猫，真漂亮！","en":"Sorry, I was looking at that white cat. It's so pretty!","words":[["对不起","duì bu qǐ","I'm sorry","I'm sorry; excuse me; I beg your pardon"],["我","wǒ","I","I; me; my"],["在","zài","(action in progress)","(used before a verb to indicate an action in progress)"],["看","kàn","to look at","to see; to look at"],["那","nà","that","(specifier) that; the; those (colloquial pr. [nèi])"],["只","zhī","(measure word for animals)","classifier for birds and certain animals, one of a pair, some utensils, vessels etc"],["白","bái","white","white"],["猫","māo","cat","cat"],["真","zhēn","really","really"],["漂亮","piào liang","pretty","pretty"]]},
+      {"speaker":"甲","zh":"猫？公共汽车上怎么会有猫？","en":"A cat? How can there be a cat on the bus?","words":[["猫","māo","cat","cat"],["公共汽车","gōng gòng qì chē","bus","bus"],["上","shàng","on","(noun suffix) on; above"],["怎么","zěn me","how","how?"],["会","huì","could","to be likely to; to be sure to"],["有","yǒu","there is","to have; there is"],["猫","māo","cat","cat"]],"phrases":[["怎么会","how could it be that…?"]]},
+      {"speaker":"乙","zh":"你看，它就在你后面坐着呢。","en":"Look, it's sitting right behind you.","words":[["你","nǐ","you","you (informal, as opposed to courteous 您)"],["看","kàn","to look","to see; to look at"],["它","tā","it","it"],["就","jiù","right","(same as 是) merely; nothing else but; simply; just; precisely; exactly"],["在","zài","(introduces the location)","(of sb or sth) to be (located) at"],["你","nǐ","you","you (informal, as opposed to courteous 您)"],["后面","hòu mian","behind","behind; near the end; at the back"],["坐","zuò","to sit","to sit"],["着","zhe","(ongoing state)","aspect particle indicating action in progress or ongoing state"],["呢","ne","(indicates an ongoing state)","(at the end of a declarative sentence) particle indicating continuation of a state or action"]]}
+    ]
+  ],
+  "notes": [
+      {"zh":"下了公共汽车你想做什么？","en":"Here 了 marks getting off the bus as something that will be complete before the next activity begins."},
+      {"zh":"我说话你都不回答。","en":"Here 都 adds emphasis to the negative, giving the sense of “you won't even answer.”"},
+      {"zh":"公共汽车上怎么会有猫？","en":"怎么会 expresses surprise that there could be a cat on the bus."},
+      {"zh":"它就在你后面坐着呢。","en":"就 emphasizes the exact location, so 就在你后面 means “right behind you.”"},
+      {"zh":"坐着呢","en":"着 shows that the cat is still sitting there, and 呢 draws attention to what’s happening now."}
+  ]
+}

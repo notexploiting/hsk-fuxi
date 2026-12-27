@@ -440,6 +440,9 @@ test("words to record are spelled so that only one reading is possible", () => {
   assert.equal(spokenText("她来了（没带伞）。"), "她来了（没带伞）。");
   const cast = castVoices(["妈妈", "我", "爸爸"]);
   assert.equal(new Set(cast.values()).size, 3);
+  const dialogue = castVoices(["乙", "甲"]);
+  assert.equal(dialogue.get("甲"), "Vivian");
+  assert.equal(dialogue.get("乙"), "Dylan");
   const [first, second] = sentenceJobs([
     {
       id: "x",

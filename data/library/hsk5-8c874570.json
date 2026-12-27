@@ -1,0 +1,40 @@
+{
+  "id": "hsk5-8c874570",
+  "level": 5,
+  "style": "dialogue",
+  "topic": "先交两百件",
+  "title": "先交两百件",
+  "english": "Delivering Two Hundred Items First",
+  "agents": {
+    "writer": "qwen",
+    "editor": "codex",
+    "translator": "codex",
+    "pinyin": [
+      "pinyin-pro",
+      "codex"
+    ],
+    "auditor": "claude",
+    "meanings": [
+      "codex"
+    ]
+  },
+  "paragraphs": [
+    [
+      {"speaker":"甲","zh":"对方又打电话来了，问咱们能不能接这批货。","en":"They called again to ask if we can take on this order.","words":[["对方","duì fāng","the other party"],["又","yòu","again"],["打电话","dǎ diàn huà","to call"],["来","lái","indicates an incoming call"],["了","le","marks the new event"],["问","wèn","to ask"],["咱们","zán men","we, including the listener"],["能","néng","can"],["不","bu","negation in a yes-or-no question"],["能","néng","can"],["接","jiē","to take on"],["这","zhè","this"],["批","pī","batch"],["货","huò","goods"]]},
+      {"speaker":"乙","zh":"下个星期就要一千件，硬赶出来，质量怎么保证？","en":"They need a thousand pieces as early as next week. How can we guarantee quality if we rush them out like that?","words":[["下","xià","next"],["个","gè","measure word for weeks"],["星期","xīng qī","week"],["就","jiù","as early as"],["要","yào","to need"],["一","yì","one"],["千","qiān","thousand"],["件","jiàn","measure word for items"],["硬","yìng","by pushing beyond capacity"],["赶","gǎn","to rush"],["出来","chū lái","to completion"],["质量","zhì liàng","quality"],["怎么","zěn me","how"],["保证","bǎo zhèng","to guarantee"]]},
+      {"speaker":"甲","zh":"我问过了，他们新店开业那天其实只需要两百件。","en":"I asked. They actually only need two hundred pieces the day their new store opens.","words":[["我","wǒ","I"],["问","wèn","to ask"],["过","guo","marks the action as already completed"],["了","le","indicates this is already done"],["他们","tā men","their"],["新","xīn","new"],["店","diàn","store"],["开业","kāi yè","to open for business"],["那","nà","that"],["天","tiān","day"],["其实","qí shí","actually"],["只","zhǐ","only"],["需要","xū yào","to need"],["两","liǎng","two"],["百","bǎi","hundred"],["件","jiàn","measure word for items"]]},
+      {"speaker":"乙","zh":"那他们为什么急着要剩下的八百件？","en":"Then why are they in such a hurry to get the other eight hundred?","words":[["那","nà","then"],["他们","tā men","they"],["为什么","wèi shén me","why"],["急","jí","to be in a hurry"],["着","zhe","marks an ongoing state"],["要","yào","to want"],["剩下","shèng xià","to be left"],["的","de","links remaining to the items"],["八","bā","eight"],["百","bǎi","hundred"],["件","jiàn","measure word for items"]]}
+    ],
+    [
+      {"speaker":"甲","zh":"他们想一次拿到，省得多付一笔运费。","en":"They want everything in one delivery to avoid an extra shipping charge.","words":[["他们","tā men","they"],["想","xiǎng","to want"],["一","yí","one"],["次","cì","time"],["拿到","ná dào","to receive"],["省得","shěng de","to avoid"],["多","duō","extra"],["付","fù","to pay"],["一","yì","one"],["笔","bǐ","measure word for sums of money"],["运费","yùn fèi","shipping charge"]]},
+      {"speaker":"乙","zh":"要是咱们出这笔运费呢？","en":"What if we cover that shipping charge?","words":[["要是","yào shi","what if"],["咱们","zán men","we"],["出","chū","to pay"],["这","zhè","this"],["笔","bǐ","measure word for sums of money"],["运费","yùn fèi","shipping charge"],["呢","ne","invites a response"]]},
+      {"speaker":"甲","zh":"我算过了，比大家周末加班还便宜。","en":"I've done the math. It's even cheaper than having everyone work overtime this weekend.","words":[["我","wǒ","I"],["算","suàn","to calculate"],["过","guo","marks the action as already completed"],["了","le","indicates the calculation is done"],["比","bǐ","than"],["大家","dà jiā","everyone"],["周末","zhōu mò","weekend"],["加班","jiā bān","to work overtime"],["还","hái","even"],["便宜","pián yi","cheap"]]},
+      {"speaker":"乙","zh":"那我现在就给他们打电话，问问他们愿不愿意分两次收货。","en":"Then I'll call them right now and see if they'd be willing to take two deliveries.","words":[["那","nà","then"],["我","wǒ","I"],["现在","xiàn zài","now"],["就","jiù","right away"],["给","gěi","to"],["他们","tā men","them"],["打电话","dǎ diàn huà","to call"],["问问","wèn wen","to ask briefly"],["他们","tā men","they"],["愿","yuàn","willing"],["不","bu","negation in a yes-or-no question"],["愿意","yuàn yì","willing"],["分","fēn","to split into"],["两","liǎng","two"],["次","cì","occasions"],["收货","shōu huò","to receive goods"]]}
+    ]
+  ],
+  "notes": [
+      {"zh":"硬赶出来","en":"硬 suggests pushing production beyond what the factory can comfortably manage."},
+      {"zh":"省得多付一笔运费","en":"省得 introduces the expense the customer wants to avoid."},
+      {"zh":"要是咱们出这笔运费呢","en":"要是…呢 asks the listener to consider a possible solution."}
+  ]
+}

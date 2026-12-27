@@ -1,0 +1,40 @@
+{
+  "id": "hsk5-22b7022a",
+  "level": 5,
+  "style": "diary",
+  "topic": "第一次带实习生",
+  "title": "第一次带实习生",
+  "english": "My First Time Supervising an Intern",
+  "agents": {
+    "writer": "qwen",
+    "editor": "codex",
+    "translator": "codex",
+    "pinyin": [
+      "pinyin-pro",
+      "codex"
+    ],
+    "auditor": "claude",
+    "meanings": [
+      "codex"
+    ]
+  },
+  "paragraphs": [
+    [
+      {"zh":"上个月来了个实习生，领导让我带她。","en":"An intern joined us last month, and my boss asked me to supervise her.","words":[["上个月","shàng gè yuè","last month"],["来","lái","to arrive"],["了","le","marks a completed event"],["个","gè","measure word for people"],["实习生","shí xí shēng","intern"],["领导","lǐng dǎo","boss"],["让","ràng","to ask someone to"],["我","wǒ","me"],["带","dài","to supervise"],["她","tā","her"]]},
+      {"zh":"我怕她做错，每件事都说得特别细，连先做什么后做什么都写好了。","en":"I was afraid she'd make mistakes, so I explained everything in great detail. I even wrote out what to do first and what to do next.","words":[["我","wǒ","I"],["怕","pà","to be afraid that"],["她","tā","she"],["做","zuò","to do"],["错","cuò","wrongly"],["每","měi","every"],["件","jiàn","measure word for matters"],["事","shì","matter"],["都","dōu","without exception"],["说","shuō","to explain"],["得","de","introduces how something is done"],["特别","tè bié","especially"],["细","xì","detailed"],["连","lián","even"],["先","xiān","first"],["做","zuò","to do"],["什么","shén me","what"],["后","hòu","next"],["做","zuò","to do"],["什么","shén me","what"],["都","dōu","even, paired with 连"],["写","xiě","to write"],["好","hǎo","to completion"],["了","le","marks a completed action"]]},
+      {"zh":"结果她干什么都来问我。","en":"As a result, she came to ask me about everything she did.","words":[["结果","jié guǒ","as a result"],["她","tā","she"],["干","gàn","to do"],["什么","shén me","whatever"],["都","dōu","in every case"],["来","lái","to come"],["问","wèn","to ask"],["我","wǒ","me"]]},
+      {"zh":"后来我只告诉她最后要交什么，没讲具体步骤。","en":"Later I told her only what she needed to turn in at the end. I left out the specific steps.","words":[["后来","hòu lái","later"],["我","wǒ","I"],["只","zhǐ","only"],["告诉","gào su","to tell"],["她","tā","her"],["最后","zuì hòu","at the end"],["要","yào","to need to"],["交","jiāo","to turn in"],["什么","shén me","what"],["没","méi","did not"],["讲","jiǎng","to explain"],["具体","jù tǐ","specific"],["步骤","bù zhòu","steps"]]}
+    ],
+    [
+      {"zh":"她紧张得不行，问了我两次，后来居然做得挺好。","en":"She was extremely nervous. She asked me twice and ended up doing surprisingly well.","words":[["她","tā","she"],["紧张","jǐn zhāng","nervous"],["得","de","introduces degree"],["不行","bù xíng","extremely, after 得"],["问","wèn","to ask"],["了","le","marks completion"],["我","wǒ","me"],["两","liǎng","two"],["次","cì","times"],["后来","hòu lái","later"],["居然","jū rán","unexpectedly"],["做","zuò","to do"],["得","de","introduces how she did"],["挺","tǐng","pretty"],["好","hǎo","well"]]},
+      {"zh":"我这才发现，自己说得太细了。","en":"Only then did I realize I'd been going into too much detail.","words":[["我","wǒ","I"],["这","zhè","at this point"],["才","cái","only then"],["发现","fā xiàn","to realize"],["自己","zì jǐ","I myself"],["说","shuō","to explain"],["得","de","introduces how I explained"],["太","tài","too"],["细","xì","detailed"],["了","le","emphasizes excess with 太"]]},
+      {"zh":"今天她又来问我，手里拿着两张纸。","en":"Today she came to ask me something again, holding two sheets of paper.","words":[["今天","jīn tiān","today"],["她","tā","she"],["又","yòu","again"],["来","lái","to come"],["问","wèn","to ask"],["我","wǒ","me"],["手","shǒu","hand"],["里","lǐ","in"],["拿","ná","to hold"],["着","zhe","ongoing state"],["两","liǎng","two"],["张","zhāng","measure word for sheets"],["纸","zhǐ","paper"]]},
+      {"zh":"这次她问的是：“我想了两种办法，您觉得哪种好？”","en":"This time her question was, “I've thought of two ways to do it. Which do you think is better?”","words":[["这次","zhè cì","this time"],["她","tā","she"],["问","wèn","to ask"],["的","de","what was asked"],["是","shì","to be"],["我","wǒ","I"],["想","xiǎng","to think of"],["了","le","marks a completed action"],["两","liǎng","two"],["种","zhǒng","kinds"],["办法","bàn fǎ","approach"],["您","nín","you, politely"],["觉得","jué de","to think"],["哪","nǎ","which"],["种","zhǒng","kind"],["好","hǎo","good"]]}
+    ]
+  ],
+  "notes": [
+      {"zh":"连先做什么后做什么都写好了","en":"连…都 highlights how far the narrator went, even writing out the order of the steps."},
+      {"zh":"她紧张得不行","en":"得不行 after an adjective is a colloquial way to express an extreme degree."},
+      {"zh":"我这才发现","en":"这才 marks the moment the narrator finally understood the problem."}
+  ]
+}

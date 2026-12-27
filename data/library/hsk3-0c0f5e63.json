@@ -1,0 +1,43 @@
+{
+  "id": "hsk3-0c0f5e63",
+  "level": 3,
+  "style": "dialogue",
+  "topic": "妈妈看手机的时候",
+  "title": "妈妈看手机的时候",
+  "english": "When Mom Was on Her Phone",
+  "agents": {
+    "writer": "qwen",
+    "editor": "codex",
+    "translator": "codex",
+    "pinyin": [
+      "qwen",
+      "codex"
+    ],
+    "auditor": "claude",
+    "meanings": [
+      "codex",
+      "qwen"
+    ]
+  },
+  "paragraphs": [
+    [
+      {"speaker":"女儿","zh":"妈妈，你看，这个好看吗？","en":"Mommy, look, is this pretty?","words":[["妈妈","mā ma","Mommy","mommy"],["你","nǐ","you","you (informal, as opposed to courteous 您)"],["看","kàn","to look","to see; to look at"],["这","zhè","this","(bound form) this; these (followed by a classifier) (in this sense, commonly pr. [zhèi], esp. in Beijing)"],["个","ge","(measure word for things)","(classifier used before a noun that has no specific classifier)"],["好看","hǎo kàn","pretty","nice-looking"],["吗","ma","(yes-or-no question)","(question particle for \"yes-no\" questions)"]]},
+      {"speaker":"妈妈","zh":"等一下啊，妈妈正在看手机呢。","en":"Hold on, Mommy's looking at her phone right now.","words":[["等","děng","to wait","to wait for"],["一","yí","one","one"],["下","xià","(measure word for actions)","measure word to show the frequency of an action"],["啊","a","(softens the request)"],["妈妈","mā ma","Mommy","mommy"],["正在","zhèng zài","(action in progress right now)","right in the middle of (doing sth)"],["看","kàn","to look at","to see; to look at"],["手机","shǒu jī","cell phone","cell phone"],["呢","ne","(marks ongoing action)","(at the end of a declarative sentence) particle indicating continuation of a state or action"]],"phrases":[["等一下","to wait a moment"]]},
+      {"speaker":"女儿","zh":"妈妈你看看嘛！","en":"Mommy, look at it!","words":[["妈妈","mā ma","Mommy","mommy"],["你","nǐ","you","you (informal, as opposed to courteous 您)"],["看","kàn","to look","to see; to look at"],["看","kan","(repetition softens the request)"],["嘛","ma","(adds a pleading tone)"]],"phrases":[["看看","to take a look"]]},
+      {"speaker":"妈妈","zh":"好好好，真漂亮。","en":"Okay okay, so pretty.","words":[["好","hǎo","okay","all right!"],["好","hǎo","okay","all right!"],["好","hǎo","okay","all right!"],["真","zhēn","really","really"],["漂亮","piào liang","pretty","pretty"]]}
+    ],
+    [
+      {"speaker":"女儿","zh":"妈妈，照片里的人是你！","en":"Mommy, the person in the photo is you!","words":[["妈妈","mā ma","Mommy","mommy"],["照片","zhào piàn","photo","photograph"],["里","lǐ","in","inside"],["的","de","(links description to noun)","(used after an attribute)"],["人","rén","person","person; people"],["是","shì","to be","to be (followed by substantives only)"],["你","nǐ","you","you (informal, as opposed to courteous 您)"]]},
+      {"speaker":"妈妈","zh":"什么时候照的？","en":"When did you take that?","words":[["什么","shén me","what","what?"],["时候","shí hou","time","time"],["照","zhào","to take a photo","to take (a photo)"],["的","de","(focuses on when it happened)","(used at the end of a declarative sentence for emphasis)"]],"phrases":[["什么时候","when"]]},
+      {"speaker":"女儿","zh":"刚才你看手机的时候，我用我的手机照的。","en":"Just now when you were looking at your phone, I used my phone to take it.","words":[["刚才","gāng cái","just now","just now"],["你","nǐ","you","you (informal, as opposed to courteous 您)"],["看","kàn","to look at","to see; to look at"],["手机","shǒu jī","cell phone","cell phone"],["的","de","(links clause to time)","(used after an attribute)"],["时候","shí hou","time","time"],["我","wǒ","I","I; me; my"],["用","yòng","to use","to use"],["我","wǒ","my","I; me; my"],["的","de","(marks possession)","of; ~'s (possessive particle)"],["手机","shǒu jī","cell phone","cell phone"],["照","zhào","to take a photo","to take (a photo)"],["的","de","(focuses on how it happened)","(used at the end of a declarative sentence for emphasis)"]],"phrases":[["的时候","when"]]},
+      {"speaker":"妈妈","zh":"哎呀，妈妈一直在看手机，都没发现你在照我！","en":"Oh no, Mommy's been on her phone the whole time and didn't even notice you taking pictures of me!","words":[["哎呀","āi yā","Oh no!","interjection of wonder, shock or admiration"],["妈妈","mā ma","Mommy","mommy"],["一直","yì zhí","the whole time","continuously; always; all the way through"],["在","zài","(action in progress)","(used before a verb to indicate an action in progress)"],["看","kàn","to look at","to see; to look at"],["手机","shǒu jī","cell phone","cell phone"],["都","dōu","even","(used for emphasis) even"],["没","méi","not","(negative prefix for verbs) have not; not"],["发现","fā xiàn","to notice","to notice; to become aware of"],["你","nǐ","you","you (informal, as opposed to courteous 您)"],["在","zài","(action in progress)","(used before a verb to indicate an action in progress)"],["照","zhào","to photograph","to take (a photo)"],["我","wǒ","me","I; me; my"]]}
+    ]
+  ],
+  "notes": [
+      {"zh":"妈妈正在看手机呢","en":"Mommy calls herself 妈妈 when speaking to her child, so it means “I” here."},
+      {"zh":"看看嘛","en":"Repeating 看 suggests a quick look, and 嘛 adds a gentle “come on” to the request."},
+      {"zh":"什么时候照的？","en":"The final 的 helps focus the question on when the photo was taken."},
+      {"zh":"刚才你看手机的时候","en":"的时候 turns 你看手机 into “when you were looking at your phone,” and 刚才 places it just a moment ago."},
+      {"zh":"都没发现","en":"Here 都 emphasizes the negative, giving 没发现 the sense of “didn’t even notice.”"}
+  ]
+}

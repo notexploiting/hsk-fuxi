@@ -1,0 +1,43 @@
+{
+  "id": "hsk1-bf4f0ebf",
+  "level": 1,
+  "style": "diary",
+  "topic": "妈妈在医院？",
+  "title": "妈妈在医院？",
+  "english": "Mom at the hospital?",
+  "agents": {
+    "writer": "qwen",
+    "editor": "codex",
+    "translator": "codex",
+    "pinyin": [
+      "qwen",
+      "codex"
+    ],
+    "auditor": "claude",
+    "meanings": [
+      "codex",
+      "qwen"
+    ]
+  },
+  "paragraphs": [
+    [
+      {"zh":"今天中午我回家，妈妈不在。","en":"I went home at noon today, but Mom wasn't there.","words":[["今天","jīn tiān","today","today"],["中午","zhōng wǔ","noon","noon"],["我","wǒ","I","I; me; my"],["回家","huí jiā","to go home","to return home"],["妈妈","mā ma","Mom","mother"],["不","bú","not","(bound form) not; un-"],["在","zài","to be there","(of sb or sth) to be (located) at"]]},
+      {"zh":"桌子上有一本书，妈妈在书上写了些字。我看了前面几个字。","en":"There was a book on the table, and Mom had written something in it. I read the first few characters.","words":[["桌子","zhuō zi","table","table"],["上","shang","on","(noun suffix) on; above"],["有","yǒu","there is","to have; there is"],["一","yì","a","a (article)"],["本","běn","(measure word for books)","classifier for books, periodicals, files etc"],["书","shū","book","book"],["妈妈","mā ma","Mom","mother"],["在","zài","(introduces the location)","(of sb or sth) to be (located) at"],["书","shū","book","book"],["上","shang","on","(noun suffix) on; above"],["写","xiě","to write","to write"],["了","le","(completed action)","(completed action marker)"],["些","xiē","some","classifier indicating a small amount or small number greater than 1: some, a few, several"],["字","zì","character","character"],["我","wǒ","I","I; me; my"],["看","kàn","to read","to read"],["了","le","(completed action)","(completed action marker)"],["前面","qián mian","first","preceding"],["几","jǐ","a few","a few"],["个","ge","(measure word for characters)","(classifier used before a noun that has no specific classifier)"],["字","zì","character","character"]]},
+      {"zh":"妈妈写的是“我在医院……”","en":"Mom had written, “I’m at the hospital…”","words":[["妈妈","mā ma","Mom","mother"],["写","xiě","to write","to write"],["的","de","(turns a verb into a noun phrase)","(used to form a nominal expression)"],["是","shì","to be","to be (followed by substantives only)"],["我","wǒ","I","I; me; my"],["在","zài","to be at","(of sb or sth) to be (located) at"],["医院","yī yuàn","hospital","hospital"]],"phrases":[["写的","what Mom wrote"]]},
+      {"zh":"妈妈怎么在医院呢？","en":"Why would Mom be at the hospital?","words":[["妈妈","mā ma","Mom","mother"],["怎么","zěn me","how come","why?"],["在","zài","to be at","(of sb or sth) to be (located) at"],["医院","yī yuàn","hospital","hospital"],["呢","ne","(softens a why-question)"]]}
+    ],
+    [
+      {"zh":"我没看后面的字，就坐出租车去了医院。","en":"I took a taxi to the hospital without reading the rest.","words":[["我","wǒ","I","I; me; my"],["没","méi","(negates a past action)","(negative prefix for verbs) have not; not"],["看","kàn","to read","to read"],["后面","hòu mian","further on","behind; near the end; at the back"],["的","de","(links a description to a noun)","(used after an attribute)"],["字","zì","character","character"],["就","jiù","then","(after a clause of action) as soon as; immediately after"],["坐","zuò","to take","to take (a bus, airplane etc)"],["出租车","chū zū chē","taxi","taxi"],["去","qù","to go to","to go to (a place)"],["了","le","(completed action)","(completed action marker)"],["医院","yī yuàn","hospital","hospital"]]},
+      {"zh":"医院前面有个饭馆，妈妈在饭馆里喝茶。","en":"There was a restaurant in front of the hospital, and Mom was having tea there.","words":[["医院","yī yuàn","hospital","hospital"],["前面","qián mian","in front of","in front"],["有","yǒu","there is","to have; there is"],["个","ge","(measure word for restaurants)","(classifier used before a noun that has no specific classifier)"],["饭馆","fàn guǎn","restaurant","restaurant"],["妈妈","mā ma","Mom","mother"],["在","zài","(introduces the location)","(of sb or sth) to be (located) at"],["饭馆","fàn guǎn","restaurant","restaurant"],["里","li","inside","inside"],["喝","hē","to drink","to drink"],["茶","chá","tea","tea"]]},
+      {"zh":"我说：“妈妈，你不是在医院吗？”","en":"I said, “Mom, aren’t you at the hospital?”","words":[["我","wǒ","I","I; me; my"],["说","shuō","to say","to speak; to talk; to say"],["妈妈","mā ma","Mom","mother"],["你","nǐ","you","you (informal, as opposed to courteous 您)"],["不","bú","not","(bound form) not; un-"],["是","shì","(emphasizes the statement being questioned)","(adverb for emphatic assertion)"],["在","zài","to be at","(of sb or sth) to be (located) at"],["医院","yī yuàn","hospital","hospital"],["吗","ma","(yes-or-no question)","(question particle for \"yes-no\" questions)"]],"phrases":[["不是在医院吗","aren’t you at the hospital?"]]},
+      {"zh":"妈妈很高兴，说：“你没看后面的字吗？我写的是‘我在医院前面的饭馆喝茶，你来吗？’”","en":"Mom was happy and said, “Didn’t you read the rest? I wrote, ‘I’m having tea at the restaurant in front of the hospital. Want to come?’”","words":[["妈妈","mā ma","Mom","mother"],["很","hěn","(marks degree)","(adverb of degree)"],["高兴","gāo xìng","happy","happy"],["说","shuō","to say","to speak; to talk; to say"],["你","nǐ","you","you (informal, as opposed to courteous 您)"],["没","méi","(negates a past action)","(negative prefix for verbs) have not; not"],["看","kàn","to read","to read"],["后面","hòu mian","further on","behind; near the end; at the back"],["的","de","(links a description to a noun)","(used after an attribute)"],["字","zì","character","character"],["吗","ma","(yes-or-no question)","(question particle for \"yes-no\" questions)"],["我","wǒ","I","I; me; my"],["写","xiě","to write","to write"],["的","de","(turns a verb into a noun phrase)","(used to form a nominal expression)"],["是","shì","to be","to be (followed by substantives only)"],["我","wǒ","I","I; me; my"],["在","zài","(introduces the location)","(of sb or sth) to be (located) at"],["医院","yī yuàn","hospital","hospital"],["前面","qián mian","in front of","in front"],["的","de","(links a description to a noun)","(used after an attribute)"],["饭馆","fàn guǎn","restaurant","restaurant"],["喝","hē","to drink","to drink"],["茶","chá","tea","tea"],["你","nǐ","you","you (informal, as opposed to courteous 您)"],["来","lái","to come","to come"],["吗","ma","(yes-or-no question)","(question particle for \"yes-no\" questions)"]],"phrases":[["写的","what I wrote"]]}
+    ]
+  ],
+  "notes": [
+      {"zh":"前面几个字……后面的字","en":"Here 前面 and 后面 refer to the order of the writing, from the first few characters to the ones that follow."},
+      {"zh":"妈妈怎么在医院呢？","en":"Here 怎么 asks why Mom would be at the hospital, and 呢 helps convey the narrator’s puzzlement."},
+      {"zh":"我没看后面的字，就坐出租车去了医院。","en":"就 moves the story straight to the taxi ride, which the narrator takes without reading the rest."},
+      {"zh":"你不是在医院吗？","en":"The 不是……吗 question asks Mom to confirm what the narrator already thought was true."},
+      {"zh":"我写的是","en":"是 introduces the exact words Mom wrote as she clears up the misunderstanding."}
+  ]
+}

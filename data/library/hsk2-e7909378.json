@@ -1,0 +1,40 @@
+{
+  "id": "hsk2-e7909378",
+  "level": 2,
+  "style": "dialogue",
+  "topic": "没吃到的鱼",
+  "title": "没吃到的鱼",
+  "english": "The Fish I Missed Out On",
+  "agents": {
+    "writer": "qwen",
+    "editor": "codex",
+    "translator": "codex",
+    "pinyin": [
+      "pinyin-pro",
+      "codex"
+    ],
+    "auditor": "claude",
+    "meanings": [
+      "codex"
+    ]
+  },
+  "paragraphs": [
+    [
+      {"speaker":"甲","zh":"今天中午我请你吃饭吧。","en":"Let me treat you to lunch today.","words":[["今天","jīn tiān","today"],["中午","zhōng wǔ","noon"],["我","wǒ","I"],["请","qǐng","to treat"],["你","nǐ","you"],["吃饭","chī fàn","to have a meal"],["吧","ba","softens a suggestion"]]},
+      {"speaker":"乙","zh":"昨天是你请的，今天我请。","en":"You treated me yesterday. Today it's my turn.","words":[["昨天","zuó tiān","yesterday"],["是","shì","highlights who paid"],["你","nǐ","you"],["请","qǐng","to treat"],["的","de","closes the focus construction"],["今天","jīn tiān","today"],["我","wǒ","I"],["请","qǐng","to treat"]]},
+      {"speaker":"甲","zh":"那还去昨天那家饭馆吧，我想吃鱼。","en":"Then let's go back to the restaurant we went to yesterday. I feel like having fish.","words":[["那","nà","then"],["还","hái","again"],["去","qù","to go"],["昨天","zuó tiān","yesterday"],["那","nà","that"],["家","jiā","measure word for businesses"],["饭馆","fàn guǎn","restaurant"],["吧","ba","softens the suggestion"],["我","wǒ","I"],["想","xiǎng","would like to"],["吃","chī","to eat"],["鱼","yú","fish"]]},
+      {"speaker":"乙","zh":"你不是不喜欢吃鱼吗？","en":"Don't you dislike fish?","words":[["你","nǐ","you"],["不","bú","negation in a rhetorical question"],["是","shì","part of the rhetorical question"],["不","bù","not"],["喜欢","xǐ huan","to like"],["吃","chī","to eat"],["鱼","yú","fish"],["吗","ma","question particle"]]}
+    ],
+    [
+      {"speaker":"甲","zh":"谁说的？","en":"Who said that?","words":[["谁","shuí","who"],["说","shuō","to say"],["的","de","focuses the question on who spoke"]]},
+      {"speaker":"乙","zh":"昨天你没吃鱼啊。","en":"You didn't eat any fish yesterday.","words":[["昨天","zuó tiān","yesterday"],["你","nǐ","you"],["没","méi","did not"],["吃","chī","to eat"],["鱼","yú","fish"],["啊","a","adds an explanatory tone"]]},
+      {"speaker":"甲","zh":"我去洗手，回来鱼就没了。","en":"I went to wash my hands. By the time I came back the fish was gone.","words":[["我","wǒ","I"],["去","qù","to go"],["洗","xǐ","to wash"],["手","shǒu","hands"],["回来","huí lái","to come back"],["鱼","yú","fish"],["就","jiù","already by then"],["没","méi","gone"],["了","le","marks a new situation"]]},
+      {"speaker":"乙","zh":"那今天你去洗手的时候，我只吃米饭。","en":"Then today, while you're washing your hands, I'll just eat rice.","words":[["那","nà","then"],["今天","jīn tiān","today"],["你","nǐ","you"],["去","qù","to go"],["洗","xǐ","to wash"],["手","shǒu","hands"],["的","de","links the action to the time"],["时候","shí hou","time"],["我","wǒ","I"],["只","zhǐ","only"],["吃","chī","to eat"],["米饭","mǐ fàn","cooked rice"]]}
+    ]
+  ],
+  "notes": [
+      {"zh":"昨天是你请的","en":"是…的 draws attention to who treated whom yesterday."},
+      {"zh":"你不是不喜欢吃鱼吗","en":"The outer 不是…吗 asks for confirmation, while 不喜欢 inside it means “dislike”."},
+      {"zh":"回来鱼就没了","en":"就 stresses how quickly the fish disappeared."}
+  ]
+}
