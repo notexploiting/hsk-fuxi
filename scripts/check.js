@@ -117,20 +117,47 @@ const charsByLevel = [1, 2, 3, 4, 5, 6].map(
 const interjections = new Set(
   "哈 哈哈 哈哈哈 嗯 嗯嗯 哦 噢 哇 哎 唉 哎呀 哎哟 咦 喂 嘿 啦 嘛 呀 哟".split(" "),
 );
-// The HSK list has 说话 but not 说. A word is within the level when it is listed
-// or when all its characters appear in listed words.
+// Common spoken forms absent from HSK 2.0. These never earn target-word credit.
+const beginnerForms = new Set(["吃饭", "上学", "今年", "你们", "他们", "她们"]);
+
+// A listed word has its own level, even when the reader knows its characters.
+// For unlisted words, allow familiar single characters (说 from 说话) and
+// compounds that can be split into familiar words, such as 电影 + 票.
+function familiar(w, level) {
+  if (levels.has(w)) return levels.get(w) <= level;
+  if (beginnerForms.has(w)) return true;
+  if (w === "它们") return levels.get("它") <= level;
+  if (interjections.has(w) || /^[零〇一二三四五六七八九十百千万两]+$/.test(w)) return true;
+  if ([...w].length === 1) return charsByLevel[level - 1].has(w);
+  const ends = new Set([0]);
+  for (const start of ends)
+    for (let end = start + 1; end <= w.length; end++)
+      if (levels.get(w.slice(start, end)) <= level) ends.add(end);
+  return ends.has(w.length);
+}
+
 export function wordsAboveLevel(sentences, level, names = []) {
   const words = sentences.flatMap((s) => draftWords(s.zh)).map(([w]) => w);
   const above = words.filter(
-    (w) =>
-      !(levels.get(w) <= level) &&
-      !interjections.has(w) &&
-      ![...w].every((c) => charsByLevel[level - 1].has(c)) &&
-      !names.some((name) => name.includes(w)),
+    (w) => !familiar(w, level) && (levels.has(w) || !names.includes(w)),
   );
-  return { above: [...new Set(above)], share: above.length / words.length };
+  return { above: [...new Set(above)], share: above.length / (words.length || 1) };
 }
-export const maxAbove = [0.1, 0.08, 0.08, 0.08, 0.1, 0.15];
+
+export function levelIssues(reading, level, names = []) {
+  const body = reading.paragraphs.flat();
+  const words = body.flatMap((s) => draftWords(s.zh)).map(([w]) => w);
+  const { above, share } = wordsAboveLevel(body, level, names);
+  const title = wordsAboveLevel([{ zh: reading.title }], level, names);
+  const issues = [];
+  if (title.above.length) issues.push("Simplify the title: " + title.above.join(" "));
+  if (share > 0.05 || above.length > Math.ceil(words.length / 40))
+    issues.push("Replace difficult vocabulary: " + above.join(" "));
+  const target = new Set(words.filter((w) => levels.get(w) === level && !interjections.has(w)));
+  if (body.length >= 6 && target.size < 2)
+    issues.push("Use at least two different HSK " + level + " words in the body");
+  return issues;
+}
 
 export function checkChinese(reading) {
   const sentences = reading.paragraphs.flat();

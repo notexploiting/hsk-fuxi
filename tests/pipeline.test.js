@@ -9,6 +9,7 @@ import {
   normalizeWords,
   restoreWords,
   wordsAboveLevel,
+  levelIssues,
 } from "../scripts/check.js";
 import { createAsk } from "../scripts/agents.js";
 import { produce, Rejected } from "../scripts/pipeline.js";
@@ -124,9 +125,51 @@ test("a sentence returned one character at a time gets its words back", () => {
   assert.deepEqual(restoreWords(split, whole), whole);
   assert.deepEqual(restoreWords(whole, split), whole);
 });
-test("the level check allows names and words made of listed characters", () => {
+test("the level check allows exact proper names and familiar unlisted verbs", () => {
   const sentences = [{ zh: "小林说他喜欢经济。" }];
   assert.deepEqual(wordsAboveLevel(sentences, 1, ["小林"]).above, ["经济"]);
+});
+test("common beginner forms do not grant target credit or exempt harder pronouns", () => {
+  const text = [{ zh: "今年他们和你们上学，她们吃饭。" }];
+  assert.deepEqual(wordsAboveLevel(text, 1).above, []);
+  assert.deepEqual(wordsAboveLevel([{ zh: "它们" }], 1).above, ["它们"]);
+  assert.deepEqual(wordsAboveLevel([{ zh: "它们" }], 2).above, []);
+  const body = Array(6).fill({ zh: "他们吃饭。" });
+  assert.match(levelIssues({ title: "吃饭", paragraphs: [body] }, 1)[0], /two different/);
+});
+test("higher-level entries cannot hide behind familiar characters or names", () => {
+  const text = [{ zh: "一样。" }];
+  assert.deepEqual(wordsAboveLevel(text, 2, ["一样"]).above, ["一样"]);
+  assert.deepEqual(wordsAboveLevel(text, 3).above, []);
+  assert.deepEqual(wordsAboveLevel([{ zh: "小林" }], 1, ["小林同学"]).above, ["小林"]);
+});
+test("titles, repeated difficult words and too-easy readings are checked separately", () => {
+  const line = (zh) => ({ zh });
+  const reading = { title: "位置", paragraphs: [Array(7).fill(line("我还了钱。"))] };
+  assert.equal(levelIssues(reading, 2).length, 2);
+  reading.title = "还钱";
+  reading.paragraphs[0][0] = line("我也还了钱。");
+  assert.deepEqual(levelIssues(reading, 2), []);
+  reading.paragraphs[0][1] = line("位置，位置。");
+  assert.match(levelIssues(reading, 2)[0], /位置/);
+});
+test("the 5% limit also bounds the number of distinct unfamiliar words", () => {
+  const issues = (zh) => levelIssues({ title: "我", paragraphs: [[{ zh }]] }, 2);
+  const known = "我，".repeat(38);
+  assert.deepEqual(issues(known + "位置，位置。"), []);
+  assert.match(issues(known + "位置，经济。")[0], /位置 经济/);
+  assert.deepEqual(issues(known + "我，位置，经济。"), []);
+});
+test("a harder title introduced by the editor stops the reading before annotation", async () => {
+  let edits = 0;
+  const { result, calls } = produceWith({
+    usable: () => ({
+      usable: true,
+      problems: edits++ ? [] : [{ n: 0, zh: "位置", reason: "title" }],
+    }),
+  });
+  await assert.rejects(result, /Simplify the title/);
+  assert.ok(!calls.some(([key]) => key === "english"));
 });
 test("a word meaning two agents disagree on goes to a third, and phrases are checked", async () => {
   const state = newState();
@@ -266,7 +309,7 @@ test("a full reading must have the length for its level and no speakers", async 
     title: "还钱",
     names: [],
     paragraphs: [0, 1, 2].map(() =>
-      Array.from({ length: n }, () => ({ speaker, zh: "我还了钱。" })),
+      Array.from({ length: n }, () => ({ speaker, zh: "我也还了钱。" })),
     ),
   });
   const answers = [page(5), page(30, "我"), page(30)];
@@ -288,7 +331,7 @@ test("a full reading must have the length for its level and no speakers", async 
           .split("\n")
           .map((line) => parseInt(line));
         parts.push(wanted.length);
-        return { sentences: wanted.map((n) => ({ n, words: right })) };
+        return { sentences: wanted.map((n) => ({ n, words: [right[0], { w: "也", py: "yě" }, ...right.slice(1)] })) };
       },
     },
     state,
@@ -370,4 +413,36 @@ test("another agent takes over when one fails", async () => {
     {},
   );
   assert.equal(name, "claude");
+});
+
+test("context review fixes a shared wrong sense and rejects mismatched word ids", async () => {
+  const state = newState();
+  delete state.request;
+  state.done = ["write", "edit", "annotate", "audit"];
+  Object.assign(state.reading, {
+    title: "周日", english: "Sunday", notes: [],
+    paragraphs: [[{ zh: "周日。", en: "Sunday.", words: [["周", "zhōu"], ["日", "rì"]] }]],
+  });
+  let reviews = 0;
+  const { ask } = fakeAgent({
+    meanings: () => ({ meanings: [{ n: 1, words: [
+      { w: "周", sense: 0, en: "week" }, { w: "日", sense: 1, en: "date" },
+    ], phrases: [] }] }),
+    corrections: (name, prompt) => {
+      assert.match(prompt, /周日。/);
+      assert.match(prompt, /2\. 日 = date/);
+      return { corrections: [{
+      id: 1, w: "周", en: "circle", reason: "Wrong proposal",
+    }, {
+      id: ++reviews, w: "日", en: "Sunday", reason: "Part of 周日",
+    }] };
+    },
+    approved: () => ({ approved: [2] }),
+  });
+  const reading = await produce(state, { ask, config: { ...config, glossReviewers: ["local", "codex"] }, save() {} });
+  assert.equal(reviews, 2);
+  assert.deepEqual(reading.paragraphs[0][0].words[0], ["周", "zhōu", "week"]);
+  assert.equal(state.log.at(-2).applied, false);
+  assert.deepEqual(reading.paragraphs[0][0].words[1], ["日", "rì", "Sunday"]);
+  assert.equal(state.log.at(-1).before, "date");
 });

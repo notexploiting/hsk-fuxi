@@ -10,11 +10,10 @@ import {
   checkWords,
   draftWords,
   levels,
-  maxAbove,
+  levelIssues,
   normalizeWords,
   noteMatches,
   restoreWords,
-  wordsAboveLevel,
 } from "./check.js";
 import { explain } from "./meanings.js";
 
@@ -121,11 +120,14 @@ async function write(state, { ask, config }) {
   const { level, topic, style, length, targets, avoid } = state.request;
   const allowed =
     level <= 4
-      ? `Vocabulary: write almost entirely with these HSK 1–${level} words. Words built from the same characters, people's names and numbers are also fine. Up to three other everyday words are fine when avoiding them would sound odd.\n${[...levels]
+      ? `Vocabulary: write almost entirely with these HSK 1–${level} words. Use a simple title. Familiar characters do not make an advanced word easy.\n${[...levels]
           .filter(([, l]) => l <= level)
           .map(([w]) => w)
           .join(" ")}`
       : `Vocabulary and grammar: suitable for an HSK ${level} learner. Avoid rare or literary words beyond that level.`;
+  const beginner = level <= 2
+    ? "初级读物：只写一个生活场景，人物不超过两位。用时间、数量或物品的变化让读者自己看出结果。每句只说一件事。对话要接得上，省去双方已经知道的信息。不要为了用简单词而删掉必要的量词、助词或动词。题目太难就改写成更简单的情景。可以用吃饭、上学、今年、你们、他们、她们。"
+    : "";
   let feedback = "";
   for (let round = 1; ; round++) {
     const { name, answer } = await ask(
@@ -142,7 +144,11 @@ Build it on one small, specific situation with a reason to keep reading. Do not 
 Names already used too often: 小雨, 林悦, 老周, 小林, 老李, 小王. Choose other names.
 
 ${allowed}
+${beginner}
 
+Use at least two different words introduced at level ${level} in the body. Keep the title entirely within level, and avoid all higher-level words. Use grammar a learner at this level knows. Simplify the situation before forcing a difficult explanation. Names are only actual proper names.
+Before answering, trace who did what, when and why. Check that physical actions are possible and each reply follows from the previous line. Resolve the original problem with a concrete detail. Use complete sentences, no unfinished quotations, placeholders or trailing colons.
+Let the result show why the action mattered. Avoid a closing moral. If the ending depends on evidence, make clear when it was obtained and what it proves.
 Practice words: ${targets.join("、")}. Use the ones that belong in this situation and ignore the rest. Never bend a sentence to fit one in.
 
 Return title (Chinese), names (every person or place name used), and paragraphs. A paragraph is a list of {speaker, zh}. Put one sentence or one message in each zh. Use full-width punctuation. No pinyin or English.${feedback}`,
@@ -158,12 +164,8 @@ Return title (Chinese), names (every person or place name used), and paragraphs.
         return draft;
       },
     );
-    const { above, share } = wordsAboveLevel(
-      answer.paragraphs.flat(),
-      level,
-      answer.names,
-    );
-    if (share <= maxAbove[level - 1]) {
+    const issues = levelIssues(answer, level, answer.names);
+    if (!issues.length) {
       state.agents.writer = name;
       state.names = answer.names;
       state.reading = {
@@ -173,9 +175,11 @@ Return title (Chinese), names (every person or place name used), and paragraphs.
       };
       return;
     }
-    if (round === 3)
-      throw new Rejected("Too many words above the level: " + above.join(" "));
-    feedback = `\n\nYour previous version was too hard. These words are above the level: ${above.join(" ")}. Write a new version that does not need them.\n${chinese(answer)}`;
+    if (round === 3) throw new Rejected(issues.join(". "));
+    const instruction = issues.length === 1 && issues[0].startsWith("Simplify the title")
+      ? "Change only the title. Choose a short phrase from the body and copy the body unchanged."
+      : "Rewrite with shorter sentences. Avoid the flagged words even if they occur in the topic.";
+    feedback = "\n\n" + instruction + " " + issues.join(". ") + "\n" + chinese(answer);
   }
 }
 export class Rejected extends Error {}
@@ -253,6 +257,7 @@ async function translate(state, { ask, config }) {
     `Translate this Mandarin ${reading.style} for English-speaking learners. Translate every sentence separately, into the English a native speaker would use in the same situation, with the same tone and meaning. Do not add or drop information.
 Where en is given it is already approved. Return it unchanged.
 
+Use idiomatic English. Avoid invented words, literal translations of individual characters, and unsupported claims about what speakers feel. Explain how a pattern works in this sentence.
 Also give 3 to 5 notes on expressions or grammar in the text that a learner would not work out from a dictionary. zh is copied exactly from the text, with …… between separate parts. en explains it in one short plain sentence.
 
 title is ${reading.title}. Return its translation as english.
@@ -386,7 +391,8 @@ async function audit(state, { ask, config }) {
 1. Chinese that a mainland native would not write or say here.
 2. Pinyin that is wrong in this context, one syllable at a time.
 3. English that changes, adds or drops meaning, or sounds unnatural.
-4. Notes that are inaccurate.
+4. Notes that are inaccurate, use invented English words or misleading literal glosses.
+5. Broken chronology, missing context, or edits that left a reply without a reason. Check the revised text as a whole.
 
 ${pinyinStandard}
 Word boundaries follow the app's dictionary. Do not report them.
@@ -482,6 +488,11 @@ const steps = {
   audit,
   explain,
 };
+function checkLevel(state) {
+  const issues = levelIssues(state.reading, state.request.level, state.names);
+  if (issues.length) throw new Rejected(issues.join(". "));
+}
+
 // tools: {ask, config, save}. save stores the state after each step.
 export async function produce(state, tools) {
   state.agents ??= {};
@@ -491,20 +502,13 @@ export async function produce(state, tools) {
   for (const [name, step] of Object.entries(steps)) {
     if (state.done.includes(name)) continue;
     await step(state, tools);
+    if (state.request && (name === "edit" || name === "audit"))
+      checkLevel(state);
     state.done.push(name);
     tools.save(state);
   }
   const { paragraphs, notes, ...rest } = state.reading;
-  // Corrections can make a new reading harder than the version first written.
-  if (state.request) {
-    const { above, share } = wordsAboveLevel(
-      paragraphs.flat(),
-      rest.level,
-      state.names,
-    );
-    if (share > maxAbove[rest.level - 1] + 0.05)
-      throw new Rejected("Too hard after editing: " + above.join(" "));
-  }
+  if (state.request) checkLevel(state);
   return checkReading({
     ...rest,
     agents: state.agents,
