@@ -1,0 +1,43 @@
+{
+  "id": "hsk4-c8cd22e5",
+  "level": 4,
+  "style": "story",
+  "topic": "太甜了",
+  "title": "太甜了",
+  "english": "Too Sweet",
+  "agents": {
+    "writer": "qwen",
+    "editor": "codex",
+    "translator": "codex",
+    "pinyin": [
+      "qwen",
+      "codex"
+    ],
+    "auditor": "claude",
+    "meanings": [
+      "codex",
+      "qwen"
+    ]
+  },
+  "paragraphs": [
+    [
+      {"zh":"周末下午，女儿陪妈妈逛街，想请妈妈喝奶茶。","en":"One weekend afternoon, a daughter went shopping with her mom and wanted to treat her to some milk tea.","words":[["周末","zhōu mò","weekend","weekend"],["下午","xià wǔ","afternoon","afternoon"],["女儿","nǚ ér","daughter","daughter"],["陪","péi","to accompany","to accompany"],["妈妈","mā ma","mom","mother"],["逛","guàng","to stroll","to stroll"],["街","jiē","street","street"],["想","xiǎng","to want to","to desire; to want (to)"],["请","qǐng","to treat someone to","to treat (to a meal etc)"],["妈妈","mā ma","mom","mother"],["喝","hē","to drink","to drink"],["奶茶","nǎi chá","milk tea","milk tea"]],"phrases":[["逛街","to go shopping"]]},
+      {"zh":"妈妈说：“奶茶太甜了，我不喝。”","en":"Her mom said, \"Milk tea is too sweet. I don't want any.\"","words":[["妈妈","mā ma","mom","mother"],["说","shuō","to say","to speak; to talk; to say"],["奶茶","nǎi chá","milk tea","milk tea"],["太","tài","too","too (much)"],["甜","tián","sweet","sweet"],["了","le","(emphasizes the degree)","(modal particle intensifying preceding clause)"],["我","wǒ","I","I; me; my"],["不","bù","not","(bound form) not; un-"],["喝","hē","to drink","to drink"]]},
+      {"zh":"女儿只好说：“那我买一杯，您尝一口就行。”","en":"The daughter had to settle for saying, \"Well, I'll get a cup, and you can just try a sip.\"","words":[["女儿","nǚ ér","daughter","daughter"],["只好","zhǐ hǎo","to have no choice but to","to have no other option but to ...; to have to; to be forced to"],["说","shuō","to say","to speak; to talk; to say"],["那","nà","in that case","then (in that case)"],["我","wǒ","I","I; me; my"],["买","mǎi","to buy","to buy"],["一","yì","one","one"],["杯","bēi","(measure word for cupfuls)","classifier for certain containers of liquids: glass, cup"],["您","nín","you (polite)","you (courteous, as opposed to informal 你)"],["尝","cháng","to taste","to taste; to try (food)"],["一","yì","one","one"],["口","kǒu","(measure word for sips)","classifier for bites or mouthfuls"],["就","jiù","just","only; as little as"],["行","xíng","to be enough","will do"]],"phrases":[["就行","to be all that's needed"]]},
+      {"zh":"女儿点了最大杯的，忘了说少放点糖。","en":"The daughter ordered the largest size and forgot to ask for less sugar.","words":[["女儿","nǚ ér","daughter","daughter"],["点","diǎn","to order","to order (food in a restaurant)"],["了","le","(completed action)","(completed action marker)"],["最","zuì","-est","-est (superlative suffix)"],["大","dà","large","big; large; great"],["杯","bēi","cup","cup"],["的","de","(stands for the drink)","(used to form a nominal expression)"],["忘","wàng","to forget","to forget"],["了","le","(completed action)","(completed action marker)"],["说","shuō","to say","to speak; to talk; to say"],["少","shǎo","less","less"],["放","fàng","to put in","to put"],["点","diǎn","(measure word for small amounts)","classifier for items"],["糖","táng","sugar","sugar"]]}
+    ],
+    [
+      {"zh":"妈妈尝了一口，说：“是太甜了，不过已经买了，不喝完太浪费了。”","en":"Her mom took a sip and said, \"It is too sweet, but since we already bought it, it would be a waste not to finish it.\"","words":[["妈妈","mā ma","mom","mother"],["尝","cháng","to taste","to taste; to try (food)"],["了","le","(completed action)","(completed action marker)"],["一","yì","a","a (article)"],["口","kǒu","(measure word for sips)","classifier for bites or mouthfuls"],["说","shuō","to say","to speak; to talk; to say"],["是","shì","indeed","(adverb for emphatic assertion)"],["太","tài","too","too (much)"],["甜","tián","sweet","sweet"],["了","le","(emphasizes the degree)","(modal particle intensifying preceding clause)"],["不过","bú guò","but","but"],["已经","yǐ jīng","already","already"],["买","mǎi","to buy","to buy"],["了","le","(completed action)","(completed action marker)"],["不","bù","not","(bound form) not; un-"],["喝","hē","to drink","to drink"],["完","wán","to finish","to finish"],["太","tài","so","very"],["浪费","làng fèi","wasteful"],["了","le","(emphasizes the judgment)","(modal particle intensifying preceding clause)"]]},
+      {"zh":"结果那杯奶茶几乎都是妈妈喝的，女儿只喝了两口。","en":"In the end, her mom drank almost the whole cup of milk tea, and the daughter only had two sips.","words":[["结果","jié guǒ","in the end","in the end"],["那","nà","that","(specifier) that; the; those (colloquial pr. [nèi])"],["杯","bēi","(measure word for cupfuls)","classifier for certain containers of liquids: glass, cup"],["奶茶","nǎi chá","milk tea","milk tea"],["几乎","jī hū","almost","almost; nearly; practically"],["都","dōu","all","all; both; entirely"],["是","shì","to be","to be (followed by substantives only)"],["妈妈","mā ma","mom","mother"],["喝","hē","to drink","to drink"],["的","de","(emphasizes who drank it)","(used at the end of a declarative sentence for emphasis)"],["女儿","nǚ ér","daughter","daughter"],["只","zhǐ","only","only"],["喝","hē","to drink","to drink"],["了","le","(completed action)","(completed action marker)"],["两","liǎng","two","two"],["口","kǒu","(measure word for sips)","classifier for bites or mouthfuls"]],"phrases":[["是妈妈喝的","Mom was the one who drank it"]]},
+      {"zh":"女儿笑着问：“妈，您不是说太甜了，不喝吗？”","en":"The daughter asked with a smile, \"Mom, didn't you say it was too sweet and you didn't want any?\"","words":[["女儿","nǚ ér","daughter","daughter"],["笑","xiào","to smile","to laugh; to smile"],["着","zhe","(marks a simultaneous action)","aspect particle indicating action in progress or ongoing state"],["问","wèn","to ask","to ask; to inquire"],["妈","mā","Mom","mom"],["您","nín","you (polite)","you (courteous, as opposed to informal 你)"],["不","bú","not","(bound form) not; un-"],["是","shì","(emphasizes the assertion)","(adverb for emphatic assertion)"],["说","shuō","to say","to speak; to talk; to say"],["太","tài","too","too (much)"],["甜","tián","sweet","sweet"],["了","le","(emphasizes the degree)","(modal particle intensifying preceding clause)"],["不","bù","not","(bound form) not; un-"],["喝","hē","to drink","to drink"],["吗","ma","(yes-or-no question)","(question particle for \"yes-no\" questions)"]],"phrases":[["不是说","didn't you say …?"]]},
+      {"zh":"妈妈笑了：“下次买小杯的，我就不用喝这么多了。”","en":"Her mom laughed, \"Next time get a small cup, then I won't have to drink so much.\"","words":[["妈妈","mā ma","mom","mother"],["笑","xiào","to laugh","to laugh; to smile"],["了","le","(completed action)","(completed action marker)"],["下次","xià cì","next time","next time"],["买","mǎi","to buy","to buy"],["小","xiǎo","small","small"],["杯","bēi","cup","cup"],["的","de","(stands for the drink)","(used to form a nominal expression)"],["我","wǒ","I","I; me; my"],["就","jiù","then","(after a suppositional clause) in that case; then"],["不用","bú yòng","to not have to","need not"],["喝","hē","to drink","to drink"],["这么","zhè me","so","so much"],["多","duō","much","many; much"],["了","le","(change in situation)","(modal particle indicating change of state, situation now)"]]}
+    ]
+  ],
+  "notes": [
+      {"zh":"请妈妈喝奶茶","en":"Here 请 means the daughter wants to pay for her mom’s milk tea."},
+      {"zh":"您尝一口就行","en":"就行 tells Mom that one sip is enough."},
+      {"zh":"最大杯的","en":"Here 的 stands in for the noun, so 最大杯的 means “the largest-size one.”"},
+      {"zh":"是太甜了","en":"是 emphasizes that Mom agrees the tea really is too sweet."},
+      {"zh":"您不是说……吗","en":"The daughter uses this question to remind her mom of what she said earlier."}
+  ]
+}

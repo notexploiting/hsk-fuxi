@@ -4,6 +4,7 @@
   "young": { "female": ["Vivian", "Serena"], "male": ["Dylan", "Uncle_Fu"] },
   "old": { "female": ["Serena", "Vivian"], "male": ["Uncle_Fu", "Dylan"] },
   "speakers": {
+    "甲": "young female", "乙": "young male",
     "我": "young female",
     "妈": "old female", "妈妈": "old female", "陈浩妈": "old female",
     "奶奶": "old female", "阿姨": "old female", "王姐": "old female",

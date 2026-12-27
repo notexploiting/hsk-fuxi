@@ -1,0 +1,40 @@
+{
+  "id": "hsk6-28791186",
+  "level": 6,
+  "style": "diary",
+  "topic": "听完录音以后",
+  "title": "听完录音以后",
+  "english": "After Listening to the Recording",
+  "agents": {
+    "writer": "qwen",
+    "editor": "codex",
+    "translator": "codex",
+    "pinyin": [
+      "pinyin-pro",
+      "codex"
+    ],
+    "auditor": "claude",
+    "meanings": [
+      "codex"
+    ]
+  },
+  "paragraphs": [
+    [
+      {"zh":"前几天给新来的同事做培训，讲了差不多两个小时，讲完以后总觉得哪里不太对。","en":"A few days ago I ran a training session for new colleagues. I talked for nearly two hours, and afterwards I kept feeling something wasn't quite right.","words":[["前","qián","preceding"],["几","jǐ","a few"],["天","tiān","days"],["给","gěi","for"],["新","xīn","newly"],["来","lái","to arrive"],["的","de","links the description to colleagues"],["同事","tóng shì","colleagues"],["做","zuò","to conduct"],["培训","péi xùn","training"],["讲","jiǎng","to speak"],["了","le","marks a completed action"],["差不多","chà bù duō","nearly"],["两","liǎng","two"],["个","gè","measure word for hours"],["小时","xiǎo shí","hour"],["讲","jiǎng","to speak"],["完","wán","to finish"],["以后","yǐ hòu","after"],["总","zǒng","continually"],["觉得","jué de","to feel"],["哪里","nǎ lǐ","somewhere"],["不","bú","not"],["太","tài","very"],["对","duì","right"]]},
+      {"zh":"晚上把录音听了一遍，才发现有好几个环节完全可以省掉。","en":"That evening I listened to the recording all the way through. Only then did I realize I could easily have skipped quite a few parts.","words":[["晚上","wǎn shang","evening"],["把","bǎ","marks the object before the verb"],["录音","lù yīn","recording"],["听","tīng","to listen"],["了","le","marks completion"],["一","yí","one"],["遍","biàn","one complete pass"],["才","cái","only then"],["发现","fā xiàn","to realize"],["有","yǒu","there are"],["好","hǎo","quite, before 几"],["几","jǐ","several"],["个","gè","general measure word"],["环节","huán jié","stage"],["完全","wán quán","entirely"],["可以","kě yǐ","can"],["省掉","shěng diào","to omit"]]},
+      {"zh":"比如登录系统，我把每一步都演示了一遍，其实照着说明就能操作。","en":"For example, I demonstrated every step of logging in to the system, but they could actually do it just by following the instructions.","words":[["比如","bǐ rú","for example"],["登录","dēng lù","to log in to"],["系统","xì tǒng","system"],["我","wǒ","I"],["把","bǎ","marks the object before the verb"],["每","měi","every"],["一","yí","one"],["步","bù","step"],["都","dōu","without exception"],["演示","yǎn shì","to demonstrate"],["了","le","marks completion"],["一","yí","one"],["遍","biàn","one complete pass"],["其实","qí shí","actually"],["照着","zhào zhe","following"],["说明","shuō míng","instructions"],["就","jiù","that alone is enough"],["能","néng","can"],["操作","cāo zuò","to carry out the procedure"]]},
+      {"zh":"可到了最容易出错的地方，我只说了一句：“大家注意一下。”","en":"Yet when I got to the part where mistakes were most likely, all I said was, “Everyone, pay attention here.”","words":[["可","kě","yet"],["到","dào","to reach"],["了","le","marks arrival"],["最","zuì","most"],["容易","róng yì","likely to"],["出错","chū cuò","to make a mistake"],["的","de","links the description to the part"],["地方","dì fang","part"],["我","wǒ","I"],["只","zhǐ","only"],["说","shuō","to say"],["了","le","marks completion"],["一","yí","one"],["句","jù","measure word for sentences"],["大家","dà jiā","everyone"],["注意","zhù yì","to pay attention"],["一下","yí xià","softens the request"]]}
+    ],
+    [
+      {"zh":"我把培训材料精简了一半，专门留出时间让大家当场操作。","en":"I cut the training materials in half and set aside time specifically for everyone to try it right there.","words":[["我","wǒ","I"],["把","bǎ","marks the object before the verb"],["培训","péi xùn","training"],["材料","cái liào","materials"],["精简","jīng jiǎn","to streamline"],["了","le","marks completion"],["一半","yí bàn","half"],["专门","zhuān mén","specifically"],["留出","liú chū","to set aside"],["时间","shí jiān","time"],["让","ràng","to let"],["大家","dà jiā","everyone"],["当场","dāng chǎng","on the spot"],["操作","cāo zuò","to perform the procedure"]]},
+      {"zh":"第二次培训只用了四十分钟。","en":"The second training session took just forty minutes.","words":[["第","dì","ordinal marker"],["二","èr","two"],["次","cì","occasion"],["培训","péi xùn","training"],["只","zhǐ","only"],["用","yòng","to take"],["了","le","marks completion"],["四十","sì shí","forty"],["分钟","fēn zhōng","minute"]]},
+      {"zh":"快结束的时候，一位同事指着屏幕问：“取消以后，刚才填的数据还在吗？”","en":"Near the end, a colleague pointed at the screen and asked, “If I cancel, will the data I just entered still be there?”","words":[["快","kuài","nearly"],["结束","jié shù","to end"],["的","de","links the event to its timing"],["时候","shí hou","time"],["一","yí","one"],["位","wèi","polite measure word for people"],["同事","tóng shì","colleague"],["指","zhǐ","to point"],["着","zhe","marks an ongoing action"],["屏幕","píng mù","screen"],["问","wèn","to ask"],["取消","qǔ xiāo","to cancel"],["以后","yǐ hòu","after"],["刚才","gāng cái","just now"],["填","tián","to enter"],["的","de","links the action to the data"],["数据","shù jù","data"],["还","hái","still"],["在","zài","to be present"],["吗","ma","marks a question"]]},
+      {"zh":"我把“大家注意一下”换成了这个问题，还附上了操作前后的两张图。","en":"I replaced “Everyone, pay attention here” with that question and attached two images showing the situation before and after the operation.","words":[["我","wǒ","I"],["把","bǎ","marks what is replaced"],["大家","dà jiā","everyone"],["注意","zhù yì","to pay attention"],["一下","yí xià","softens the request"],["换成","huàn chéng","to replace with"],["了","le","marks completion"],["这","zhè","this"],["个","ge","general measure word"],["问题","wèn tí","question"],["还","hái","also"],["附上","fù shàng","to attach"],["了","le","marks completion"],["操作","cāo zuò","operation"],["前后","qián hòu","before and after"],["的","de","links the timing to the images"],["两","liǎng","two"],["张","zhāng","measure word for pictures"],["图","tú","image"]]}
+    ]
+  ],
+  "notes": [
+      {"zh":"好几个环节","en":"好 strengthens 几个 to mean quite a few."},
+      {"zh":"照着说明就能操作","en":"就 marks following the instructions as sufficient for the task."},
+      {"zh":"把“大家注意一下”换成了这个问题","en":"In 把 A 换成 B, A is what gets replaced and B takes its place."}
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "id": "hsk3-b6612ab5",
+  "level": 3,
+  "style": "dialogue",
+  "topic": "爬山还是睡觉",
+  "title": "爬山还是睡觉",
+  "english": "Hiking or Sleeping In?",
+  "agents": {
+    "writer": "qwen",
+    "editor": "codex",
+    "translator": "codex",
+    "pinyin": [
+      "pinyin-pro",
+      "codex"
+    ],
+    "auditor": "claude",
+    "meanings": [
+      "codex"
+    ]
+  },
+  "paragraphs": [
+    [
+      {"speaker":"甲","zh":"明天早上六点去爬山，怎么样？","en":"How about going hiking at six tomorrow morning?","words":[["明天","míng tiān","tomorrow"],["早上","zǎo shang","morning"],["六","liù","six"],["点","diǎn","o'clock"],["去","qù","to go"],["爬山","pá shān","to hike"],["怎么样","zěn me yàng","how about it"]]},
+      {"speaker":"乙","zh":"我这个星期太累了，只想睡到中午。","en":"I'm so tired this week I just want to sleep until noon.","words":[["我","wǒ","I"],["这","zhè","this"],["个","ge","measure word for weeks"],["星期","xīng qī","week"],["太","tài","so"],["累","lèi","tired"],["了","le","emphasizes degree with 太"],["只","zhǐ","only"],["想","xiǎng","to want"],["睡","shuì","to sleep"],["到","dào","until"],["中午","zhōng wǔ","noon"]]},
+      {"speaker":"甲","zh":"那就下午去，爬完山还能看太阳下山。","en":"Then let's go in the afternoon. We can even watch the sun go down after the hike.","words":[["那","nà","then"],["就","jiù","in that case"],["下午","xià wǔ","afternoon"],["去","qù","to go"],["爬","pá","to climb"],["完","wán","to finish"],["山","shān","mountain"],["还","hái","also"],["能","néng","can"],["看","kàn","to watch"],["太阳","tài yáng","sun"],["下山","xià shān","to set"]]},
+      {"speaker":"乙","zh":"好，那我中午打电话叫你。","en":"Okay, I'll call you at noon to wake you up.","words":[["好","hǎo","okay"],["那","nà","then"],["我","wǒ","I"],["中午","zhōng wǔ","noon"],["打电话","dǎ diàn huà","to call"],["叫","jiào","to wake"],["你","nǐ","you"]]}
+    ],
+    [
+      {"speaker":"甲","zh":"想睡觉的是你，怎么还得你叫我？","en":"You're the one who wants to sleep. How come you have to wake me up?","words":[["想","xiǎng","to want"],["睡觉","shuì jiào","to sleep"],["的","de","the one who"],["是","shì","to be"],["你","nǐ","you"],["怎么","zěn me","how come"],["还","hái","still"],["得","děi","have to"],["你","nǐ","you"],["叫","jiào","to wake"],["我","wǒ","me"]]},
+      {"speaker":"乙","zh":"上次是谁说“再睡五分钟”的？","en":"Who was it that said “five more minutes” last time?","words":[["上次","shàng cì","last time"],["是","shì","focuses on the person"],["谁","shuí","who"],["说","shuō","to say"],["再","zài","another"],["睡","shuì","to sleep"],["五","wǔ","five"],["分钟","fēn zhōng","minute"],["的","de","closes the focus construction"]]},
+      {"speaker":"甲","zh":"是我，那天我睡到了下午。","en":"Me. I slept until the afternoon that day.","words":[["是","shì","to be"],["我","wǒ","me"],["那","nà","that"],["天","tiān","day"],["我","wǒ","I"],["睡","shuì","to sleep"],["到","dào","until"],["了","le","marks a completed event"],["下午","xià wǔ","afternoon"]]},
+      {"speaker":"乙","zh":"所以这次我到你家门口再打电话。","en":"So this time I'll wait until I'm at your door to call.","words":[["所以","suǒ yǐ","so"],["这次","zhè cì","this time"],["我","wǒ","I"],["到","dào","to reach"],["你","nǐ","your"],["家","jiā","home"],["门口","mén kǒu","doorway"],["再","zài","only then"],["打电话","dǎ diàn huà","to call"]]}
+    ]
+  ],
+  "notes": [
+      {"zh":"爬完山","en":"完 tells us the climb is finished before the next activity."},
+      {"zh":"想睡觉的","en":"的 lets the whole phrase refer to the person who wants to sleep."},
+      {"zh":"到你家门口再打电话","en":"再 puts the call after the speaker reaches the door."}
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "id": "hsk5-73551dd0",
+  "level": 5,
+  "style": "dialogue",
+  "topic": "爸爸的手表",
+  "title": "爸爸的手表",
+  "english": "Dad's Watch",
+  "agents": {
+    "writer": "qwen",
+    "editor": "codex",
+    "translator": "codex",
+    "pinyin": [
+      "pinyin-pro",
+      "codex"
+    ],
+    "auditor": "claude",
+    "meanings": [
+      "codex"
+    ]
+  },
+  "paragraphs": [
+    [
+      {"speaker":"甲","zh":"你爸留给你的那块表修好了吗？","en":"Did you get that watch your dad left you fixed?","words":[["你","nǐ","your"],["爸","bà","dad"],["留","liú","to leave"],["给","gěi","for"],["你","nǐ","you"],["的","de","links the description to the watch"],["那","nà","that"],["块","kuài","measure word for watches"],["表","biǎo","watch"],["修","xiū","to repair"],["好","hǎo","successfully"],["了","le","marks the new state"],["吗","ma","marks a question"]]},
+      {"speaker":"乙","zh":"修好了，现在走得挺准。","en":"Yes, it keeps pretty good time now.","words":[["修","xiū","to repair"],["好","hǎo","successfully"],["了","le","marks completion"],["现在","xiàn zài","now"],["走","zǒu","to run"],["得","de","links the verb to its complement"],["挺","tǐng","pretty"],["准","zhǔn","accurate"]]},
+      {"speaker":"甲","zh":"上次你不是说修表的费用要八百多吗？","en":"Didn't you say last time the repair would cost over eight hundred?","words":[["上次","shàng cì","last time"],["你","nǐ","you"],["不","bú","negation in a rhetorical question"],["是","shì","part of the rhetorical question"],["说","shuō","to say"],["修","xiū","to repair"],["表","biǎo","watch"],["的","de","links the repair to its cost"],["费用","fèi yòng","cost"],["要","yào","would cost"],["八","bā","eight"],["百","bǎi","hundred"],["多","duō","more than"],["吗","ma","marks a question"]]},
+      {"speaker":"乙","zh":"是啊，这块表本身顶多值两百。","en":"Right, and the watch itself is worth two hundred at most.","words":[["是","shì","yes"],["啊","a","conversational emphasis"],["这","zhè","this"],["块","kuài","measure word for watches"],["表","biǎo","watch"],["本身","běn shēn","itself"],["顶多","dǐng duō","at most"],["值","zhí","to be worth"],["两","liǎng","two"],["百","bǎi","hundred"]]}
+    ],
+    [
+      {"speaker":"甲","zh":"那你还真花了八百多？","en":"So you really did spend over eight hundred?","words":[["那","nà","so"],["你","nǐ","you"],["还","hái","adds surprise before 真"],["真","zhēn","really"],["花","huā","to spend"],["了","le","marks a completed action"],["八","bā","eight"],["百","bǎi","hundred"],["多","duō","more than"]]},
+      {"speaker":"乙","zh":"没有，我又找了另一位师傅，他换了个零件，只收了三百。","en":"No, I found another repairman. He replaced a part and only charged me three hundred.","words":[["没有","méi yǒu","no"],["我","wǒ","I"],["又","yòu","again"],["找","zhǎo","to find"],["了","le","marks a completed action"],["另","lìng","another"],["一","yí","one"],["位","wèi","polite measure word for people"],["师傅","shī fu","skilled tradesman"],["他","tā","he"],["换","huàn","to replace"],["了","le","marks a completed action"],["个","gè","general measure word"],["零件","líng jiàn","part"],["只","zhǐ","only"],["收","shōu","to charge"],["了","le","marks a completed action"],["三","sān","three"],["百","bǎi","hundred"]]},
+      {"speaker":"甲","zh":"还是比表贵啊。","en":"That's still more than the watch is worth.","words":[["还是","hái shì","still"],["比","bǐ","than"],["表","biǎo","watch"],["贵","guì","expensive"],["啊","a","adds emphasis"]]},
+      {"speaker":"乙","zh":"可我一闭上眼，听着这声音，就觉得我爸还坐在旁边。","en":"But when I close my eyes and listen to that sound, I feel like Dad's still sitting beside me.","words":[["可","kě","but"],["我","wǒ","I"],["一","yí","as soon as"],["闭","bì","to close"],["上","shàng","marks closure"],["眼","yǎn","eyes"],["听","tīng","to listen"],["着","zhe","marks an ongoing action"],["这","zhè","this"],["声音","shēng yīn","sound"],["就","jiù","then"],["觉得","jué de","to feel"],["我","wǒ","my"],["爸","bà","dad"],["还","hái","still"],["坐","zuò","to sit"],["在","zài","at"],["旁边","páng biān","beside me"]]}
+    ]
+  ],
+  "notes": [
+      {"zh":"走得挺准","en":"走 describes a watch running, and 得 introduces how accurately it runs."},
+      {"zh":"八百多","en":"多 after 八百 puts the price above eight hundred without specifying the exact amount."},
+      {"zh":"一闭上眼……就觉得","en":"一…就… connects closing the eyes with the feeling that immediately follows."}
+  ]
+}
