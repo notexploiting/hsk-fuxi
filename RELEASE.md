@@ -1,21 +1,26 @@
-# LuluDu · 鹿鹿读 v0.14.0
+# LuluDu · 鹿鹿读 v0.15.0
 
-All 130 readings have been checked again, and every recording now has the same pace.
+The library has 21 new readings, with recordings. It now has 151.
 
-## Readings
+## New readings
 
-- 47 readings have more natural wording, about 100 lines in total.
-- Some pinyin and word meanings are corrected.
+- **HSK 1:** 写我的名字 and 狗回家了吗？
+- **HSK 2:** 黑衣服, 电影开始了, 妈妈写了什么？ and 和老师一起坐车
+- **HSK 3:** 给爸爸打电话, 下午开会, 右边的头发 and 小饭馆哪天休息？
+- **HSK 4:** 六杯茶, 问路, 那条蓝裙子, 明天考试，今天问什么？ and 打不开的门
+- **HSK 5:** 红椅子, 七月最常穿的衬衫, 纸上的三件事 and 周一还是周三
+- **HSK 6:** 左边好像还有地方 and 没退的邻居群
 
-Claude and ChatGPT agents checked the readings and agreed on the changes. No native speaker has read them yet.
+Claude and ChatGPT wrote and checked them. No native speaker has read them yet.
 
-## Recordings
+## Generate library readings
 
-- Characters, words and sentences are recorded again at one pace, so the speed you choose in the player sounds the same for all of them.
-- Every sentence has a recording. The word 迎合 and 18 pronunciations of single characters, most of them rare, may use the device voice.
+These changes affect only `npm run generate`:
 
-After the upgrade, the app downloads the new recordings when it starts, about 210 MB. It needs twice that much free space while it unpacks them. Until then, it plays the old recordings, and changed sentences use the device voice.
+- Plots are chosen for all new readings before any are written.
+- A reading is kept only if a judge from each model family would publish it.
+- The level check accepts names and common forms such as 哪儿 and 一点儿. Corrections above the level are left out.
 
 ## Upgrade
 
-Back up the volume, then set the image in your existing Compose file to `ghcr.io/notexploiting/hsk-fuxi-reader:0.14.0`. Keep the project name, volume and any `FUXI_VOLUME` setting. Run `docker compose pull` and `docker compose up -d --wait`. Existing backups, accounts, progress and recordings still work.
+Back up the volume, then set the image in your existing Compose file to `ghcr.io/notexploiting/hsk-fuxi-reader:0.15.0`. Keep the project name, volume and any `FUXI_VOLUME` setting. Run `docker compose pull` and `docker compose up -d --wait`. The app downloads the new recordings when it starts. Existing backups, accounts, progress and recordings still work.

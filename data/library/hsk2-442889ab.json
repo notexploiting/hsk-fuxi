@@ -1,0 +1,59 @@
+{
+  "id": "hsk2-442889ab",
+  "level": 2,
+  "style": "chat",
+  "topic": "下雨没带伞",
+  "title": "电影开始了",
+  "english": "The Movie’s Started",
+  "agents": {
+    "writer": "codex-personal",
+    "editor": "claude",
+    "judges": [
+      "codex-personal",
+      "claude"
+    ],
+    "translator": "codex-personal",
+    "pinyin": [
+      "claude",
+      "codex"
+    ],
+    "pinyinJudge": "codex-personal",
+    "auditor": "claude",
+    "meanings": [
+      "claude",
+      "codex",
+      "codex-personal"
+    ]
+  },
+  "paragraphs": [
+    [
+      {"speaker":"我","zh":"我在商店里呢。","en":"I’m in the store.","words":[["我","wǒ","I","I; me; my"],["在","zài","to be at","(of sb or sth) to be (located) at"],["商店","shāng diàn","store","store; shop"],["里","li","inside","inside"],["呢","ne","(ongoing state)","(at the end of a declarative sentence) particle indicating continuation of a state or action"]]},
+      {"speaker":"我","zh":"雨太大了，出不去。","en":"It’s raining too hard for me to get out.","words":[["雨","yǔ","rain","rain"],["太","tài","too","too (much)"],["大","dà","heavy","big; large; great"],["了","le","(emphasis with 太)","(modal particle intensifying preceding clause)"],["出","chū","to go out","to go out"],["不","bu","(marks inability)","(bound form) not; un-"],["去","qù","(movement away)","(after a verb of motion indicates movement away from the speaker)"]],"phrases":[["出不去","to be unable to get out"]]},
+      {"speaker":"我","zh":"你进去吧。","en":"You go on in.","words":[["你","nǐ","you","you (informal, as opposed to courteous 您)"],["进去","jìn qu","to go in","to go in"],["吧","ba","(suggestion)","(modal particle indicating suggestion or surmise)"]]},
+      {"speaker":"姐姐","zh":"要我去找你吗？","en":"Want me to come find you?","words":[["要","yào","to want","to want; to need; to ask for"],["我","wǒ","me","I; me; my"],["去","qù","to go","(when used either before or after a verb) to go in order to do sth"],["找","zhǎo","to find","to find"],["你","nǐ","you","you (informal, as opposed to courteous 您)"],["吗","ma","(yes-or-no question)","(question particle for \"yes-no\" questions)"]]},
+      {"speaker":"我","zh":"别来了。","en":"Don’t come.","words":[["别","bié","don't","don't ...!"],["来","lái","to come","to come"],["了","le","(change of plan)","(modal particle indicating change of state, situation now)"]]},
+      {"speaker":"姐姐","zh":"那你怎么来？","en":"Then how are you going to get here?","words":[["那","nà","then","then (in that case)"],["你","nǐ","you","you (informal, as opposed to courteous 您)"],["怎么","zěn me","how","how?"],["来","lái","to come","to come"]]},
+      {"speaker":"我","zh":"雨小点儿我就去，你快进去坐下吧！","en":"I’ll come as soon as the rain lets up a bit. Hurry up and go in and sit down!","words":[["雨","yǔ","rain","rain"],["小","xiǎo","light (of rain)","small"],["点","diǎn","a bit"],["儿","r","(-r suffix)"],["我","wǒ","I","I; me; my"],["就","jiù","(marks immediate follow-up)","(after a clause of action) as soon as; immediately after"],["去","qù","to go","to go"],["你","nǐ","you","you (informal, as opposed to courteous 您)"],["快","kuài","quickly","to make haste"],["进去","jìn qu","to go in","to go in"],["坐下","zuò xia","to sit down","to sit down"],["吧","ba","(softens the instruction)","(modal particle indicating suggestion or surmise)"]]},
+      {"speaker":"我","zh":"上次看电影，你什么都告诉我了。","en":"Last time we went to the movies, you told me everything.","words":[["上次","shàng cì","last time","last time"],["看","kàn","to watch","to watch"],["电影","diàn yǐng","movie","movie; film"],["你","nǐ","you","you (informal, as opposed to courteous 您)"],["什么","shén me","anything","anything"],["都","dōu","all","all; both; entirely"],["告诉","gào su","to tell","to tell; to inform; to let know"],["我","wǒ","me","I; me; my"],["了","le","(completed action)","(completed action marker)"]],"phrases":[["什么都","everything"]]},
+      {"speaker":"我","zh":"这次什么都别说！","en":"This time, don’t say a word!","words":[["这","zhè","this","(bound form) this; these (followed by a classifier) (in this sense, commonly pr. [zhèi], esp. in Beijing)"],["次","cì","(measure word for occasions)","classifier for enumerated events: time"],["什么","shén me","anything","anything"],["都","dōu","at all","(not) at all"],["别","bié","don't","don't ...!"],["说","shuō","to say","to speak; to talk; to say"]],"phrases":[["什么都别说","to not say a word"]]}
+    ],
+    [
+      {"speaker":"我","zh":"开始了吗？","en":"Has it started yet?","words":[["开始","kāi shǐ","to start","to start"],["了","le","(change of state)","(modal particle indicating change of state, situation now)"],["吗","ma","(yes-or-no question)","(question particle for \"yes-no\" questions)"]]},
+      {"speaker":"我","zh":"怎么样？","en":"How is it?","words":[["怎么样","zěn me yàng","how is it?","how was it?"]]},
+      {"speaker":"姐姐","zh":"开始了。","en":"It’s started.","words":[["开始","kāi shǐ","to start","to start"],["了","le","(change of state)","(modal particle indicating change of state, situation now)"]]},
+      {"speaker":"姐姐","zh":"你不是不让我说吗？","en":"Didn’t you tell me not to say anything?","words":[["你","nǐ","you","you (informal, as opposed to courteous 您)"],["不","bú","not","(bound form) not; un-"],["是","shì","(emphasizes the assertion)","(adverb for emphatic assertion)"],["不","bú","not","(bound form) not; un-"],["让","ràng","to let","to let sb do sth"],["我","wǒ","me","I; me; my"],["说","shuō","to say","to speak; to talk; to say"],["吗","ma","(rhetorical yes-or-no question)","(question particle for \"yes-no\" questions)"]],"phrases":[["不是不让我说吗","didn't you tell me not to say anything?"]]},
+      {"speaker":"姐姐","zh":"有个人想坐你这儿。","en":"Someone wants to sit in your seat.","words":[["有","yǒu","there is","to have; there is"],["个","ge","(measure word for people)","(classifier used before a noun that has no specific classifier)"],["人","rén","person","person; people"],["想","xiǎng","to want","to desire; to want (to)"],["坐","zuò","to sit","to sit"],["你","nǐ","your","you (informal, as opposed to courteous 您)"],["这儿","zhè r","here","here"]],"phrases":[["你这儿","your seat"]]},
+      {"speaker":"姐姐","zh":"我说你去买水了。","en":"I said you’d gone to buy some water.","words":[["我","wǒ","I","I; me; my"],["说","shuō","to say","to speak; to talk; to say"],["你","nǐ","you","you (informal, as opposed to courteous 您)"],["去","qù","to go to do something","(when used either before or after a verb) to go in order to do sth"],["买","mǎi","to buy","to buy"],["水","shuǐ","water","water"],["了","le","(indicates a change of situation)","(modal particle indicating change of state, situation now)"]]}
+    ],
+    [
+      {"speaker":"姐姐","zh":"那你来的时候买点儿水吧。","en":"Well, pick up some water on your way here.","words":[["那","nà","in that case","then (in that case)"],["你","nǐ","you","you (informal, as opposed to courteous 您)"],["来","lái","to come","to come"],["的","de","(links the clause to 时候)","(used after an attribute)"],["时候","shí hou","time","time"],["买","mǎi","to buy","to buy"],["点","diǎn","(measure word for a small amount)","classifier for items"],["儿","r","(r-suffix on 点)"],["水","shuǐ","water","water"],["吧","ba","(softens a suggestion)","(modal particle indicating suggestion or surmise)"]],"phrases":[["的时候","when"],["点儿","a little"]]}
+    ]
+  ],
+  "notes": [
+      {"zh":"出不去","en":"Putting 不 between 出 and 去 shows that the speaker can’t get out because of the rain."},
+      {"zh":"雨小点儿……就","en":"Here 就 means the speaker will head over as soon as the rain lets up a little."},
+      {"zh":"什么都别说","en":"With 别, 什么都 means “anything at all,” so the speaker is asking for complete silence."},
+      {"zh":"你不是不让我说吗？","en":"The sister uses 不是……吗 to remind the speaker of what they just told her."},
+      {"zh":"你这儿","en":"Here 你这儿 means the spot the sister is saving for the speaker."}
+  ]
+}

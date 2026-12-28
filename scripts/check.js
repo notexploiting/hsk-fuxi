@@ -117,27 +117,40 @@ const charsByLevel = [1, 2, 3, 4, 5, 6].map(
 const interjections = new Set(
   "哈 哈哈 哈哈哈 嗯 嗯嗯 哦 噢 哇 哎 唉 哎呀 哎哟 咦 喂 嘿 啦 嘛 呀 哟".split(" "),
 );
-// Common spoken forms absent from HSK 2.0. These never earn target-word credit.
-const beginnerForms = new Set(["吃饭", "上学", "今年", "你们", "他们", "她们"]);
+// Common spoken forms that the HSK 2.0 file leaves out, by the level at which a
+// learner knows them. These never earn target-word credit.
+const commonForms = new Map(
+  [
+    "吃饭 上学 今年 你们 他们 她们 哪儿 那儿 这儿 点儿 一点儿 有点儿 上面 下面 里面",
+    "它们 外面 这边 那边",
+    "这么 那么",
+  ].flatMap((forms, i) => forms.split(" ").map((w) => [w, i + 1])),
+);
 
 // A listed word has its own level, even when the reader knows its characters.
 // For unlisted words, allow familiar single characters (说 from 说话) and
 // compounds that can be split into familiar words, such as 电影 + 票.
+const levelOf = (w) => levels.get(w) ?? commonForms.get(w);
 function familiar(w, level) {
-  if (levels.has(w)) return levels.get(w) <= level;
-  if (beginnerForms.has(w)) return true;
-  if (w === "它们") return levels.get("它") <= level;
+  if (levelOf(w)) return levelOf(w) <= level;
   if (interjections.has(w) || /^[零〇一二三四五六七八九十百千万两]+$/.test(w)) return true;
   if ([...w].length === 1) return charsByLevel[level - 1].has(w);
   const ends = new Set([0]);
   for (const start of ends)
     for (let end = start + 1; end <= w.length; end++)
-      if (levels.get(w.slice(start, end)) <= level) ends.add(end);
+      if (levelOf(w.slice(start, end)) <= level) ends.add(end);
   return ends.has(w.length);
 }
 
 export function wordsAboveLevel(sentences, level, names = []) {
-  const words = sentences.flatMap((s) => draftWords(s.zh)).map(([w]) => w);
+  // The tokenizer splits names such as 西安, so they are taken out first. A
+  // listed word or a single character cannot be excused as a name.
+  const known = names
+    .filter((n) => [...n].length > 1 && !levels.has(n))
+    .sort((a, b) => b.length - a.length);
+  const words = sentences
+    .flatMap((s) => draftWords(known.reduce((zh, n) => zh.replaceAll(n, "，"), s.zh)))
+    .map(([w]) => w);
   const above = words.filter(
     (w) => !familiar(w, level) && (levels.has(w) || !names.includes(w)),
   );

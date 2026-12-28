@@ -1,0 +1,52 @@
+{
+  "id": "hsk2-5d8c251d",
+  "level": 2,
+  "style": "diary",
+  "topic": "老师和学生",
+  "title": "和老师一起坐车",
+  "english": "Taking the Bus with My Teacher",
+  "agents": {
+    "writer": "claude",
+    "editor": "codex",
+    "judges": [
+      "claude",
+      "codex"
+    ],
+    "translator": "claude",
+    "pinyin": [
+      "claude",
+      "codex"
+    ],
+    "pinyinJudge": "codex-personal",
+    "auditor": "codex-personal",
+    "meanings": [
+      "claude",
+      "codex",
+      "codex-personal"
+    ]
+  },
+  "paragraphs": [
+    [
+      {"zh":"今天有个题我不会做，下了课就去找老师。","en":"There was a problem I couldn't do today, so I went to see my teacher right after class.","words":[["今天","jīn tiān","today","today"],["有","yǒu","there is","to have; there is"],["个","ge","(measure word for problems)","(classifier used before a noun that has no specific classifier)"],["题","tí","exercise problem","exam question"],["我","wǒ","I","I; me; my"],["不","bú","not","(bound form) not; un-"],["会","huì","to know how to","can; to have the skill; to know how to"],["做","zuò","to do","to do; to engage in; to hold (a party etc)"],["下","xià","to finish"],["了","le","(completed action)","(completed action marker)"],["课","kè","class","class"],["就","jiù","right afterward","(after a clause of action) as soon as; immediately after"],["去","qù","to go","(when used either before or after a verb) to go in order to do sth"],["找","zhǎo","to see","to call on sb"],["老师","lǎo shī","teacher","teacher"]],"phrases":[["下了课","after class ended"]]},
+      {"zh":"问问题的同学太多了，到我的时候，老师要去坐公共汽车了。","en":"There were so many students asking questions that by the time it was my turn, she had to go catch her bus.","words":[["问","wèn","to ask","to ask; to inquire"],["问题","wèn tí","question","question"],["的","de","(links description to noun)","(used after an attribute)"],["同学","tóng xué","fellow student","fellow student"],["太","tài","too","too (much)"],["多","duō","many","many; much"],["了","le","(emphasizes excess)","(modal particle intensifying preceding clause)"],["到","dào","to reach","to reach; to arrive"],["我","wǒ","me","I; me; my"],["的","de","(links clause to 时候)","(used after an attribute)"],["时候","shí hou","time","time"],["老师","lǎo shī","teacher","teacher"],["要","yào","to be about to","will; shall; about to"],["去","qù","to go","(when used either before or after a verb) to go in order to do sth"],["坐","zuò","to take","to take (a bus, airplane etc)"],["公共汽车","gōng gòng qì chē","bus","bus"],["了","le","(signals an imminent change)","(modal particle indicating change of state, situation now)"]],"phrases":[["到我的时候","when it was my turn"]]},
+      {"zh":"我们就走着说。公共汽车都来了，我还没听懂。","en":"So we talked as we walked. The bus came, and I still didn't get it.","words":[["我们","wǒ men","we","we"],["就","jiù","so","(after a suppositional clause) in that case; then"],["走","zǒu","to walk","to walk"],["着","zhe","(marks simultaneous action)","aspect particle indicating action in progress or ongoing state"],["说","shuō","to talk","to speak; to talk; to say"],["公共汽车","gōng gòng qì chē","bus","bus"],["都","dōu","already","already"],["来","lái","to come","to come"],["了","le","(new situation)","(modal particle indicating change of state, situation now)"],["我","wǒ","I","I; me; my"],["还","hái","still","still"],["没","méi","have not","(negative prefix for verbs) have not; not"],["听","tīng","to listen","to listen to; to hear"],["懂","dǒng","to understand","to understand"]]},
+      {"zh":"我没多想，和老师一起上去了。","en":"Without thinking much about it, I got on with her.","words":[["我","wǒ","I","I; me; my"],["没","méi","did not","(negative prefix for verbs) have not; not"],["多","duō","much","many; much"],["想","xiǎng","to think","to think (about)"],["和","hé","with","(joining two nouns) and; together with; with (Taiwan pr. [hàn])"],["老师","lǎo shī","teacher","teacher"],["一起","yì qǐ","together","together"],["上去","shàng qù","to get on","to go up"],["了","le","(completed action)","(completed action marker)"]]}
+    ],
+    [
+      {"zh":"车开了二十分钟，我这才听懂。老师说她家就在这儿，我们就下了车。","en":"It wasn't until we'd been riding for twenty minutes that I finally got it. My teacher said her home was right there, so we got off.","words":[["车","chē","bus","vehicle"],["开","kāi","to travel","to turn on; to put in operation; to operate; to run"],["了","le","(marks elapsed time)","(completed action marker)"],["二","èr","two","two"],["十","shí","ten","ten"],["分钟","fēn zhōng","minute","minute"],["我","wǒ","I","I; me; my"],["这","zhè","this point","(pronoun) this; these"],["才","cái","only then","then and only then"],["听","tīng","to listen","to listen to; to hear"],["懂","dǒng","to understand","to understand"],["老师","lǎo shī","teacher","teacher"],["说","shuō","to say","to speak; to talk; to say"],["她","tā","her","she"],["家","jiā","home","home"],["就","jiù","right","(same as 是) merely; nothing else but; simply; just; precisely; exactly"],["在","zài","to be located","(of sb or sth) to be (located) at"],["这儿","zhè r","here","here"],["我们","wǒ men","we","we"],["就","jiù","so","(after a suppositional clause) in that case; then"],["下","xià","to get off","to go down"],["了","le","(completed action)","(completed action marker)"],["车","chē","bus","vehicle"]],"phrases":[["这才","only then"],["下了车","to get off the bus"]]},
+      {"zh":"她笑着问我：“那你现在怎么回去？”","en":"She smiled and asked me, \"So how are you going to get back now?\"","words":[["她","tā","she","she"],["笑","xiào","to smile","to laugh; to smile"],["着","zhe","(marks simultaneous action)","aspect particle indicating action in progress or ongoing state"],["问","wèn","to ask","to ask; to inquire"],["我","wǒ","me","I; me; my"],["那","nà","so","then (in that case)"],["你","nǐ","you","you (informal, as opposed to courteous 您)"],["现在","xiàn zài","now","now"],["怎么","zěn me","how","how?"],["回去","huí qù","to go back","to go back"]]},
+      {"zh":"我看了看手机，回学校还要坐二十分钟。","en":"I checked my phone. It was another twenty minutes by bus back to school.","words":[["我","wǒ","I","I; me; my"],["看","kàn","to look at","to see; to look at"],["了","le","(completed action)","(completed action marker)"],["看","kàn","to look at","to see; to look at"],["手机","shǒu jī","cell phone","cell phone"],["回","huí","to go back to","to go back"],["学校","xué xiào","school","school"],["还","hái","another","still more"],["要","yào","to need to","need to; should"],["坐","zuò","to ride","to take (a bus, airplane etc)"],["二","èr","two","two"],["十","shí","ten","ten"],["分钟","fēn zhōng","minute","minute"]],"phrases":[["看了看","to take a quick look"]]}
+    ],
+    [
+      {"zh":"回去的路上，我又做了一次。","en":"On the way back, I did the problem again.","words":[["回去","huí qù","to go back","to go back"],["的","de","(links action to 路上)","(used after an attribute)"],["路上","lù shang","on the way","on a journey"],["我","wǒ","I","I; me; my"],["又","yòu","again","(once) again"],["做","zuò","to do","to do; to engage in; to hold (a party etc)"],["了","le","(completed action)","(completed action marker)"],["一","yí","one","one"],["次","cì","(measure word for occurrences)","classifier for enumerated events: time"]]},
+      {"zh":"一分钟就做完了。","en":"I finished it in just one minute.","words":[["一","yì","one","one"],["分钟","fēn zhōng","minute","minute"],["就","jiù","just","only; as little as"],["做","zuò","to do","to do; to engage in; to hold (a party etc)"],["完","wán","to finish","to finish"],["了","le","(completed action)","(completed action marker)"]]}
+    ]
+  ],
+  "notes": [
+      {"zh":"下了课就去","en":"Here 了 marks the first action as finished and 就 shows the next one follows right away: as soon as class ended, the writer went."},
+      {"zh":"走着说","en":"着 after the first verb shows how the second action is done, so this means talking while walking."},
+      {"zh":"都……了，我还没","en":"都……了 stresses that things have already got as far as the bus arriving, and 还没 adds that the writer still hasn't understood."},
+      {"zh":"这才听懂","en":"才 shows that understanding came later than expected, and 这 ties it to that moment, like \"only then\" in English."},
+      {"zh":"一分钟就做完了","en":"就 after a length of time shows that it was short, so one minute was all it took."}
+  ]
+}

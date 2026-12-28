@@ -1,0 +1,59 @@
+{
+  "id": "hsk4-e214a4cf",
+  "level": 4,
+  "style": "dialogue",
+  "topic": "孩子上学",
+  "title": "打不开的门",
+  "english": "The Door That Won't Open",
+  "agents": {
+    "writer": "claude",
+    "editor": "codex",
+    "judges": [
+      "codex-personal",
+      "claude"
+    ],
+    "translator": "claude",
+    "pinyin": [
+      "claude",
+      "codex"
+    ],
+    "pinyinJudge": "codex-personal",
+    "auditor": "codex-personal",
+    "meanings": [
+      "claude",
+      "codex",
+      "codex-personal"
+    ]
+  },
+  "paragraphs": [
+    [
+      {"speaker":"爸爸","zh":"来看看，我用鞋盒子做的，像不像咱们家？","en":"Come take a look. I made it out of a shoebox. Doesn't it look like our place?","words":[["来","lái","to come","to come"],["看","kàn","to look","to see; to look at"],["看","kan","(repeated for a brief look)","to see; to look at"],["我","wǒ","I","I; me; my"],["用","yòng","to use","to use"],["鞋","xié","shoe","shoe"],["盒子","hé zi","box","box"],["做","zuò","to make","to make; to produce"],["的","de","(emphasizes the material used)","(used at the end of a declarative sentence for emphasis)"],["像","xiàng","to look like","to resemble"],["不","bu","(forms a yes-or-no question)","(bound form) not; un-"],["像","xiàng","to look like","to resemble"],["咱们","zán men","our (including you)","we or us (including both the speaker and the person(s) spoken to)"],["家","jiā","home","home"]],"phrases":[["像不像","does it look like ... or not?"],["看看","to take a quick look"]]},
+      {"speaker":"女儿","zh":"真像，连沙发都有啊！","en":"It really does. It's even got the sofa!","words":[["真","zhēn","really","really"],["像","xiàng","to look alike","to resemble"],["连","lián","even","(used with 也, 都 etc) even"],["沙发","shā fā","sofa","sofa (loanword)"],["都","dōu","(reinforces 连)","(used for emphasis) even"],["有","yǒu","to have","to have; there is"],["啊","a","(expresses admiration)","modal particle ending sentence, showing affirmation, approval, or consent"]],"phrases":[["连沙发都有","to have even the sofa"]]},
+      {"speaker":"爸爸","zh":"明天就带这个去学校吧。","en":"Why don't you take this one to school tomorrow?","words":[["明天","míng tiān","tomorrow","tomorrow"],["就","jiù","just","(same as 是) merely; nothing else but; simply; just; precisely; exactly"],["带","dài","to take along","to take along"],["这","zhè","this","(bound form) this; these (followed by a classifier) (in this sense, commonly pr. [zhèi], esp. in Beijing)"],["个","ge","(measure word for models)","(classifier used before a noun that has no specific classifier)"],["去","qù","to go to","to go to (a place)"],["学校","xué xiào","school","school"],["吧","ba","(suggestion)","(modal particle indicating suggestion or surmise)"]]},
+      {"speaker":"女儿","zh":"可是老师要是选了这个，我就得上去讲是怎么做的。","en":"But if the teacher picks this one, I'll have to go up and explain how it was made.","words":[["可是","kě shì","but","but; however"],["老师","lǎo shī","teacher","teacher"],["要是","yào shi","if","(coll.) if"],["选","xuǎn","to pick","to pick"],["了","le","(completed action)","(completed action marker)"],["这","zhè","this","(bound form) this; these (followed by a classifier) (in this sense, commonly pr. [zhèi], esp. in Beijing)"],["个","ge","(measure word for models)","(classifier used before a noun that has no specific classifier)"],["我","wǒ","I","I; me; my"],["就","jiù","then","(after a suppositional clause) in that case; then"],["得","děi","to have to","to have to"],["上去","shàng qù","to go up","to go up"],["讲","jiǎng","to explain","to explain"],["是","shì","(draws attention to how)","(adverb for emphatic assertion)"],["怎么","zěn me","how","how?"],["做","zuò","to make","to make; to produce"],["的","de","(closes the emphasis on how)","(used at the end of a declarative sentence for emphasis)"]],"phrases":[["是怎么做的","how it was made"]]},
+      {"speaker":"爸爸","zh":"没关系，我现在教你。","en":"That's okay, I'll teach you now.","words":[["没关系","méi guān xi","that's okay","it doesn't matter"],["我","wǒ","I","I; me; my"],["现在","xiàn zài","now","now"],["教","jiāo","to teach","to teach"],["你","nǐ","you","you (informal, as opposed to courteous 您)"]]}
+    ],
+    [
+      {"speaker":"女儿","zh":"爸，这个门怎么打不开啊？","en":"Dad, how come this door won't open?","words":[["爸","bà","dad","dad"],["这","zhè","this","(bound form) this; these (followed by a classifier) (in this sense, commonly pr. [zhèi], esp. in Beijing)"],["个","ge","(measure word for doors)","(classifier used before a noun that has no specific classifier)"],["门","mén","door","door"],["怎么","zěn me","how come","why?"],["打","dǎ","to open (with 开)"],["不","bu","(marks an unattainable result)","(bound form) not; un-"],["开","kāi","open (result)","to open (transitive or intransitive)"],["啊","a","(expresses puzzlement)","interjection expressing doubt or requiring answer"]],"phrases":[["打不开","to be unable to open"]]},
+      {"speaker":"爸爸","zh":"门是画上去的，本来就不能开。","en":"The door's just drawn on. It was never meant to open.","words":[["门","mén","door","door"],["是","shì","(emphasizes how it was made)","(adverb for emphatic assertion)"],["画","huà","to draw","to draw; to paint"],["上去","shang qu","onto the surface"],["的","de","(closes the emphasis on how)","(used at the end of a declarative sentence for emphasis)"],["本来","běn lái","from the start","originally"],["就","jiù","(emphasizes the original limitation)","(same as 是) merely; nothing else but; simply; just; precisely; exactly"],["不","bù","not","(bound form) not; un-"],["能","néng","can","can"],["开","kāi","to open","to open (transitive or intransitive)"]],"phrases":[["画上去","to draw onto the surface"]]},
+      {"speaker":"女儿","zh":"那同学问我怎么进去呢？","en":"Then what if my classmates ask me how you get in?","words":[["那","nà","then","then (in that case)"],["同学","tóng xué","classmate","classmate"],["问","wèn","to ask","to ask; to inquire"],["我","wǒ","me","I; me; my"],["怎么","zěn me","how","how?"],["进去","jìn qù","to go in","to go in"],["呢","ne","(ends a what-if question)"]]},
+      {"speaker":"爸爸","zh":"你就说忘带钥匙了。","en":"Just say you forgot your keys.","words":[["你","nǐ","you","you (informal, as opposed to courteous 您)"],["就","jiù","just","(same as 是) merely; nothing else but; simply; just; precisely; exactly"],["说","shuō","to say","to speak; to talk; to say"],["忘","wàng","to forget","to forget"],["带","dài","to bring","to bring"],["钥匙","yào shi","key","key"],["了","le","(marks the resulting situation)","(modal particle indicating change of state, situation now)"]]}
+    ],
+    [
+      {"speaker":"女儿","zh":"不行，我要用我昨天做的那个门。","en":"No way. I want to use the door I made yesterday.","words":[["不行","bù xíng","no way","won't do"],["我","wǒ","I","I; me; my"],["要","yào","to want to","to want; to need; to ask for"],["用","yòng","to use","to use"],["我","wǒ","I","I; me; my"],["昨天","zuó tiān","yesterday","yesterday"],["做","zuò","to make","to make; to produce"],["的","de","(links the description to the noun)","(used after an attribute)"],["那","nà","that","(specifier) that; the; those (colloquial pr. [nèi])"],["个","ge","(measure word for doors)","(classifier used before a noun that has no specific classifier)"],["门","mén","door","door"]]},
+      {"speaker":"爸爸","zh":"一边高一边低的那个？","en":"The one that's higher on one side than the other?","words":[["一边","yì biān","one side","one side"],["高","gāo","high","high"],["一边","yì biān","the other side","one side"],["低","dī","low","low"],["的","de","(links the description to 那个)","(used after an attribute)"],["那","nà","that","(specifier) that; the; those (colloquial pr. [nèi])"],["个","ge","(measure word for doors)","(classifier used before a noun that has no specific classifier)"]]},
+      {"speaker":"女儿","zh":"对，那个能开。","en":"Yeah, that one opens.","words":[["对","duì","that's right","right; correct"],["那","nà","that","(specifier) that; the; those (colloquial pr. [nèi])"],["个","ge","(measure word for doors)","(classifier used before a noun that has no specific classifier)"],["能","néng","can","can"],["开","kāi","to open","to open (transitive or intransitive)"]]},
+      {"speaker":"爸爸","zh":"行吧，用刀危险，我来弄。","en":"All right, then. Using a knife is dangerous, so I'll do it.","words":[["行","xíng","all right","all right"],["吧","ba","(softens agreement)","(modal particle indicating suggestion or surmise)"],["用","yòng","to use","to use"],["刀","dāo","knife","knife"],["危险","wēi xiǎn","dangerous","dangerous"],["我","wǒ","I","I; me; my"],["来","lái","(signals taking on the task)"],["弄","nòng","to do","to do"]],"phrases":[["我来弄","let me do it"]]},
+      {"speaker":"女儿","zh":"这棵树也不要了，我自己画。","en":"I don't want this tree anymore, either. I'll draw one myself.","words":[["这","zhè","this","(bound form) this; these (followed by a classifier) (in this sense, commonly pr. [zhèi], esp. in Beijing)"],["棵","kē","(measure word for trees)","classifier for trees, cabbages, plants etc"],["树","shù","tree","tree"],["也","yě","either","(adverb) also; both ... and ... (before predicates only)"],["不","bú","not","(bound form) not; un-"],["要","yào","to want","to want; to need; to ask for"],["了","le","(marks a change of mind)","(modal particle indicating change of state, situation now)"],["我","wǒ","I","I; me; my"],["自己","zì jǐ","myself","oneself"],["画","huà","to draw","to draw; to paint"]]},
+      {"speaker":"女儿","zh":"沙发我也要自己做。","en":"I want to make the sofa myself, too.","words":[["沙发","shā fā","sofa","sofa (loanword)"],["我","wǒ","I","I; me; my"],["也","yě","too","(adverb) also; both ... and ... (before predicates only)"],["要","yào","to want to","to want; to need; to ask for"],["自己","zì jǐ","myself","oneself"],["做","zuò","to make","to make; to produce"]]},
+      {"speaker":"爸爸","zh":"那窗户能给我留着吗？","en":"Then can you at least leave the window for me?","words":[["那","nà","then","then (in that case)"],["窗户","chuāng hu","window","window"],["能","néng","can","can"],["给","gěi","for","for"],["我","wǒ","me","I; me; my"],["留","liú","to keep","to keep"],["着","zhe","(ongoing state)","aspect particle indicating action in progress or ongoing state"],["吗","ma","(yes-or-no question)","(question particle for \"yes-no\" questions)"]]}
+    ]
+  ],
+  "notes": [
+      {"zh":"连……都","en":"This pattern means \"even\" and here singles out the sofa as a detail she didn't expect the model to include."},
+      {"zh":"要是……就","en":"要是 sets up the condition \"if the teacher picks this one\", and 就 introduces what follows from it."},
+      {"zh":"打不开","en":"Putting 不 between the verb 打 and the result 开 means that trying to open the door doesn't work."},
+      {"zh":"本来就","en":"Here it means the door has been that way from the start, so nothing has gone wrong with it."},
+      {"zh":"一边高一边低","en":"Repeating 一边 with two opposite adjectives describes the two sides of one thing, so here the door is uneven."}
+  ]
+}

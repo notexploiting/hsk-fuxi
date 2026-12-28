@@ -3,5 +3,10 @@
     "file": "recordings-3.tar",
     "size": 208678912,
     "sha256": "d0bc0f6935756c2055d6ce20ce0a1a1ac4b8decc3868a69942fb376db73e6959"
+  },
+  {
+    "file": "recordings-4.tar",
+    "size": 13680128,
+    "sha256": "5ad7d50e3c971f26ef23c3887af034ea9f1681a8cfcd61a753f58cc23628e361"
   }
 ]

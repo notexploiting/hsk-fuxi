@@ -4,7 +4,7 @@ A self-hosted Mandarin guided reader for simplified Chinese. It starts with a li
 
 Choose how much of Lulu the deer to see in **Settings → Reading preferences → Show Lulu in this browser**. **Often** also shows her in the Library and after a finished reading. **Sometimes** keeps her to sign-in, a first visit, empty lists and errors. **Never** hides her. The choice applies to everyone using this browser. The logo stays visible.
 
-## Install v0.14.0
+## Install v0.15.0
 
 LuluDu was previously called HSK Fuxi Reader. The Docker image keeps its original package name so existing installations can upgrade by changing only the version. Keep the Compose project name, data volume and any `FUXI_VOLUME` setting so the app can find existing accounts and progress.
 
@@ -12,7 +12,7 @@ Docker can retrieve the release Compose file directly from the image. For a loca
 
 ```sh
 mkdir -p luludu && cd luludu
-docker run --rm --entrypoint cat ghcr.io/notexploiting/hsk-fuxi-reader:0.14.0 /app/compose.yaml > compose.yaml
+docker run --rm --entrypoint cat ghcr.io/notexploiting/hsk-fuxi-reader:0.15.0 /app/compose.yaml > compose.yaml
 docker compose pull
 docker compose up -d --wait
 ```
@@ -24,7 +24,7 @@ Open <http://localhost:3000>. From a terminal use `open http://localhost:3000` o
 Place the matching architecture's image archive and release compose.yaml in the same directory. Run these commands there, substituting arm64 for amd64 on Apple Silicon or ARM Linux.
 
 ```sh
-docker load -i hsk-fuxi-reader-0.14.0-amd64.tar.gz
+docker load -i hsk-fuxi-reader-0.15.0-amd64.tar.gz
 docker compose up --pull never -d --wait
 ```
 
@@ -83,15 +83,17 @@ npm run generate -- --explain READING-ID
 
 | Step | Who | Result |
 | --- | --- | --- |
-| Write | A writer | Chinese only, using the HSK word list for the level, the topic and practice words that no reading contains yet |
+| Plot | A writer, then a different model family | Three plots for each reading. The other family picks one or asks for three more |
+| Write | The same writer | Chinese only, using the HSK word list for the level, the plot and practice words that no reading contains yet |
 | Edit | A different model family | Corrects lines a native speaker would not say, until none are left or four rounds have passed |
+| Judge | One agent from each model family | Each reads only the finished Chinese. The reading is rejected unless all of them would publish it |
 | Translate | A writer | English for each sentence, and notes |
 | Pinyin | Two agents separately | Word boundaries and pinyin. A third agent settles any difference |
 | Audit | A different model family than the writer | Checks Chinese, pinyin, English and notes. Corrected Chinese, pinyin or meaning is checked again |
 | Meanings | Two agents from different model families separately | The meaning of each word in its sentence, the matching dictionary sense, and phrases. A further agent settles differences and checks the phrases |
 | Check | Code | Vocabulary level, one valid syllable for each character, no missing translation |
 
-The library pipeline checks the title and body against HSK 2.0 during drafting, after editing and after corrections. Listed words count at their own level. The title must stay within level. At most 5% of body word occurrences may fall outside the level, with one distinct exception per 40 words rounded up. Readings of six sentences or more must use at least two distinct words introduced at the requested level. The checker accepts the common unlisted forms 吃饭, 上学, 今年, 你们, 他们 and 她们 from level 1, and 它们 from the level of 它. These forms give no target-word credit. Review grammar and word boundaries separately. Automatic segmentation can misread a phrase such as 扣押金.
+The library pipeline checks the title and body against HSK 2.0 during drafting, after editing and after corrections. Listed words count at their own level. The title must stay within level. At most 5% of body word occurrences may fall outside the level, with one distinct exception per 40 words rounded up. Readings of six sentences or more must use at least two distinct words introduced at the requested level. The checker also accepts common forms that the list leaves out, such as 吃饭, 他们, 哪儿 and 上面, from the level in `commonForms` in scripts/check.js. These forms give no target-word credit. Review grammar and word boundaries separately. Automatic segmentation can misread a phrase such as 扣押金.
 
 Topics come from scripts/topics.txt, least used first. Styles are chat, dialogue, story, diary, drama, article, essay and post. Lengths are short, medium, long and full. A full reading is a page of prose in paragraphs, from 200–300 characters at HSK 1 to 1,500–2,000 at HSK 6. Use it with story, essay, article or diary. `--jobs` sets how many readings run at once. The default is 1, which suits a computer with 8 GB of memory, because each reading starts up to two Claude or Codex processes.
 
@@ -107,7 +109,7 @@ Selecting a word plays it. **Play reading** reads from the open sentence to the 
 
 Choose a speed from 0.5× to 2× in the player. The speed changes immediately for recordings and is saved for readings, words and characters. The device voice uses the new speed the next time it speaks.
 
-The library sentences, words and characters are recorded with [Qwen3-TTS](https://github.com/QwenLM/Qwen3-TTS), an open source voice model. The recordings are not in the repository or the image. When the app starts, it downloads the ones it does not have from the [recordings release](https://github.com/notexploiting/luludu/releases/tag/recordings) into DATA_DIR/recordings (var/recordings when run from this folder, /data/recordings in the container). The first download is about 210 MB and needs twice that much free space while it is unpacked. The app can be used meanwhile. `docker compose logs reader` shows when it is finished. If it fails, the app tries again every 10 minutes.
+The library sentences, words and characters are recorded with [Qwen3-TTS](https://github.com/QwenLM/Qwen3-TTS), an open source voice model. The recordings are not in the repository or the image. When the app starts, it downloads the ones it does not have from the [recordings release](https://github.com/notexploiting/luludu/releases/tag/recordings) into DATA_DIR/recordings (var/recordings when run from this folder, /data/recordings in the container). The first download is about 225 MB and needs twice that much free space while it is unpacked. The app can be used meanwhile. `docker compose logs reader` shows when it is finished. If it fails, the app tries again every 10 minutes.
 
 To prevent downloads, set `RECORDINGS_URL=off` in the .env file next to compose.yaml. To download from another server, set it to the address of the folder with the packs.
 
@@ -228,7 +230,7 @@ Pull requests run the backend and browser suites. A semantic version tag runs th
 ```sh
 export DOCKER_CONFIG="$(mktemp -d)"
 export FUXI_VOLUME="luludu-release-check-$(date +%s)"
-docker pull ghcr.io/notexploiting/hsk-fuxi-reader:0.14.0
+docker pull ghcr.io/notexploiting/hsk-fuxi-reader:0.15.0
 docker compose up -d --wait
 curl --fail http://127.0.0.1:3000/health
 ```

@@ -1,0 +1,47 @@
+{
+  "id": "hsk2-4ece45b2",
+  "level": 2,
+  "style": "dialogue",
+  "topic": "周末去公园",
+  "title": "妈妈写了什么？",
+  "english": "What Did Mom Write?",
+  "agents": {
+    "writer": "claude",
+    "editor": "codex",
+    "judges": [
+      "codex",
+      "claude"
+    ],
+    "translator": "claude",
+    "pinyin": [
+      "claude",
+      "codex"
+    ],
+    "auditor": "codex-personal",
+    "meanings": [
+      "claude",
+      "codex",
+      "codex-personal"
+    ]
+  },
+  "paragraphs": [
+    [
+      {"speaker":"女儿","zh":"妈，我找了你一个小时，回家吧。","en":"Mom, I've been looking for you for an hour. Let's go home.","words":[["妈","mā","Mom","mom"],["我","wǒ","I","I; me; my"],["找","zhǎo","to look for","to look for"],["了","le","(completed action)","(completed action marker)"],["你","nǐ","you","you (informal, as opposed to courteous 您)"],["一","yí","one","one"],["个","gè","(measure word for hours)","(classifier used before a noun that has no specific classifier)"],["小时","xiǎo shí","hour","hour"],["回家","huí jiā","to go home","to return home"],["吧","ba","(suggestion)","(modal particle indicating suggestion or surmise)"]]},
+      {"speaker":"妈妈","zh":"再给我五分钟，张老师在看我写的东西呢。","en":"Give me five more minutes. Ms. Zhang is reading what I wrote.","words":[["再","zài","more","second; another"],["给","gěi","to give","to give"],["我","wǒ","me","I; me; my"],["五","wǔ","five","five"],["分钟","fēn zhōng","minute","minute"],["张","zhāng","Zhang (surname)","surname Zhang"],["老师","lǎo shī","teacher (title)","teacher"],["在","zài","(action in progress)","(used before a verb to indicate an action in progress)"],["看","kàn","to read","to read"],["我","wǒ","I","I; me; my"],["写","xiě","to write","to write"],["的","de","(links a description to a noun)","(used after an attribute)"],["东西","dōng xi","stuff","stuff"],["呢","ne","(ongoing action)","(at the end of a declarative sentence) particle indicating continuation of a state or action"]]},
+      {"speaker":"妈妈","zh":"我写了点你的事，想让你跟她儿子认识一下。","en":"I wrote a little about you. I'd like you and her son to meet.","words":[["我","wǒ","I","I; me; my"],["写","xiě","to write","to write"],["了","le","(completed action)","(completed action marker)"],["点","diǎn","a little"],["你","nǐ","you","you (informal, as opposed to courteous 您)"],["的","de","(marks possession)","of; ~'s (possessive particle)"],["事","shì","thing","thing"],["想","xiǎng","to want","to desire; to want (to)"],["让","ràng","to have (someone do something)","to have sb do sth"],["你","nǐ","you","you (informal, as opposed to courteous 您)"],["跟","gēn","with","with"],["她","tā","her","she"],["儿子","ér zi","son","son"],["认识","rèn shi","to get acquainted","to get acquainted with sb"],["一","yí","one","one"],["下","xià","(measure word for brief actions)","measure word to show the frequency of an action"]],"phrases":[["一下","(softens the proposed action)"]]},
+      {"speaker":"女儿","zh":"给我看看。","en":"Let me see.","words":[["给","gěi","to let","to allow"],["我","wǒ","me","I; me; my"],["看","kàn","to look","to see; to look at"],["看","kan","(repeats the verb for a brief action)","to see; to look at"]],"phrases":[["看看","to take a quick look"]]},
+      {"speaker":"女儿","zh":"你怎么写我每天早上都跑步？","en":"Why did you write that I go running every morning?","words":[["你","nǐ","you","you (informal, as opposed to courteous 您)"],["怎么","zěn me","why","why?"],["写","xiě","to write","to write"],["我","wǒ","I","I; me; my"],["每","měi","every","every"],["天","tiān","day","day"],["早上","zǎo shang","morning","early morning"],["都","dōu","(applies to every morning)","all; both; entirely"],["跑步","pǎo bù","to run","to run"]]},
+      {"speaker":"妈妈","zh":"你星期六早上不跑啊？","en":"You don't run on Saturday mornings?","words":[["你","nǐ","you","you (informal, as opposed to courteous 您)"],["星期","xīng qī","day of the week","day of the week"],["六","liù","six (identifies Saturday)","six"],["早上","zǎo shang","morning","early morning"],["不","bù","not","(bound form) not; un-"],["跑","pǎo","to run","to run"],["啊","a","(seeks confirmation)","interjection expressing doubt or requiring answer"]],"phrases":[["星期六","Saturday"]]},
+      {"speaker":"女儿","zh":"在家睡觉。","en":"I stay home and sleep.","words":[["在家","zài jiā","to be at home","to be at home"],["睡觉","shuì jiào","to sleep","to sleep"]]},
+      {"speaker":"张老师","zh":"我儿子也爱睡觉，星期六都睡到十一点。","en":"My son loves sleeping too. On Saturdays he sleeps until eleven.","words":[["我","wǒ","my","I; me; my"],["儿子","ér zi","son","son"],["也","yě","also","(adverb) also; both ... and ... (before predicates only)"],["爱","ài","to love","to love; to be fond of; to like"],["睡觉","shuì jiào","to sleep","to sleep"],["星期","xīng qī","day of the week","day of the week"],["六","liù","six (identifies Saturday)","six"],["都","dōu","(applies to every Saturday)","all; both; entirely"],["睡","shuì","to sleep","to sleep"],["到","dào","until","to (a place); until (a time); up to (a point)"],["十","shí","ten (in eleven)","ten"],["一","yī","one (in eleven)","one"],["点","diǎn","o'clock","o'clock"]],"phrases":[["星期六","Saturday"]]},
+      {"speaker":"女儿","zh":"十一点就起床了？我还在睡呢。","en":"He's up by eleven? I'm still asleep then.","words":[["十","shí","ten (in eleven)","ten"],["一","yī","one (in eleven)","one"],["点","diǎn","o'clock","o'clock"],["就","jiù","(marks an earlier-than-expected time)"],["起床","qǐ chuáng","to get up","to get up"],["了","le","(change of state)","(modal particle indicating change of state, situation now)"],["我","wǒ","I","I; me; my"],["还","hái","still","still"],["在","zài","(action in progress)","(used before a verb to indicate an action in progress)"],["睡","shuì","to sleep","to sleep"],["呢","ne","(ongoing action)","(at the end of a declarative sentence) particle indicating continuation of a state or action"]]}
+    ]
+  ],
+  "notes": [
+      {"zh":"再给我五分钟","en":"再 before the verb here means \"another\" or \"more\", so she is asking for five minutes on top of the time already spent."},
+      {"zh":"在……呢","en":"在 before the verb shows the action is happening right now, and 呢 at the end points out that ongoing situation to the listener."},
+      {"zh":"你怎么写","en":"怎么 here asks \"how come\" rather than \"in what way\", so the daughter is questioning what her mother wrote."},
+      {"zh":"不跑啊？","en":"Adding 啊 to a negative statement here makes it a question that checks something the speaker has just gathered."},
+      {"zh":"十一点就起床了？","en":"就 after a time marks it as early, so the daughter is treating eleven o'clock as an early hour to get up."}
+  ]
+}

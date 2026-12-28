@@ -14,6 +14,7 @@ import {
 import { createAsk } from "./agents.js";
 import { format, levels } from "./check.js";
 import { lengths, produce, Rejected, styles } from "./pipeline.js";
+import { choosePlots } from "./plots.js";
 
 if (existsSync(".env")) process.loadEnvFile(".env");
 const config = JSON.parse(readFileSync("scripts/agents.json"));
@@ -128,7 +129,7 @@ function explainState(id, turn) {
     s.words = s.words.map(([w, py]) => [w, py]);
     delete s.phrases;
   }
-  return { turn, reading, agents, done: ["write", "edit", "annotate", "audit"] };
+  return { turn, reading, agents, done: ["write", "edit", "judge", "annotate", "audit"] };
 }
 // Start at a random writer, so that separate runs of one reading use them all.
 const firstTurn = Math.floor(Math.random() * config.writers.length);
@@ -150,7 +151,16 @@ else if (options.audit) {
         .map((r) => r.id)
     : options.explain;
   ids.forEach((id, i) => queue.push(() => explainState(id, i)));
-} else for (let i = 0; i < count; i++) queue.push(() => newState(firstTurn + i));
+} else {
+  const states = Array.from({ length: count }, (_, i) => newState(firstTurn + i));
+  const ask = createAsk(config.agents, (message) => console.log("plots: " + message));
+  await choosePlots(states, readLibrary(), { ask, config });
+  for (const state of states) {
+    // Saved now, so that --resume can also start those that have to wait.
+    save(state);
+    queue.push(() => state);
+  }
+}
 
 const total = queue.length;
 const results = { saved: 0, rejected: 0, stopped: 0 };

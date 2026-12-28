@@ -26,8 +26,8 @@
       "model": "qwen4:35b-a3b"
     }
   },
-  "writers": ["claude", "codex", "codex-personal"],
+  "writers": ["claude", "codex", "claude", "codex-personal"],
   "reviewers": ["codex", "codex-personal", "claude"],
-  "annotators": ["local", "codex-personal", "claude", "codex"],
+  "annotators": ["claude", "codex", "codex-personal"],
   "explainers": [["claude"], ["codex", "codex-personal"]]
 }
