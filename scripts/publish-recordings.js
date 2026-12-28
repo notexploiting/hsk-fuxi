@@ -28,18 +28,21 @@ for (const pack of packs) {
   for (const file of readFileSync(packList(pack), "utf8").trim().split("\n"))
     published.set(file, time);
 }
-const files = allJobs()
-  .map((job) => job.file)
-  .filter((file) => {
-    const path = join(recordingsDir, file);
-    if (!existsSync(path)) return false;
-    // A file changed since then was recorded again.
-    return !published.has(file) || statSync(path).mtimeMs > published.get(file);
-  })
+const recorded = [...new Set(allJobs().map((job) => job.file))]
+  .filter((file) => existsSync(join(recordingsDir, file)))
   .sort();
+const files = recorded.filter(
+  (file) =>
+    !published.has(file) ||
+    // A file changed since then was recorded again.
+    statSync(join(recordingsDir, file)).mtimeMs > published.get(file),
+);
 if (!files.length) console.log("No new recordings.");
 else {
-  const pack = { file: `recordings-${packs.length + 1}.tar` };
+  const last = Number(packs.at(-1)?.file.match(/\d+/)[0] ?? 0);
+  const pack = { file: `recordings-${last + 1}.tar` };
+  // A pack with every recording replaces the earlier ones for new installations.
+  const earlier = files.length === recorded.length ? [] : packs;
   const path = join(recordingsDir, pack.file);
   const list = join(recordingsDir, "publish.txt");
   writeFileSync(list, files.join("\n") + "\n");
@@ -53,7 +56,7 @@ else {
     pack.size = statSync(path).size;
     pack.sha256 = await sha256(path);
     run("gh", ["release", "upload", "recordings", path]);
-    writeFileSync(packsFile, JSON.stringify([...packs, pack], null, 2) + "\n");
+    writeFileSync(packsFile, JSON.stringify([...earlier, pack], null, 2) + "\n");
     writeFileSync(packList(pack), files.join("\n") + "\n");
   } finally {
     rmSync(path, { force: true });

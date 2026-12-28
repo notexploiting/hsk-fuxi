@@ -4,7 +4,7 @@ A self-hosted Mandarin guided reader for simplified Chinese. It starts with a li
 
 Choose how much of Lulu the deer to see in **Settings → Reading preferences → Show Lulu in this browser**. **Often** also shows her in the Library and after a finished reading. **Sometimes** keeps her to sign-in, a first visit, empty lists and errors. **Never** hides her. The choice applies to everyone using this browser. The logo stays visible.
 
-## Install v0.13.0
+## Install v0.14.0
 
 LuluDu was previously called HSK Fuxi Reader. The Docker image keeps its original package name so existing installations can upgrade by changing only the version. Keep the Compose project name, data volume and any `FUXI_VOLUME` setting so the app can find existing accounts and progress.
 
@@ -12,7 +12,7 @@ Docker can retrieve the release Compose file directly from the image. For a loca
 
 ```sh
 mkdir -p luludu && cd luludu
-docker run --rm --entrypoint cat ghcr.io/notexploiting/hsk-fuxi-reader:0.13.0 /app/compose.yaml > compose.yaml
+docker run --rm --entrypoint cat ghcr.io/notexploiting/hsk-fuxi-reader:0.14.0 /app/compose.yaml > compose.yaml
 docker compose pull
 docker compose up -d --wait
 ```
@@ -24,7 +24,7 @@ Open <http://localhost:3000>. From a terminal use `open http://localhost:3000` o
 Place the matching architecture's image archive and release compose.yaml in the same directory. Run these commands there, substituting arm64 for amd64 on Apple Silicon or ARM Linux.
 
 ```sh
-docker load -i hsk-fuxi-reader-0.13.0-amd64.tar.gz
+docker load -i hsk-fuxi-reader-0.14.0-amd64.tar.gz
 docker compose up --pull never -d --wait
 ```
 
@@ -128,7 +128,7 @@ Each recording is checked with speech recognition and made again if the sounds d
 
 ### Publish recordings
 
-`npm run publish-recordings` puts the recordings that no pack contains, or that were made again, in a new pack. It attaches the pack to the recordings release and adds it to data/recordings.json. Commit that file. Installations download the new pack after they are upgraded. It runs on macOS and needs the `gh` command with write access to the repository. Do not remove or replace a published pack, because released versions of the app still download it.
+`npm run publish-recordings` puts the recordings that no pack contains, or that were made again, in a new pack. It attaches the pack to the recordings release and adds it to data/recordings.json. A pack that contains every recording replaces the earlier ones in that file. Commit that file. Installations download the new pack after they are upgraded. It runs on macOS and needs the `gh` command with write access to the repository. Do not remove or replace a published pack, because released versions of the app still download it.
 
 ## Sign-in and public access
 
@@ -228,7 +228,7 @@ Pull requests run the backend and browser suites. A semantic version tag runs th
 ```sh
 export DOCKER_CONFIG="$(mktemp -d)"
 export FUXI_VOLUME="luludu-release-check-$(date +%s)"
-docker pull ghcr.io/notexploiting/hsk-fuxi-reader:0.13.0
+docker pull ghcr.io/notexploiting/hsk-fuxi-reader:0.14.0
 docker compose up -d --wait
 curl --fail http://127.0.0.1:3000/health
 ```
