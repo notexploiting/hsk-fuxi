@@ -13,6 +13,7 @@ import {
 } from "../scripts/check.js";
 import { createAsk } from "../scripts/agents.js";
 import { produce, Rejected } from "../scripts/pipeline.js";
+import { choosePlots } from "../scripts/plots.js";
 
 const agents = {
   claude: { kind: "fake", family: "claude" },
@@ -68,6 +69,7 @@ function fakeAgent(overrides = {}) {
         paragraphs: [[{ speaker: "", zh: "我还了钱。" }]],
       },
       usable: { usable: true, problems: [] },
+      reason: { reason: "Good", publish: true, problems: [] },
       english: {
         english: "Paying it back",
         translations: [{ n: 1, en: "I paid the money back." }],
@@ -134,6 +136,8 @@ test("common beginner forms do not grant target credit or exempt harder pronouns
   assert.deepEqual(wordsAboveLevel(text, 1).above, []);
   assert.deepEqual(wordsAboveLevel([{ zh: "它们" }], 1).above, ["它们"]);
   assert.deepEqual(wordsAboveLevel([{ zh: "它们" }], 2).above, []);
+  assert.deepEqual(wordsAboveLevel([{ zh: "你去哪儿？这儿有一点儿水。" }], 1).above, []);
+  assert.deepEqual(wordsAboveLevel([{ zh: "外面这么热。" }], 2).above, ["这么"]);
   const body = Array(6).fill({ zh: "他们吃饭。" });
   assert.match(levelIssues({ title: "吃饭", paragraphs: [body] }, 1)[0], /two different/);
 });
@@ -142,6 +146,8 @@ test("higher-level entries cannot hide behind familiar characters or names", () 
   assert.deepEqual(wordsAboveLevel(text, 2, ["一样"]).above, ["一样"]);
   assert.deepEqual(wordsAboveLevel(text, 3).above, []);
   assert.deepEqual(wordsAboveLevel([{ zh: "小林" }], 1, ["小林同学"]).above, ["小林"]);
+  // Names that the tokenizer splits are not hard words.
+  assert.deepEqual(wordsAboveLevel([{ zh: "我在西安和方梅喝茶。" }], 1, ["西安", "方梅"]).above, []);
 });
 test("titles, repeated difficult words and too-easy readings are checked separately", () => {
   const line = (zh) => ({ zh });
@@ -160,20 +166,20 @@ test("the 5% limit also bounds the number of distinct unfamiliar words", () => {
   assert.match(issues(known + "位置，经济。")[0], /位置 经济/);
   assert.deepEqual(issues(known + "我，位置，经济。"), []);
 });
-test("a harder title introduced by the editor stops the reading before annotation", async () => {
+test("an editor is asked once for an easier correction, and a hard one is left out", async () => {
   let edits = 0;
   const { result, calls } = produceWith({
     usable: () => ({
       usable: true,
-      problems: edits++ ? [] : [{ n: 0, zh: "位置", reason: "title" }],
+      problems: edits++ < 2 ? [{ n: 0, zh: "位置", reason: "title" }] : [],
     }),
   });
-  await assert.rejects(result, /Simplify the title/);
-  assert.ok(!calls.some(([key]) => key === "english"));
+  assert.equal((await result).title, "还钱");
+  assert.equal(calls.filter(([key]) => key === "usable").length, 2);
 });
 test("a word meaning two agents disagree on goes to a third, and phrases are checked", async () => {
   const state = newState();
-  state.done = ["write", "edit", "annotate", "audit"];
+  state.done = ["write", "edit", "judge", "annotate", "audit"];
   // An existing reading has no request.
   delete state.request;
   state.agents = { writer: "claude" };
@@ -342,6 +348,72 @@ test("a full reading must have the length for its level and no speakers", async 
   assert.ok(reading.paragraphs.flat().every((s) => s.words.length));
   assert.ok(Math.max(...parts) <= 28);
 });
+test("a reading stays only if a judge from each family would publish it", async () => {
+  const { calls, result } = produceWith({
+    reason: (name) => ({ reason: "No point", publish: name === "claude", problems: [] }),
+  });
+  await assert.rejects(result, /Judge codex: No point/);
+  assert.deepEqual(
+    calls.filter(([key]) => key === "reason").map(([, name]) => name).sort(),
+    ["claude", "codex"],
+  );
+  assert.ok(!calls.some(([key]) => key === "english"));
+});
+test("a judge's correction is read again, unless it is too hard for the level", async () => {
+  const prompts = [];
+  const state = newState();
+  const { result } = produceWith(
+    {
+      title: () => ({ title: "钱", names: [], paragraphs: [[{ speaker: "", zh: "我还钱。" }]] }),
+      reason: (name, prompt) => {
+        prompts.push(prompt);
+        const problems =
+          prompts.length > 2
+            ? []
+            : name === "codex"
+              ? [{ n: 1, reason: "stiff", zh: "我还了钱。" }]
+              : [{ n: 0, reason: "vague", zh: "经济" }];
+        return { reason: "Good", publish: true, problems };
+      },
+    },
+    state,
+  );
+  const reading = await result;
+  assert.equal(reading.title, "钱");
+  assert.equal(reading.paragraphs[0][0].zh, "我还了钱。");
+  assert.equal(prompts.length, 4);
+  assert.match(prompts[3], /我还了钱。/);
+  assert.deepEqual(reading.agents.judges, ["codex", "claude"]);
+});
+test("plots are picked by the other family and refused ones are suggested again", async () => {
+  const states = [0, 1].map((turn) => ({ ...newState(), turn }));
+  const seen = [];
+  let refusals = 0;
+  const { ask } = fakeAgent({
+    readings: (name, prompt) => {
+      const picking = prompt.startsWith("You are the editor");
+      seen.push([picking ? "pick" : "suggest", name]);
+      if (!picking) return { readings: [{ n: 1, plots: ["一", "二", "三"] }] };
+      const refuse = name === "codex" && !refusals++;
+      return {
+        readings: [
+          { n: 1, pick: refuse ? 0 : 2, reason: "dull", plot: refuse ? "" : name + "的情节" },
+        ],
+      };
+    },
+  });
+  await choosePlots(states, [], { ask, config });
+  assert.deepEqual(states.map((s) => s.request.plot), ["codex的情节", "claude的情节"]);
+  assert.deepEqual(seen, [
+    ["suggest", "claude"],
+    ["suggest", "codex"],
+    ["pick", "codex"],
+    ["pick", "claude"],
+    ["suggest", "claude"],
+    ["pick", "codex"],
+  ]);
+  assert.ok(!("refused" in states[0]));
+});
 test("unusable text is rejected and a finished step is not repeated", async () => {
   await assert.rejects(
     produceWith({ usable: () => ({ usable: false, problems: [] }) }).result,
@@ -359,7 +431,7 @@ test("unusable text is rejected and a finished step is not repeated", async () =
     ).result,
     /No agent/,
   );
-  assert.deepEqual(state.done, ["write", "edit", "annotate"]);
+  assert.deepEqual(state.done, ["write", "edit", "judge", "annotate"]);
 });
 test("a note about removed text is dropped", async () => {
   const state = newState();
@@ -418,7 +490,7 @@ test("another agent takes over when one fails", async () => {
 test("context review fixes a shared wrong sense and rejects mismatched word ids", async () => {
   const state = newState();
   delete state.request;
-  state.done = ["write", "edit", "annotate", "audit"];
+  state.done = ["write", "edit", "judge", "annotate", "audit"];
   Object.assign(state.reading, {
     title: "周日", english: "Sunday", notes: [],
     paragraphs: [[{ zh: "周日。", en: "Sunday.", words: [["周", "zhōu"], ["日", "rì"]] }]],

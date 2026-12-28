@@ -1,9 +1,10 @@
 // Produces one reading. Each step saves the state, so a stopped run continues
 // from the last finished step.
 //
-//   write -> edit -> translate + pinyin -> audit -> explain -> checkReading
+//   write -> edit -> judge -> translate + pinyin -> audit -> explain -> checkReading
 //
 // The editor and auditor come from a different model family than the writer.
+// The plot comes from plots.js.
 import {
   checkChinese,
   checkReading,
@@ -91,6 +92,15 @@ const pinyinStandard = `Pinyin rules:
 - Prefer the everyday Mainland reading when dictionaries differ: 卡 for a slow phone or computer is kǎ.
 - Write the particle 啊 as "a", even where it is said as ya, wa or na.`;
 
+// The words a reading may use. Above level 4 the list is too long to help.
+export const vocabulary = (level) =>
+  level > 4
+    ? `Vocabulary and grammar: suitable for an HSK ${level} learner. Avoid rare or literary words beyond that level.`
+    : `Vocabulary: write almost entirely with these HSK 1–${level} words. Use a simple title. Familiar characters do not make an advanced word easy.\n${[...levels]
+        .filter(([, l]) => l <= level)
+        .map(([w]) => w)
+        .join(" ")}`;
+
 const chinese = (r) =>
   JSON.stringify(
     {
@@ -105,28 +115,21 @@ const chinese = (r) =>
 const wordText = (words) => words.map(([w, py]) => w + "(" + py + ")").join(" ");
 
 // Agents other than the writer's family, or everyone if that leaves nobody.
-function independent(names, agents, writer) {
+export function independent(names, agents, writer) {
   const family = agents[writer]?.family;
   const others = names.filter((n) => agents[n].family !== family);
   return others.length ? others : names;
 }
 // Different readings start with a different agent. The rest are fallbacks.
-const rotate = (names, turn) => [
+export const rotate = (names, turn) => [
   ...names.slice(turn % names.length),
   ...names.slice(0, turn % names.length),
 ];
 
 async function write(state, { ask, config }) {
-  const { level, topic, style, length, targets, avoid } = state.request;
-  const allowed =
-    level <= 4
-      ? `Vocabulary: write almost entirely with these HSK 1–${level} words. Use a simple title. Familiar characters do not make an advanced word easy.\n${[...levels]
-          .filter(([, l]) => l <= level)
-          .map(([w]) => w)
-          .join(" ")}`
-      : `Vocabulary and grammar: suitable for an HSK ${level} learner. Avoid rare or literary words beyond that level.`;
+  const { level, topic, plot, style, length, targets, avoid } = state.request;
   const beginner = level <= 2
-    ? "初级读物：只写一个生活场景，人物不超过两位。用时间、数量或物品的变化让读者自己看出结果。每句只说一件事。对话要接得上，省去双方已经知道的信息。不要为了用简单词而删掉必要的量词、助词或动词。题目太难就改写成更简单的情景。可以用吃饭、上学、今年、你们、他们、她们。"
+    ? "初级读物：只写一个生活场景，人物不超过两位。用时间、数量或物品的变化让读者自己看出结果。每句只说一件事。对话要接得上，省去双方已经知道的信息。不要为了用简单词而删掉必要的量词、助词或动词。题目太难就改写成更简单的情景。可以用吃饭、上学、今年、你们、他们、她们、哪儿、这儿、一点儿、上面、里面。"
     : "";
   let feedback = "";
   for (let round = 1; ; round++) {
@@ -134,7 +137,8 @@ async function write(state, { ask, config }) {
       rotate(config.writers, state.turn),
       `Write an original reading in simplified Mandarin for an HSK 2.0 level ${level} learner. Think and compose in Chinese.
 
-Topic: ${topic}
+Topic: ${topic}${plot ? `
+Plot: ${plot}\nKeep its people, idea and ending, but the vocabulary comes first: change any object, action or place that the allowed words cannot say. Let the reader work out what the ending means.` : ""}
 Form: ${styles[style]}
 Length: ${describeLength(level, length)}
 
@@ -143,7 +147,7 @@ ${nativeStandard}
 Build it on one small, specific situation with a reason to keep reading. Do not reuse these titles or their plots: ${avoid.join("；") || "none"}
 Names already used too often: 小雨, 林悦, 老周, 小林, 老李, 小王. Choose other names.
 
-${allowed}
+${vocabulary(level)}
 ${beginner}
 
 Use at least two different words introduced at level ${level} in the body. Keep the title entirely within level, and avoid all higher-level words. Use grammar a learner at this level knows. Simplify the situation before forcing a difficult explanation. Names are only actual proper names.
@@ -192,6 +196,7 @@ async function edit(state, { ask, config }) {
   );
   for (let round = 1; round <= 4; round++) {
     const sentences = reading.paragraphs.flat();
+    const checkCorrections = refuseHardOnce(state);
     const { name, answer } = await ask(
       reviewers,
       `You are a native Mandarin editor from mainland China. Read this ${reading.style} for HSK ${reading.level} learners aloud in your head.
@@ -203,6 +208,8 @@ Report only real problems: a line a native would not say or write here, wrong wo
 For each problem give n (0 for the title), the reason, and zh: the full corrected line, no harder than HSK ${reading.level}.
 Set usable to false only if the text needs a complete rewrite.
 
+${vocabulary(reading.level)}
+
 ${chinese(reading)}`,
       object({
         usable: { type: "boolean" },
@@ -212,6 +219,7 @@ ${chinese(reading)}`,
         for (const p of review.problems)
           if (p.n < 0 || p.n > sentences.length || !p.zh.trim())
             throw Error("The review names a sentence that does not exist");
+        checkCorrections(review.problems);
         return review;
       },
     );
@@ -223,22 +231,119 @@ ${chinese(reading)}`,
     const changes = answer.problems.filter(
       (p) => p.zh.trim() !== (p.n ? sentences[p.n - 1].zh : reading.title),
     );
-    if (!changes.length) return;
+    let applied = 0;
     for (const { n, zh, reason } of changes) {
-      state.log.push({ step: "edit", round, by: name, n, reason, zh });
-      if (n === 0) {
-        reading.title = zh.trim();
-        delete reading.english;
-        continue;
-      }
-      // A changed line needs a new translation and new pinyin.
-      sentences[n - 1].zh = zh.trim();
-      delete sentences[n - 1].en;
-      delete sentences[n - 1].words;
+      const fits = !tooHard(state, [{ n, zh }]).length;
+      state.log.push({ step: "edit", round, by: name, n, reason, zh, applied: fits });
+      if (!fits) continue;
+      correct(reading, n, zh);
+      applied++;
     }
     checkChinese(reading);
+    if (!applied) return;
   }
-  // The last corrections stay. The auditor still has to accept them.
+  // The last corrections stay. The judges and the auditor still have to accept them.
+}
+// Line 0 is the title. A changed line needs a new translation and new pinyin.
+function correct(reading, n, zh) {
+  if (n === 0) {
+    reading.title = zh.trim();
+    delete reading.english;
+    return;
+  }
+  const sentence = reading.paragraphs.flat()[n - 1];
+  sentence.zh = zh.trim();
+  delete sentence.en;
+  delete sentence.words;
+}
+// The level problems that corrections would add. An existing reading has no request.
+function tooHard(state, corrections) {
+  if (!state.request) return [];
+  const { level } = state.request;
+  const next = structuredClone(state.reading);
+  for (const { n, zh } of corrections) correct(next, n, zh);
+  const before = levelIssues(state.reading, level, state.names);
+  const after = levelIssues(next, level, state.names);
+  return after.length > before.length ? after : [];
+}
+// Asks for easier corrections once. After that the hard ones are left out.
+function refuseHardOnce(state) {
+  let asked = false;
+  return (corrections) => {
+    if (asked) return;
+    const issues = tooHard(state, corrections);
+    if (!issues.length) return;
+    asked = true;
+    throw Error("Your corrections are too hard for the level. " + issues.join(". "));
+  };
+}
+
+// One agent from each family reads the finished Chinese for the first time. The
+// reading stays only if all of them would publish it.
+async function judge(state, { ask, config }) {
+  // An existing reading was accepted before.
+  if (!state.request) return;
+  const names = rotate(config.reviewers, state.turn);
+  const families = [...new Set(names.map((n) => config.agents[n].family))];
+  const rounds = 3;
+  for (let round = 1; round <= rounds; round++) {
+    const { reading } = state;
+    const count = reading.paragraphs.flat().length;
+    const prompt = `You choose texts for a published graded reader for adults, and you are a demanding native Mandarin editor from mainland China. You see this ${reading.style} for the first time. Read it as an ordinary reader would. Vocabulary is limited to HSK 2.0 level ${reading.level} on purpose, so plain words are fine.
+
+publish is true only if all of these hold:
+- A mainland native would say and write it this way.
+- Every line follows from the last, the facts are plausible, and you never have to guess who did what.
+- It is worth reading: a point, a surprise, an observation or a small human moment that the text has earned. A correct text with no point is refused. So is a contrived plot, a predictable ending, or an ending that explains itself.
+problems lists only lines that a native would call wrong, not lines you would merely write differently. An empty list is normal. For each give n (0 for the title), the reason, and zh: the full corrected line without the speaker, no harder than HSK ${reading.level}. If more than three lines need changes, do not publish.
+reason is one or two short English sentences with concrete evidence for the decision.
+
+For corrections only. ${vocabulary(reading.level)}
+
+${chinese(reading)}`;
+    const verdicts = await Promise.all(
+      families.map((family) =>
+        ask(
+          names.filter((n) => config.agents[n].family === family),
+          prompt,
+          object({
+            reason: text,
+            publish: { type: "boolean" },
+            problems: list(object({ n: { type: "integer" }, reason: text, zh: text })),
+          }),
+          (verdict) => {
+            for (const p of verdict.problems) {
+              if (p.n < 0 || p.n > count)
+                throw Error("The verdict names a sentence that does not exist");
+              checkChinese({ title: p.zh, paragraphs: [[{ zh: p.zh.trim() }]] });
+            }
+            return verdict;
+          },
+        ),
+      ),
+    );
+    state.agents.judges = verdicts.map((v) => v.name);
+    for (const { name, answer } of verdicts)
+      state.log.push({ step: "judge", round, by: name, publish: answer.publish, reason: answer.reason });
+    const refusals = verdicts.filter((v) => !v.answer.publish);
+    if (refusals.length)
+      throw new Rejected(
+        refusals.map((v) => "Judge " + v.name + ": " + v.answer.reason).join(" "),
+      );
+    const corrected = new Set();
+    for (const { name, answer } of verdicts)
+      for (const { n, zh, reason } of answer.problems) {
+        const old = n ? reading.paragraphs.flat()[n - 1].zh : reading.title;
+        // The first correction of a line is used. The next round checks it.
+        if (corrected.has(n) || zh.trim() === old) continue;
+        const applied = round < rounds && !tooHard(state, [{ n, zh }]).length;
+        state.log.push({ step: "judge", round, by: name, n, reason, zh, applied });
+        if (!applied) continue;
+        corrected.add(n);
+        correct(reading, n, zh);
+      }
+    if (!corrected.size) return;
+  }
 }
 
 async function translate(state, { ask, config }) {
@@ -397,7 +502,7 @@ async function audit(state, { ask, config }) {
 ${pinyinStandard}
 Word boundaries follow the app's dictionary. Do not report them.
 
-Report only definite errors, not preferences. These are not errors: another good translation, English comma style in casual lines, and the spacing of pinyin inside notes. An empty list is the right answer for a correct text.
+Corrected Chinese must be no harder than HSK ${reading.level}. Report only definite errors, not preferences. These are not errors: another good translation, English comma style in casual lines, and the spacing of pinyin inside notes. An empty list is the right answer for a correct text.
 For each error give n, the reason, serious (true if a learner would learn wrong Chinese, wrong pinyin or a wrong meaning), and the full corrected zh, en and words for that sentence. Copy the parts that are already right. words covers every Hanzi in order without punctuation.
 For the title use n 0 with the corrected zh and en. For note 1 use n -1, for note 2 use n -2, and so on. Leave words empty for titles and notes.
 
@@ -482,6 +587,7 @@ ${JSON.stringify(
 const steps = {
   write,
   edit,
+  judge,
   annotate: async (state, tools) => {
     await Promise.all([translate(state, tools), annotate(state, tools)]);
   },
@@ -502,7 +608,7 @@ export async function produce(state, tools) {
   for (const [name, step] of Object.entries(steps)) {
     if (state.done.includes(name)) continue;
     await step(state, tools);
-    if (state.request && (name === "edit" || name === "audit"))
+    if (state.request && ["edit", "judge", "audit"].includes(name))
       checkLevel(state);
     state.done.push(name);
     tools.save(state);
