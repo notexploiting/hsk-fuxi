@@ -1,0 +1,59 @@
+{
+  "id": "hsk2-082c0506",
+  "level": 2,
+  "style": "story",
+  "topic": "天气突然变冷",
+  "title": "黑衣服",
+  "english": "Black Clothes",
+  "agents": {
+    "writer": "codex",
+    "editor": "claude",
+    "judges": [
+      "claude",
+      "codex"
+    ],
+    "translator": "codex",
+    "pinyin": [
+      "claude",
+      "codex"
+    ],
+    "pinyinJudge": "codex-personal",
+    "auditor": "claude",
+    "meanings": [
+      "claude",
+      "codex",
+      "codex-personal"
+    ]
+  },
+  "paragraphs": [
+    [
+      {"zh":"姐姐在北京上学。","en":"Xiao Ji’s older sister goes to school in Beijing.","words":[["姐姐","jiě jie","older sister","older sister"],["在","zài","in","(of sb or sth) to be (located) at"],["北京","běi jīng","Beijing","Beijing, capital of the People's Republic of China"],["上学","shàng xué","to attend school","to attend school"]]},
+      {"zh":"下午四点，小季到了姐姐的学校。","en":"At four in the afternoon, Xiao Ji got to her sister’s school.","words":[["下午","xià wǔ","p.m.","p.m."],["四","sì","four","four"],["点","diǎn","o'clock","o'clock"],["小季","xiǎo jì","Xiao Ji (name)"],["到","dào","to arrive at","to reach; to arrive"],["了","le","(completed action)","(completed action marker)"],["姐姐","jiě jie","older sister","older sister"],["的","de","(possessive marker)","of; ~'s (possessive particle)"],["学校","xué xiào","school","school"]]},
+      {"zh":"姐姐还在上课。","en":"Her sister was still in class.","words":[["姐姐","jiě jie","older sister","older sister"],["还","hái","still","still"],["在","zài","(action in progress)","(used before a verb to indicate an action in progress)"],["上课","shàng kè","to attend class","to attend class"]]},
+      {"zh":"小季今天穿得很少。","en":"Xiao Ji wasn’t wearing much that day.","words":[["小季","xiǎo jì","Xiao Ji (name)"],["今天","jīn tiān","today","today"],["穿","chuān","to wear","to wear"],["得","de","(links verb to degree)","structural particle: used after a verb (or adjective as main verb), linking it to following phrase indicating effect, degree, possibility etc"],["很","hěn","very","very"],["少","shǎo","little","few"]]},
+      {"zh":"没几分钟，她就觉得冷了。","en":"Within a few minutes, she started to feel cold.","words":[["没","méi","not","(negative prefix for verbs) have not; not"],["几","jǐ","a few","a few"],["分钟","fēn zhōng","minute","minute"],["她","tā","she","she"],["就","jiù","(marks a quick result)","(after a clause of action) as soon as; immediately after"],["觉得","jué de","to feel","to feel (uncomfortable etc)"],["冷","lěng","cold","cold"],["了","le","(change of state)","(modal particle indicating change of state, situation now)"]],"phrases":[["没几分钟","within just a few minutes"]]},
+      {"zh":"小季想进学校。","en":"Xiao Ji wanted to go into the school.","words":[["小季","xiǎo jì","Xiao Ji (name)"],["想","xiǎng","to want","to desire; to want (to)"],["进","jìn","to enter","to enter"],["学校","xué xiào","school","school"]]},
+      {"zh":"可是学校不让外面的人进。","en":"But the school wouldn’t let outsiders in.","words":[["可是","kě shì","but","but; however"],["学校","xué xiào","school","school"],["不","bú","not","(bound form) not; un-"],["让","ràng","to let","to let sb do sth"],["外面","wài mian","outside","outside (also pr. [wài mian] for this sense)"],["的","de","(links description to noun)","(used after an attribute)"],["人","rén","person","person; people"],["进","jìn","to go in","to go in"]]}
+    ],
+    [
+      {"zh":"她去了旁边的商店。","en":"She went to the store next door.","words":[["她","tā","she","she"],["去","qù","to go to","to go to (a place)"],["了","le","(completed action)","(completed action marker)"],["旁边","páng biān","next door","side; adjacent place"],["的","de","(links description to noun)","(used after an attribute)"],["商店","shāng diàn","store","store; shop"]]},
+      {"zh":"店里的衣服都很贵，最便宜的是一件黑的。","en":"All the clothes in the store were expensive, and the cheapest one was black.","words":[["店","diàn","store","(bound form) shop; store"],["里","li","inside","inside"],["的","de","(links location to noun)","(used after an attribute)"],["衣服","yī fu","clothes","clothes"],["都","dōu","all","all; both; entirely"],["很","hěn","very","very"],["贵","guì","expensive","expensive"],["最","zuì","(marks the superlative)","-est (superlative suffix)"],["便宜","pián yi","cheap","cheap"],["的","de","(forms a noun phrase)","(used to form a nominal expression)"],["是","shì","to be","to be (followed by substantives only)"],["一","yí","a","a (article)"],["件","jiàn","(measure word for garments)","classifier for events, things, clothes etc"],["黑","hēi","black","black"],["的","de","(forms a noun phrase)","(used to form a nominal expression)"]]},
+      {"zh":"她就买了这件。","en":"So she bought that one.","words":[["她","tā","she","she"],["就","jiù","so","(after a suppositional clause) in that case; then"],["买","mǎi","to buy","to buy"],["了","le","(completed action)","(completed action marker)"],["这","zhè","this","(bound form) this; these (followed by a classifier) (in this sense, commonly pr. [zhèi], esp. in Beijing)"],["件","jiàn","(measure word for garments)","classifier for events, things, clothes etc"]]},
+      {"zh":"穿上就不冷了。","en":"Once she put it on, she wasn’t cold anymore.","words":[["穿上","chuān shang","to put on","to put on (clothes etc)"],["就","jiù","(marks an immediate result)","(after a clause of action) as soon as; immediately after"],["不","bù","not","(bound form) not; un-"],["冷","lěng","cold","cold"],["了","le","(change of state)","(modal particle indicating change of state, situation now)"]],"phrases":[["不冷了","to no longer feel cold"]]},
+      {"zh":"她低头看了看，觉得还真好看。","en":"She glanced down and thought it actually looked pretty good.","words":[["她","tā","she","she"],["低头","dī tóu","to lower one's head","to bow the head"],["看","kàn","to look","to see; to look at"],["了","le","(completed action)","(completed action marker)"],["看","kan","to look","to see; to look at"],["觉得","jué de","to think","to think that ...; to feel that ..."],["还","hái","(expresses mild surprise)","even"],["真","zhēn","really","really"],["好看","hǎo kàn","nice-looking","nice-looking"]],"phrases":[["看了看","to take a quick look"],["还真","actually"]]}
+    ],
+    [
+      {"zh":"她回到了学校门口。","en":"She went back to the school entrance.","words":[["她","tā","she","she"],["回到","huí dào","to return to","to return to"],["了","le","(completed action)","(completed action marker)"],["学校","xué xiào","school","school"],["门口","mén kǒu","entrance","gate"]]},
+      {"zh":"姐姐下课出来了。","en":"Her sister got out of class and came outside.","words":[["姐姐","jiě jie","older sister","older sister"],["下课","xià kè","to get out of class","to get out of class"],["出来","chū lái","to come out","to come out"],["了","le","(completed action)","(completed action marker)"]]},
+      {"zh":"姐姐也穿着一件黑衣服，和小季的一样。","en":"Her sister was wearing a black one too, just like Xiao Ji’s.","words":[["姐姐","jiě jie","older sister","older sister"],["也","yě","also","(adverb) also; both ... and ... (before predicates only)"],["穿","chuān","to wear","to wear"],["着","zhe","(ongoing state)","aspect particle indicating action in progress or ongoing state"],["一","yí","a","a (article)"],["件","jiàn","(measure word for garments)","classifier for events, things, clothes etc"],["黑","hēi","black","black"],["衣服","yī fu","clothes","clothes"],["和","hé","(introduces the comparison)","(joining two nouns) and; together with; with (Taiwan pr. [hàn])"],["小季","xiǎo jì","Xiao Ji (name)"],["的","de","(possessive with noun omitted)","(used to form a nominal expression)"],["一样","yí yàng","the same as","the same as"]],"phrases":[["和小季的一样","the same as Xiao Ji’s"]]},
+      {"zh":"姐姐看了看小季，说：“去年我买这件的时候，你不是说不好看吗？”","en":"Her sister took a look at Xiao Ji and said, “When I bought this last year, didn’t you say it didn’t look good?”","words":[["姐姐","jiě jie","older sister","older sister"],["看","kàn","to look at","to see; to look at"],["了","le","(completed action)","(completed action marker)"],["看","kan","(repeated to show brevity)","to see; to look at"],["小季","xiǎo jì","Xiao Ji (name)"],["说","shuō","to say","to speak; to talk; to say"],["去年","qù nián","last year","last year"],["我","wǒ","I","I; me; my"],["买","mǎi","to buy","to buy"],["这","zhè","this","(bound form) this; these (followed by a classifier) (in this sense, commonly pr. [zhèi], esp. in Beijing)"],["件","jiàn","(measure word for garments)","classifier for events, things, clothes etc"],["的","de","(links the clause to 时候)","(used after an attribute)"],["时候","shí hou","time","time"],["你","nǐ","you","you (informal, as opposed to courteous 您)"],["不","bú","not","(bound form) not; un-"],["是","shì","(emphasis in a rhetorical question)","(adverb for emphatic assertion)"],["说","shuō","to say","to speak; to talk; to say"],["不","bù","not","(bound form) not; un-"],["好看","hǎo kàn","nice-looking","nice-looking"],["吗","ma","(yes-or-no question)","(question particle for \"yes-no\" questions)"]],"phrases":[["看了看","to take a quick look at"],["的时候","when"],["不是","didn’t ...? (with 吗, expects agreement)"]]}
+    ]
+  ],
+  "notes": [
+      {"zh":"穿得很少","en":"得 introduces a description of how much Xiao Ji is wearing."},
+      {"zh":"没几分钟……就觉得冷了","en":"就 shows that she started to feel cold after only a few minutes."},
+      {"zh":"一件黑的","en":"的 lets 黑 stand in for 黑衣服, so 一件黑的 means “a black one.”"},
+      {"zh":"穿上就不冷了","en":"就 links putting it on to the immediate result that she no longer felt cold."},
+      {"zh":"你不是说不好看吗","en":"不是……吗 reminds Xiao Ji that she’d already said it didn’t look good."}
+  ]
+}

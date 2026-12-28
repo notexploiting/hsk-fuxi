@@ -1,0 +1,57 @@
+{
+  "id": "hsk1-0fbc5321",
+  "level": 1,
+  "style": "chat",
+  "topic": "和朋友吵架以后",
+  "title": "写我的名字",
+  "english": "Write My Name",
+  "agents": {
+    "writer": "codex-personal",
+    "editor": "claude",
+    "judges": [
+      "codex",
+      "claude"
+    ],
+    "translator": "codex-personal",
+    "pinyin": [
+      "claude",
+      "codex"
+    ],
+    "auditor": "claude",
+    "meanings": [
+      "claude",
+      "codex",
+      "codex-personal"
+    ]
+  },
+  "paragraphs": [
+    [
+      {"speaker":"我","zh":"小许，在吗？","en":"Xiao Xu, are you there?","words":[["小许","xiǎo xǔ","Xiao Xu (name)"],["在","zài","to be there","(of sb or sth) to be (located) at"],["吗","ma","(yes-or-no question)","(question particle for \"yes-no\" questions)"]]},
+      {"speaker":"我","zh":"今天下午去学校吗？","en":"Are you going to school this afternoon?","words":[["今天","jīn tiān","today","today"],["下午","xià wǔ","afternoon","afternoon"],["去","qù","to go to","to go to (a place)"],["学校","xué xiào","school","school"],["吗","ma","(yes-or-no question)","(question particle for \"yes-no\" questions)"]]},
+      {"speaker":"我","zh":"小许？","en":"Xiao Xu?","words":[["小许","xiǎo xǔ","Xiao Xu (name)"]]},
+      {"speaker":"小许","zh":"去。","en":"Yeah.","words":[["去","qù","to go","to go"]]},
+      {"speaker":"我","zh":"几点去？","en":"What time are you going?","words":[["几","jǐ","what (number)","how many"],["点","diǎn","o'clock","o'clock"],["去","qù","to go","to go"]],"phrases":[["几点","what time"]]},
+      {"speaker":"小许","zh":"四点。","en":"Four o’clock.","words":[["四","sì","four","four"],["点","diǎn","o'clock","o'clock"]]}
+    ],
+    [
+      {"speaker":"我","zh":"昨天我说你写的字太大，不好看。","en":"Yesterday I said your handwriting was too big and didn’t look good.","words":[["昨天","zuó tiān","yesterday","yesterday"],["我","wǒ","I","I; me; my"],["说","shuō","to say","to speak; to talk; to say"],["你","nǐ","you","you (informal, as opposed to courteous 您)"],["写","xiě","to write","to write"],["的","de","(links description to noun)","(used after an attribute)"],["字","zì","character","character"],["太","tài","too","too (much)"],["大","dà","big","big; large; great"],["不","bù","not","(bound form) not; un-"],["好看","hǎo kàn","nice-looking","nice-looking"]]},
+      {"speaker":"我","zh":"对不起。","en":"I’m sorry.","words":[["对不起","duì bu qǐ","I'm sorry","I'm sorry; excuse me; I beg your pardon"]]},
+      {"speaker":"小许","zh":"嗯。","en":"Mm-hmm.","words":[["嗯","ǹg","mm-hmm","OK, yeah"]]}
+    ],
+    [
+      {"speaker":"我","zh":"今天我能去看你写字吗？","en":"Can I come watch you write today?","words":[["今天","jīn tiān","today","today"],["我","wǒ","I","I; me; my"],["能","néng","can","can"],["去","qù","to go in order to","(when used either before or after a verb) to go in order to do sth"],["看","kàn","to watch","to watch"],["你","nǐ","you","you (informal, as opposed to courteous 您)"],["写","xiě","to write","to write"],["字","zì","character","character"],["吗","ma","(yes-or-no question)","(question particle for \"yes-no\" questions)"]]},
+      {"speaker":"小许","zh":"不能。","en":"No, you can’t.","words":[["不","bù","not","(bound form) not; un-"],["能","néng","can","can"]]},
+      {"speaker":"小许","zh":"今天你写，我看。","en":"Today you write and I’ll watch.","words":[["今天","jīn tiān","today","today"],["你","nǐ","you","you (informal, as opposed to courteous 您)"],["写","xiě","to write","to write"],["我","wǒ","I","I; me; my"],["看","kàn","to watch","to watch"]]},
+      {"speaker":"我","zh":"写什么？","en":"What should I write?","words":[["写","xiě","to write","to write"],["什么","shén me","what","what?"]]},
+      {"speaker":"小许","zh":"写我的名字。","en":"Write my name.","words":[["写","xiě","to write","to write"],["我","wǒ","I","I; me; my"],["的","de","(marks possession)","of; ~'s (possessive particle)"],["名字","míng zi","name","name (of a person or thing)"]]},
+      {"speaker":"小许","zh":"写大一点儿。","en":"Write it a little bigger.","words":[["写","xiě","to write","to write"],["大","dà","big","big; large; great"],["一点儿","yì diǎn r","a bit more","(after an adjective, used to form the comparative) a bit more"]]}
+    ]
+  ],
+  "notes": [
+      {"zh":"去。","en":"Xiao Xu answers yes by repeating the main verb from the question."},
+      {"zh":"你写的字","en":"Here 的 links 你写 to 字 to mean “the characters you write.”"},
+      {"zh":"能……吗？……不能。","en":"The speaker asks permission with 能 and Xiao Xu refuses with 不能."},
+      {"zh":"今天你写，我看。","en":"Putting 你 and 我 side by side highlights the switch in who writes and who watches."},
+      {"zh":"写大一点儿","en":"Putting 大一点儿 after 写 tells the other person to make the writing a little bigger."}
+  ]
+}

@@ -1,0 +1,66 @@
+{
+  "id": "hsk3-836b8747",
+  "level": 3,
+  "style": "chat",
+  "topic": "开会",
+  "title": "下午开会",
+  "english": "Afternoon Meeting",
+  "agents": {
+    "writer": "codex",
+    "editor": "claude",
+    "judges": [
+      "codex-personal",
+      "claude"
+    ],
+    "translator": "codex",
+    "pinyin": [
+      "claude",
+      "codex"
+    ],
+    "pinyinJudge": "codex-personal",
+    "auditor": "claude",
+    "meanings": [
+      "claude",
+      "codex",
+      "codex-personal"
+    ]
+  },
+  "paragraphs": [
+    [
+      {"speaker":"陈明","zh":"吃饭了吗？","en":"Have you eaten yet?","words":[["吃饭","chī fàn","to have a meal","to have a meal"],["了","le","(completed action)","(completed action marker)"],["吗","ma","(yes-or-no question)","(question particle for \"yes-no\" questions)"]]},
+      {"speaker":"我","zh":"在吃呢，怎么了？","en":"I’m eating now. What’s up?","words":[["在","zài","(action in progress)","(used before a verb to indicate an action in progress)"],["吃","chī","to eat","to eat; to consume"],["呢","ne","(ongoing action)","(at the end of a declarative sentence) particle indicating continuation of a state or action"],["怎么","zěn me","what","what?"],["了","le","(change of situation)","(modal particle indicating change of state, situation now)"]],"phrases":[["怎么了","What's up?"]]},
+      {"speaker":"陈明","zh":"下午公司有个会。","en":"There’s a company meeting this afternoon.","words":[["下午","xià wǔ","afternoon","afternoon"],["公司","gōng sī","company","company; firm; corporation"],["有","yǒu","there is","to have; there is"],["个","ge","(measure word for meetings)","(classifier used before a noun that has no specific classifier)"],["会","huì","meeting","meeting; gathering"]]},
+      {"speaker":"陈明","zh":"你帮我讲一下那张图吧。","en":"Could you talk through that graphic for me?","words":[["你","nǐ","you","you (informal, as opposed to courteous 您)"],["帮","bāng","for","for sb (i.e. as a help)"],["我","wǒ","me","I; me; my"],["讲","jiǎng","to explain","to explain"],["一","yí","one","one"],["下","xià","(measure word for brief actions)","measure word to show the frequency of an action"],["那","nà","that","(specifier) that; the; those (colloquial pr. [nèi])"],["张","zhāng","(measure word for pictures)","classifier for flat objects, sheet"],["图","tú","graphic","picture"],["吧","ba","(softens a request)","(modal particle indicating suggestion or surmise)"]],"phrases":[["一下","briefly (softens the request)"]]},
+      {"speaker":"我","zh":"给那家面馆做的那张？","en":"The one made for that noodle shop?","words":[["给","gěi","for","for"],["那","nà","that","(specifier) that; the; those (colloquial pr. [nèi])"],["家","jiā","(measure word for businesses)","classifier for families or businesses"],["面","miàn","noodles","noodles"],["馆","guǎn","restaurant"],["做","zuò","to make","to make; to produce"],["的","de","(links description to graphic)","(used after an attribute)"],["那","nà","that","(specifier) that; the; those (colloquial pr. [nèi])"],["张","zhāng","(measure word for pictures)","classifier for flat objects, sheet"]]},
+      {"speaker":"陈明","zh":"是啊，他们的人下午也来。","en":"Yeah, some people from the shop are coming this afternoon too.","words":[["是","shì","right","correct; right; true"],["啊","a","(affirms the reply)","modal particle ending sentence, showing affirmation, approval, or consent"],["他们","tā men","they","they"],["的","de","(marks possession)","of; ~'s (possessive particle)"],["人","rén","person","person; people"],["下午","xià wǔ","afternoon","afternoon"],["也","yě","also","(adverb) also; both ... and ... (before predicates only)"],["来","lái","to come","to come"]]},
+      {"speaker":"我","zh":"我还是第一次在会上讲呢。","en":"This is my first time speaking at a meeting.","words":[["我","wǒ","I","I; me; my"],["还是","hái shi","(emphasizes that it's a first)"],["第一","dì yī","first","first"],["次","cì","(measure word for occurrences)","classifier for enumerated events: time"],["在","zài","at","(of sb or sth) to be (located) at"],["会","huì","meeting","meeting; gathering"],["上","shang","at","(noun suffix) on; above"],["讲","jiǎng","to speak","to speak"],["呢","ne","(emphasizes the statement)","particle indicating strong affirmation"]]},
+      {"speaker":"我","zh":"你能先听我讲一遍吗？","en":"Could you listen to me run through it once first?","words":[["你","nǐ","you","you (informal, as opposed to courteous 您)"],["能","néng","could","can"],["先","xiān","first","first"],["听","tīng","to listen to","to listen to; to hear"],["我","wǒ","me","I; me; my"],["讲","jiǎng","to explain","to explain"],["一","yí","one","one"],["遍","biàn","(measure word for complete run-throughs)","classifier for actions: one time"],["吗","ma","(yes-or-no question)","(question particle for \"yes-no\" questions)"]]},
+      {"speaker":"陈明","zh":"我还在深圳北站呢。","en":"I’m still at Shenzhen North Station.","words":[["我","wǒ","I","I; me; my"],["还","hái","still","still"],["在","zài","to be at","(of sb or sth) to be (located) at"],["深圳北站","shēn zhèn běi zhàn","Shenzhen North Station"],["呢","ne","(continuing state)","(at the end of a declarative sentence) particle indicating continuation of a state or action"]]},
+      {"speaker":"陈明","zh":"车快来了，我只有五分钟。","en":"My train’s about to arrive, and I only have five minutes.","words":[["车","chē","train","vehicle"],["快","kuài","soon","soon"],["来","lái","to arrive","to come"],["了","le","(signals an imminent change)","(modal particle indicating change of state, situation now)"],["我","wǒ","I","I; me; my"],["只有","zhǐ yǒu","to have only","only have ..."],["五","wǔ","five","five"],["分钟","fēn zhōng","minute","minute"]],"phrases":[["快来了","to be about to arrive"]]},
+      {"speaker":"我","zh":"那我一句一句发给你吧。","en":"Then I’ll send it to you one sentence at a time.","words":[["那","nà","then","then (in that case)"],["我","wǒ","I","I; me; my"],["一","yí","one","one"],["句","jù","(measure word for sentences)","classifier for phrases or lines of verse"],["一","yí","one","one"],["句","jù","(measure word for sentences)","classifier for phrases or lines of verse"],["发","fā","to send","to send out"],["给","gěi","to","to"],["你","nǐ","you","you (informal, as opposed to courteous 您)"],["吧","ba","(marks a suggestion)","(modal particle indicating suggestion or surmise)"]],"phrases":[["一句一句","one sentence at a time"]]}
+    ],
+    [
+      {"speaker":"我","zh":"大家先看看这张图。","en":"First, let’s all take a look at this graphic.","words":[["大家","dà jiā","everyone","everyone"],["先","xiān","first","first"],["看","kàn","to look at","to see; to look at"],["看","kan","(repetition makes the action brief)"],["这","zhè","this","(bound form) this; these (followed by a classifier) (in this sense, commonly pr. [zhèi], esp. in Beijing)"],["张","zhāng","(measure word for pictures)","classifier for flat objects, sheet"],["图","tú","graphic","picture"]],"phrases":[["看看","to take a quick look"]]},
+      {"speaker":"陈明","zh":"然后呢？","en":"And then?","words":[["然后","rán hòu","then","then; after that; afterwards"],["呢","ne","(prompts the speaker to continue)","particle indicating that a previously asked question is to be applied to the preceding word (\"What about ...?\", \"And ...?\")"]]},
+      {"speaker":"我","zh":"中间是你们家卖得最多的面。","en":"Your best-selling noodles are in the middle.","words":[["中间","zhōng jiān","in the middle","in the middle; within; between; among"],["是","shì","to be","to be (followed by substantives only)"],["你们","nǐ men","you (plural)","you (plural)"],["家","jiā","shop"],["卖","mài","to sell","to sell"],["得","de","(links verb to degree)","structural particle: used after a verb (or adjective as main verb), linking it to following phrase indicating effect, degree, possibility etc"],["最","zuì","most","most"],["多","duō","much","many; much"],["的","de","(links description to noodles)","(used after an attribute)"],["面","miàn","noodles","noodles"]],"phrases":[["你们家","your shop"]]},
+      {"speaker":"陈明","zh":"然后呢？","en":"And then?","words":[["然后","rán hòu","then","then; after that; afterwards"],["呢","ne","(prompts for what comes next)","particle indicating that a previously asked question is to be applied to the preceding word (\"What about ...?\", \"And ...?\")"]],"phrases":[["然后呢","And then?"]]},
+      {"speaker":"我","zh":"上面这几个红字是你们家的名字。","en":"These red characters at the top spell out your shop’s name.","words":[["上面","shàng mian","at the top","on top of"],["这","zhè","these","(bound form) this; these (followed by a classifier) (in this sense, commonly pr. [zhèi], esp. in Beijing)"],["几","jǐ","a few","a few"],["个","ge","(measure word for written characters)","(classifier used before a noun that has no specific classifier)"],["红","hóng","red","red"],["字","zì","Chinese character","character"],["是","shì","to be","to be (followed by substantives only)"],["你们","nǐ men","you (plural)","you (plural)"],["家","jiā","shop"],["的","de","(marks possession)","of; ~'s (possessive particle)"],["名字","míng zi","name","name (of a person or thing)"]],"phrases":[["你们家","your shop"]]},
+      {"speaker":"陈明","zh":"然后呢？","en":"And then?","words":[["然后","rán hòu","then","then; after that; afterwards"],["呢","ne","(prompts for what comes next)","particle indicating that a previously asked question is to be applied to the preceding word (\"What about ...?\", \"And ...?\")"]],"phrases":[["然后呢","And then?"]]},
+      {"speaker":"我","zh":"一碗十八块，也写在图上了。","en":"It’s 18 yuan a bowl, and that’s on the graphic too.","words":[["一","yì","one","one"],["碗","wǎn","(measure word for bowls of noodles)","bowl"],["十","shí","ten","ten"],["八","bā","eight","eight; 8"],["块","kuài","yuan","(coll.) classifier for money and currency units"],["也","yě","also","(adverb) also; both ... and ... (before predicates only)"],["写","xiě","to write","to write"],["在","zài","on","(of sb or sth) to be (located) at"],["图","tú","graphic","picture"],["上","shang","on","(noun suffix) on; above"],["了","le","(situation now)","(modal particle indicating change of state, situation now)"]]},
+      {"speaker":"陈明","zh":"然后呢？","en":"And then?","words":[["然后","rán hòu","then","then; after that; afterwards"],["呢","ne","(prompts for what comes next)","particle indicating that a previously asked question is to be applied to the preceding word (\"What about ...?\", \"And ...?\")"]],"phrases":[["然后呢","And then?"]]},
+      {"speaker":"我","zh":"大家觉得怎么样？","en":"What does everyone think?","words":[["大家","dà jiā","everyone","everyone"],["觉得","jué de","to think","to think that ...; to feel that ..."],["怎么样","zěn me yàng","how is it?","how?"]],"phrases":[["觉得怎么样","What do you think of it?"]]},
+      {"speaker":"陈明","zh":"然后呢？","en":"And then?","words":[["然后","rán hòu","then","then; after that; afterwards"],["呢","ne","(prompts for what comes next)","particle indicating that a previously asked question is to be applied to the preceding word (\"What about ...?\", \"And ...?\")"]],"phrases":[["然后呢","And then?"]]}
+    ],
+    [
+      {"speaker":"我","zh":"都讲完了，你还想听什么啊？","en":"I’ve already gone through the whole thing, so what else do you want to hear?","words":[["都","dōu","already","already"],["讲","jiǎng","to explain","to explain"],["完","wán","(marks completion)","to finish"],["了","le","(completed action)","(completed action marker)"],["你","nǐ","you","you (informal, as opposed to courteous 您)"],["还","hái","else","else"],["想","xiǎng","to want","to desire; to want (to)"],["听","tīng","to hear","to listen to; to hear"],["什么","shén me","what","what?"],["啊","a","(adds emphasis to the question)"]]},
+      {"speaker":"陈明","zh":"他们家就在银行旁边，图上怎么没写啊？","en":"Their shop is right next to the bank, so how come it doesn’t say that on the graphic?","words":[["他们","tā men","they","they"],["家","jiā","shop"],["就","jiù","right","(same as 是) merely; nothing else but; simply; just; precisely; exactly"],["在","zài","to be located at","(of sb or sth) to be (located) at"],["银行","yín háng","bank","bank"],["旁边","páng biān","next to","side; adjacent place"],["图","tú","graphic","picture"],["上","shang","on","(noun suffix) on; above"],["怎么","zěn me","how come?","why?"],["没","méi","(negates a past action)","(negative prefix for verbs) have not; not"],["写","xiě","to write","to write"],["啊","a","(expresses surprise in a question)"]],"phrases":[["他们家","their shop"]]}
+    ]
+  ],
+  "notes": [
+      {"zh":"在吃呢","en":"在 and 呢 frame the eating as something that’s happening right now."},
+      {"zh":"讲一下那张图吧","en":"一下 and the final 吧 soften the request to talk through the graphic."},
+      {"zh":"讲一遍","en":"一遍 means going through the whole presentation once."},
+      {"zh":"一句一句","en":"Repeating 一句 shows that the speaker will send each sentence separately."},
+      {"zh":"你们家……他们家","en":"家 refers to the noodle shop, with 你们家 used when speaking to the shop’s staff and 他们家 when talking about the shop."}
+  ]
+}
