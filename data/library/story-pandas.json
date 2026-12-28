@@ -10,14 +10,16 @@
     "editor": "codex",
     "translator": "codex-personal",
     "pinyin": [
-      "local",
-      "codex-personal"
+      "claude",
+      "personal"
     ],
-    "pinyinJudge": "codex",
+    "pinyinJudge": "grace",
     "auditor": "codex-personal",
     "meanings": [
       "claude",
-      "codex-personal"
+      "codex-personal",
+      "grace",
+      "personal"
     ]
   },
   "paragraphs": [
@@ -43,7 +45,7 @@
     ],
     [
       {"zh":"这次旅游我花了三千多块钱，但是一点儿也不后悔。","en":"I spent over three thousand kuai on this trip, but I don't regret it one bit.","words":[["这","zhè","this","(bound form) this; these (followed by a classifier) (in this sense, commonly pr. [zhèi], esp. in Beijing)"],["次","cì","(measure word for trips, occasions)","classifier for enumerated events: time"],["旅游","lǚ yóu","trip","trip"],["我","wǒ","I","I; me; my"],["花","huā","to spend","to spend (money, time)"],["了","le","(completed action)","(completed action marker)"],["三","sān","three","three"],["千","qiān","thousand","thousand"],["多","duō","more than, odd","(after a numeral) ... odd"],["块","kuài","yuan, kuai","(coll.) classifier for money and currency units"],["钱","qián","money","money"],["但是","dàn shì","but","but; however"],["一点儿","yì diǎn r","(not) the least bit","(used in negative expressions) (not) the least bit"],["也","yě","even (stresses the negative)"],["不","bú","not","no; not so"],["后悔","hòu huǐ","to regret","to regret; to feel remorse"]],"phrases":[["一点儿也不","not at all"]]},
-      {"zh":"下次我想带奶奶一起来。她说她这辈子还没见过真的熊猫呢。","en":"Next time I want to bring Grandma. She says she's never seen a real panda in her whole life.","words":[["下次","xià cì","next time","next time"],["我","wǒ","I","I; me; my"],["想","xiǎng","to want to","to desire; to want (to)"],["带","dài","to bring","to bring"],["奶奶","nǎi nai","grandma (father's mother)","(informal) grandma (paternal grandmother)"],["一起","yì qǐ","together","together"],["来","lái","to come","to come"],["她","tā","she","she"],["说","shuō","to say","to speak; to talk; to say"],["她","tā","she","she"],["这","zhè","this","(bound form) this; these (followed by a classifier) (in this sense, commonly pr. [zhèi], esp. in Beijing)"],["辈","bèi","lifetime","lifetime"],["子","zi","(noun ending)","(noun suffix)"],["还","hái","still","still"],["没","méi","have not","(negative prefix for verbs) have not; not"],["见","jiàn","to see","to see"],["过","guo","(past experience)","(experienced action marker)"],["真","zhēn","real","real"],["的","de","(links description to noun)","(used after an attribute)"],["熊猫","xióng māo","panda","panda"],["呢","ne","(still the case)","(at the end of a declarative sentence) particle indicating continuation of a state or action"]],"phrases":[["这辈子","in one's whole life"],["还没","not yet"]]}
+      {"zh":"下次我想带奶奶一起去。她说她这辈子还没见过真的熊猫呢。","en":"Next time I want to take Grandma with me. She says she's never seen a real panda in her whole life.","words":[["下次","xià cì","next time","next time"],["我","wǒ","I","I; me; my"],["想","xiǎng","to want to","to desire; to want (to)"],["带","dài","to take along","to take along"],["奶奶","nǎi nai","paternal grandma","(informal) grandma (paternal grandmother)"],["一起","yì qǐ","together","together"],["去","qù","to go","to go"],["她","tā","she","she"],["说","shuō","to say","to speak; to talk; to say"],["她","tā","she","she"],["这","zhè","this","(bound form) this; the (followed by a noun)"],["辈","bèi","lifetime","lifetime"],["子","zi","(noun suffix)","(noun suffix)"],["还","hái","still","still"],["没","méi","have not","(negative prefix for verbs) have not; not"],["见","jiàn","to see","to see"],["过","guo","(marks past experience)","(experienced action marker)"],["真","zhēn","real","real"],["的","de","(links description to noun)","(used after an attribute)"],["熊猫","xióng māo","panda","panda"],["呢","ne","(emphasizes the continuing state)","(at the end of a declarative sentence) particle indicating continuation of a state or action"]],"phrases":[["这辈子","in her whole life"]]}
     ]
   ],
   "notes": [

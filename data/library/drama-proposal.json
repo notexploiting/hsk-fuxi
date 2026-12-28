@@ -10,14 +10,16 @@
     "editor": "codex-personal",
     "translator": "codex",
     "pinyin": [
-      "local",
-      "codex-personal"
+      "claude",
+      "personal"
     ],
     "pinyinJudge": "codex",
     "auditor": "codex",
     "meanings": [
       "claude",
-      "codex"
+      "codex",
+      "grace",
+      "personal"
     ]
   },
   "paragraphs": [
@@ -28,7 +30,7 @@
       {"zh":"（音乐响了起来。服务员拿着蛋糕走过来，大家一起唱歌。）","en":"(Music starts playing. The server walks over carrying the cake, and everyone sings together.)","words":[["音乐","yīn yuè","music","music"],["响","xiǎng","to sound","to sound"],["了","le","(completed action)","(completed action marker)"],["起来","qǐ lai","(starting and continuing)","(after a verb) indicating the beginning and continuation of an action or a state"],["服务员","fú wù yuán","server","waiter"],["拿","ná","to hold","to hold"],["着","zhe","(ongoing state)","aspect particle indicating action in progress or ongoing state"],["蛋糕","dàn gāo","cake","cake"],["走","zǒu","to walk","to walk"],["过来","guò lai","over here","to come over"],["大家","dà jiā","everyone","everyone"],["一起","yì qǐ","together","together"],["唱歌","chàng gē","to sing","to sing a song"]],"phrases":[["响了起来","to start playing (of music)"]]},
       {"speaker":"大家","zh":"祝你生日快乐，祝你生日快乐……","en":"Happy birthday to you, happy birthday to you…","words":[["祝","zhù","to wish","to wish (sb bon voyage, happy birthday etc)"],["你","nǐ","you","you (informal, as opposed to courteous 您)"],["生日","shēng rì","birthday","birthday"],["快乐","kuài lè","happy","happy; joyful"],["祝","zhù","to wish","to wish (sb bon voyage, happy birthday etc)"],["你","nǐ","you","you (informal, as opposed to courteous 您)"],["生日","shēng rì","birthday","birthday"],["快乐","kuài lè","happy","happy; joyful"]]},
       {"speaker":"小月","zh":"哇！谢谢大家！这个蛋糕太漂亮了，上面还有月亮和花！","en":"Wow! Thank you everyone! The cake is gorgeous — there's even a moon and flowers on top!","words":[["哇","wā","wow","Wow!"],["谢谢","xiè xie","to thank","to thank"],["大家","dà jiā","everyone","everyone"],["这","zhè","this","(bound form) this; these (followed by a classifier) (in this sense, commonly pr. [zhèi], esp. in Beijing)"],["个","ge","(measure word for cakes)","(classifier used before a noun that has no specific classifier)"],["蛋糕","dàn gāo","cake","cake"],["太","tài","so","extremely"],["漂亮","piào liang","beautiful","beautiful"],["了","le","(adds emphasis)","(modal particle intensifying preceding clause)"],["上面","shàng mian","on top","on top of"],["还","hái","even","even"],["有","yǒu","there is","to have; there is"],["月亮","yuè liang","moon","the moon"],["和","hé","and","(joining two nouns) and; together with; with (Taiwan pr. [hàn])"],["花","huā","flower","flower"]]},
-      {"speaker":"大海","zh":"因为你叫小月，所以我让他们做了一个月亮。","en":"Since your name is Xiaoyue, I had them make a moon.","words":[["因为","yīn wèi","because","because"],["你","nǐ","you","you (informal, as opposed to courteous 您)"],["叫","jiào","to be called","to be called"],["小","xiǎo","little (part of name)","small"],["月","yuè","moon (part of name)","moon"],["所以","suǒ yǐ","so","so"],["我","wǒ","I","I; me; my"],["让","ràng","to have (someone do)","to have sb do sth"],["他们","tā men","them","they"],["做","zuò","to make","to make; to produce"],["了","le","(completed action)","(completed action marker)"],["一","yí","a","a (article)"],["个","gè","(general measure word)","(classifier used before a noun that has no specific classifier)"],["月亮","yuè liang","moon","the moon"]]},
+      {"speaker":"大海","zh":"你叫小月，当然得有月亮了！","en":"With a name like Xiaoyue, of course you had to have a moon!","words":[["你","nǐ","you","you (informal, as opposed to courteous 您)"],["叫","jiào","to be called","to be called"],["小月","xiǎo yuè","Xiaoyue (name)"],["当然","dāng rán","of course","of course"],["得","děi","to have to","to have to"],["有","yǒu","to have","to have; there is"],["月亮","yuè liang","moon","the moon"],["了","le","(adds emphasis)","(modal particle intensifying preceding clause)"]]},
       {"speaker":"小月","zh":"你真可爱。我先吃一口……咦？这里面有东西。","en":"You're so sweet. Let me have a bite first… huh? There's something inside.","words":[["你","nǐ","you","you (informal, as opposed to courteous 您)"],["真","zhēn","really","really"],["可爱","kě ài","sweet","adorable"],["我","wǒ","I","I; me; my"],["先","xiān","first","first"],["吃","chī","to eat","to eat; to consume"],["一","yì","one","one"],["口","kǒu","(measure word for bites)","classifier for bites or mouthfuls"],["咦","yí","huh? (surprise)"],["这","zhè","this","(pronoun) this; these"],["里面","lǐ mian","inside","inside"],["有","yǒu","there is","to have; there is"],["东西","dōng xi","thing","thing"]]},
       {"zh":"（小月拿出来一个小盒子。）","en":"(Xiaoyue pulls out a small box.)","words":[["小月","xiǎo yuè","Xiaoyue (name)"],["拿","ná","to take","to take"],["出来","chū lai","out","(after a verb, indicates coming out, completion of an action, or ability to discern or detect)"],["一","yí","a","a (article)"],["个","gè","(measure word for boxes)","(classifier used before a noun that has no specific classifier)"],["小","xiǎo","small","small"],["盒子","hé zi","box","box"]],"phrases":[["拿出来","to take out"]]},
       {"speaker":"小月","zh":"这是……？","en":"Is this…?","words":[["这","zhè","this","(pronoun) this; these"],["是","shì","to be","to be (followed by substantives only)"]]},
@@ -47,7 +49,6 @@
   ],
   "notes": [
       {"zh":"祝你生日快乐","en":"\"Happy birthday to you\" — the Chinese birthday song."},
-      {"zh":"因为……所以……","en":"\"because… so…\" — Chinese often uses both halves."},
       {"zh":"虽然……但是……","en":"\"although… (but)…\" — again, both halves are normal."},
       {"zh":"嫁给我","en":"jià gěi wǒ means “marry me” when asking someone to become your wife. If you’re asking someone to take you as his wife, use 娶我 (qǔ wǒ)."}
   ]

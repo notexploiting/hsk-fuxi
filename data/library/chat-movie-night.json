@@ -10,14 +10,16 @@
     "editor": "codex-personal",
     "translator": "codex-personal",
     "pinyin": [
-      "local",
-      "codex-personal"
+      "claude",
+      "personal"
     ],
     "pinyinJudge": "codex",
     "auditor": "codex",
     "meanings": [
       "claude",
-      "codex"
+      "codex",
+      "grace",
+      "personal"
     ]
   },
   "paragraphs": [
@@ -34,7 +36,7 @@
       {"speaker":"我","zh":"那就喜剧吧！我们几点见？","en":"Comedy it is! What time should we meet?","words":[["那","nà","then, in that case","then (in that case)"],["就","jiù","then (settles the choice)","(after a suppositional clause) in that case; then"],["喜剧","xǐ jù","comedy","comedy"],["吧","ba","(suggestion)","(modal particle indicating suggestion or surmise)"],["我们","wǒ men","we","we"],["几","jǐ","how many, which number","how many"],["点","diǎn","o'clock","o'clock"],["见","jiàn","to meet","to meet"]],"phrases":[["那就","then let's go with"],["几点","what time"]]},
       {"speaker":"小白","zh":"六点半在电影院门口见。我先去买票。","en":"Six thirty at the cinema entrance. I'll go buy the tickets first.","words":[["六","liù","six","six"],["点","diǎn","o'clock","o'clock"],["半","bàn","half past","(after a number) and a half"],["在","zài","at","(of sb or sth) to be (located) at"],["电影院","diàn yǐng yuàn","cinema","cinema; movie theater"],["门口","mén kǒu","entrance","doorway"],["见","jiàn","to meet","to meet"],["我","wǒ","I","I; me; my"],["先","xiān","first","first"],["去","qù","to go (and do)","(when used either before or after a verb) to go in order to do sth"],["买","mǎi","to buy","to buy"],["票","piào","ticket","ticket"]]},
       {"speaker":"我","zh":"好。对了，你晚上不是有节目吗？你说要看什么比赛……","en":"OK. Oh, wait — didn't you have plans tonight? You said you were going to watch some match…","words":[["好","hǎo","OK","all right!"],["对","duì","right","right; correct"],["了","le","(sudden realization)","(modal particle indicating change of state, situation now)"],["你","nǐ","you","you (informal, as opposed to courteous 您)"],["晚上","wǎn shang","in the evening","in the evening"],["不","bú","not","no; not so"],["是","shì","(emphasizes the assertion)","(adverb for emphatic assertion)"],["有","yǒu","to have","to have; there is"],["节目","jié mù","plan, activity","program"],["吗","ma","(question)","(question particle for \"yes-no\" questions)"],["你","nǐ","you","you (informal, as opposed to courteous 您)"],["说","shuō","to say","to speak; to talk; to say"],["要","yào","to be going to","will; shall; about to"],["看","kàn","to watch","to watch"],["什么","shén me","some (or other)","something"],["比赛","bǐ sài","match","match"]],"phrases":[["对了","oh, by the way"],["不是","isn't it true that ...? (with 吗)"]]},
-      {"speaker":"小白","zh":"那个没关系，可以明天上网看。","en":"That doesn't matter. I can watch it online tomorrow.","words":[["那","nà","that","(specifier) that; the; those (colloquial pr. [nèi])"],["个","ge","(measure word for the match)","(classifier used before a noun that has no specific classifier)"],["没关系","méi guān xi","to not matter","it doesn't matter"],["可以","kě yǐ","can","can"],["明天","míng tiān","tomorrow","tomorrow"],["上网","shàng wǎng","to go online","to go online"],["看","kàn","to watch","to watch"]]},
+      {"speaker":"小白","zh":"没事，明天上网看也行。","en":"It's fine. I can watch it online tomorrow.","words":[["没","méi","there is no","(negative prefix for verbs) have not; not"],["事","shì","problem","matter"],["明天","míng tiān","tomorrow","tomorrow"],["上网","shàng wǎng","to go online","to go online"],["看","kàn","to watch","to watch"],["也","yě","also","(adverb) also; both ... and ... (before predicates only)"],["行","xíng","to work","will do"]],"phrases":[["没事","It's fine"]]},
       {"speaker":"我","zh":"那我带吃的，你想吃什么？","en":"Then I'll bring something to eat. What do you want to eat?","words":[["那","nà","then, in that case","then (in that case)"],["我","wǒ","I","I; me; my"],["带","dài","to bring","to bring"],["吃","chī","to eat","to eat; to consume"],["的","de","(makes \"things to eat\")","(used to form a nominal expression)"],["你","nǐ","you","you (informal, as opposed to courteous 您)"],["想","xiǎng","to want to","to desire; to want (to)"],["吃","chī","to eat","to eat; to consume"],["什么","shén me","what","what?"]],"phrases":[["吃的","food, something to eat"]]},
       {"speaker":"小白","zh":"电影院不让带外面的东西吧？","en":"The cinema doesn't let you bring in outside food, does it?","words":[["电影院","diàn yǐng yuàn","cinema","cinema; movie theater"],["不","bú","not","(bound form) not; un-"],["让","ràng","to let","to let sb do sth"],["带","dài","to bring","to bring"],["外面","wài mian","outside","outside (also pr. [wài mian] for this sense)"],["的","de","(links description to noun)","(used after an attribute)"],["东西","dōng xi","stuff (here, food)","stuff"],["吧","ba","(seeks confirmation: \"right?\")","...right?"]]},
       {"speaker":"我","zh":"……好吧，那看完我们去吃火锅。","en":"…Fine, then after the movie we'll go for hotpot.","words":[["好","hǎo","all right","all right!"],["吧","ba","(reluctant agreement)","(modal particle indicating suggestion or surmise)"],["那","nà","then, in that case","then (in that case)"],["看","kàn","to watch","to watch"],["完","wán","to finish","to finish"],["我们","wǒ men","we","we"],["去","qù","to go (to do something)","(when used either before or after a verb) to go in order to do sth"],["吃","chī","to eat","to eat; to consume"],["火锅","huǒ guō","hotpot","hotpot"]],"phrases":[["好吧","all right then (giving in)"]]},

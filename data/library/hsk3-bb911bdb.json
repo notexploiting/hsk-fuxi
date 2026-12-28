@@ -10,13 +10,15 @@
     "editor": "codex",
     "translator": "claude",
     "pinyin": [
-      "local",
-      "codex-personal"
+      "claude",
+      "personal"
     ],
     "auditor": "codex-personal",
     "meanings": [
       "claude",
-      "codex-personal"
+      "codex-personal",
+      "grace",
+      "personal"
     ]
   },
   "paragraphs": [
@@ -31,7 +33,7 @@
       {"speaker":"我","zh":"最后一条，发完就放下。","en":"Last one. I'll put it down as soon as I've sent this.","words":[["最后","zuì hòu","last","last"],["一","yì","one","one"],["条","tiáo","(measure word for messages)","item"],["发","fā","to send","to send out"],["完","wán","to finish","to finish"],["就","jiù","right after that","(after a clause of action) as soon as; immediately after"],["放下","fàng xià","to put down","to put down"]]}
     ],
     [
-      {"speaker":"大刘","zh":"昨天打游戏打到两点，眼睛能不疼吗，今晚还来不来？","en":"You were gaming until two last night. Of course your eyes hurt! So, are you on again tonight or not?","words":[["昨天","zuó tiān","yesterday","yesterday"],["打","dǎ","to play","to play (a game)"],["游戏","yóu xì","game","game"],["打","dǎ","to play","to play (a game)"],["到","dào","until","to (a place); until (a time); up to (a point)"],["两","liǎng","two","two"],["点","diǎn","o'clock","o'clock"],["眼睛","yǎn jing","eye","eye"],["能","néng","could possibly","might possibly"],["不","bù","not","no; not so"],["疼","téng","to hurt","(it) hurts; sore"],["吗","ma","(rhetorical question)","(question particle for \"yes-no\" questions)"],["今","jīn","this (today's)"],["晚","wǎn","night","night"],["还","hái","still","still"],["来","lái","to play","(used as a substitute for a more specific verb)"],["不","bu","not","no; not so"],["来","lái","to play","(used as a substitute for a more specific verb)"]],"phrases":[["能不疼吗","of course they hurt"],["今晚","tonight"],["来不来","to join in or not"]]},
+      {"speaker":"大刘","zh":"昨天打游戏打到两点，眼睛能不疼吗？今晚还来不来？","en":"You were gaming until two last night. Of course your eyes hurt! So, are you on again tonight or not?","words":[["昨天","zuó tiān","yesterday","yesterday"],["打","dǎ","to play","to play (a game)"],["游戏","yóu xì","video game","game"],["打","dǎ","to play","to play (a game)"],["到","dào","until","to (a place); until (a time); up to (a point)"],["两","liǎng","two","two"],["点","diǎn","o'clock","o'clock"],["眼睛","yǎn jing","eye","eye"],["能","néng","could","can"],["不","bù","not","(bound form) not; un-"],["疼","téng","to hurt","(it) hurts; sore"],["吗","ma","(rhetorical question)","(question particle for \"yes-no\" questions)"],["今","jīn","this"],["晚","wǎn","night","night"],["还","hái","again","still"],["来","lái","to join in","(used as a substitute for a more specific verb)"],["不","bu","(forms a yes-or-no question)","(bound form) not; un-"],["来","lái","to join in","(used as a substitute for a more specific verb)"]],"phrases":[["能不疼吗","How could they not hurt?"],["来不来","Are you joining in or not?"]]},
       {"speaker":"我","zh":"你小点儿声，我姐能看见！","en":"Keep your voice down, my sister can see this!","words":[["你","nǐ","you","you (informal, as opposed to courteous 您)"],["小","xiǎo","quiet","small"],["点","diǎn","a bit"],["儿","r","(ending of 点儿)"],["声","shēng","voice","voice"],["我","wǒ","my","I; me; my"],["姐","jiě","older sister","older sister"],["能","néng","can","can"],["看见","kàn jiàn","to see","to see"]],"phrases":[["小点儿声","to keep one's voice down"]]}
     ],
     [

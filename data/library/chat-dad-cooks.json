@@ -10,14 +10,16 @@
     "editor": "codex",
     "translator": "codex-personal",
     "pinyin": [
-      "local",
-      "codex-personal"
+      "claude",
+      "personal"
     ],
     "pinyinJudge": "codex",
     "auditor": "codex-personal",
     "meanings": [
       "claude",
-      "codex"
+      "codex",
+      "grace",
+      "personal"
     ]
   },
   "paragraphs": [
@@ -40,7 +42,7 @@
       {"speaker":"爸爸","zh":"下次我做羊肉，一定好吃。","en":"Next time I'll make lamb. It'll definitely be good.","words":[["下次","xià cì","next time","next time"],["我","wǒ","I","I; me; my"],["做","zuò","to cook","to make; to produce"],["羊肉","yáng ròu","lamb","mutton"],["一定","yí dìng","definitely","certainly"],["好吃","hǎo chī","delicious","delicious"]]},
       {"speaker":"我","zh":"爸，你别着急，先从简单的开始。","en":"Dad, take it easy — start with something simple.","words":[["爸","bà","Dad","dad"],["你","nǐ","you","you (informal, as opposed to courteous 您)"],["别","bié","don't","don't ...!"],["着急","zháo jí","to be in a hurry","to feel a sense of urgency; to be in a hurry"],["先","xiān","first","first"],["从","cóng","from","from"],["简单","jiǎn dān","simple","simple"],["的","de","(makes a noun: simple things)","(used to form a nominal expression)"],["开始","kāi shǐ","to start","to start"]]},
       {"speaker":"爸爸","zh":"好，那明天我做米饭。","en":"OK, then tomorrow I'll make rice.","words":[["好","hǎo","OK","all right!"],["那","nà","then","then (in that case)"],["明天","míng tiān","tomorrow","tomorrow"],["我","wǒ","I","I; me; my"],["做","zuò","to cook","to make; to produce"],["米饭","mǐ fàn","cooked rice","(cooked) rice"]]},
-      {"speaker":"妈妈","zh":"那你也得洗碗啊。","en":"Then you'll have to do the dishes too.","words":[["那","nà","then","then (in that case)"],["你","nǐ","you","you (informal, as opposed to courteous 您)"],["也","yě","also","(adverb) also; both ... and ... (before predicates only)"],["得","děi","to have to","to have to"],["洗","xǐ","to wash","to wash; to bathe"],["碗","wǎn","bowl","bowl"],["啊","a","(softens the reminder)","modal particle ending sentence, showing affirmation, approval, or consent"]]},
+      {"speaker":"妈妈","zh":"那你先把今天的碗洗了吧。","en":"Then how about doing today's dishes first?","words":[["那","nà","then","then (in that case)"],["你","nǐ","you","you (informal, as opposed to courteous 您)"],["先","xiān","first","first"],["把","bǎ","(puts the object before the verb)","(used to put the object before the verb: 把 + {noun} + {verb})"],["今天","jīn tiān","today","today"],["的","de","(links a time to a noun)","(used after an attribute)"],["碗","wǎn","bowl","bowl"],["洗","xǐ","to wash","to wash; to bathe"],["了","le","(marks completion of the requested action)","(completed action marker)"],["吧","ba","(softens the suggestion)","(modal particle indicating suggestion or surmise)"]]},
       {"speaker":"爸爸","zh":"……我饱了，先去休息了。","en":"…I'm full, I'm going to go rest.","words":[["我","wǒ","I","I; me; my"],["饱","bǎo","full (from eating)","to eat till full"],["了","le","(change of state)","(modal particle indicating change of state, situation now)"],["先","xiān","first","first"],["去","qù","to go (to do something)","(when used either before or after a verb) to go in order to do sth"],["休息","xiū xi","to rest","to rest"],["了","le","(new situation)","(modal particle indicating change of state, situation now)"]]}
     ]
   ],

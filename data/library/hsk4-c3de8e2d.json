@@ -10,20 +10,22 @@
     "editor": "claude",
     "translator": "codex",
     "pinyin": [
-      "local",
-      "codex-personal"
+      "claude",
+      "personal"
     ],
-    "pinyinJudge": "codex",
+    "pinyinJudge": "grace",
     "auditor": "claude",
     "meanings": [
       "claude",
-      "codex-personal"
+      "codex-personal",
+      "grace",
+      "personal"
     ]
   },
   "paragraphs": [
     [
       {"zh":"星期六吃过午饭，陈宁下楼取报纸，发现信箱里还有一封信。","en":"After lunch on Saturday, Chen Ning went downstairs to get the newspaper and found a letter in the mailbox too.","words":[["星期","xīng qī","day of the week","day of the week"],["六","liù","six (Saturday)","six"],["吃","chī","to eat","to eat; to consume"],["过","guo","(finished doing)"],["午饭","wǔ fàn","lunch","lunch"],["陈宁","chén níng","Chen Ning (name)"],["下楼","xià lóu","to go downstairs","to go downstairs"],["取","qǔ","to fetch","to fetch"],["报纸","bào zhǐ","newspaper","newspaper"],["发现","fā xiàn","to find","to discover; to find; to detect"],["信箱","xìn xiāng","mailbox","mailbox"],["里","li","inside","inside"],["还","hái","also","also"],["有","yǒu","there is","to have; there is"],["一","yì","one","one"],["封","fēng","(measure word for letters)","classifier for sealed objects, esp. letters"],["信","xìn","letter","letter"]],"phrases":[["星期六","Saturday"]]},
-      {"zh":"信封上写的是三号楼三零二，地址没错，可陈宁去年秋天就搬进来了。","en":"The envelope said Building 3, Apartment 302, and the address was right, but Chen Ning had moved in last fall.","words":[["信封","xìn fēng","envelope","envelope"],["上","shang","on","(noun suffix) on; above"],["写","xiě","to write","to write"],["的","de","(makes a noun: what is written)","(used to form a nominal expression)"],["是","shì","to be","to be (followed by substantives only)"],["三","sān","three","three"],["号","hào","number (in an address)","ordinal number"],["楼","lóu","building","storied building"],["三","sān","three","three"],["零","líng","zero","zero"],["二","èr","two","two"],["地址","dì zhǐ","address","address"],["没错","méi cuò","to be correct","that's right"],["可","kě","but"],["陈宁","chén níng","Chen Ning (name)"],["去年","qù nián","last year","last year"],["秋天","qiū tiān","autumn","autumn"],["就","jiù","as early as then"],["搬","bān","to move (home)","to move (i.e. relocate oneself)"],["进来","jìn lai","in (toward here)","to come in"],["了","le","(completed action)","(completed action marker)"]]},
+      {"zh":"陈宁去年秋天就搬进了三号楼三零二，信封上写的正是这个地址，可收信人她不认识。","en":"Chen Ning had moved into Apartment 302 in Building 3 last fall. That was exactly the address on the envelope, but she didn't know the person the letter was addressed to.","words":[["陈","chén","Chen (surname)"],["宁","níng","Ning (given name)"],["去年","qù nián","last year","last year"],["秋天","qiū tiān","fall","autumn"],["就","jiù","already"],["搬","bān","to move","to move (i.e. relocate oneself)"],["进","jìn","into","to enter"],["了","le","(completed action)","(completed action marker)"],["三","sān","three","3"],["号","hào","(marks the building number)","ordinal number"],["楼","lóu","building","storied building"],["三","sān","three","3"],["零","líng","zero","zero"],["二","èr","two","2"],["信封","xìn fēng","envelope","envelope"],["上","shang","on","(noun suffix) on; above"],["写","xiě","to write","to write"],["的","de","(turns the clause into a noun phrase)","(used to form a nominal expression)"],["正是","zhèng shì","to be exactly","is precisely"],["这","zhè","this","(bound form) this; these (followed by a classifier) (in this sense, commonly pr. [zhèi], esp. in Beijing)"],["个","ge","(measure word for addresses)","(classifier used before a noun that has no specific classifier)"],["地址","dì zhǐ","address","address"],["可","kě","but"],["收","shōu","to receive","to receive"],["信","xìn","letter","letter"],["人","rén","person","person; people"],["她","tā","she","she"],["不","bú","not","(bound form) not; un-"],["认识","rèn shi","to know","to know"]],"phrases":[["三零二","Apartment 302"]]},
       {"zh":"收信人叫方玉梅，名字是用蓝笔写的，“梅”字写得大了一点，快写到下面那一行去了。","en":"The letter was addressed to Fang Yumei, whose name was written in blue ink, with the character for “Mei” a little bigger than the others and almost spilling onto the next line.","words":[["收","shōu","to receive","to receive"],["信","xìn","letter","letter"],["人","rén","person","person; people"],["叫","jiào","to be called","to be called"],["方玉梅","fāng yù méi","Fang Yumei (name)"],["名字","míng zi","name","name (of a person or thing)"],["是","shì","(stresses how it was done)","(adverb for emphatic assertion)"],["用","yòng","with, using","to use"],["蓝","lán","blue","blue"],["笔","bǐ","pen","pen"],["写","xiě","to write","to write"],["的","de","(completes the emphasis with 是)","(used at the end of a declarative sentence for emphasis)"],["梅","méi","plum blossom (in her name)"],["字","zì","character","character"],["写","xiě","to write","to write"],["得","de","(links verb to its description)","structural particle: used after a verb (or adjective as main verb), linking it to following phrase indicating effect, degree, possibility etc"],["大","dà","big","big; large; great"],["了","le","(more than it should be)"],["一","yì","a (little)","one"],["点","diǎn","a bit"],["快","kuài","almost","almost"],["写","xiě","to write","to write"],["到","dào","(reaching a place)","(verb complement indicating arriving at a place or reaching a point)"],["下面","xià mian","below","below"],["那","nà","that","(specifier) that; the; those (colloquial pr. [nèi])"],["一","yì","one","one"],["行","háng","line (of writing)","line"],["去","qu","(movement away)","(after a verb of motion indicates movement away from the speaker)"],["了","le","(new situation, with 快)","(modal particle indicating change of state, situation now)"]],"phrases":[["收信人","recipient of a letter"],["一点","a little"]]},
       {"zh":"陈宁上楼时正好遇见对门的阿姨，就把信拿给她看。","en":"On her way back upstairs, Chen Ning ran into the woman who lived across the hall and showed her the letter.","words":[["陈宁","chén níng","Chen Ning (name)"],["上楼","shàng lóu","to go upstairs","to go upstairs"],["时","shí","when","when"],["正好","zhèng hǎo","to happen to","to happen to"],["遇见","yù jiàn","to run into","to meet"],["对","duì","opposite","(bound form) opposite; facing; matching"],["门","mén","door","door"],["的","de","(links description to noun)","(used after an attribute)"],["阿姨","ā yí","older woman (polite term)","woman of similar age to one's parents (term of address used by child)"],["就","jiù","so, then"],["把","bǎ","(before the object)","(used to put the object before the verb: 把 + {noun} + {verb})"],["信","xìn","letter","letter"],["拿","ná","to take","to take"],["给","gěi","to","to"],["她","tā","her","she"],["看","kàn","to look at","to see; to look at"]],"phrases":[["对门","the home across the hall"]]}
     ],
@@ -66,7 +68,6 @@
     ]
   ],
   "notes": [
-      {"zh":"去年秋天就搬进来了","en":"Here 就 emphasizes that Chen Ning had already moved in by last fall."},
       {"zh":"对门的阿姨","en":"阿姨 is a friendly way to refer to an older woman even when she’s unrelated to you."},
       {"zh":"又往前走了一小段，才听见","en":"才 shows that Chen Ning heard the singing only after she’d walked a little farther."},
       {"zh":"就叫他们拉过去照相了","en":"Here 叫 introduces the people who pulled Ms. Fang over for the photo."},
