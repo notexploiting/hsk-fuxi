@@ -4,7 +4,7 @@
   "style": "chat",
   "topic": "family",
   "title": "表妹的数学考试",
-  "english": "My younger female cousin's maths test",
+  "english": "My younger cousin's maths test",
   "agents": {
     "writer": "claude",
     "editor": "codex-personal",

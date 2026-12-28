@@ -10,14 +10,16 @@
     "editor": "codex-personal",
     "translator": "claude",
     "pinyin": [
-      "local",
-      "codex-personal"
+      "claude",
+      "personal"
     ],
     "pinyinJudge": "claude",
     "auditor": "codex-personal",
     "meanings": [
       "claude",
-      "codex"
+      "codex",
+      "grace",
+      "personal"
     ]
   },
   "paragraphs": [
@@ -36,7 +38,7 @@
       {"speaker":"李文","zh":"那这杯子上的口红也是你的？","en":"So the lipstick on this cup is yours too?","words":[["那","nà","then, in that case","then (in that case)"],["这","zhè","this","(bound form) this; the (followed by a noun)"],["杯子","bēi zi","cup","cup"],["上","shàng","on","(noun suffix) on; above"],["的","de","(links description to noun)","(used after an attribute)"],["口","kǒu","mouth","mouth"],["红","hóng","red","red"],["也","yě","also","(adverb) also; both ... and ... (before predicates only)"],["是","shì","to be","to be (followed by substantives only)"],["你","nǐ","you","you (informal, as opposed to courteous 您)"],["的","de","(makes 你 \"yours\")","(used to form a nominal expression)"]],"phrases":[["口红","lipstick"]]},
       {"speaker":"周明","zh":"……小雪的，她出去买药了。","en":"...It's Xiaoxue's. She went out to buy medicine.","words":[["小雪","xiǎo xuě","Xiaoxue (name)"],["的","de","(makes the name \"Xiaoxue's\")","(used to form a nominal expression)"],["她","tā","she","she"],["出去","chū qù","to go out","to go out"],["买","mǎi","to buy","to buy"],["药","yào","medicine","medicine"],["了","le","(new situation)","(modal particle indicating change of state, situation now)"]]},
       {"speaker":"李文","zh":"小雪？","en":"Xiaoxue?","words":[["小雪","xiǎo xuě","Xiaoxue (name)"]]},
-      {"speaker":"李文","zh":"早上我叫她一起来，她说今天要上班，没时间！","en":"I asked her to come with me this morning, and she said she had to work today and didn't have time!","words":[["早上","zǎo shang","morning","early morning"],["我","wǒ","I","I; me; my"],["叫","jiào","to ask","to ask"],["她","tā","her","she"],["一起","yì qǐ","together","together"],["来","lái","to come","to come"],["她","tā","she","she"],["说","shuō","to say","to speak; to talk; to say"],["今天","jīn tiān","today","today"],["要","yào","to have to","need to; should"],["上班","shàng bān","to go to work","to go to work"],["没","méi","to not have"],["时间","shí jiān","time","time"]]}
+      {"speaker":"李文","zh":"早上我问她今天有没有时间，她说要上班，没时间！","en":"I asked her this morning if she was free today, and she said she had to work and didn't have time!","words":[["早上","zǎo shang","this morning","early morning"],["我","wǒ","I","I; me; my"],["问","wèn","to ask","to ask; to inquire"],["她","tā","her","she"],["今天","jīn tiān","today","today"],["有没有","yǒu méi yǒu","whether (she) has","(before a noun) Do (you, they etc) have ...?"],["时间","shí jiān","time","time"],["她","tā","she","she"],["说","shuō","to say","to speak; to talk; to say"],["要","yào","to have to","need to; should"],["上班","shàng bān","to go to work","to go to work"],["没","méi","to not have","(negative prefix for verbs) have not; not"],["时间","shí jiān","time","time"]]}
     ],
     [
       {"speaker":"小雪","zh":"药买回来了，外面真冷……李文，你怎么来了？","en":"I got the medicine. It's really cold out... Li Wen, what are you doing here?","words":[["药","yào","medicine","medicine"],["买","mǎi","to buy","to buy"],["回来","huí lai","back (here)","to return; to come back"],["了","le","(completed action)","(completed action marker)"],["外面","wài mian","outside","outside (also pr. [wài mian] for this sense)"],["真","zhēn","really","really"],["冷","lěng","cold","cold"],["李文","lǐ wén","Li Wen (name)"],["你","nǐ","you","you (informal, as opposed to courteous 您)"],["怎么","zěn me","why, how come","why?"],["来","lái","to come","to come"],["了","le","(new situation)","(modal particle indicating change of state, situation now)"]]},

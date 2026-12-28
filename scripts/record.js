@@ -46,6 +46,8 @@ export const spokenText = (zh, speaker) =>
     .replace(/\[[^\]]*\]/g, "")
     .replace(/\p{Extended_Pictographic}|\uFE0F|\u200D|@/gu, "")
     .replaceAll("+", "加号")
+    // A long number is a code such as 240906 and is read digit by digit.
+    .replace(/\d{5,}/g, (code) => [...code].map((d) => "零一二三四五六七八九"[d]).join(""))
     .trim();
 
 // Common characters by their usual sound. Those with one reading come first.
@@ -85,6 +87,38 @@ export function spelling(w, py) {
   return spelled.join("");
 }
 
+// Every recording is brought to one pace, so that a speed chosen in the reader
+// sounds the same for characters, words and sentences. This gives the seconds
+// of speech for each phrase between punctuation marks, without the pauses.
+const isNeutral = (syllable) => !hasTone(syllable);
+const syllableTime = (syllable) =>
+  /^r5?$/.test(syllable) ? 0 : isNeutral(syllable) ? 0.145 : 0.19;
+const round = (seconds) => Math.round(seconds * 1000) / 1000;
+export function phraseTimes(zh, words, speaker) {
+  const syllables = words.flatMap(([, py]) => py.trim().split(/\s+/));
+  const times = [];
+  let time = 0,
+    silent = false;
+  for (const c of zh) {
+    if (c === "[" || (speaker && c === "（")) silent = true;
+    const syllable = han.test(c) ? syllables.shift() : null;
+    if (!silent && syllable) time += syllableTime(syllable);
+    // Digits and letters have no pinyin. Each is about one syllable.
+    if (!silent && /[0-9A-Za-z]/.test(c)) time += 0.19;
+    if (/[，。？！；：、…—]/.test(c) && time) {
+      times.push(time);
+      time = 0;
+    }
+    if (c === "]" || c === "）") silent = false;
+  }
+  if (time) times.push(time);
+  // The last syllable before a pause is longer.
+  return times.map((t) => round(t + 0.15));
+}
+// A word by itself is said a little slower than in a sentence.
+export const wordTime = (py) =>
+  round(py.trim().split(/\s+/).reduce((sum, s) => sum + syllableTime(s), 0.3));
+
 export function sentenceJobs(readings) {
   const jobs = [];
   for (const { id, paragraphs } of readings) {
@@ -92,13 +126,14 @@ export function sentenceJobs(readings) {
     const cast = castVoices(
       new Set(sentences.map((s) => s.speaker).filter(Boolean)),
     );
-    for (const { speaker, zh } of sentences) {
+    for (const { speaker, zh, words } of sentences) {
       const say = spokenText(zh, speaker);
       if (!han.test(say)) continue;
       jobs.push({
         file: sentenceFile(id, speaker, zh),
         kind: "sentence",
         say,
+        phrases: phraseTimes(zh, words, speaker),
         voice: speaker ? cast.get(speaker) : voices.narrator,
         style: speaker
           ? "像日常聊天一样自然地说。"
@@ -123,10 +158,11 @@ export function wordJobs(pairs) {
       say: spelling(w, alone) + "。",
       word: w,
       py: plainPinyin(alone),
+      phrases: [wordTime(alone)],
       voice: voices.word,
       style: one
-        ? "用标准普通话，清楚、平稳、稍慢地读出这个字。"
-        : "用标准普通话，清楚、自然地读出这个词。",
+        ? "用标准普通话，清楚、平稳地读出这个字，语速适中。"
+        : "用标准普通话，清楚、自然地读出这个词，语速适中。",
     });
   }
   return [...jobs.values()];

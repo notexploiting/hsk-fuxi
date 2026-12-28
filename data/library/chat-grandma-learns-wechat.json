@@ -10,14 +10,16 @@
     "editor": "codex-personal",
     "translator": "claude",
     "pinyin": [
-      "local",
-      "codex-personal"
+      "claude",
+      "personal"
     ],
     "pinyinJudge": "codex",
     "auditor": "codex",
     "meanings": [
       "claude",
-      "codex"
+      "codex",
+      "grace",
+      "personal"
     ]
   },
   "paragraphs": [
@@ -33,7 +35,7 @@
       {"speaker":"奶奶","zh":"真的吗？太好了！那我以后每天给你发。","en":"Really? Wonderful! Then from now on I'll send you one every day.","words":[["真的","zhēn de","really","really, truly, indeed"],["吗","ma","(yes-no question)","(question particle for \"yes-no\" questions)"],["太","tài","extremely","extremely"],["好","hǎo","good","good"],["了","le","(adds emphasis)","(modal particle intensifying preceding clause)"],["那","nà","then, in that case","then (in that case)"],["我","wǒ","I","I; me; my"],["以后","yǐ hòu","from now on","in the future"],["每","měi","every","every"],["天","tiān","day","day"],["给","gěi","to","to"],["你","nǐ","you","you (informal, as opposed to courteous 您)"],["发","fā","to send","to send out"]],"phrases":[["太好了","wonderful, that's great"]]},
       {"speaker":"我","zh":"好啊 😄 你还可以给我发照片。","en":"Sure 😄 You can send me photos too.","words":[["好","hǎo","sure","all right!"],["啊","a","(shows cheerful agreement)","modal particle ending sentence, showing affirmation, approval, or consent"],["你","nǐ","you","you (informal, as opposed to courteous 您)"],["还","hái","also","also"],["可以","kě yǐ","can","can"],["给","gěi","to","to"],["我","wǒ","me","I; me; my"],["发","fā","to send","to send out"],["照片","zhào piàn","photo","photograph"]]},
       {"speaker":"奶奶","zh":"照片怎么发？","en":"How do I send photos?","words":[["照片","zhào piàn","photo","photograph"],["怎么","zěn me","how","how?"],["发","fā","to send","to send out"]]},
-      {"speaker":"我","zh":"你先点右边的\"+\"，然后选你想发的照片。","en":"First tap the \"+\" on the right, then choose the photo you want to send.","words":[["你","nǐ","you","you (informal, as opposed to courteous 您)"],["先","xiān","first","first"],["点","diǎn","to tap","to touch briefly"],["右边","yòu bian","the right side","right side"],["的","de","(links description to noun)","(used after an attribute)"],["然后","rán hòu","then","then; after that; afterwards"],["选","xuǎn","to choose","to choose"],["你","nǐ","you","you (informal, as opposed to courteous 您)"],["想","xiǎng","to want to","to desire; to want (to)"],["发","fā","to send","to send out"],["的","de","(links description to noun)","(used after an attribute)"],["照片","zhào piàn","photo","photograph"]]},
+      {"speaker":"我","zh":"你先点右边的“+”，再点“照片”，然后选你想发的。","en":"First tap the “+” on the right, then tap “Photos”, and then choose the one you want to send.","words":[["你","nǐ","you","you (informal, as opposed to courteous 您)"],["先","xiān","first","first"],["点","diǎn","to tap","to touch briefly"],["右边","yòu bian","right side","right side"],["的","de","(links location to button)","(used after an attribute)"],["再","zài","then","then (after sth, and not until then)"],["点","diǎn","to tap","to touch briefly"],["照片","zhào piàn","photo","photograph"],["然后","rán hòu","after that","then; after that; afterwards"],["选","xuǎn","to choose","to choose"],["你","nǐ","you","you (informal, as opposed to courteous 您)"],["想","xiǎng","to want to","to desire; to want (to)"],["发","fā","to send","to send out"],["的","de","(forms a noun phrase)","(used to form a nominal expression)"]]},
       {"speaker":"奶奶","zh":"[图片]","en":"[image]","words":[["图片","tú piàn","picture","picture; photograph"]]},
       {"speaker":"我","zh":"哈哈，这是爷爷吗？他在干什么？","en":"Haha, is this Grandpa? What's he doing?","words":[["哈哈","hā hā","haha","(onom.) laughing out loud"],["这","zhè","this","(pronoun) this; these"],["是","shì","to be","to be (followed by substantives only)"],["爷爷","yé ye","grandpa","paternal grandfather"],["吗","ma","(yes-no question)","(question particle for \"yes-no\" questions)"],["他","tā","he","he; him (used for either sex when the sex is unknown or unimportant)"],["在","zài","(action in progress)","(used before a verb to indicate an action in progress)"],["干","gàn","to do","to do"],["什么","shén me","what","what?"]]},
       {"speaker":"奶奶","zh":"他在看电视，看着看着就睡着了。","en":"He was watching TV and ended up falling asleep.","words":[["他","tā","he","he; him (used for either sex when the sex is unknown or unimportant)"],["在","zài","(action in progress)","(used before a verb to indicate an action in progress)"],["看","kàn","to watch","to watch"],["电视","diàn shì","television","television; TV"],["看","kàn","to watch","to watch"],["着","zhe","(ongoing action)","aspect particle indicating action in progress or ongoing state"],["看","kàn","to watch","to watch"],["着","zhe","(ongoing action)","aspect particle indicating action in progress or ongoing state"],["就","jiù","then","(after a clause of action) as soon as; immediately after"],["睡着","shuì zháo","to fall asleep","to fall asleep"],["了","le","(completed action)","(completed action marker)"]],"phrases":[["看着看着","to be watching, when something else happens"]]},

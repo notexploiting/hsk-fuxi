@@ -32,9 +32,14 @@ const {
   sentenceFile,
   wordFile,
 } = await import("../recordings.js");
-const { castVoices, sentenceJobs, spelling, spokenText } = await import(
-  "../scripts/record.js"
-);
+const {
+  castVoices,
+  phraseTimes,
+  sentenceJobs,
+  spelling,
+  spokenText,
+  wordTime,
+} = await import("../scripts/record.js");
 const article = {
   title: "早上",
   english: "Morning",
@@ -438,6 +443,8 @@ test("words to record are spelled so that only one reading is possible", () => {
   assert.equal(spokenText("放进去了 😂[捂脸]"), "放进去了");
   assert.equal(spokenText("（笑）你好。", "小月"), "你好。");
   assert.equal(spokenText("她来了（没带伞）。"), "她来了（没带伞）。");
+  assert.equal(spokenText("输了240906。"), "输了二四零九零六。");
+  assert.equal(spokenText("2012年6月"), "2012年6月");
   const cast = castVoices(["妈妈", "我", "爸爸"]);
   assert.equal(new Set(cast.values()).size, 3);
   const dialogue = castVoices(["乙", "甲"]);
@@ -446,11 +453,30 @@ test("words to record are spelled so that only one reading is possible", () => {
   const [first, second] = sentenceJobs([
     {
       id: "x",
-      paragraphs: [[{ zh: "你好。" }, { zh: "你好。", speaker: "爸爸" }]],
+      paragraphs: [
+        [
+          { zh: "你好。", words: [["你好", "nǐ hǎo"]] },
+          { zh: "你好。", speaker: "爸爸", words: [["你好", "nǐ hǎo"]] },
+        ],
+      ],
     },
   ]);
   assert.equal(first.voice, "Vivian");
   assert.notEqual(first.file, second.file);
+});
+test("every recording gets a length from its syllables", () => {
+  const words = [["爸爸", "bà ba"], ["来", "lái"], ["了", "le"]];
+  // Two full syllables, two neutral ones and a longer end.
+  assert.deepEqual(phraseTimes("爸爸来了！", words), [0.82]);
+  assert.deepEqual(phraseTimes("爸爸，来了！", words), [0.485, 0.485]);
+  // Stage directions and stickers are not spoken.
+  assert.deepEqual(
+    phraseTimes("（笑）来了[捂脸]", [["笑", "xiào"], ...words.slice(1), ["捂脸", "wǔ liǎn"]], "小月"),
+    [0.485],
+  );
+  // 儿 colours the syllable before it and takes no time of its own.
+  assert.equal(wordTime("yì diǎn r"), wordTime("yì diǎn"));
+  assert.ok(wordTime("bà ba") < wordTime("bà bà"));
 });
 test("a backup from before the recordings can be restored", async () => {
   const backup = await api("backup"),

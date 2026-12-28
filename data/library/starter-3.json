@@ -9,15 +9,17 @@
     "writer": "codex",
     "translator": "claude",
     "pinyin": [
-      "local",
-      "codex-personal"
+      "claude",
+      "personal"
     ],
     "pinyinJudge": "codex",
     "auditor": "claude",
     "meanings": [
       "claude",
       "codex",
-      "codex-personal"
+      "codex-personal",
+      "grace",
+      "personal"
     ]
   },
   "paragraphs": [
@@ -26,8 +28,8 @@
       {"zh":"可是我的自行车坏了。","en":"But my bicycle is broken.","words":[["可是","kě shì","but","but; however"],["我","wǒ","my","I; me; my"],["的","de","(possessive)","of; ~'s (possessive particle)"],["自行车","zì xíng chē","bicycle","bicycle; bike"],["坏","huài","broken","broken"],["了","le","(change of state)","(modal particle indicating change of state, situation now)"]]}
     ],
     [
-      {"zh":"邻居说：“你可以用我的。”","en":"My neighbor says, “You can use mine.”","words":[["邻居","lín jū","neighbor","neighbor"],["说","shuō","to say","to speak; to talk; to say"],["你","nǐ","you","you (informal, as opposed to courteous 您)"],["可以","kě yǐ","may","may"],["用","yòng","to use","to use"],["我","wǒ","my","I; me; my"],["的","de","(the one belonging to)","(used to form a nominal expression)"]],"phrases":[["我的","mine"]]},
-      {"zh":"回来的时候，我把车洗干净，还给了他。","en":"When I get back, I wash the bicycle and return it to him.","words":[["回来","huí lái","to come back","to return; to come back"],["的","de","(links description to noun)","(used after an attribute)"],["时候","shí hou","time","time"],["我","wǒ","I","I; me; my"],["把","bǎ","(before the object)","(used to put the object before the verb: 把 + {noun} + {verb})"],["车","chē","bicycle","vehicle"],["洗","xǐ","to wash","to wash; to bathe"],["干净","gān jìng","clean","clean"],["还","huán","to return","to return"],["给","gěi","to","to"],["了","le","(completed action)","(completed action marker)"],["他","tā","him","he; him (used for either sex when the sex is unknown or unimportant)"]],"phrases":[["的时候","when"]]},
+      {"zh":"邻居说：“骑我的吧。”","en":"My neighbor says, “Take mine.”","words":[["邻居","lín jū","neighbor","neighbor"],["说","shuō","to say","to speak; to talk; to say"],["骑","qí","to ride","to ride (a horse, bike etc)"],["我","wǒ","my","I; me; my"],["的","de","(turns “my” into “mine”)","(used to form a nominal expression)"],["吧","ba","(softens a suggestion)","(modal particle indicating suggestion or surmise)"]]},
+      {"zh":"回来以后，我把车洗干净，还给了他。","en":"After I get back, I wash the bicycle and return it to him.","words":[["回来","huí lái","to come back","to return; to come back"],["以后","yǐ hòu","after","after"],["我","wǒ","I","I; me; my"],["把","bǎ","(puts the object before the verb)","(used to put the object before the verb: 把 + {noun} + {verb})"],["车","chē","bicycle","vehicle"],["洗","xǐ","to wash","to wash; to bathe"],["干净","gān jìng","clean","clean"],["还","huán","to return","to return"],["给","gěi","to","to"],["了","le","(completed action)","(completed action marker)"],["他","tā","him","he; him (used for either sex when the sex is unknown or unimportant)"]]},
       {"zh":"他看着车说：“比以前漂亮多了！”","en":"He looks at the bicycle and says, “It looks much nicer than before!”","words":[["他","tā","he","he; him (used for either sex when the sex is unknown or unimportant)"],["看","kàn","to look at","to see; to look at"],["着","zhe","(ongoing action)","aspect particle indicating action in progress or ongoing state"],["车","chē","bicycle","vehicle"],["说","shuō","to say","to speak; to talk; to say"],["比","bǐ","than","(followed by a noun and adjective) more {adj.} than {noun}"],["以前","yǐ qián","before","before"],["漂亮","piào liang","nice-looking","pretty"],["多","duō","much","many; much"],["了","le","(emphasizes the degree)","(modal particle intensifying preceding clause)"]],"phrases":[["多了","much more (after an adjective)"]]}
     ]
   ],

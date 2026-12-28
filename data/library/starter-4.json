@@ -9,15 +9,17 @@
     "writer": "codex",
     "translator": "codex",
     "pinyin": [
-      "local",
-      "codex-personal"
+      "claude",
+      "personal"
     ],
-    "pinyinJudge": "codex",
+    "pinyinJudge": "grace",
     "auditor": "claude",
     "meanings": [
       "claude",
       "codex",
-      "codex-personal"
+      "codex-personal",
+      "grace",
+      "personal"
     ]
   },
   "paragraphs": [
@@ -27,14 +29,13 @@
     ],
     [
       {"zh":"她把椅子往旁边一拉，说：“这里还有地方。”","en":"She pulls her chair to one side and says, “There's room here.”","words":[["她","tā","she","she"],["把","bǎ","(before the object)","(used to put the object before the verb: 把 + {noun} + {verb})"],["椅子","yǐ zi","chair","chair"],["往","wǎng","towards","towards"],["旁边","páng biān","side","side; adjacent place"],["一","yì","(marks a single quick action)"],["拉","lā","to pull","to pull"],["说","shuō","to say","to speak; to talk; to say"],["这里","zhè lǐ","here","here"],["还有","hái yǒu","to still have","still"],["地方","dì fang","room","room"]],"phrases":[["一拉","to give a quick pull"]]},
-      {"zh":"我们坐在一起，很快就解决了问题。","en":"We sit together and quickly solve the problem.","words":[["我们","wǒ men","we","we"],["坐","zuò","to sit","to sit"],["在","zài","at","(of sb or sth) to be (located) at"],["一起","yì qǐ","together","together"],["很","hěn","very","very"],["快","kuài","soon","soon"],["就","jiù","(marks what happens soon afterward)","(after a clause of action) as soon as; immediately after"],["解决","jiě jué","to solve","to solve; to resolve; to settle (a problem)"],["了","le","(completed action)","(completed action marker)"],["问题","wèn tí","problem","problem"]]}
+      {"zh":"我在她旁边坐下，这才看清屏幕上写着：“请大家往前坐。”","en":"I sit down next to her and can finally read what's on the screen. “Please sit closer to the front.”","words":[["我","wǒ","I","I; me; my"],["在","zài","at","(of sb or sth) to be (located) at"],["她","tā","her","she"],["旁边","páng biān","side","side; adjacent place"],["坐下","zuò xià","to sit down","to sit down"],["这","zhè","this","(pronoun) this; these"],["才","cái","only then","then and only then"],["看","kàn","to see","to see; to look at"],["清","qīng","clearly","clear; distinct"],["屏幕","píng mù","screen","screen (TV, computer or movie)"],["上","shang","on","(noun suffix) on; above"],["写","xiě","to write","to write"],["着","zhe","(ongoing state)","aspect particle indicating action in progress or ongoing state"],["请","qǐng","please","please (do sth)"],["大家","dà jiā","everyone","everyone"],["往","wǎng","toward","towards"],["前","qián","the front","front"],["坐","zuò","to sit","to sit"]],"phrases":[["这才","only then"],["写着","to say in writing"]]}
     ]
   ],
   "notes": [
       {"zh":"看不清","en":"The 不 between 看 and 清 shows that the speaker can't see clearly."},
       {"zh":"我问……能不能","en":"After 问, 能不能 introduces an indirect question about whether something is possible."},
       {"zh":"把椅子往旁边一拉","en":"The 把 construction puts the chair before the verb, and 一拉 presents the pull as a single quick motion."},
-      {"zh":"这里还有地方","en":"地方 means available space here, so she's saying there's room for another person."},
-      {"zh":"很快就","en":"The 就 emphasizes how little time passes before they solve the problem."}
+      {"zh":"这里还有地方","en":"地方 means available space here, so she's saying there's room for another person."}
   ]
 }

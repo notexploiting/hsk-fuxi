@@ -10,14 +10,16 @@
     "editor": "codex",
     "translator": "claude",
     "pinyin": [
-      "local",
-      "codex-personal"
+      "claude",
+      "personal"
     ],
     "pinyinJudge": "codex",
     "auditor": "codex-personal",
     "meanings": [
       "claude",
-      "codex"
+      "codex",
+      "grace",
+      "personal"
     ]
   },
   "paragraphs": [
@@ -36,7 +38,7 @@
       {"speaker":"小美","zh":"那来两杯酸梅汤。","en":"Then two sour plum drinks.","words":[["那","nà","then","then (in that case)"],["来","lái","to order","(used as a substitute for a more specific verb)"],["两","liǎng","two","two"],["杯","bēi","(measure word for glasses of drink)","classifier for certain containers of liquids: glass, cup"],["酸梅","suān méi","sour plum"],["汤","tāng","drink made by boiling","water in which sth has been boiled"]],"phrases":[["酸梅汤","sour plum drink"]]},
       {"speaker":"服务员","zh":"好的，菜大概二十分钟就好。","en":"Great, the food will be ready in about twenty minutes.","words":[["好","hǎo","OK","all right!"],["的","de","(softens the reply)","(used at the end of a declarative sentence for emphasis)"],["菜","cài","dish","dish (type of food)"],["大概","dà gài","about","about"],["二","èr","two","two"],["十","shí","ten","ten"],["分钟","fēn zhōng","minute","minute"],["就","jiù","(as soon as that)","(after a clause of action) as soon as; immediately after"],["好","hǎo","to be ready","(verb complement indicating completion)"]],"phrases":[["好的","OK, all right"]]},
       {"zh":"（二十分钟以后）","en":"(Twenty minutes later)","words":[["二","èr","two","two"],["十","shí","ten","ten"],["分钟","fēn zhōng","minute","minute"],["以后","yǐ hòu","later","later"]]},
-      {"speaker":"我","zh":"哇，这个鱼太好吃了！一点儿也不辣，刚刚好。","en":"Wow, this fish is amazing! Not spicy at all — just right.","words":[["哇","wā","wow","Wow!"],["这","zhè","this","(bound form) this; these (followed by a classifier) (in this sense, commonly pr. [zhèi], esp. in Beijing)"],["个","ge","(general measure word)","(classifier used before a noun that has no specific classifier)"],["鱼","yú","fish","fish"],["太","tài","so, extremely","extremely"],["好吃","hǎo chī","delicious","delicious"],["了","le","(exclamation, with 太)","(modal particle intensifying preceding clause)"],["一点儿","yì diǎn r","the least bit","(used in negative expressions) (not) the least bit"],["也","yě","(emphasizes the negation)"],["不","bú","not","no; not so"],["辣","là","spicy","hot (spicy)"],["刚刚","gāng gāng","exactly"],["好","hǎo","right","appropriate; proper"]],"phrases":[["一点儿也不","not at all"],["刚刚好","just right"]]},
+      {"speaker":"我","zh":"哇，这个鱼太好吃了！有一点儿辣，刚刚好。","en":"Wow, this fish is amazing! A little spicy — just right.","words":[["哇","wā","wow","Wow!"],["这","zhè","this","(bound form) this; these (followed by a classifier) (in this sense, commonly pr. [zhèi], esp. in Beijing)"],["个","ge","(measure word for dishes)","(classifier used before a noun that has no specific classifier)"],["鱼","yú","fish","fish"],["太","tài","so","extremely"],["好吃","hǎo chī","delicious","delicious"],["了","le","(emphasizes the exclamation)","(modal particle intensifying preceding clause)"],["有","yǒu","(introduces a slight degree)"],["一点儿","yì diǎn r","a little","a bit; a little bit"],["辣","là","spicy","hot (spicy)"],["刚刚","gāng gāng","exactly"],["好","hǎo","right","appropriate; proper"]],"phrases":[["有一点儿","a little"],["刚刚好","just right"],["太好吃了","so delicious!"]]},
       {"speaker":"小美","zh":"是吧？我经常来这儿。他们的菜又便宜又好吃。","en":"Right? I come here all the time. Their food's cheap and tasty.","words":[["是","shì","right","correct; right; true"],["吧","ba","(seeks agreement)","...right?"],["我","wǒ","I","I; me; my"],["经常","jīng cháng","often","frequently; constantly; regularly; often"],["来","lái","to come","to come"],["这儿","zhè r","here","here"],["他们","tā men","they","they"],["的","de","(possessive)","of; ~'s (possessive particle)"],["菜","cài","dish","dish (type of food)"],["又","yòu","both","both... and..."],["便宜","pián yi","cheap","cheap"],["又","yòu","and","both... and..."],["好吃","hǎo chī","tasty","tasty"]],"phrases":[["是吧","right?"]]},
       {"speaker":"我","zh":"服务员，买单！","en":"Excuse me, the bill please!","words":[["服务员","fú wù yuán","waiter","waiter"],["买","mǎi","to pay for","to buy"],["单","dān","bill","bill"]],"phrases":[["买单","to pay the bill"]]},
       {"speaker":"服务员","zh":"一共一百二十八元。","en":"That's one hundred twenty-eight yuan altogether.","words":[["一共","yí gòng","altogether","altogether"],["一","yī","one","one"],["百","bǎi","hundred","hundred"],["二","èr","two","two"],["十","shí","ten","ten"],["八","bā","eight","eight; 8"],["元","yuán","yuan (Chinese currency)","currency unit (esp. Chinese yuan)"]]},

@@ -2,8 +2,9 @@
 
 Qwen3-TTS reads each job in several takes. Qwen3-ASR writes down what it hears,
 and that must have the same sounds as the text. For a single character the pitch
-must also fit the tone, because the written answer cannot show it. The best take
-is saved. A finished file is never recorded again, so a stopped run can continue.
+must also fit the tone, because the written answer cannot show it. Each take is
+brought to the pace in job["phrases"] before these checks, and the best one is
+saved. A finished file is never recorded again, so a stopped run can continue.
 """
 import json, os, re, subprocess, sys, tempfile, time, unicodedata
 from concurrent.futures import ProcessPoolExecutor, ThreadPoolExecutor
@@ -12,6 +13,10 @@ import numpy as np
 RATE = 24000
 # Jobs in a batch, takes in each round, and rounds.
 PLAN = {"sentence": (12, 1, 4), "word": (32, 1, 4), "character": (12, 4, 3)}
+# A take this much faster or slower than wanted is made again. A little less or
+# more is corrected without a new take, up to the second value.
+PACE_GOOD, PACE_LIMIT = 1.15, 1.35
+LONGEST_PAUSE = .6
 NUMBERS = r"[0-9零〇一二两三四五六七八九十百千万点:：%]"
 
 
@@ -27,7 +32,8 @@ def difference(job, heard):
     if job["kind"] == "character":
         letters = unicodedata.normalize("NFD", job["py"]).replace("u\u0308", "v")
         wanted = re.sub(r"[^a-z]", "", letters)
-        got = sounds(heard)
+        # It writes bī and pī as the letters B and P.
+        got = sounds(re.sub("[Bb]", "逼", re.sub("[Pp]", "批", heard)))
         return int(len(got) != 1 or wanted not in got[0]), 1
     said = job["say"]
     # The written answer often leaves out the 儿 of 个头儿, which is not a syllable.
@@ -39,8 +45,8 @@ def difference(job, heard):
     # Laughter and 啊 or 呀 at the end of a phrase are written in different ways.
     if job["kind"] == "sentence":
         said, heard = (re.sub("[哈啊呀]", "", t) for t in (said, heard))
-    # It also writes 啦 as 了.
-    a, b = (sounds(t.replace("啦", "了")) for t in (said, heard))
+    # It also writes 啦 as 了 and 哟 as 呦.
+    a, b = (sounds(t.replace("啦", "了").replace("呦", "哟")) for t in (said, heard))
     row = list(range(len(b) + 1))
     for i, x in enumerate(a, 1):
         last, row[0] = row[0], i
@@ -77,6 +83,59 @@ def tone_fit(job):
         4: min(start - end, 9) - 3,
         5: 1.0,
     }[tone_of(py)]
+
+
+def speech_parts(audio):
+    """Start and end of each stretch of speech between pauses, in samples."""
+    step = RATE // 100
+    count = len(audio) // step
+    if not count:
+        return []
+    frames = audio[:count * step].reshape(count, step)
+    loud = 20 * np.log10(np.sqrt((frames ** 2).mean(1)) + 1e-6)
+    parts = []
+    for i in np.flatnonzero(loud > loud.max() - 35):
+        # Shorter silences belong to consonants such as t and k.
+        if parts and i - parts[-1][1] < 12:
+            parts[-1][1] = i + 1
+        else:
+            parts.append([i, i + 1])
+    return [(a * step, b * step) for a, b in parts]
+
+
+def pace(audio, phrases):
+    """The parts, how much too slow each one is, and the average deviation."""
+    parts = speech_parts(audio)
+    lengths = [(b - a) / RATE for a, b in parts]
+    if not parts:
+        return [], [], 9.0
+    if len(parts) == len(phrases):
+        factors = [length / wanted for length, wanted in zip(lengths, phrases)]
+    else:
+        factors = [sum(lengths) / sum(phrases)] * len(parts)
+    away = sum(n * abs(np.log(f)) for n, f in zip(lengths, factors)) / sum(lengths)
+    return parts, factors, float(np.exp(away))
+
+
+def set_pace(audio, phrases):
+    """Changes the speed of each part but not its pitch, and shortens long pauses."""
+    from pedalboard import time_stretch
+    parts, factors, _ = pace(audio, phrases)
+    margin, pieces, end = int(.03 * RATE), [], 0
+    for (a, b), factor in zip(parts, factors):
+        a, b = max(end, a - margin), min(len(audio), b + margin)
+        pause = audio[end:a]
+        spare = len(pause) - int(LONGEST_PAUSE * RATE)
+        if pieces and spare > 0:
+            half = (len(pause) - spare) // 2
+            pause = np.concatenate([pause[:half], pause[-half:]])
+        factor = min(max(factor, 1 / PACE_LIMIT), PACE_LIMIT)
+        part = audio[a:b]
+        if abs(factor - 1) > .02:
+            part = time_stretch(part.astype(np.float32), RATE, stretch_factor=factor)[0]
+        pieces += [pause, part]
+        end = b
+    return np.concatenate(pieces + [audio[end:]])
 
 
 def tidy(audio, sentence):
@@ -135,33 +194,38 @@ def main():
                 instruct=[j["style"] for j in batch],
                 max_new_tokens=36 if kind == "character" else int(30 + longest * 6))
             wavs = [np.asarray(w, dtype=np.float32) for w in wavs]
+            aways = [pace(w, j["phrases"])[2] for w, j in zip(wavs, batch)]
+            # The checks hear what will be saved, because a change of speed can blur a sound.
+            wavs = [set_pace(w, j["phrases"]) for w, j in zip(wavs, batch)]
             heard = [r.text for r in asr.transcribe(audio=[(w, RATE) for w in wavs],
                 language=["Chinese"] * len(wavs))]
             fits = list(pitch.map(tone_fit, [(w, j["py"]) for w, j in zip(wavs, batch)])) \
                 if kind == "character" else [1.0] * len(wavs)
-            for j, w, h, fit in zip(batch, wavs, heard, fits):
+            for j, w, h, fit, away in zip(batch, wavs, heard, fits, aways):
                 wrong, length = difference(j, h)
-                score = fit - 100 * wrong / length
+                score = fit - 100 * wrong / length - 20 * max(0, np.log(away / PACE_GOOD))
                 if j["best"] is None or score > j["best"][0]:
-                    j["best"] = (score, w, h, wrong / length, fit)
+                    j["best"] = (score, w, h, wrong / length, fit, away)
             again = []
             for j in now:
                 j["tries"] += 1
-                score, w, h, wrong, fit = j["best"]
-                good = wrong == 0 and fit > 0
+                score, w, h, wrong, fit, away = j["best"]
+                good = wrong == 0 and fit > 0 and away <= PACE_GOOD
                 if not good and j["tries"] < rounds:
                     again.append(j)
                     continue
                 # A doubtful sentence or word is close enough to use. A wrong
                 # character is not, and the app then uses the device voice.
                 usable = good or (wrong <= .1 if kind == "sentence" else wrong == 0 and fit > -2)
+                # A take too far from the pace is broken, and set_pace cannot correct it.
+                usable = usable and away <= PACE_LIMIT * PACE_GOOD
                 if usable:
                     files.submit(write, f"{out}/{j['file']}", w, kind == "sentence").add_done_callback(
                         lambda f: f.exception() and print("write failed", f.exception(), flush=True))
                     seconds += len(w) / RATE
                 report.write(json.dumps(dict(file=j["file"], kind=kind, say=j["say"], word=j.get("word"),
                     py=j.get("py"), heard=h, wrong=round(wrong, 3), fit=round(float(fit), 1),
-                    tries=j["tries"], result="good" if good else "doubtful" if usable else "failed"),
+                    pace=round(away, 2), tries=j["tries"], result="good" if good else "doubtful" if usable else "failed"),
                     ensure_ascii=False) + "\n")
                 done += 1
             report.flush()

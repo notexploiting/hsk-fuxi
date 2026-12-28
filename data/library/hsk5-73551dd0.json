@@ -10,19 +10,22 @@
     "editor": "codex",
     "translator": "codex",
     "pinyin": [
-      "pinyin-pro",
-      "codex"
+      "claude",
+      "personal"
     ],
     "auditor": "claude",
     "meanings": [
-      "codex"
+      "codex",
+      "claude",
+      "grace",
+      "personal"
     ]
   },
   "paragraphs": [
     [
       {"speaker":"甲","zh":"你爸留给你的那块表修好了吗？","en":"Did you get that watch your dad left you fixed?","words":[["你","nǐ","your"],["爸","bà","dad"],["留","liú","to leave"],["给","gěi","for"],["你","nǐ","you"],["的","de","links the description to the watch"],["那","nà","that"],["块","kuài","measure word for watches"],["表","biǎo","watch"],["修","xiū","to repair"],["好","hǎo","successfully"],["了","le","marks the new state"],["吗","ma","marks a question"]]},
       {"speaker":"乙","zh":"修好了，现在走得挺准。","en":"Yes, it keeps pretty good time now.","words":[["修","xiū","to repair"],["好","hǎo","successfully"],["了","le","marks completion"],["现在","xiàn zài","now"],["走","zǒu","to run"],["得","de","links the verb to its complement"],["挺","tǐng","pretty"],["准","zhǔn","accurate"]]},
-      {"speaker":"甲","zh":"上次你不是说修表的费用要八百多吗？","en":"Didn't you say last time the repair would cost over eight hundred?","words":[["上次","shàng cì","last time"],["你","nǐ","you"],["不","bú","negation in a rhetorical question"],["是","shì","part of the rhetorical question"],["说","shuō","to say"],["修","xiū","to repair"],["表","biǎo","watch"],["的","de","links the repair to its cost"],["费用","fèi yòng","cost"],["要","yào","would cost"],["八","bā","eight"],["百","bǎi","hundred"],["多","duō","more than"],["吗","ma","marks a question"]]},
+      {"speaker":"甲","zh":"上次你不是说修表要八百多吗？","en":"Didn't you say last time the repair would cost over eight hundred?","words":[["上次","shàng cì","last time","last time"],["你","nǐ","you","you (informal, as opposed to courteous 您)"],["不","bú","not","(bound form) not; un-"],["是","shì","(emphasis in a negative question)","(adverb for emphatic assertion)"],["说","shuō","to say","to speak; to talk; to say"],["修","xiū","to repair","to repair"],["表","biǎo","watch","watch (timepiece)"],["要","yào","to cost","to want; to need; to ask for"],["八","bā","eight","eight; 8"],["百","bǎi","hundred","hundred"],["多","duō","a bit over","(after a numeral) ... odd"],["吗","ma","(yes-or-no question)","(question particle for \"yes-no\" questions)"]],"phrases":[["不是","didn’t …? (expects agreement, with 吗)"]]},
       {"speaker":"乙","zh":"是啊，这块表本身顶多值两百。","en":"Right, and the watch itself is worth two hundred at most.","words":[["是","shì","yes"],["啊","a","conversational emphasis"],["这","zhè","this"],["块","kuài","measure word for watches"],["表","biǎo","watch"],["本身","běn shēn","itself"],["顶多","dǐng duō","at most"],["值","zhí","to be worth"],["两","liǎng","two"],["百","bǎi","hundred"]]}
     ],
     [
