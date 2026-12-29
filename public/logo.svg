@@ -1,7 +1,11 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 344 256">
   <title>LuluDu</title>
+  <style>
+    #pages { fill: #3b5a2a; }
+    @media (prefers-color-scheme: dark) { #pages { fill: #a8cb88; } }
+  </style>
   <defs>
-    <g id="pages" fill="#151515">
+    <g id="pages" fill="#3b5a2a">
       <path d="M64 4 105 21 120 64 82 37 108 69 121 111 72 83Z"/>
       <path d="M116 24 154 52 169 211 126 75 140 39 122 56Z"/>
       <path d="M24 90 125 126 164 225 43 159Z"/>
