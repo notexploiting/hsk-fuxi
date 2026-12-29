@@ -531,7 +531,10 @@ async function slowConnection(browser) {
   await normal("speech");
 
   await call("save", before);
-  await call("status", { id, status: "Unread" });
+  // The next test expects that no reading was started.
+  const started = await call("library", { kind: "", q: "", level: 0, status: "In progress", page: 0 });
+  for (const reading of [{ id }, ...started.rows])
+    await call("status", { id: reading.id, status: "Unread" });
   assert.deepEqual(errors, []);
   await page.close();
 }
