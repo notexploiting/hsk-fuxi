@@ -639,7 +639,7 @@ main {
   display: block;
   width: 96px;
   aspect-ratio: 1;
-  background: url("/lulu.webp") no-repeat;
+  background: url("/lulu.webp?v=0.16.2") no-repeat;
   background-size: 300%;
 }
 .lulu.hello,

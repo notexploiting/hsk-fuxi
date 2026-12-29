@@ -1,6 +1,6 @@
 {
   "name": "luludu",
-  "version": "0.16.1",
+  "version": "0.16.2",
   "description": "Self-hosted Mandarin guided reader",
   "scripts": {
     "test": "node --test tests/*.test.js",
