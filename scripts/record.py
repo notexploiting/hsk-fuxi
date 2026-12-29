@@ -17,6 +17,8 @@ PLAN = {"sentence": (12, 1, 4), "word": (32, 1, 4), "character": (12, 4, 3)}
 # more is corrected without a new take, up to the second value.
 PACE_GOOD, PACE_LIMIT = 1.15, 1.35
 LONGEST_PAUSE = .6
+# A stop such as t takes up to .15 s. A longer gap in a word is a fault.
+LONGEST_GAP = .18
 NUMBERS = r"[0-9零〇一二两三四五六七八九十百千万点:：%]"
 
 
@@ -27,13 +29,52 @@ def sounds(text):
     return [set(pinyin(c, style=Style.NORMAL, heteronym=True)[0]) for c in chars]
 
 
+def usual_sound(char):
+    from pypinyin import lazy_pinyin
+    return set(lazy_pinyin(char))
+
+
+def wrong_tones(job, heard):
+    """Whether a word was heard as another word with the same sounds but other tones."""
+    from pypinyin import lazy_pinyin, Style
+    heard = "".join(re.findall(r"[\u3400-\u9fff]", heard))
+    if job["kind"] != "word" or heard == job["word"]:
+        return False
+    wanted = [tone_of(s) for s in job["syllables"]]
+    got = [tone_of(s) for s in lazy_pinyin(heard, style=Style.TONE)]
+    # A neutral tone has no certain pitch, and a third tone rises before another.
+    after = wanted[1:] + [0]
+    same = lambda a, b, c: a == b or 5 in (a, b) or ({a, b} == {2, 3} and c == 3)
+    return len(got) == len(wanted) and not all(map(same, wanted, got, after))
+
+
+def last_syllable(audio):
+    """Cuts a word of two syllables at the quietest point near its middle."""
+    parts = speech_parts(audio)
+    if not parts:
+        return audio
+    a, b = parts[0][0], parts[-1][1]
+    step = RATE // 100
+    starts = range(a + (b - a) * 3 // 10, a + (b - a) * 6 // 10, step // 2)
+    return audio[min(starts, key=lambda i: (audio[i:i + step] ** 2).sum(), default=a):]
+
+
+def has_gap(audio):
+    parts = speech_parts(audio)
+    return any(b[0] - a[1] > LONGEST_GAP * RATE for a, b in zip(parts, parts[1:]))
+
+
 def difference(job, heard):
     """How many syllables differ. Numbers may be written in digits, so they are left out then."""
     if job["kind"] == "character":
         letters = unicodedata.normalize("NFD", job["py"]).replace("u\u0308", "v")
         wanted = re.sub(r"[^a-z]", "", letters)
         # It writes bī and pī as the letters B and P.
-        got = sounds(re.sub("[Bb]", "逼", re.sub("[Pp]", "批", heard)))
+        heard = re.sub("[Bb]", "逼", re.sub("[Pp]", "批", heard))
+        got = sounds(heard)
+        # Hearing 色 does not show that it was read shǎi and not sè.
+        if len(got) == 1 and not job.get("ending") and job["word"] in job["say"] and job["word"] in heard:
+            got = [usual_sound(job["word"])]
         return int(len(got) != 1 or wanted not in got[0]), 1
     said = job["say"]
     # The written answer often leaves out the 儿 of 个头儿, which is not a syllable.
@@ -194,6 +235,7 @@ def main():
                 instruct=[j["style"] for j in batch],
                 max_new_tokens=36 if kind == "character" else int(30 + longest * 6))
             wavs = [np.asarray(w, dtype=np.float32) for w in wavs]
+            wavs = [last_syllable(w) if j.get("ending") else w for w, j in zip(wavs, batch)]
             aways = [pace(w, j["phrases"])[2] for w, j in zip(wavs, batch)]
             # The checks hear what will be saved, because a change of speed can blur a sound.
             wavs = [set_pace(w, j["phrases"]) for w, j in zip(wavs, batch)]
@@ -201,16 +243,25 @@ def main():
                 language=["Chinese"] * len(wavs))]
             fits = list(pitch.map(tone_fit, [(w, j["py"]) for w, j in zip(wavs, batch)])) \
                 if kind == "character" else [1.0] * len(wavs)
-            for j, w, h, fit, away in zip(batch, wavs, heard, fits, aways):
+            # A weak consonant is often heard correctly only without noise.
+            noisy = heard
+            if kind == "character":
+                noise = np.random.default_rng(0)
+                noisy = [r.text for r in asr.transcribe(audio=[(
+                    (w + noise.normal(0, .02 * (abs(w).max() + 1e-6), len(w))).astype(np.float32), RATE)
+                    for w in wavs], language=["Chinese"] * len(wavs))]
+            for j, w, h, n, fit, away in zip(batch, wavs, heard, noisy, fits, aways):
                 wrong, length = difference(j, h)
-                score = fit - 100 * wrong / length - 20 * max(0, np.log(away / PACE_GOOD))
+                faults = wrong_tones(j, h) + (kind != "sentence" and has_gap(w)) \
+                    + (difference(j, n)[0] > 0 if kind == "character" else 0)
+                score = fit - 100 * wrong / length - 20 * max(0, np.log(away / PACE_GOOD)) - 10 * faults
                 if j["best"] is None or score > j["best"][0]:
-                    j["best"] = (score, w, h, wrong / length, fit, away)
+                    j["best"] = (score, w, h, wrong / length, fit, away, faults)
             again = []
             for j in now:
                 j["tries"] += 1
-                score, w, h, wrong, fit, away = j["best"]
-                good = wrong == 0 and fit > 0 and away <= PACE_GOOD
+                score, w, h, wrong, fit, away, faults = j["best"]
+                good = wrong == 0 and fit > 0 and away <= PACE_GOOD and not faults
                 if not good and j["tries"] < rounds:
                     again.append(j)
                     continue
@@ -219,13 +270,15 @@ def main():
                 usable = good or (wrong <= .1 if kind == "sentence" else wrong == 0 and fit > -2)
                 # A take too far from the pace is broken, and set_pace cannot correct it.
                 usable = usable and away <= PACE_LIMIT * PACE_GOOD
+                # Nor is a word with other tones or a gap.
+                usable = usable and not wrong_tones(j, h) and (kind == "sentence" or not has_gap(w))
                 if usable:
                     files.submit(write, f"{out}/{j['file']}", w, kind == "sentence").add_done_callback(
                         lambda f: f.exception() and print("write failed", f.exception(), flush=True))
                     seconds += len(w) / RATE
                 report.write(json.dumps(dict(file=j["file"], kind=kind, say=j["say"], word=j.get("word"),
                     py=j.get("py"), heard=h, wrong=round(wrong, 3), fit=round(float(fit), 1),
-                    pace=round(away, 2), tries=j["tries"], result="good" if good else "doubtful" if usable else "failed"),
+                    pace=round(away, 2), faults=int(faults), tries=j["tries"], result="good" if good else "doubtful" if usable else "failed"),
                     ensure_ascii=False) + "\n")
                 done += 1
             report.flush()

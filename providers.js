@@ -54,7 +54,7 @@ export async function provider(p, prompt, signal) {
   if (p.provider === "Ollama") {
     const base = new URL(p.ollama);
     if (!["http:", "https:"].includes(base.protocol))
-      throw Error("Invalid Ollama URL");
+      throw Error("Enter an address like http://192.168.1.5:11434");
     return prompt
       ? (
           await post(base.origin + "/api/chat", {

@@ -199,6 +199,8 @@ h2:focus,
   text-underline-offset: 3px;
 }
 select {
+  /* Safari ignores the minimum height. */
+  height: 44px;
   max-width: 100%;
   padding-right: 8px;
   text-overflow: ellipsis;
@@ -258,7 +260,7 @@ summary {
   display: grid;
   place-items: center;
   height: 100%;
-  min-height: 40px;
+  min-height: 44px;
   padding: 2px 6px;
   border-radius: 3px;
   font-size: 15px;
@@ -281,7 +283,11 @@ summary {
   align-items: center;
   gap: 28px;
   height: 56px;
-  padding: 0 24px;
+  /* The bar reaches the edges of a phone held sideways. */
+  margin: 0 calc(-1 * env(safe-area-inset-right)) 0
+    calc(-1 * env(safe-area-inset-left));
+  padding: 0 calc(24px + env(safe-area-inset-right)) 0
+    calc(24px + env(safe-area-inset-left));
   background: var(--surface);
   border-bottom: 1px solid var(--line);
 }
@@ -339,7 +345,9 @@ main {
 @media (max-width: 700px) {
   #top {
     height: calc(48px + env(safe-area-inset-top));
-    padding: env(safe-area-inset-top) 16px 0;
+    padding-top: env(safe-area-inset-top);
+    padding-inline: calc(16px + env(safe-area-inset-left))
+      calc(16px + env(safe-area-inset-right));
     gap: 10px;
   }
   .brand > span {
@@ -453,6 +461,25 @@ main {
   align-items: center;
   gap: 10px;
 }
+.levels label {
+  flex: 1 1 0;
+  min-width: 44px;
+}
+/* On small phones the choices need the whole width. */
+@media (max-width: 389px) {
+  .levels {
+    flex-basis: 100%;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 4px;
+  }
+}
+@media (max-width: 345px) {
+  .levels .segments {
+    margin-inline: -10px;
+    padding: 0;
+  }
+}
 .find {
   position: relative;
   flex: 1 1 140px;
@@ -462,8 +489,12 @@ main {
   top: 10px;
   left: 10px;
 }
+#filters > select {
+  height: auto;
+}
 .find input {
   width: 100%;
+  height: 100%;
   padding-left: 42px;
 }
 .find input::-webkit-search-cancel-button {
@@ -567,8 +598,20 @@ main {
 .above details .row span {
   flex: 1;
 }
+.above details strong {
+  font: 700 20px/1.4 var(--song);
+}
+.above details small {
+  font: 16px/1.6 var(--song);
+}
 .above details p {
   padding: 10px 0;
+}
+@media (max-width: 700px) {
+  .above details small {
+    flex-basis: 100%;
+    order: 1;
+  }
 }
 .below > .row {
   justify-content: center;
@@ -631,9 +674,6 @@ main {
 main > .lulu.peek {
   margin: 20vh auto;
 }
-.study .lulu {
-  margin: 24px auto 0;
-}
 
 /* Reading */
 .page main,
@@ -681,6 +721,10 @@ main > .lulu.peek {
   text-align: justify;
   line-break: strict;
 }
+.page article.song p {
+  text-align: left;
+  text-indent: 0;
+}
 .page article .speech {
   margin-bottom: 0.4em;
   text-indent: 0;
@@ -713,6 +757,9 @@ main > .lulu.peek {
 .ending {
   flex-direction: column;
   justify-content: center;
+}
+.study .ending {
+  margin-top: 24px;
 }
 .study main h1 {
   font: 700 30px/1.4 var(--song);
@@ -778,6 +825,14 @@ rt {
   overflow: auto;
   padding: 8px 20px 0;
   border-radius: 8px 8px 0 0;
+}
+/* The player stays in reach below the note. */
+.with-player #gloss {
+  bottom: calc(61px + env(safe-area-inset-bottom));
+  max-height: 50vh;
+}
+.with-player #gloss .actions {
+  padding-bottom: 0;
 }
 #gloss > p {
   padding-bottom: 4px;
@@ -864,6 +919,14 @@ rt {
 #player .count {
   white-space: nowrap;
 }
+@media (max-width: 359px) {
+  #player {
+    padding-inline: 4px;
+  }
+  #player .count {
+    font-size: 14px;
+  }
+}
 #player .primary {
   color: var(--on-accent);
   background: var(--accent);
@@ -937,6 +1000,9 @@ dialog::backdrop {
   align-items: center;
   justify-content: space-between;
   gap: 12px;
+}
+#panel > label input {
+  min-width: 0;
 }
 .option {
   display: grid;
@@ -1027,11 +1093,38 @@ fieldset input:not([type="checkbox"], [type="file"]) {
   width: 240px;
   max-width: 100%;
 }
+fieldset label:not(.button):has([type="checkbox"]) {
+  flex: none;
+  gap: 8px;
+  min-height: 44px;
+}
+fieldset > .row:has(input:not([type="checkbox"])) {
+  align-items: end;
+}
+fieldset > .row > small {
+  flex-basis: 100%;
+}
+.person > span {
+  flex: 1;
+  overflow-wrap: anywhere;
+}
+@media (max-width: 700px) {
+  fieldset input:not([type="checkbox"], [type="file"]) {
+    width: 100%;
+  }
+  fieldset label > select {
+    margin-left: auto;
+  }
+  .person > span {
+    flex-basis: 100%;
+  }
+}
 fieldset > button,
 fieldset > .button {
   justify-self: start;
 }
-fieldset > p {
+fieldset > p,
+body:not(.study) main > details > p {
   color: var(--muted);
   font-size: 14px;
 }
@@ -1070,6 +1163,16 @@ main > details > summary {
   min-width: 0;
   color: var(--text);
   font-size: 16px;
+}
+/* A phone held sideways. */
+@media (max-height: 500px) {
+  #signin {
+    gap: 8px;
+    margin-top: 12px;
+  }
+  #signin .lulu {
+    width: 64px;
+  }
 }
 .error {
   color: var(--danger);

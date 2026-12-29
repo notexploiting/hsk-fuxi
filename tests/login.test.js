@@ -1,6 +1,6 @@
 import test, { after, before } from "node:test";
 import assert from "node:assert/strict";
-import { mkdtempSync, readFileSync, rmSync, statSync } from "node:fs";
+import { existsSync, mkdtempSync, readFileSync, rmSync, statSync } from "node:fs";
 import { spawn, spawnSync } from "node:child_process";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
@@ -128,4 +128,26 @@ test("failed attempts are limited by address and large requests refused", async 
     (await post("login", { password: "x".repeat(5000) })).status,
     400,
   );
+});
+
+test("a password for an unknown name does not create an owner", () => {
+  const empty = mkdtempSync(join(tmpdir(), "luludu-empty-"));
+  try {
+    const result = spawnSync(process.execPath, ["password.js", "Nobody"], {
+      env: { ...env, DATA_DIR: empty },
+      input: password + "\n",
+      encoding: "utf8",
+    });
+    assert.equal(result.status, 1);
+    assert.match(result.stderr, /No such username/);
+    const blank = spawnSync(process.execPath, ["password.js", ""], {
+      env: { ...env, DATA_DIR: empty },
+      input: password + "\n",
+      encoding: "utf8",
+    });
+    assert.match(blank.stderr, /No such username/);
+    assert.equal(existsSync(join(empty, "login.json")), false);
+  } finally {
+    rmSync(empty, { recursive: true });
+  }
 });

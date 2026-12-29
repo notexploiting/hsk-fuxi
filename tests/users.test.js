@@ -216,6 +216,7 @@ test("passwords: changing one ends other sessions, and the owner can reset one",
   assert.equal((await post("settings", {}, changed)).status, 200);
   await ok("rename", { name: "安娜" }, changed);
   await refused("rename", { name: "CHRIS" }, changed, /taken/);
+  await refused("rename", { name: "安".repeat(41) }, changed, /at most 40/);
   await ok("changeUser", { id: annaId, password: annaPassword }, owner);
   assert.equal((await post("settings", {}, changed)).status, 401);
   anna = await signIn("安娜", annaPassword);

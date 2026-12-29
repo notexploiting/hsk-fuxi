@@ -4,7 +4,7 @@
   "style": "article",
   "topic": "县城里最后一家照相馆",
   "title": "师傅，您这儿怎么挂着我妈的照片？",
-  "english": "Sir, why do you have my mom's picture up in here?",
+  "english": "Sir, Why Do You Have My Mom's Picture Up in Here?",
   "agents": {
     "writer": "claude",
     "editor": "codex",
@@ -78,7 +78,7 @@
   "notes": [
       {"zh":"以后用的那种","en":"This is a gentle way of saying a portrait to be displayed at her own funeral, which she avoids naming directly."},
       {"zh":"我家那口子","en":"This is a warm, informal way to refer to your own husband or wife, here her late husband."},
-      {"zh":"非说是","en":"Here 非 means stubbornly insisting on something, not \"not\", so he insisted it was her fault."},
+      {"zh":"非说是","en":"Here 非 means stubbornly insisting on something, not \"not\", so he insisted the problem was her sense of taste."},
       {"zh":"看了半天","en":"半天 literally means \"half a day\", but here it just means what feels like a long time."},
       {"zh":"一……就……","en":"This pattern shows that the second action follows as soon as the first action happens. It can describe a single event or a repeated occurrence."}
   ]

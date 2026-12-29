@@ -58,8 +58,10 @@ export async function downloadRecordings() {
   const from = process.env.RECORDINGS_URL || release;
   if (from === "off") return;
   mkdirSync(recordingsDir, { recursive: true });
-  for (const pack of packs) {
+  for (const [i, pack] of packs.entries()) {
     if (existsSync(packList(pack))) continue;
+    // This pack would replace corrected files, so unpack the later ones again.
+    for (const later of packs.slice(i + 1)) rmSync(packList(later), { force: true });
     const size = Math.ceil(pack.size / 1_000_000);
     console.log(`Downloading recordings: ${pack.file}, ${size} MB`);
     const path = join(recordingsDir, pack.file + ".part");

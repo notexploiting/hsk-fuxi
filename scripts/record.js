@@ -61,6 +61,29 @@ for (const onlyOne of [true, false])
     if (!bySound.has(usual(c))) bySound.set(usual(c), []);
     bySound.get(usual(c)).push({ c, one });
   }
+// Words that Qwen reads with another of their readings, written with characters
+// of the same sound. A neutral tone by itself is said with the usual tone.
+const spellings = {
+  "上 shang": "上",
+  "和 huo": "货",
+  "区 oū": "欧",
+  "差 cī": "疵",
+  "扎 zā": "匝",
+  "行家 hángjiā": "航家",
+  "同行 tóngháng": "同航",
+  "空地 kōngdì": "箜地",
+  "播种 bōzhǒng": "拨肿",
+  "供暖 gōngnuǎn": "工暖",
+  "卷子 juǎnzi": "锩子",
+  "为难 wéinán": "维男",
+  "一晃 yīhuǎng": "依谎",
+  "山冈 shāngāng": "山缸",
+};
+// No other character has these sounds. They are the end of a word that has.
+const endings = {
+  "得 děi": "非得",
+  "着 zháo": "睡着",
+};
 // Without a better choice the character itself is used. record.py then rejects
 // takes with the wrong sound or tone.
 function sameSound(c, py) {
@@ -71,6 +94,8 @@ function sameSound(c, py) {
 }
 // The characters Qwen reads for a word.
 export function spelling(w, py) {
+  const key = w + " " + plainPinyin(py);
+  if (spellings[key] ?? endings[key]) return spellings[key] ?? endings[key];
   const chars = [...w];
   if (chars.length === 1) return sameSound(w, plainPinyin(py));
   const readings = new Set((dictionary[w] ?? []).map((f) => plainPinyin(f[0])));
@@ -112,6 +137,13 @@ export function phraseTimes(zh, words, speaker) {
   if (time) times.push(time);
   // The last syllable before a pause is longer.
   return times.map((t) => round(t + 0.15));
+}
+// The dictionary writes some words without spaces, such as bùyǔ for 不予.
+function syllablesOf(w, py) {
+  const syllables = py.trim().split(/\s+/);
+  if (syllables.length >= [...w].length) return syllables;
+  const all = pinyin(w, { type: "array" });
+  return /r5?$/.test(py) ? [...all.slice(0, -1), "r"] : all;
 }
 // A word by itself is said a little slower than in a sentence.
 export const wordTime = (py) =>
@@ -155,8 +187,10 @@ export function wordJobs(pairs) {
       kind: one ? "character" : "word",
       say: spelling(w, alone) + "。",
       word: w,
+      ending: w + " " + plainPinyin(alone) in endings,
       py: plainPinyin(alone),
-      phrases: [wordTime(alone)],
+      syllables: syllablesOf(w, alone),
+      phrases: [wordTime(syllablesOf(w, alone).join(" "))],
       voice: voices.word,
       style: one
         ? "用标准普通话，清楚、平稳地读出这个字，语速适中。"

@@ -76,14 +76,16 @@ function setting({ run }, k, v) {
   else if (k === "speed") check(typeof v === "number" && v >= 0.5 && v <= 2);
   else check(typeof v === "string" && v.length <= 500);
   if (k === "ollama") {
-    const u = new URL(v);
+    const u = URL.parse(v);
     check(
-      !u.username &&
+      u &&
+        !u.username &&
         !u.password &&
         !u.search &&
         !u.hash &&
         u.pathname === "/" &&
         ["http:", "https:"].includes(u.protocol),
+      "Enter an address like http://192.168.1.5:11434",
     );
   }
   run("insert or replace into settings values(?,?)", k, JSON.stringify(v));
@@ -126,13 +128,21 @@ const tables = [
   "settings",
   "saved",
 ];
+function saveWord({ run }, x, insert = "insert") {
+  const values = [x.w, x.py, x.en, x.zh, x.translation];
+  check(values.every((v) => typeof v === "string" && v.length <= 4000));
+  check(x.w);
+  run(insert + " into saved values(?,?,?,?,?)", ...values);
+}
+// The last place each open tab saved in a reading.
+const turns = new Map();
 // Settings a person may not change are skipped, so that a backup from another
 // installation can still be restored.
 function restore(store, user, data) {
   const { all, run, tx } = store;
   check(data?.version === 1);
   // Backups from before 0.9.0 have no saved words.
-  data.saved ??= [];
+  if (data.saved === undefined) data.saved = [];
   tx(() => {
     for (const table of tables) {
       check(Array.isArray(data[table]));
@@ -151,7 +161,8 @@ function restore(store, user, data) {
             (user.owner || !ownerSettings.includes(row.k))
           )
             setting(store, row.k, JSON.parse(row.v));
-        } else {
+        } else if (table === "saved") saveWord(store, row);
+        else {
           if (table === "readings") {
             check(
               statuses.includes(row.status) &&
@@ -189,9 +200,12 @@ function restore(store, user, data) {
       }
     }
     store.fillKinds();
+    // An older backup does not have readings that were added since. Add them
+    // here, so that a failure undoes the whole restore.
+    store.updateLibrary((write) => write());
+    // Places from readings opened before this belong to the old data.
+    run("insert or replace into resets select id,? from readings", Date.now());
   });
-  // An older backup does not have readings that were added since.
-  store.updateLibrary();
 }
 // The person's own settings with the owner's provider choices.
 function prefsOf(user) {
@@ -337,6 +351,22 @@ async function api(action, b, user) {
       const body = JSON.parse(r.body);
       if (action === "position") {
         check(body.flat().some((s) => s.id === b.position));
+        // Another device has since finished or reset the reading. This place
+        // belongs to the reading as it was.
+        if (b.status !== undefined && b.status !== r.status) break;
+        const reset = one("select time from resets where id=?", b.id)?.time;
+        if (b.opened < reset) break;
+        // Requests from one tab can arrive in another order than they were sent.
+        if (b.tab !== undefined) {
+          check(typeof b.tab === "string" && b.tab.length <= 20);
+          check(Number.isSafeInteger(b.turn));
+          const key = [user.id, b.id, b.tab].join(" ");
+          if (b.turn < turns.get(key)) break;
+          // Forget the tabs that have been quiet the longest.
+          turns.delete(key);
+          turns.set(key, b.turn);
+          if (turns.size > 1000) turns.delete(turns.keys().next().value);
+        }
         run(
           "update readings set position=?,updated=? where id=?",
           b.position,
@@ -359,8 +389,9 @@ async function api(action, b, user) {
             b.status === "In progress" ? r.position : body[0][0].id,
             b.id,
           );
+          run("insert or replace into resets values(?,?)", b.id, Date.now());
         });
-        break;
+        return { opened: Date.now() };
       }
       if (r.status === "Unread") r.status = "In progress";
       run(
@@ -373,7 +404,7 @@ async function api(action, b, user) {
         "select w from learning where known=1 or state='Review'",
       ).map((x) => x.w);
       const notes = library.find((x) => x.id === r.id)?.notes ?? [];
-      return { ...r, body, familiar, notes };
+      return { ...r, body, familiar, notes, opened: Date.now() };
     }
     case "word": {
       const w = b.w;
@@ -399,10 +430,11 @@ async function api(action, b, user) {
       rate(b.w, b.rating);
       break;
     case "known":
+      check(typeof b.w === "string" && b.w && typeof b.known === "boolean");
       run(
         "insert into learning(w,known) values(?,?) on conflict(w) do update set known=excluded.known",
         b.w,
-        +!!b.known,
+        +b.known,
       );
       if (!b.known)
         run(
@@ -413,8 +445,12 @@ async function api(action, b, user) {
     // The page asks once to show what would change, then again with apply.
     case "importAnki": {
       check(typeof b.text === "string");
-      const { words, missing } = wordsFromAnki(b.text);
-      check(words.length, "Choose a text file exported from Anki");
+      check(b.apply === undefined || typeof b.apply === "boolean");
+      const { words, missing, skipped } = wordsFromAnki(b.text);
+      check(
+        words.length,
+        "No dictionary words found. Choose a text file exported from Anki.",
+      );
       const known = new Set(
         all("select w from learning where known=1 or state='Review'").map(
           (x) => x.w,
@@ -441,16 +477,14 @@ async function api(action, b, user) {
         added: added.length,
         already: words.length - added.length,
         missing: missing.length,
+        skipped,
         levels,
       };
     }
-    case "saveWord": {
-      const values = [b.w, b.py, b.en, b.zh, b.translation];
-      check(values.every((v) => typeof v === "string" && v.length <= 4000));
-      check(b.w);
-      run("insert or replace into saved values(?,?,?,?,?)", ...values);
+    case "saveWord":
+      // A word saved in another tab keeps its example.
+      saveWord(store, b, "insert or ignore");
       break;
-    }
     case "unsaveWord":
       run("delete from saved where w=?", b.w);
       break;
@@ -470,8 +504,8 @@ async function api(action, b, user) {
         ),
       };
     case "charKnow":
-      check([...b.c].length === 1);
-      run("insert or replace into characters values(?,?)", b.c, +!!b.known);
+      check([...b.c].length === 1 && typeof b.known === "boolean");
+      run("insert or replace into characters values(?,?)", b.c, +b.known);
       break;
     case "vocab": {
       const rows = all(
@@ -528,8 +562,9 @@ async function api(action, b, user) {
         b.quantity,
       );
     case "jobs":
+      // A restored backup can lack a reading that was generated later.
       return all(
-        `select j.id,j.batch,j.status,j.error,r.title from jobs j left join readings r on r.id=j.id where j.status!='Saved' or j.batch=(select batch from jobs order by rowid desc limit 1) order by j.rowid`,
+        `select j.id,j.batch,j.status,j.error,r.title from jobs j left join readings r on r.id=j.id where j.status!='Saved' or r.id is not null and j.batch=(select batch from jobs order by rowid desc limit 1) order by j.rowid`,
       );
     case "retry": {
       const failed = one(
@@ -673,7 +708,7 @@ const server = http
       res.end(
         JSON.stringify({
           error:
-            /^(Invalid |Configure |Select |Rate limit|Endpoint |Provider HTTP|Save an |Choose |Reading unavailable|Origin rejected|Finish or cancel|Set a password|Too many attempts|Wrong |Use |Choose |That username|Owner only|AI use|No recording)/.test(
+            /^(Invalid |Enter |Configure |Select |Rate limit|Endpoint |Provider HTTP|Save an |Choose |Reading unavailable|Origin rejected|Finish or cancel|Set a password|Too many attempts|Wrong |Use |Choose |That username|Owner only|AI use|No recording|No dictionary words)/.test(
               e.message,
             )
               ? e.message

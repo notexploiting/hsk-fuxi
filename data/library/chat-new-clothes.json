@@ -4,7 +4,7 @@
   "style": "chat",
   "topic": "shopping",
   "title": "你看我的新衣服",
-  "english": "Check out my new clothes",
+  "english": "Check Out My New Clothes",
   "agents": {
     "writer": "claude",
     "editor": "codex-personal",

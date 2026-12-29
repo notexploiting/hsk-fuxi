@@ -18,6 +18,7 @@ import { createHash } from "node:crypto";
 import { once } from "node:events";
 import { setTimeout as delay } from "node:timers/promises";
 import http from "node:http";
+import { DatabaseSync } from "node:sqlite";
 
 const tmp = mkdtempSync(join(tmpdir(), "luludu-tests-"));
 process.env.DATA_DIR = join(tmp, "unit");
@@ -437,6 +438,11 @@ test("words to record are spelled so that only one reading is possible", () => {
   assert.equal(spelling("长", "zhǎng"), "掌");
   assert.equal(spelling("长", "cháng"), "常");
   assert.equal(spelling("书", "shū"), "书");
+  assert.equal(spelling("上", "shang"), "上");
+  assert.equal(spelling("上", "shàng"), "尚");
+  // Cut from the end of a word, because no other character sounds like it.
+  assert.equal(spelling("得", "děi"), "非得");
+  assert.equal(spelling("行家", "háng jiā"), "航家");
   assert.equal(spelling("学习", "xué xí"), "学习");
   assert.equal(spelling("播种", "bō zhòng"), "播众");
   assert.equal(spelling("朋友", "péng you"), "朋友");
@@ -603,7 +609,9 @@ test("saved words are exported as Anki cards and kept in backups", async () => {
     translation: "But it\tsmells good.",
   };
   await api("saveWord", { ...entry, en: "old" });
+  await api("unsaveWord", { w: entry.w });
   await api("saveWord", entry);
+  await api("saveWord", { ...entry, en: "from another tab" });
   await api("saveWord", { w: "踢", py: "tī", en: "to kick", zh: "", translation: "" });
   assert.equal((await api("word", { w: "闻" })).saved, true);
   const { text } = await api("exportAnki");
@@ -620,6 +628,10 @@ test("saved words are exported as Anki cards and kept in backups", async () => {
   await api("restore", backup);
   assert.equal((await api("exportAnki")).text, text);
   const older = structuredClone(backup);
+  const twice = structuredClone(backup);
+  twice.saved.push({ ...twice.saved[0], zh: "" });
+  await assert.rejects(api("restore", twice));
+  assert.equal((await api("exportAnki")).text, text);
   delete older.saved;
   await api("restore", older);
   assert.deepEqual((await api("backup")).saved, []);
@@ -688,4 +700,136 @@ test("restoring an older backup keeps newer library readings", async () => {
     (await api("backup")).readings.length,
     backup.readings.length,
   );
+});
+
+test("a restore that fails late changes nothing", async () => {
+  await api("known", { w: "老师", known: false });
+  const older = await api("backup");
+  older.readings = older.readings.filter((r) => r.id !== "starter-3");
+  await api("known", { w: "老师", known: true });
+  const now = await api("backup");
+  const db = new DatabaseSync(join(tmp, "volume", "reader.sqlite"));
+  // The missing library reading is added last.
+  db.exec(
+    "create trigger fail before insert on readings when new.id='starter-3' begin select raise(abort,'fail'); end",
+  );
+  try {
+    await assert.rejects(api("restore", older));
+    assert.deepEqual(await api("backup"), now);
+  } finally {
+    db.exec("drop trigger fail");
+    db.close();
+  }
+});
+test("a backup with a broken Anki list is refused", async () => {
+  const now = await api("backup");
+  for (const saved of [null, [{ w: null, py: "a", en: "a", zh: "a", translation: "" }]])
+    await assert.rejects(api("restore", { ...structuredClone(now), saved }));
+  assert.deepEqual(await api("backup"), now);
+  await api("exportAnki");
+});
+test("Anki deck and note type names are not imported as words", async () => {
+  const deck = "#separator:tab\n#deck column:1\n中文\t学生\tstudent\n中文\t老师\tteacher";
+  const type = "#separator:tab\n#notetype column:1\n词汇\t学生\tstudent\n词汇\t老师\tteacher";
+  for (const text of [deck, type]) {
+    const plan = await api("importAnki", { text });
+    assert.equal(plan.added + plan.already, 2);
+  }
+  const mixed = "#notetype column:1\nBasic\t司机\tdriver\nOther\tnihao\thello\nOther\tdajia\tall";
+  assert.equal((await api("importAnki", { text: mixed })).skipped, 2);
+});
+test("only a literal true changes what is known", async () => {
+  const before = await api("backup");
+  await assert.rejects(api("importAnki", { text: "跳舞\tdance", apply: "false" }));
+  await assert.rejects(api("known", { w: "跳舞" }));
+  await assert.rejects(api("known", { w: "", known: true }));
+  await assert.rejects(api("charKnow", { c: "跳", known: "false" }));
+  assert.deepEqual(await api("backup"), before);
+});
+test("a late place from another device does not move a finished reading", async () => {
+  const id = "starter-3";
+  const { body } = await api("read", { id });
+  await api("status", { id, status: "Unread" });
+  await api("position", { id, position: body.flat()[1].id, status: "In progress" });
+  assert.equal((await api("read", { id })).position, body.flat()[0].id);
+  await api("position", { id, position: body.flat()[1].id, status: "In progress" });
+  assert.equal((await api("read", { id })).position, body.flat()[1].id);
+  // A device that opened the reading before it was reset keeps out.
+  const { opened } = await api("read", { id });
+  await new Promise((done) => setTimeout(done, 5));
+  await api("status", { id, status: "Unread" });
+  const now = await api("read", { id });
+  const place = (at, more) =>
+    api("position", { id, position: body.flat()[at].id, status: "In progress", ...more });
+  const ids = body.flat().map((s) => s.id);
+  const at = async () => ids.indexOf((await api("read", { id })).position);
+  await place(1, { opened });
+  assert.equal(await at(), 0);
+  // Places from one tab count in the order they were sent.
+  await place(2, { opened: now.opened, tab: "a", turn: 2 });
+  await place(1, { opened: now.opened, tab: "a", turn: 1 });
+  assert.equal(await at(), 2);
+  // Also when another tab has saved a place in between.
+  await place(1, { opened: now.opened, tab: "b", turn: 1 });
+  await place(2, { opened: now.opened, tab: "a", turn: 1 });
+  assert.equal(await at(), 1);
+  // Restored data is not changed by a reading opened before.
+  const kept = await api("backup");
+  await new Promise((done) => setTimeout(done, 5));
+  await api("restore", kept);
+  await place(0, { opened: now.opened, tab: "a", turn: 3 });
+  assert.equal(await at(), 1);
+});
+test("a job whose reading was replaced by a backup is not listed", async () => {
+  const db = new DatabaseSync(join(tmp, "volume", "reader.sqlite"));
+  db.exec("insert into jobs values('gone','last','{}','Saved','')");
+  try {
+    assert.ok((await api("jobs")).every((j) => j.id !== "gone"));
+  } finally {
+    db.exec("delete from jobs where id='gone'");
+    db.close();
+  }
+});
+test("an Ollama address without http is explained", async () => {
+  for (const ollama of ["127.0.0.1:11434", "http://127.0.0.1:11434/api"])
+    await assert.rejects(api("save", { ollama }), /Enter an address like/);
+});
+test("repairing an older pack keeps the corrections of a newer one", async () => {
+  const folder = join(tmp, "repair");
+  mkdirSync(folder);
+  const make = (name, sound) => {
+    writeFileSync(join(folder, "same.m4a"), sound);
+    spawnSync("tar", ["-cf", join(folder, name), "-C", folder, "same.m4a"]);
+    const bytes = readFileSync(join(folder, name));
+    return {
+      file: name,
+      size: bytes.length,
+      sha256: createHash("sha256").update(bytes).digest("hex"),
+    };
+  };
+  const files = http.createServer((req, res) =>
+    res.end(readFileSync(join(folder, req.url.slice(1)))),
+  );
+  const made = [make("old.tar", "first"), make("new.tar", "corrected")];
+  process.env.RECORDINGS_URL = `http://127.0.0.1:${await port(files)}`;
+  const saved = packs.splice(0, packs.length, ...made);
+  try {
+    await downloadRecordings();
+    rmSync(join(recordingsDir, "old.tar.txt"));
+    await downloadRecordings();
+    assert.equal(String(recording("same.m4a")), "corrected");
+  } finally {
+    packs.splice(0, packs.length, ...saved);
+    delete process.env.RECORDINGS_URL;
+    files.close();
+  }
+});
+test("还给 is only huán when something is returned", () => {
+  const py = (s) => tokenize(s).find((t) => t.w.startsWith("还")).py.slice(0, 4);
+  assert.equal(py("他还给我写了一封信。"), "hái");
+  assert.equal(py("妈妈还给他买了一件衣服。"), "hái");
+  assert.equal(py("请把书还给我。"), "huán");
+  assert.equal(py("我明天还给你。"), "huán");
+  assert.equal(py("请尽快还给他们。"), "huán");
+  assert.equal(py("他还给我们写了一封信。"), "hái");
 });

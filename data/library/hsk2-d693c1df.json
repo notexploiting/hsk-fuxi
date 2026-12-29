@@ -4,7 +4,7 @@
   "style": "dialogue",
   "topic": "你在看什么？",
   "title": "你在看什么？",
-  "english": "What are you looking at?",
+  "english": "What Are You Looking At?",
   "agents": {
     "writer": "qwen",
     "editor": "codex",

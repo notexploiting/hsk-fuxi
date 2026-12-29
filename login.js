@@ -70,7 +70,8 @@ const nameKey = (name) => name.normalize("NFKC").trim().toLowerCase();
 function checkedName(name, users, id) {
   if (typeof name !== "string") throw Error("Choose a username");
   const clean = name.normalize("NFKC").trim();
-  if (!clean || clean.length > 40 || /\p{C}/u.test(clean))
+  if (clean.length > 40) throw Error("Use at most 40 characters");
+  if (!clean || /\p{C}/u.test(clean))
     throw Error("Choose a username");
   if (users.some((u) => u.id !== id && nameKey(u.name) === nameKey(clean)))
     throw Error("That username is taken");
@@ -148,9 +149,9 @@ const failures = new Map();
 // Runs a password check. Five failures block one name from one address, so
 // that others in the household can still sign in. Twenty block the address.
 // Counting takes turns too, so requests sent together cannot pass the limit.
-const limited = (req, name, verify) =>
-  inTurn(() => countFailures(req, name, verify));
-async function countFailures(req, name, verify) {
+const limited = (req, name, verify, wrong = "Wrong username or password") =>
+  inTurn(() => countFailures(req, name, verify, wrong));
+async function countFailures(req, name, verify, wrong) {
   const now = Date.now(),
     from = address(req);
   for (const [key, value] of failures)
@@ -171,7 +172,7 @@ async function countFailures(req, name, verify) {
       until: now + failureWindow,
     });
   console.warn("Failed sign-in from " + JSON.stringify(from));
-  throw Error("Wrong username or password");
+  throw Error(wrong);
 }
 async function matches(user, password) {
   // Hash for an unknown name too. Otherwise the answer time reveals names.
@@ -213,7 +214,12 @@ export function signOut(req) {
 export async function changePassword(req, id, current, password) {
   const user = load()?.find((u) => u.id === id);
   if (!user) throw Error("Set a password on the server first");
-  await limited(req, nameKey(user.name), () => matches(user, current));
+  await limited(
+    req,
+    nameKey(user.name),
+    () => matches(user, current),
+    "Wrong current password",
+  );
   const secret = await newPassword(password);
   let result;
   change(id, (u) => {
@@ -266,13 +272,17 @@ export function removeUser(id) {
 
 // Used by password.js. Without a name it sets the owner's password.
 export async function setPassword(password, name) {
+  const named = name !== undefined;
+  const find = () =>
+    load()?.find((u) =>
+      named ? u.name && nameKey(u.name) === nameKey(name) : u.id === "owner",
+    );
+  if (named && !find()) throw Error("No such username");
   const secret = await newPassword(password);
   mkdirSync(dir, { recursive: true, mode: 0o700 });
   if (!load())
     store([{ id: "owner", name: "", ai: true, ...secret, sessions: {} }]);
-  const user = load().find((u) =>
-    name ? nameKey(u.name) === nameKey(name) : u.id === "owner",
-  );
+  const user = find();
   if (!user) throw Error("No such username");
   change(user.id, (u) => Object.assign(u, secret, { sessions: {} }));
   return user.name;

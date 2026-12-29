@@ -4,7 +4,7 @@
   "style": "chat",
   "topic": "home",
   "title": "搬家",
-  "english": "Moving house",
+  "english": "Moving House",
   "agents": {
     "writer": "claude",
     "editor": "codex",

@@ -4,7 +4,7 @@
   "style": "chat",
   "topic": "work",
   "title": "经理的消息",
-  "english": "A message from the manager",
+  "english": "A Message from the Manager",
   "agents": {
     "writer": "claude",
     "editor": "codex",
