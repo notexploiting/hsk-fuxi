@@ -450,6 +450,7 @@ test("words to record are spelled so that only one reading is possible", () => {
   const dialogue = castVoices(["乙", "甲"]);
   assert.equal(dialogue.get("甲"), "Vivian");
   assert.equal(dialogue.get("乙"), "Dylan");
+  assert.throws(() => castVoices(["新来的人"]), /Set a voice for 新来的人/);
   const [first, second] = sentenceJobs([
     {
       id: "x",

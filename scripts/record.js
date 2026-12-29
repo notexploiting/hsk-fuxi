@@ -27,11 +27,9 @@ const usual = (c) => plainPinyin(pinyin(c));
 export function castVoices(speakers) {
   const cast = new Map();
   for (const speaker of speakers) {
-    let kind = voices.speakers[speaker];
-    if (!kind) {
-      kind = cast.size % 2 ? "young male" : "young female";
-      console.log(`No voice is set for ${speaker}. Using ${kind}.`);
-    }
+    const kind = voices.speakers[speaker];
+    // A guess can give a wife a man's voice.
+    if (!kind) throw Error(`Set a voice for ${speaker} in scripts/voices.json`);
     const [age, gender] = kind.split(" ");
     const wanted = voices[age][gender];
     const used = [...cast.values()];
