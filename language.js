@@ -19,6 +19,14 @@ export function membership(rows) {
     map.set(word, Math.min(level, map.get(word) ?? Infinity));
   return map;
 }
+// 还 is huán in 还书 and 把书还给我, but hái in 还给我写信, where 给 is followed
+// by a person and what was done for them.
+function isReturn(before, after) {
+  if (/^还[书车钱债]/.test(after)) return true;
+  if (!after.startsWith("还给")) return false;
+  const doneFor = /^还给[你您我他她它]们?(?![的了吧吗呢啊呀就])\p{Script=Han}/u;
+  return /把[^，。！？；]*$/.test(before) || !doneFor.test(after);
+}
 const segmenter = new Intl.Segmenter("zh-CN", { granularity: "word" });
 const han = /\p{Script=Han}/u;
 export const fold = (s) =>
@@ -59,7 +67,7 @@ export function tokenize(sentence) {
       let forms = dictionary[w] ?? [];
       const preferred =
         w === "还"
-          ? /^还[给书车钱债]/.test(sentence.slice(at))
+          ? isReturn(sentence.slice(0, at), sentence.slice(at))
             ? "huán"
             : "hái"
           : w === "行" && sentence.slice(at - 1, at) === "银"

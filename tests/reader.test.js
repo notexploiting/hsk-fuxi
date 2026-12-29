@@ -18,6 +18,7 @@ import { createHash } from "node:crypto";
 import { once } from "node:events";
 import { setTimeout as delay } from "node:timers/promises";
 import http from "node:http";
+import { DatabaseSync } from "node:sqlite";
 
 const tmp = mkdtempSync(join(tmpdir(), "luludu-tests-"));
 process.env.DATA_DIR = join(tmp, "unit");
@@ -688,4 +689,11 @@ test("restoring an older backup keeps newer library readings", async () => {
     (await api("backup")).readings.length,
     backup.readings.length,
   );
+});
+test("还给 is only huán when something is returned", () => {
+  const py = (s) => tokenize(s).find((t) => t.w.startsWith("还")).py.slice(0, 4);
+  assert.equal(py("他还给我写了一封信。"), "hái");
+  assert.equal(py("妈妈还给他买了一件衣服。"), "hái");
+  assert.equal(py("请把书还给我。"), "huán");
+  assert.equal(py("我明天还给你。"), "huán");
 });
