@@ -67,6 +67,18 @@ export const strings={
     "下一页",
     4
   ],
+  "Next reading": [
+    "下一篇",
+    4
+  ],
+  "Remove the saved API key?": [
+    "删除保存的 接口密钥吗？",
+    7
+  ],
+  "API key removed": [
+    "已删除接口密钥",
+    7
+  ],
   "Previous": [
     "上一页",
     4

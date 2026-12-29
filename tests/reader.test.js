@@ -604,7 +604,9 @@ test("saved words are exported as Anki cards and kept in backups", async () => {
     translation: "But it\tsmells good.",
   };
   await api("saveWord", { ...entry, en: "old" });
+  await api("unsaveWord", { w: entry.w });
   await api("saveWord", entry);
+  await api("saveWord", { ...entry, en: "from another tab" });
   await api("saveWord", { w: "踢", py: "tī", en: "to kick", zh: "", translation: "" });
   assert.equal((await api("word", { w: "闻" })).saved, true);
   const { text } = await api("exportAnki");

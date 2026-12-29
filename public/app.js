@@ -46,13 +46,14 @@ function el(tag, cls, ...kids) {
 }
 const row = (...kids) => el("div", "row", ...kids),
   head = (tag, s) => el(tag, "", t(s));
-// Runs an action and shows its error, if any.
-const attempt = (fn) =>
-  Promise.resolve()
-    .then(fn)
-    .catch((err) => {
-      if (!err.signIn) notice(err.message);
-    });
+// Runs an action now and shows its error, if any.
+async function attempt(fn) {
+  try {
+    await fn();
+  } catch (err) {
+    if (!err.signIn) notice(err.message);
+  }
+}
 const btn = (s, fn, cls = "") => {
   const b = el("button", cls, t(s));
   let busy = false;
@@ -77,6 +78,11 @@ function labelled(name, label, fn, cls = "") {
   const b = btn(label, fn, cls);
   b.prepend(icon(name));
   return b;
+}
+// Tells apart buttons that repeat in a list, for screen readers.
+function named(button, subject) {
+  button.setAttribute("aria-label", button.textContent + " · " + subject);
+  return button;
 }
 // Chinese text needs its language for the right glyphs and voice.
 function hanzi(tag, s, cls) {
@@ -138,10 +144,12 @@ function notice(s) {
   clearTimeout(noticeTimer);
   noticeText = t(s);
   showNotice();
-  noticeTimer = setTimeout(() => {
-    noticeText = "";
-    showNotice();
-  }, 6500);
+  noticeTimer = setTimeout(clearNotice, 6500);
+}
+function clearNotice() {
+  clearTimeout(noticeTimer);
+  noticeText = "";
+  showNotice();
 }
 // A dialog covers the page, so it has a notice of its own.
 function showNotice() {
@@ -187,6 +195,14 @@ function modal(heading, ...kids) {
   title.tabIndex = -1;
   title.focus();
   showNotice();
+}
+// Returns a function that closes the dialog now open. It does nothing if that
+// dialog has been closed or replaced while a request was running.
+function closeLater() {
+  const shown = dialogs;
+  return () => {
+    if (shown === dialogs) dialog.close();
+  };
 }
 // A short list of choices, all visible.
 function segments(values, value, change, label) {
@@ -266,6 +282,8 @@ async function api(a, b = {}) {
       ...(user ? { "X-LuluDu-User": user.id } : {}),
     },
     body: JSON.stringify(b),
+    // The place in a reading is also saved while the page closes.
+    keepalive: a === "position",
   }).catch(unreachable);
   if (res.status === 401) {
     // Reload after a session ends, so nothing still running can show or change
@@ -316,9 +334,16 @@ function signIn() {
   setThemeColor();
   name.focus();
 }
-async function save(v) {
-  p = await api("save", v);
-  if (user.owner) generation = !!p.model;
+// Each answer holds every setting, so changes are sent one at a time. An answer
+// to an earlier change would otherwise undo a later one.
+let saving = Promise.resolve();
+function save(v) {
+  const saved = saving.then(async () => {
+    p = await api("save", v);
+    if (user.owner) generation = !!p.model;
+  });
+  saving = saved.catch(() => {});
+  return saved;
 }
 const levels = [1, 2, 3, 4, 5, 6].map((n) => [n, "HSK " + n]);
 function language() {
@@ -370,10 +395,15 @@ async function backToLibrary() {
 }
 function show(s) {
   stop();
+  savePlaceNow();
   leavePage();
   clearTimeout(searchTimer);
+  // A word still being looked up must not open over the next screen.
+  dialogs++;
   if (dialog.open) dialog.close();
   page = s;
+  // The controls of a closed reading must not stay while the next screen loads.
+  if (r) main.replaceChildren();
   r = null;
   $("#filters")?.remove();
   remember();
@@ -422,8 +452,10 @@ async function openAddress() {
     page = "Library";
     filterLevel ??= p.level;
     shell();
-    return openRead(decodeURIComponent(id)).catch(async (err) => {
-      if (err.signIn) return;
+    const opening = openRead(decodeURIComponent(id)),
+      v = visit;
+    return opening.catch(async (err) => {
+      if (err.signIn || v !== visit) return;
       // Replace the address, or Back would only return here.
       history.replaceState(null, "", location.pathname);
       await go("Library");
@@ -472,12 +504,11 @@ function filters(kind) {
     if (matchMedia("(pointer: coarse)").matches) q.blur();
     attempt(apply);
   };
-  const change = async (level) => {
-    const v = visit;
+  const change = (level) => {
     filterLevel = level;
     // The Library opens at this level next time.
-    if (level && kind === "Library") await save({ level });
-    if (v === visit) await apply();
+    if (level && kind === "Library") attempt(() => save({ level }));
+    return apply();
   };
   const bar = el(
     "div",
@@ -569,7 +600,9 @@ function kindTabs(counts) {
     }),
   );
 }
-let finishedReading = false;
+let finishedReading = false,
+  // The tab and level that the suggested reading was chosen for.
+  suggestedFor = "";
 async function library() {
   const v = ++visit;
   const { rows, resume, counts } = await api("library", {
@@ -586,8 +619,11 @@ async function library() {
     return library();
   }
   // Without a reading to continue, the suggestion stays during a search.
+  const choice = kind + filterLevel,
+    searching = choice === suggestedFor && $("#filters");
+  suggestedFor = choice;
   const suggestion =
-    (!resume && $("#filters") && $(".continue")) ||
+    (!resume && searching && $(".continue")) ||
     continueBlock(
       resume ?? rows.find((x) => x.status === "Unread") ?? rows[0],
       !!resume,
@@ -672,6 +708,7 @@ function readingRow(x) {
   status.title = t(x.status);
   return el("div", "item", open, status);
 }
+let showJobs = false;
 async function updateJobs(box) {
   const jobs = await api("jobs").catch(() => null);
   if (!box.isConnected) return;
@@ -707,10 +744,13 @@ async function updateJobs(box) {
       line.append(
         el("span", "", t(j.error)),
         generation
-          ? btn("Retry", async () => {
-              await api("retry", { id: j.id });
-              await updateJobs(box);
-            })
+          ? named(
+              btn("Retry", async () => {
+                await api("retry", { id: j.id });
+                await updateJobs(box);
+              }),
+              index + 1,
+            )
           : "",
       );
     else
@@ -727,6 +767,12 @@ async function updateJobs(box) {
     jobTimer = setTimeout(() => updateJobs(box), 1500);
   }
   refocus();
+  // The list is below the readings, so a new batch would go unnoticed.
+  if (showJobs) {
+    showJobs = false;
+    summary.firstChild.focus({ preventScroll: true });
+    summary.scrollIntoView({ block: "center" });
+  }
 }
 function generate() {
   const level = select(levels, p.level, () => {}, "Level"),
@@ -753,13 +799,16 @@ function generate() {
     btn(
       "Generate",
       async () => {
+        const close = closeLater();
         await api("generate", {
           level: +level.value,
           quantity: +qty.value,
           topic: topic.value,
           length: +length.value,
         });
-        dialog.close();
+        close();
+        if (page !== "Library" || r) return;
+        showJobs = true;
         await render();
       },
       "primary",
@@ -768,6 +817,7 @@ function generate() {
 }
 async function openRead(id) {
   const v = ++visit;
+  savePlaceNow();
   if (page === "Library" && !r) libraryScroll = window.scrollY;
   clearTimeout(searchTimer);
   stop();
@@ -798,12 +848,17 @@ function scrollActive() {
     document.getElementById(active)?.scrollIntoView({ block: "nearest" }),
   );
 }
+// Places are saved in order, so that an earlier one cannot arrive last.
+let placing = Promise.resolve();
 async function position(s) {
   if (!r) return;
   active = s.id;
   document.querySelector(".current")?.classList.remove("current");
   document.getElementById(active)?.classList.add("current");
-  await api("position", { id: r.id, position: active, status: r.status });
+  const place = { id: r.id, position: active, status: r.status };
+  const saved = placing.then(() => api("position", place));
+  placing = saved.catch(() => {});
+  await saved;
 }
 async function pref(k, v) {
   const before = r;
@@ -814,12 +869,13 @@ async function pref(k, v) {
 }
 function leavePage() {
   clearTimeout(scrollTimer);
+  scrollTimer = null;
   closeGloss();
   document.body.className = "";
   document.title = siteTitle;
 }
 const siteTitle = document.title;
-let scrollTimer;
+let scrollTimer = null;
 // The bar at the top of both reading views. Page view has Chinese text.
 function readingBar() {
   const printed = p.view === "Page";
@@ -891,7 +947,7 @@ function drawReader() {
           async () => {
             returnFocus = wordAt(s.id, token.at);
             playWord(token.w, token.py);
-            await position(s);
+            attempt(() => position(s));
             await word(token.w, s.zh, token.py, true, inSentence(token, s));
           },
           "token",
@@ -920,8 +976,8 @@ function drawReader() {
             ? iconButton(
                 "translate",
                 reveals.has(s.id) ? "Hide translation" : "Show translation",
-                async () => {
-                  await position(s);
+                () => {
+                  attempt(() => position(s));
                   reveals.has(s.id) ? reveals.delete(s.id) : reveals.add(s.id);
                   drawReader();
                   document
@@ -981,6 +1037,7 @@ function drawReader() {
 function quiet(zh, label, fn) {
   const b = btn("", fn, "quiet");
   b.textContent = zh;
+  b.lang = "zh-CN";
   b.setAttribute("aria-label", t(label));
   return b;
 }
@@ -1069,7 +1126,9 @@ function drawPage() {
   };
   const refocus = rememberFocus(main);
   const ending = row(
-    quiet(r.status === "Read" ? "下一篇" : "读完", "Finish", finish),
+    r.status === "Read"
+      ? quiet("下一篇", "Next reading", finish)
+      : quiet("读完", "Finish", finish),
   );
   ending.classList.add("ending");
   main.replaceChildren(readingBar(), article, ending);
@@ -1092,8 +1151,12 @@ async function finish() {
   const v = visit,
     finished = r,
     first = finished.status !== "Read";
+  // The reading opens at the start next time, so its last place is not saved.
+  clearTimeout(scrollTimer);
+  scrollTimer = null;
   if (first) await api("status", { id: finished.id, status: "Read" });
   finished.status = "Read";
+  finished.finished = first;
   const { rows } = await api("library", {
     kind: finished.kind,
     q: "",
@@ -1110,12 +1173,12 @@ async function finish() {
     lulu("finished", true) ?? "",
     hanzi("p", "已读"),
     next
-      ? quiet("下一篇：" + next.title, "Next", () => openRead(next.id))
+      ? quiet("下一篇：" + next.title, "Next reading", () => openRead(next.id))
       : quiet("返回", "Back to library", backToLibrary),
   );
   ending.lastChild.setAttribute(
     "aria-label",
-    next ? t("Next") + ": " + next.title : t("Back to library"),
+    next ? t("Next reading") + ": " + next.title : t("Back to library"),
   );
   ending.lastChild.focus({ preventScroll: true });
   ending.scrollIntoView({ block: "nearest" });
@@ -1184,10 +1247,13 @@ async function gloss(target, token, s) {
   closeGloss();
   target.classList.add("selected");
   playWord(token.w, token.py);
-  const [x] = await Promise.all([
-    api("word", { w: token.w, context: s.zh, exposure: true }),
-    position(s),
-  ]).catch((err) => {
+  // A place that cannot be saved must not hide the meaning.
+  attempt(() => position(s));
+  const x = await api("word", {
+    w: token.w,
+    context: s.zh,
+    exposure: true,
+  }).catch((err) => {
     // Otherwise the next tap would only clear the selection.
     if (target.classList.contains("selected")) closeGloss();
     throw err;
@@ -1279,17 +1345,29 @@ document.addEventListener("keydown", (e) => {
   if (e.key === "Escape") closeGloss();
 });
 // Remember the first sentence still on screen, so the reading opens there.
+function savePlace() {
+  scrollTimer = null;
+  if (placed !== null && Math.abs(window.scrollY - placed) < 4) return;
+  placed = null;
+  // A playing reading saves its own place, and a finished one starts again.
+  if ((reading && !paused) || r?.finished) return;
+  const s = r?.body.flat().find((s) => s.id === topLine()?.id);
+  if (s && s.id !== active) attempt(() => position(s));
+}
+// Saves the place without waiting when the reader leaves soon after scrolling.
+function savePlaceNow() {
+  if (scrollTimer === null) return;
+  clearTimeout(scrollTimer);
+  savePlace();
+}
 window.addEventListener("scroll", () => {
   clearTimeout(scrollTimer);
-  if (!document.body.classList.contains("page")) return;
-  scrollTimer = setTimeout(() => {
-    if (placed !== null && Math.abs(window.scrollY - placed) < 4) return;
-    placed = null;
-    // A playing reading saves its own place.
-    if (reading && !paused) return;
-    const s = r?.body.flat().find((s) => s.id === topLine()?.id);
-    if (s && s.id !== active) attempt(() => position(s));
-  }, 800);
+  scrollTimer = document.body.classList.contains("page")
+    ? setTimeout(savePlace, 800)
+    : null;
+});
+document.addEventListener("visibilitychange", () => {
+  if (document.hidden) savePlaceNow();
 });
 // The server sends the usual entry first. Put those with the pinyin of the
 // sentence before the others.
@@ -1372,9 +1450,9 @@ async function word(w, context = "", py = "", exposure = true, found = {}) {
     s = x.familiarity || "New";
   if (opening !== dialogs) return;
   const forms = likelyFirst(x.forms, py);
-  async function refresh() {
-    const shown = dialogs,
-      place = dialog.scrollTop,
+  // The number of the dialog is from before the change was saved.
+  async function refresh(shown) {
+    const place = dialog.scrollTop,
       at = [...panel.querySelectorAll("button")].indexOf(document.activeElement);
     if (r) {
       const open = r;
@@ -1436,12 +1514,14 @@ async function word(w, context = "", py = "", exposure = true, found = {}) {
       "div",
       "sheet-actions",
       btn(s === "Known" ? "Undo known" : "I know this word", async () => {
+        const shown = dialogs;
         await api("known", { w, known: s !== "Known" });
-        await refresh();
+        await refresh(shown);
       }),
       btn(x.saved ? "Remove from Anki list" : "Save for Anki", async () => {
-        await toggleSaved(x, forms[0], py, context, found);
-        await refresh();
+        const shown = dialogs;
+        await toggleSaved(x, forms[0], py, context || x.context || "", found);
+        await refresh(shown);
       }),
     ),
   );
@@ -1534,11 +1614,15 @@ function savedWords(saved) {
         hanzi("strong", x.w),
         el("span", "", [x.py, x.en].filter(Boolean).join(" · ")),
         hanzi("small", x.zh),
-        btn("Remove", async () => {
-          await api("unsaveWord", { w: x.w });
-          await render();
-          $(".above details")?.setAttribute("open", "");
-        }),
+        named(
+          btn("Remove", async () => {
+            await api("unsaveWord", { w: x.w });
+            if (page !== "Vocabulary") return;
+            await render();
+            $(".above details")?.setAttribute("open", "");
+          }),
+          x.w,
+        ),
       ),
     ),
     head("p", "In Anki, choose File → Import and select the downloaded file."),
@@ -1552,9 +1636,10 @@ function savedWords(saved) {
           btn(
             "Clear list",
             async () => {
+              const close = closeLater();
               await api("clearSaved");
-              dialog.close();
-              await render();
+              close();
+              if (page === "Vocabulary") await render();
             },
             "danger",
           ),
@@ -1591,6 +1676,16 @@ const deviceVoices = () =>
       ) &&
       !/yue|cantonese|粤/i.test(v.name),
   );
+// Sound started in one tab pauses a reading in the others.
+const otherTabs = window.BroadcastChannel && new BroadcastChannel("luludu.sound");
+if (otherTabs)
+  otherTabs.onmessage = () => {
+    if (reading && !paused) pause();
+  };
+// A call or another app can pause the sound. Show that it can be resumed.
+player.addEventListener("pause", () => {
+  if (audio && reading && !paused && player.paused && !player.ended) pause();
+});
 function stop() {
   halt();
   showPlayer();
@@ -1688,8 +1783,20 @@ function resumeAudio() {
   }
   paused = false;
   showPlayer();
-  if (audio) audio.play().catch(() => notice("Playback failed"));
+  if (audio)
+    audio.play().catch((err) => {
+      if (err.name !== "AbortError") cannotPlay("Playback failed");
+    });
   window.speechSynthesis?.resume();
+}
+// Leaves the reading at this sentence, so that Resume tries it again.
+function cannotPlay(message) {
+  notice(message);
+  if (!reading) return;
+  const stopped = reading;
+  halt();
+  interrupted = stopped;
+  showPlayer();
 }
 async function speakDevice(text, selected, next) {
   const token = epoch;
@@ -1700,7 +1807,7 @@ async function speakDevice(text, selected, next) {
   const voices = deviceVoices(),
     voice = voices.find((v) => v.voiceURI === selected) || voices[0];
   if (!voice) {
-    notice("Install a Mandarin speech voice in device settings.");
+    cannotPlay("Install a Mandarin speech voice in device settings.");
     return;
   }
   utterance = new SpeechSynthesisUtterance(text);
@@ -1709,8 +1816,8 @@ async function speakDevice(text, selected, next) {
   utterance.rate = p.speed;
   utterance.onend = next;
   utterance.onerror = (e) => {
-    if (!["interrupted", "canceled"].includes(e.error))
-      notice("Playback failed");
+    if (token === epoch && !["interrupted", "canceled"].includes(e.error))
+      cannotPlay("Playback failed");
   };
   speechSynthesis.speak(utterance);
 }
@@ -1724,6 +1831,7 @@ function playWord(w, py) {
 }
 async function play(sentences, start) {
   halt();
+  otherTabs?.postMessage("");
   const token = epoch;
   const readingId = r?.id;
   const requests = new Map();
@@ -1746,14 +1854,15 @@ async function play(sentences, start) {
     if (sentences[i].id) reading = { sentences, at: i };
     const s = sentences[i],
       next = () => at(i + 1).catch((e) => notice(e.message));
+    // The last sound has ended. Resume must not play it again while this
+    // sentence loads.
+    audio = null;
     if (s.id) {
       showPlayer();
-      // A place that cannot be saved must not stop the sound.
-      await position(s).catch(() => {});
-      if (token !== epoch) return;
+      // A place that is slow to save, or cannot be saved, must not stop the sound.
+      position(s).catch(() => {});
       scrollActive();
     }
-    if (token !== epoch) return;
     let failed = false;
     function fallback() {
       if (token !== epoch || failed) return;
@@ -1820,6 +1929,20 @@ async function settings() {
       "API key",
       e,
       btn("Save key", async () => {
+        if (!e.value.trim())
+          return modal(
+            head("h2", "Remove the saved API key?"),
+            btn(
+              "Remove",
+              async () => {
+                const close = closeLater();
+                await api("key", { provider, key: "" });
+                close();
+                notice("API key removed");
+              },
+              "danger",
+            ),
+          );
         await api("key", { provider, key: e.value });
         e.value = "";
         notice("Saved");
@@ -1955,8 +2078,9 @@ async function settings() {
           btn(
             "Restore",
             async () => {
+              const close = closeLater();
               await api("restore", data);
-              dialog.close();
+              close();
               await init();
             },
             "danger",
@@ -1973,7 +2097,10 @@ async function settings() {
   main.replaceChildren(...sections.filter(Boolean));
   refocus();
 }
-// Opens the file picker and passes on the text of the chosen file.
+// Counts chosen files. Only the last one may open a dialog.
+let fileChoices = 0;
+// Opens the file picker and passes on the text of the chosen file, and a
+// function that tells if it is still wanted.
 function fileButton(label, accept, name, use) {
   const file = input("", name, "file");
   file.accept = accept;
@@ -1981,10 +2108,15 @@ function fileButton(label, accept, name, use) {
     attempt(async () => {
       const [chosen] = file.files;
       if (!chosen) return;
+      // An error about an earlier file does not belong to this one.
+      clearNotice();
+      const choice = ++fileChoices,
+        v = visit,
+        wanted = () => choice === fileChoices && v === visit;
       const text = await chosen.text();
       // The same file can then be chosen again.
       file.value = "";
-      await use(text);
+      if (wanted()) await use(text, wanted);
     });
   return el("label", "button", t(label), file);
 }
@@ -1996,8 +2128,9 @@ function importAnki(group) {
       "p",
       "In Anki, open Browse and search for your deck with -is:new, which leaves out cards you have not studied. Select all the cards, then choose Notes → Export Notes and Notes in Plain Text.",
     ),
-    fileButton(label, ".txt", "Anki file", async (text) => {
+    fileButton(label, ".txt", "Anki file", async (text, wanted) => {
       const x = await api("importAnki", { text });
+      if (!wanted()) return;
       const count = (name, n) => el("p", "", t(name) + ": " + n);
       modal(
         el("h2", "", t("Words to mark as known") + ": " + x.added),
@@ -2011,8 +2144,9 @@ function importAnki(group) {
           ? btn(
               "Mark as known",
               async () => {
+                const close = closeLater();
                 await api("importAnki", { text, apply: true });
-                dialog.close();
+                close();
                 notice("Saved");
               },
               "primary",
@@ -2036,8 +2170,9 @@ function account(group) {
       "Username",
       name,
       btn("Save", async () => {
-        await api("rename", { name: name.value });
-        user.name = name.value.trim();
+        const wanted = name.value;
+        await api("rename", { name: wanted });
+        user.name = wanted.normalize("NFKC").trim();
         notice("Saved");
       }),
     ),
@@ -2077,21 +2212,25 @@ async function users(group) {
     return row(
       el("span", "", person.name),
       field("Can use AI", ai),
-      btn("Reset password", () => resetPassword(person)),
-      btn("Remove", () =>
+      named(btn("Reset password", () => resetPassword(person)), person.name),
+      named(
+        btn("Remove", () =>
         modal(
           el("h2", "", t("Remove this person?") + " " + person.name),
           head("p", "Their progress and readings will be deleted."),
           btn(
             "Remove",
             async () => {
+              const close = closeLater();
               await api("removeUser", { id: person.id });
-              dialog.close();
-              await render();
+              close();
+              if (page === "Settings") await render();
             },
             "danger",
           ),
         ),
+      ),
+        person.name,
       ),
     );
   });
@@ -2115,8 +2254,9 @@ function resetPassword(person) {
     el("h2", "", t("Reset password") + " · " + person.name),
     field("New password", password),
     btn("Save", async () => {
+      const close = closeLater();
       await api("changeUser", { id: person.id, password: password.value });
-      dialog.close();
+      close();
       notice("Password changed. Their devices are signed out.");
     }),
   );

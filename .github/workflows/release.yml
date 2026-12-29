@@ -21,6 +21,7 @@ jobs:
           docker build -t "$(docker compose config --images)" .
           docker compose up -d --pull never --wait
           node tests/browser.cjs --navigation
+          node tests/browser.cjs --slow
           node tests/browser.cjs
           docker compose restart
           docker compose up -d --force-recreate --pull never --wait

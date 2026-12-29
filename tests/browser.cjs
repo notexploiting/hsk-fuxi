@@ -236,6 +236,193 @@ async function navigation(browser) {
   await call("status", { id, status: "Unread" });
   await page.close();
 }
+// Answers that come late, in another order or not at all.
+async function slowConnection(browser) {
+  const page = await browser.newPage({
+    viewport: { width: 390, height: 844 },
+    hasTouch: true,
+  });
+  page.setDefaultTimeout(5000);
+  const errors = [];
+  page.on("pageerror", (e) => errors.push(e.message));
+  await page.addInitScript(() => {
+    window.Audio = class extends Audio {
+      constructor() {
+        super();
+        window.player = this;
+      }
+    };
+    speechSynthesis.getVoices = () => [];
+  });
+  const button = (s) => page.getByRole("button", { name: s, exact: true }).first();
+  const call = (action, body = {}) =>
+    page.evaluate(
+      async ([action, body]) =>
+        (
+          await fetch("/api/" + action, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(body),
+          })
+        ).json(),
+      [action, body],
+    );
+  // Holds back the first answer to an action.
+  const delayFirst = async (action, ms) => {
+    let first = true;
+    await page.unroute("**/api/" + action);
+    await page.route("**/api/" + action, async (route) => {
+      const late = first;
+      first = false;
+      const response = await route.fetch();
+      if (late) await new Promise((done) => setTimeout(done, ms));
+      await route.fulfill({ response }).catch(() => {});
+    });
+  };
+  const normal = (action) => page.unroute("**/api/" + action);
+  await page.goto(home);
+  const before = (await call("settings")).p;
+  const all = { kind: "Reading", q: "", level: 6, status: "Unread", page: 0 };
+  const { rows } = await call("library", all);
+  const { id } = rows.sort((a, b) => b.characters - a.characters)[0];
+  const ids = (await call("read", { id })).body.flat().map((s) => s.id);
+  const saved = async () => ids.indexOf((await call("read", { id })).position);
+  const open = async (view) => {
+    await call("save", { view });
+    await page.goto("about:blank");
+    await page.goto(home + "/#read/" + id);
+    await page.locator(view === "Page" ? ".word" : ".token").first().waitFor();
+  };
+
+  // Of two chosen Anki files, only the later one is shown.
+  await button("Settings").click();
+  const file = page.locator('input[aria-label="Anki file"]');
+  const anki = (text) =>
+    file.setInputFiles({
+      name: "deck.txt",
+      mimeType: "text/plain",
+      buffer: Buffer.from(text),
+    });
+  await delayFirst("importAnki", 600);
+  await anki("爸爸\n妈妈\n");
+  await page.waitForTimeout(100);
+  await anki("中国\n");
+  await page.getByText("Words to mark as known: 1").waitFor();
+  await page.waitForTimeout(800);
+  await page.getByText("Words to mark as known: 1").waitFor();
+  await normal("importAnki");
+  await button("Close").click();
+
+  // An answer to an earlier setting does not undo a later one.
+  await delayFirst("save", 400);
+  const speed = page.getByRole("combobox", { name: "Speed" }).first();
+  await speed.selectOption("0.5");
+  await speed.selectOption("2");
+  await page.waitForTimeout(900);
+  await normal("save");
+  await button("Library").click();
+  await button("Settings").click();
+  assert.equal(await speed.inputValue(), "2");
+  assert.equal((await call("settings")).p.speed, 2);
+
+  // The list matches the chosen level even if the setting cannot be saved.
+  await button("Library").click();
+  await page.locator(".item").first().waitFor();
+  await page.route("**/api/save", (route) => route.abort());
+  await page.getByRole("radio", { name: "HSK 6" }).click();
+  await page.getByText("Cannot reach the server").first().waitFor();
+  assert.ok(await page.getByRole("radio", { name: "HSK 6" }).isChecked());
+  const sixth = (await call("library", { ...all, level: 6, status: "" })).rows;
+  assert.equal(
+    await page.locator(".item strong").first().innerText(),
+    sixth[0].title,
+  );
+  // The suggested reading follows the tab.
+  await normal("save");
+  await page.getByRole("button", { name: /^Songs/ }).click();
+  const songs = (await call("library", { ...all, kind: "Songs", level: 6 })).rows;
+  await page.waitForTimeout(200);
+  assert.equal(await page.locator(".continue", { hasText: "Start reading" }).count(), +!!songs.length);
+
+  // A word looked up in a reading does not open over the Library, and a slow
+  // place does not hold back its meaning.
+  await open("Study");
+  await delayFirst("word", 500);
+  await page.locator(".token").first().click();
+  await button("Back to library").click();
+  await page.locator(".item").first().waitFor();
+  await page.waitForTimeout(700);
+  assert.equal(await page.locator("dialog").isVisible(), false);
+  await normal("word");
+  await open("Page");
+  await page.route("**/api/position", (route) => route.abort());
+  await page.locator(".word").nth(2).click();
+  await page.locator("#gloss strong").waitFor();
+  await normal("position");
+
+  // Leaving at once after scrolling keeps the place. Finishing resets it.
+  await call("position", { id, position: ids[0] });
+  await open("Page");
+  const middle = Math.floor(ids.length / 2);
+  const scrollTo = (at) =>
+    page.evaluate((line) => {
+      const { top } = document.getElementById(line).getBoundingClientRect();
+      window.scrollBy(0, top - 70);
+    }, ids[at]);
+  await scrollTo(middle);
+  await page.waitForTimeout(100);
+  await button("Back to library").click();
+  await page.locator(".item").first().waitFor();
+  await page.waitForTimeout(200);
+  const kept = await saved();
+  assert.ok(Math.abs(kept - middle) <= 2, `Kept ${kept}, not ${middle}`);
+  await open("Page");
+  await scrollTo(ids.length - 1);
+  await page.waitForTimeout(100);
+  await button("Finish").click();
+  await page.getByText("已读").waitFor();
+  await page.waitForTimeout(1200);
+  assert.equal(await saved(), 0);
+
+  // While the next sentence loads, Resume does not repeat the last one.
+  await call("status", { id, status: "Unread" });
+  await open("Page");
+  let sounds = 0;
+  await page.route("**/api/speech", async (route) => {
+    if (++sounds === 2) await new Promise((done) => setTimeout(done, 2500));
+    await route
+      .fulfill({ contentType: "audio/wav", body: silence() })
+      .catch(() => {});
+  });
+  await button("Play reading").click();
+  await page.locator("#player .count", { hasText: /^2 / }).waitFor();
+  await button("Pause").click();
+  await button("Resume").click();
+  await page.waitForTimeout(300);
+  assert.ok(await page.evaluate(() => window.player.paused));
+  await page.waitForFunction(() => !window.player.paused);
+  // Another app pauses the sound. The player shows it.
+  await page.evaluate(() => window.player.pause());
+  await button("Resume").waitFor();
+  await button("Stop").click();
+  await normal("speech");
+  // Without a recording or a device voice, the player offers to try again.
+  await page.route("**/api/speech", (route) =>
+    route.fulfill({ status: 400, json: { error: "No recording" } }),
+  );
+  await button("Play reading").click();
+  await page.waitForFunction(() =>
+    [...document.querySelectorAll(".notice")].some((n) => n.textContent.startsWith("Install")),
+  );
+  await button("Resume").waitFor();
+  await button("Stop").click();
+  await normal("speech");
+
+  await call("save", before);
+  await call("status", { id, status: "Unread" });
+  assert.deepEqual(errors, []);
+  await page.close();
+}
 (async () => {
   const browser = await chromium.launch({
     executablePath: process.env.CHROMIUM,
@@ -243,6 +430,11 @@ async function navigation(browser) {
     args: ["--no-sandbox"],
   });
   try {
+    if (process.argv.includes("--slow")) {
+      await slowConnection(browser);
+      console.log("Slow connection passed.");
+      return;
+    }
     if (process.argv.includes("--navigation")) {
       await navigation(browser);
       console.log("Navigation passed.");
@@ -339,7 +531,7 @@ async function navigation(browser) {
         .getByRole("textbox", { name: "Password", exact: true })
         .fill("friend password");
       await button("Add user").click();
-      await button("Reset password").waitFor();
+      await button("Reset password · Friend").waitFor();
       await mascot.selectOption("never");
       await button("Sign out").click();
       await page.locator("#signin").waitFor();
@@ -356,12 +548,12 @@ async function navigation(browser) {
 
       await signIn("boss", owner);
       await button("Settings").click();
-      await button("Remove").click();
+      await button("Remove · Friend").click();
       await page
         .getByRole("dialog")
         .getByRole("button", { name: "Remove", exact: true })
         .click();
-      await button("Reset password").waitFor({ state: "detached" });
+      await button("Reset password · Friend").waitFor({ state: "detached" });
       await button("Sign out").click();
       await text("Password").waitFor();
       await page.reload();

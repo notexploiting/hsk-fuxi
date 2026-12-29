@@ -132,7 +132,8 @@ function saveWord({ run }, x) {
   const values = [x.w, x.py, x.en, x.zh, x.translation];
   check(values.every((v) => typeof v === "string" && v.length <= 4000));
   check(x.w);
-  run("insert or replace into saved values(?,?,?,?,?)", ...values);
+  // A word saved in another tab keeps its example.
+  run("insert or ignore into saved values(?,?,?,?,?)", ...values);
 }
 // Settings a person may not change are skipped, so that a backup from another
 // installation can still be restored.

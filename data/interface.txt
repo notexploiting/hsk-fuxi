@@ -15,6 +15,9 @@ In progress|在读
 Read|已读
 Reading status|阅读状态
 Next|下一页
+Next reading|下一篇
+Remove the saved API key?|删除保存的 接口密钥吗？
+API key removed|已删除接口密钥
 Previous|上一页
 No matching readings|没有找到文章
 Quantity|数量
