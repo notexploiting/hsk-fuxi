@@ -438,6 +438,11 @@ test("words to record are spelled so that only one reading is possible", () => {
   assert.equal(spelling("长", "zhǎng"), "掌");
   assert.equal(spelling("长", "cháng"), "常");
   assert.equal(spelling("书", "shū"), "书");
+  assert.equal(spelling("上", "shang"), "上");
+  assert.equal(spelling("上", "shàng"), "上");
+  // Cut from the end of a word, because no other character sounds like it.
+  assert.equal(spelling("得", "děi"), "非得");
+  assert.equal(spelling("行家", "háng jiā"), "航家");
   assert.equal(spelling("学习", "xué xí"), "学习");
   assert.equal(spelling("播种", "bō zhòng"), "播众");
   assert.equal(spelling("朋友", "péng you"), "朋友");

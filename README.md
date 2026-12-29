@@ -126,7 +126,7 @@ RECORD_HOST=user@recording-computer
 RECORD_SSH="ssh -i /path/to/key"
 ```
 
-Each recording is checked with speech recognition and made again if the sounds differ from the text. Single characters are also checked for tone by pitch. Every recording is brought to the same pace, about five syllables a second, so that a speed chosen in the player sounds alike for characters, words and sentences. A recording more than 15% away from it is made again. Smaller differences are corrected without changing the pitch. report.jsonl on the recording computer lists the result for each one. Voices for speakers are in scripts/voices.json. Recording stops if a speaker has none, so add new speakers there first.
+Each recording is checked with speech recognition and made again if the sounds differ from the text. Single characters are also checked for tone by pitch, and heard a second time with some noise. A word is made again if it was heard as another word with other tones, or has a gap in it. Every recording is brought to the same pace, about five syllables a second, so that a speed chosen in the player sounds alike for characters, words and sentences. A recording more than 15% away from it is made again. Smaller differences are corrected without changing the pitch. report.jsonl on the recording computer lists the result for each one. Voices for speakers are in scripts/voices.json. Recording stops if a speaker has none, so add new speakers there first. A changed voice applies to new recordings only. Remove the old files to record those sentences again.
 
 ### Publish recordings
 
