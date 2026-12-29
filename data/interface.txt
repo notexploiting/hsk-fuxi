@@ -171,6 +171,8 @@ Import known words from Anki|从 Anki 导入认识的词
 Anki file|Anki 文件
 In Anki, open Browse and search for your deck with -is:new, which leaves out cards you have not studied. Select all the cards, then choose Notes → Export Notes and Notes in Plain Text.|在 Anki 里打开“浏览”，用 -is:new 搜索你的牌组，这样不会包括没学过的卡片。全选卡片，再选择“笔记 → 导出笔记”和“纯文本笔记”。
 Choose a text file exported from Anki|请选择从 Anki 导出的文本文件
+No dictionary words found. Choose a text file exported from Anki.|没有找到词典里的词。请选择从 Anki 导出的文本文件。
+Notes without a dictionary word|没有词典词的笔记
 Words to mark as known|要标为已掌握的词
 Already known|早已掌握
 Not in the dictionary|词典未收录

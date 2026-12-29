@@ -690,6 +690,74 @@ test("restoring an older backup keeps newer library readings", async () => {
     backup.readings.length,
   );
 });
+
+test("a restore that fails late changes nothing", async () => {
+  await api("known", { w: "老师", known: false });
+  const older = await api("backup");
+  older.readings = older.readings.filter((r) => r.id !== "starter-3");
+  await api("known", { w: "老师", known: true });
+  const now = await api("backup");
+  const db = new DatabaseSync(join(tmp, "volume", "reader.sqlite"));
+  // The missing library reading is added last.
+  db.exec(
+    "create trigger fail before insert on readings when new.id='starter-3' begin select raise(abort,'fail'); end",
+  );
+  try {
+    await assert.rejects(api("restore", older));
+    assert.deepEqual(await api("backup"), now);
+  } finally {
+    db.exec("drop trigger fail");
+    db.close();
+  }
+});
+test("a backup with a broken Anki list is refused", async () => {
+  const now = await api("backup");
+  for (const saved of [null, [{ w: null, py: "a", en: "a", zh: "a", translation: "" }]])
+    await assert.rejects(api("restore", { ...structuredClone(now), saved }));
+  assert.deepEqual(await api("backup"), now);
+  await api("exportAnki");
+});
+test("Anki deck and note type names are not imported as words", async () => {
+  const deck = "#separator:tab\n#deck column:1\n中文\t学生\tstudent\n中文\t老师\tteacher";
+  const type = "#separator:tab\n#notetype column:1\n词汇\t学生\tstudent\n词汇\t老师\tteacher";
+  for (const text of [deck, type]) {
+    const plan = await api("importAnki", { text });
+    assert.equal(plan.added + plan.already, 2);
+  }
+  const mixed = "#notetype column:1\nBasic\t司机\tdriver\nOther\tnihao\thello\nOther\tdajia\tall";
+  assert.equal((await api("importAnki", { text: mixed })).skipped, 2);
+});
+test("only a literal true changes what is known", async () => {
+  const before = await api("backup");
+  await assert.rejects(api("importAnki", { text: "跳舞\tdance", apply: "false" }));
+  await assert.rejects(api("known", { w: "跳舞" }));
+  await assert.rejects(api("known", { w: "", known: true }));
+  await assert.rejects(api("charKnow", { c: "跳", known: "false" }));
+  assert.deepEqual(await api("backup"), before);
+});
+test("a late place from another device does not move a finished reading", async () => {
+  const id = "starter-3";
+  const { body } = await api("read", { id });
+  await api("status", { id, status: "Unread" });
+  await api("position", { id, position: body.flat()[1].id, status: "In progress" });
+  assert.equal((await api("read", { id })).position, body.flat()[0].id);
+  await api("position", { id, position: body.flat()[1].id, status: "In progress" });
+  assert.equal((await api("read", { id })).position, body.flat()[1].id);
+});
+test("a job whose reading was replaced by a backup is not listed", async () => {
+  const db = new DatabaseSync(join(tmp, "volume", "reader.sqlite"));
+  db.exec("insert into jobs values('gone','last','{}','Saved','')");
+  try {
+    assert.ok((await api("jobs")).every((j) => j.id !== "gone"));
+  } finally {
+    db.exec("delete from jobs where id='gone'");
+    db.close();
+  }
+});
+test("an Ollama address without http is explained", async () => {
+  for (const ollama of ["127.0.0.1:11434", "http://127.0.0.1:11434/api"])
+    await assert.rejects(api("save", { ollama }), /Invalid Ollama URL/);
+});
 test("repairing an older pack keeps the corrections of a newer one", async () => {
   const folder = join(tmp, "repair");
   mkdirSync(folder);

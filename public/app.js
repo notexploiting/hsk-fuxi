@@ -706,10 +706,12 @@ async function updateJobs(box) {
     else if (["Failed", "Cancelled"].includes(j.status))
       line.append(
         el("span", "", t(j.error)),
-        btn("Retry", async () => {
-          await api("retry", { id: j.id });
-          await updateJobs(box);
-        }),
+        generation
+          ? btn("Retry", async () => {
+              await api("retry", { id: j.id });
+              await updateJobs(box);
+            })
+          : "",
       );
     else
       line.append(
@@ -801,7 +803,7 @@ async function position(s) {
   active = s.id;
   document.querySelector(".current")?.classList.remove("current");
   document.getElementById(active)?.classList.add("current");
-  await api("position", { id: r.id, position: active });
+  await api("position", { id: r.id, position: active, status: r.status });
 }
 async function pref(k, v) {
   const before = r;
@@ -1906,7 +1908,8 @@ async function settings() {
         model,
         modelList,
         btn("Save model", async () => {
-          await save({ model: model.value.trim() });
+          // Another device may have changed the provider since.
+          await save({ provider: p.provider, model: model.value.trim() });
           notice("Saved");
         }),
       ),
@@ -2003,6 +2006,7 @@ function importAnki(group) {
         ),
         count("Already known", x.already),
         count("Not in the dictionary", x.missing),
+        x.skipped ? count("Notes without a dictionary word", x.skipped) : null,
         x.added
           ? btn(
               "Mark as known",

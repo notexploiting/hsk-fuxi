@@ -25,32 +25,45 @@ const plain = (cell) =>
     .trim();
 const isWord = (cell) => Object.hasOwn(dictionary, plain(cell));
 
-// The words in a "Notes in Plain Text" export. Anki does not name the columns,
-// so use the one with the most dictionary words. Each note type has its own
-// columns.
+// The words in a "Notes in Plain Text" export. Anki names only the columns that
+// are not fields, such as the deck. Of the others, use the one with the most
+// dictionary words. Each note type has its own columns. Notes of a type without
+// any dictionary words are skipped.
 export function wordsFromAnki(text) {
   text = text.replace(/^\uFEFF/, "");
   const headers = text.match(/^(?:#.*(?:\r?\n|$))*/)[0];
   const typeColumn = Number(headers.match(/^#notetype column:(\d+)/m)?.[1] ?? 0) - 1;
+  const named = new Set(
+    [...headers.matchAll(/^#(?:notetype|deck|tags|guid) column:(\d+)/gm)].map(
+      (m) => m[1] - 1,
+    ),
+  );
   const noteTypes = Map.groupBy(
     readRows(text.slice(headers.length)),
     (row) => row[typeColumn],
   );
   const words = new Set(),
     missing = new Set();
+  let skipped = 0;
   for (const rows of noteTypes.values()) {
     const matches = [];
     for (const row of rows)
-      row.forEach((cell, i) => (matches[i] = (matches[i] ?? 0) + isWord(cell)));
+      row.forEach(
+        (cell, i) =>
+          (matches[i] = (matches[i] ?? 0) + (!named.has(i) && isWord(cell))),
+      );
     const best = Math.max(...matches);
-    if (!best) continue;
+    if (!best) {
+      skipped += rows.length;
+      continue;
+    }
     const column = matches.indexOf(best);
     for (const row of rows) {
       const word = plain(row[column] ?? "");
       if (word) (isWord(word) ? words : missing).add(word);
     }
   }
-  return { words: [...words], missing: [...missing] };
+  return { words: [...words], missing: [...missing], skipped };
 }
 
 const escape = (s) =>

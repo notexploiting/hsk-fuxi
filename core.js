@@ -195,7 +195,7 @@ PRAGMA user_version=1`);
   // Library files can be corrected after installation. Replace a changed reading
   // and keep the learner's status and place. Delete and insert so that the search
   // index triggers run.
-  function updateLibrary() {
+  function updateLibrary(write = tx) {
     for (const x of library) {
       const old = one("select * from readings where id=?", x.id);
       if (old) {
@@ -207,7 +207,7 @@ PRAGMA user_version=1`);
         )
           continue;
       }
-      tx(() => {
+      write(() => {
         run("delete from readings where id=?", x.id);
         addReading(x.id, x.title, x.english, x.level, "2.0", x.paragraphs);
         if (!old) return;

@@ -691,6 +691,14 @@ export const strings={
     "请选择从 Anki 导出的文本文件",
     7
   ],
+  "No dictionary words found. Choose a text file exported from Anki.": [
+    "没有找到词典里的词。请选择从 Anki 导出的文本文件。",
+    7
+  ],
+  "Notes without a dictionary word": [
+    "没有词典词的笔记",
+    7
+  ],
   "Words to mark as known": [
     "要标为已掌握的词",
     7
