@@ -272,11 +272,12 @@ export function removeUser(id) {
 
 // Used by password.js. Without a name it sets the owner's password.
 export async function setPassword(password, name) {
+  const named = name !== undefined;
   const find = () =>
     load()?.find((u) =>
-      name ? nameKey(u.name) === nameKey(name) : u.id === "owner",
+      named ? u.name && nameKey(u.name) === nameKey(name) : u.id === "owner",
     );
-  if (name && !find()) throw Error("No such username");
+  if (named && !find()) throw Error("No such username");
   const secret = await newPassword(password);
   mkdirSync(dir, { recursive: true, mode: 0o700 });
   if (!load())

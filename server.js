@@ -128,12 +128,19 @@ const tables = [
   "settings",
   "saved",
 ];
-function saveWord({ run }, x) {
+function saveWord({ run }, x, insert = "insert") {
   const values = [x.w, x.py, x.en, x.zh, x.translation];
   check(values.every((v) => typeof v === "string" && v.length <= 4000));
   check(x.w);
-  // A word saved in another tab keeps its example.
-  run("insert or ignore into saved values(?,?,?,?,?)", ...values);
+  run(insert + " into saved values(?,?,?,?,?)", ...values);
+}
+// When each reading was last finished or reset, and which place came last from
+// a tab. After a restart, the status alone tells whether a place is out of date.
+const places = new Map();
+function lastPlace(...key) {
+  const k = key.join(" ");
+  if (!places.has(k)) places.set(k, { reset: 0 });
+  return places.get(k);
 }
 // Settings a person may not change are skipped, so that a backup from another
 // installation can still be restored.
@@ -351,6 +358,11 @@ async function api(action, b, user) {
         // Another device has since finished or reset the reading. This place
         // belongs to the reading as it was.
         if (b.status !== undefined && b.status !== r.status) break;
+        const last = lastPlace(user.id, b.id);
+        if (b.opened < last.reset) break;
+        // Requests from one tab can arrive in another order than they were sent.
+        if (b.tab !== undefined && b.tab === last.tab && b.turn < last.turn) break;
+        Object.assign(last, { tab: b.tab, turn: b.turn });
         run(
           "update readings set position=?,updated=? where id=?",
           b.position,
@@ -374,7 +386,8 @@ async function api(action, b, user) {
             b.id,
           );
         });
-        break;
+        lastPlace(user.id, b.id).reset = Date.now();
+        return { opened: Date.now() };
       }
       if (r.status === "Unread") r.status = "In progress";
       run(
@@ -387,7 +400,7 @@ async function api(action, b, user) {
         "select w from learning where known=1 or state='Review'",
       ).map((x) => x.w);
       const notes = library.find((x) => x.id === r.id)?.notes ?? [];
-      return { ...r, body, familiar, notes };
+      return { ...r, body, familiar, notes, opened: Date.now() };
     }
     case "word": {
       const w = b.w;
@@ -465,7 +478,8 @@ async function api(action, b, user) {
       };
     }
     case "saveWord":
-      saveWord(store, b);
+      // A word saved in another tab keeps its example.
+      saveWord(store, b, "insert or ignore");
       break;
     case "unsaveWord":
       run("delete from saved where w=?", b.w);

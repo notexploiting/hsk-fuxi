@@ -140,6 +140,12 @@ test("a password for an unknown name does not create an owner", () => {
     });
     assert.equal(result.status, 1);
     assert.match(result.stderr, /No such username/);
+    const blank = spawnSync(process.execPath, ["password.js", ""], {
+      env: { ...env, DATA_DIR: empty },
+      input: password + "\n",
+      encoding: "utf8",
+    });
+    assert.match(blank.stderr, /No such username/);
     assert.equal(existsSync(join(empty, "login.json")), false);
   } finally {
     rmSync(empty, { recursive: true });

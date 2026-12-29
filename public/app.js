@@ -249,12 +249,13 @@ function select(values, value, change, label, subject) {
   e.value = value;
   e.onchange = () =>
     attempt(async () => {
+      const chosen = e.value;
       try {
-        await change(e.value);
-        value = e.value;
+        await change(chosen);
+        value = chosen;
       } catch (err) {
         // The choice was not saved, so do not show it.
-        e.value = value;
+        if (e.value === chosen) e.value = value;
         throw err;
       }
     });
@@ -823,11 +824,17 @@ function generate() {
 async function openRead(id) {
   const v = ++visit;
   savePlaceNow();
+  // A word of the last reading must not open over this one.
+  dialogs++;
   if (page === "Library" && !r) libraryScroll = window.scrollY;
   clearTimeout(searchTimer);
   stop();
+  // A place just saved must arrive before the reading is opened again.
+  await placing;
   const next = await api("read", { id });
   if (v !== visit) return;
+  clearNotice();
+  if (dialog.open) dialog.close();
   r = next;
   active = r.position;
   reveals = new Set();
@@ -853,16 +860,26 @@ function scrollActive() {
     document.getElementById(active)?.scrollIntoView({ block: "nearest" }),
   );
 }
-// Places are saved in order, so that an earlier one cannot arrive last.
-let placing = Promise.resolve();
+// The server uses the turn to ignore an earlier place that arrives late. They
+// are sent without waiting, because the page may be about to close.
+const tab = Math.random().toString(36).slice(2);
+let turn = 0,
+  placing = Promise.resolve();
 async function position(s) {
   if (!r) return;
   active = s.id;
   document.querySelector(".current")?.classList.remove("current");
   document.getElementById(active)?.classList.add("current");
-  const place = { id: r.id, position: active, status: r.status };
-  const saved = placing.then(() => api("position", place));
-  placing = saved.catch(() => {});
+  const { id, status, opened } = r;
+  const saved = api("position", {
+    id,
+    position: active,
+    status,
+    opened,
+    tab,
+    turn: ++turn,
+  });
+  placing = Promise.allSettled([placing, saved]);
   await saved;
 }
 async function pref(k, v) {
@@ -1028,7 +1045,11 @@ function drawReader() {
             "Mark as read",
             async () => {
               const finished = r;
-              await api("status", { id: finished.id, status: "Read" });
+              stop();
+              Object.assign(
+                finished,
+                await api("status", { id: finished.id, status: "Read" }),
+              );
               finishedReading = true;
               finished.status = "Read";
               if (r !== finished) return;
@@ -1169,7 +1190,13 @@ async function finish() {
   // The reading opens at the start next time, so its last place is not saved.
   clearTimeout(scrollTimer);
   scrollTimer = null;
-  if (first) await api("status", { id: finished.id, status: "Read" });
+  // A playing reading would save its place again.
+  stop();
+  if (first)
+    Object.assign(
+      finished,
+      await api("status", { id: finished.id, status: "Read" }),
+    );
   finished.status = "Read";
   finished.finished = first;
   const { rows } = await api("library", {
@@ -1799,6 +1826,7 @@ function resumeAudio() {
     return;
   }
   paused = false;
+  otherTabs?.postMessage("");
   showPlayer();
   if (audio)
     audio.play().catch((err) => {
@@ -1917,17 +1945,20 @@ async function settings() {
   const choose = (k, opts, name) =>
     field(
       name,
-      select(
-        opts,
-        p[k],
-        async (v) => {
-          await save({ [k]: k === "level" ? +v : v });
-          // Only the provider changes which fields are shown.
-          if (k === "provider") await render();
-        },
-        name,
-      ),
+      select(opts, p[k], (v) => save({ [k]: k === "level" ? +v : v }), name),
     );
+  // The other fields belong to the provider, so they wait until it is saved.
+  async function changeProvider(provider) {
+    const fields = providers.closest("fieldset");
+    fields.disabled = true;
+    try {
+      await save({ provider });
+      if (page === "Settings") await render();
+    } finally {
+      fields.disabled = false;
+      if (document.activeElement === document.body) $(".provider")?.focus();
+    }
+  }
   const persist = (k, name) => {
     const e = input(p[k], name);
     return field(
@@ -2016,6 +2047,18 @@ async function settings() {
       "luludu-backup.json",
     ),
   );
+  const providers = select(
+    [
+      "Ollama",
+      ["OpenAI", "OpenAI / ChatGPT models"],
+      ["Gemini", "Google Gemini"],
+      ["Claude", "Anthropic Claude"],
+    ],
+    p.provider,
+    changeProvider,
+    "Provider",
+  );
+  providers.classList.add("provider");
   const services = el(
     "details",
     "",
@@ -2030,16 +2073,7 @@ async function settings() {
         "p",
         "Hosted models require API access. Charges may be separate from your subscription.",
       ),
-      choose(
-        "provider",
-        [
-          "Ollama",
-          ["OpenAI", "OpenAI / ChatGPT models"],
-          ["Gemini", "Google Gemini"],
-          ["Claude", "Anthropic Claude"],
-        ],
-        "Provider",
-      ),
+      field("Provider", providers),
       p.provider === "Ollama"
         ? persist("ollama", "Ollama server URL")
         : key(p.provider),

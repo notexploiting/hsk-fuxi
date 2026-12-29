@@ -623,6 +623,10 @@ test("saved words are exported as Anki cards and kept in backups", async () => {
   await api("restore", backup);
   assert.equal((await api("exportAnki")).text, text);
   const older = structuredClone(backup);
+  const twice = structuredClone(backup);
+  twice.saved.push({ ...twice.saved[0], zh: "" });
+  await assert.rejects(api("restore", twice));
+  assert.equal((await api("exportAnki")).text, text);
   delete older.saved;
   await api("restore", older);
   assert.deepEqual((await api("backup")).saved, []);
@@ -745,6 +749,21 @@ test("a late place from another device does not move a finished reading", async 
   assert.equal((await api("read", { id })).position, body.flat()[0].id);
   await api("position", { id, position: body.flat()[1].id, status: "In progress" });
   assert.equal((await api("read", { id })).position, body.flat()[1].id);
+  // A device that opened the reading before it was reset keeps out.
+  const { opened } = await api("read", { id });
+  await new Promise((done) => setTimeout(done, 5));
+  await api("status", { id, status: "Unread" });
+  const now = await api("read", { id });
+  const place = (at, more) =>
+    api("position", { id, position: body.flat()[at].id, status: "In progress", ...more });
+  const ids = body.flat().map((s) => s.id);
+  const at = async () => ids.indexOf((await api("read", { id })).position);
+  await place(1, { opened });
+  assert.equal(await at(), 0);
+  // Places from one tab count in the order they were sent.
+  await place(2, { opened: now.opened, tab: "a", turn: 2 });
+  await place(1, { opened: now.opened, tab: "a", turn: 1 });
+  assert.equal(await at(), 2);
 });
 test("a job whose reading was replaced by a backup is not listed", async () => {
   const db = new DatabaseSync(join(tmp, "volume", "reader.sqlite"));
@@ -796,4 +815,6 @@ test("还给 is only huán when something is returned", () => {
   assert.equal(py("妈妈还给他买了一件衣服。"), "hái");
   assert.equal(py("请把书还给我。"), "huán");
   assert.equal(py("我明天还给你。"), "huán");
+  assert.equal(py("请尽快还给他们。"), "huán");
+  assert.equal(py("他还给我们写了一封信。"), "hái");
 });

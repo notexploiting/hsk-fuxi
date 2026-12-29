@@ -382,6 +382,8 @@ async function slowConnection(browser) {
     }),
   );
 
+  await call("status", { id: song.id, status: song.status });
+
   // Leaving at once after scrolling keeps the place. Finishing resets it.
   await call("position", { id, position: ids[0] });
   await open("Page");
@@ -398,6 +400,35 @@ async function slowConnection(browser) {
   await page.waitForTimeout(200);
   const kept = await saved();
   assert.ok(Math.abs(kept - middle) <= 2, `Kept ${kept}, not ${middle}`);
+  // Opening the reading again at once shows the new place, not the last one.
+  await open("Page");
+  await page.route("**/api/position", async (route) => {
+    await new Promise((done) => setTimeout(done, 400));
+    await route.continue();
+  });
+  await scrollTo(5);
+  await page.waitForTimeout(100);
+  await button("Back to library").click();
+  await page.locator(".continue").click();
+  await page.locator(".word").first().waitFor();
+  assert.ok(Math.abs((await saved()) - 5) <= 2);
+  assert.ok(await page.evaluate(() => window.scrollY > 100));
+  await normal("position");
+  // Closing the tab keeps the last place while an earlier one is being saved.
+  await delayFirst("position", 1500);
+  await scrollTo(middle);
+  await page.waitForTimeout(900);
+  await scrollTo(middle + 8);
+  await page.waitForTimeout(100);
+  await page.evaluate(() => {
+    Object.defineProperty(document, "hidden", { value: true, configurable: true });
+    document.dispatchEvent(new Event("visibilitychange"));
+  });
+  await page.waitForTimeout(100);
+  await page.goto("about:blank");
+  await page.goto(home);
+  assert.ok((await saved()) >= middle + 5);
+  await normal("position");
   await open("Page");
   await scrollTo(ids.length - 1);
   await page.waitForTimeout(100);
@@ -405,6 +436,45 @@ async function slowConnection(browser) {
   await page.getByText("已读").waitFor();
   await page.waitForTimeout(1200);
   assert.equal(await saved(), 0);
+
+  // Finishing stops the sound, which would save its place again. A word of the
+  // finished reading does not open over the next one.
+  await call("status", { id, status: "Unread" });
+  await open("Study");
+  await page.route("**/api/speech", (route) =>
+    route.fulfill({ contentType: "audio/wav", body: silence() }).catch(() => {}),
+  );
+  await button("Play reading").click();
+  await page.locator("#player .count").waitFor();
+  await button("Mark as read").click();
+  await button("Next reading").waitFor();
+  assert.equal(await page.locator("#player").isVisible(), false);
+  await page.waitForTimeout(300);
+  assert.equal(await saved(), 0);
+  await delayFirst("word", 600);
+  await page.locator(".token").first().click();
+  await button("Next reading").click();
+  await button("Mark as read").waitFor();
+  await page.waitForTimeout(700);
+  assert.equal(await page.locator("dialog").isVisible(), false);
+  await normal("word");
+  const following = await page.evaluate(() => location.hash.split("/").pop());
+  await call("status", { id: following, status: "Unread" });
+  await normal("speech");
+
+  // A model belongs to the provider on screen, also while that is being saved.
+  await button("Back to library").click();
+  await button("Settings").click();
+  await page.getByText("AI services").click();
+  await delayFirst("save", 500);
+  await page.getByRole("combobox", { name: "Provider" }).focus();
+  await page.getByRole("combobox", { name: "Provider" }).selectOption("OpenAI");
+  assert.ok(await button("Save model").isDisabled());
+  await button("Save key").waitFor();
+  await page.waitForFunction(() =>
+    document.activeElement.classList.contains("provider"),
+  );
+  await normal("save");
 
   // While the next sentence loads, Resume does not repeat the last one.
   await call("status", { id, status: "Unread" });

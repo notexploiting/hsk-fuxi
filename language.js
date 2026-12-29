@@ -24,7 +24,7 @@ export function membership(rows) {
 function isReturn(before, after) {
   if (/^还[书车钱债]/.test(after)) return true;
   if (!after.startsWith("还给")) return false;
-  const doneFor = /^还给[你您我他她它]们?(?![的了吧吗呢啊呀就])\p{Script=Han}/u;
+  const doneFor = /^还给[你您我他她它]们?(?![们的了吧吗呢啊呀就])\p{Script=Han}/u;
   return /把[^，。！？；]*$/.test(before) || !doneFor.test(after);
 }
 const segmenter = new Intl.Segmenter("zh-CN", { granularity: "word" });

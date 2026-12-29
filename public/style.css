@@ -459,13 +459,23 @@ main {
   align-items: center;
   gap: 10px;
 }
-/* On the narrowest phones the choices need the whole width. */
-@media (max-width: 359px) {
+.levels label {
+  flex: 1 1 0;
+  min-width: 44px;
+}
+/* On small phones the choices need the whole width. */
+@media (max-width: 389px) {
   .levels {
     flex-basis: 100%;
     flex-direction: column;
     align-items: stretch;
     gap: 4px;
+  }
+}
+@media (max-width: 345px) {
+  .levels .segments {
+    margin-inline: -10px;
+    padding: 0;
   }
 }
 .find {
