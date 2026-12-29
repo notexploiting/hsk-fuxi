@@ -8,5 +8,10 @@
     "file": "recordings-4.tar",
     "size": 13680128,
     "sha256": "5ad7d50e3c971f26ef23c3887af034ea9f1681a8cfcd61a753f58cc23628e361"
+  },
+  {
+    "file": "recordings-5.tar",
+    "size": 392704,
+    "sha256": "446e3ff965cc383d158e64be439c6df93c4d2d0ded1a87e7a7e47f8b4e0d4ca3"
   }
 ]
