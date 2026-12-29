@@ -42,9 +42,10 @@ def wrong_tones(job, heard):
         return False
     wanted = [tone_of(s) for s in job["syllables"]]
     got = [tone_of(s) for s in lazy_pinyin(heard, style=Style.TONE)]
-    # A neutral tone has no certain pitch, and a third tone changes before another.
-    same = lambda a, b: a == b or 5 in (a, b) or {a, b} == {2, 3}
-    return len(got) == len(wanted) and not all(map(same, wanted, got))
+    # A neutral tone has no certain pitch, and a third tone rises before another.
+    after = wanted[1:] + [0]
+    same = lambda a, b, c: a == b or 5 in (a, b) or ({a, b} == {2, 3} and c == 3)
+    return len(got) == len(wanted) and not all(map(same, wanted, got, after))
 
 
 def last_syllable(audio):
@@ -72,7 +73,7 @@ def difference(job, heard):
         heard = re.sub("[Bb]", "逼", re.sub("[Pp]", "批", heard))
         got = sounds(heard)
         # Hearing 色 does not show that it was read shǎi and not sè.
-        if not job.get("ending") and job["word"] in job["say"] and job["word"] in heard:
+        if len(got) == 1 and not job.get("ending") and job["word"] in job["say"] and job["word"] in heard:
             got = [usual_sound(job["word"])]
         return int(len(got) != 1 or wanted not in got[0]), 1
     said = job["say"]
@@ -269,6 +270,8 @@ def main():
                 usable = good or (wrong <= .1 if kind == "sentence" else wrong == 0 and fit > -2)
                 # A take too far from the pace is broken, and set_pace cannot correct it.
                 usable = usable and away <= PACE_LIMIT * PACE_GOOD
+                # Nor is a word with other tones or a gap.
+                usable = usable and not wrong_tones(j, h) and (kind == "sentence" or not has_gap(w))
                 if usable:
                     files.submit(write, f"{out}/{j['file']}", w, kind == "sentence").add_done_callback(
                         lambda f: f.exception() and print("write failed", f.exception(), flush=True))

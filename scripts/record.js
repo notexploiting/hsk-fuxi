@@ -138,6 +138,13 @@ export function phraseTimes(zh, words, speaker) {
   // The last syllable before a pause is longer.
   return times.map((t) => round(t + 0.15));
 }
+// The dictionary writes some words without spaces, such as bùyǔ for 不予.
+function syllablesOf(w, py) {
+  const syllables = py.trim().split(/\s+/);
+  if (syllables.length >= [...w].length) return syllables;
+  const all = pinyin(w, { type: "array" });
+  return /r5?$/.test(py) ? [...all.slice(0, -1), "r"] : all;
+}
 // A word by itself is said a little slower than in a sentence.
 export const wordTime = (py) =>
   round(py.trim().split(/\s+/).reduce((sum, s) => sum + syllableTime(s), 0.3));
@@ -182,8 +189,8 @@ export function wordJobs(pairs) {
       word: w,
       ending: w + " " + plainPinyin(alone) in endings,
       py: plainPinyin(alone),
-      syllables: alone.trim().split(/\s+/),
-      phrases: [wordTime(alone)],
+      syllables: syllablesOf(w, alone),
+      phrases: [wordTime(syllablesOf(w, alone).join(" "))],
       voice: voices.word,
       style: one
         ? "用标准普通话，清楚、平稳地读出这个字，语速适中。"

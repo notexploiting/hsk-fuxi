@@ -134,14 +134,8 @@ function saveWord({ run }, x, insert = "insert") {
   check(x.w);
   run(insert + " into saved values(?,?,?,?,?)", ...values);
 }
-// When each reading was last finished or reset, and which place came last from
-// a tab. After a restart, the status alone tells whether a place is out of date.
-const places = new Map();
-function lastPlace(...key) {
-  const k = key.join(" ");
-  if (!places.has(k)) places.set(k, { reset: 0 });
-  return places.get(k);
-}
+// The last place each open tab saved in a reading.
+const turns = new Map();
 // Settings a person may not change are skipped, so that a backup from another
 // installation can still be restored.
 function restore(store, user, data) {
@@ -209,6 +203,8 @@ function restore(store, user, data) {
     // An older backup does not have readings that were added since. Add them
     // here, so that a failure undoes the whole restore.
     store.updateLibrary((write) => write());
+    // Places from readings opened before this belong to the old data.
+    run("insert or replace into resets select id,? from readings", Date.now());
   });
 }
 // The person's own settings with the owner's provider choices.
@@ -358,11 +354,19 @@ async function api(action, b, user) {
         // Another device has since finished or reset the reading. This place
         // belongs to the reading as it was.
         if (b.status !== undefined && b.status !== r.status) break;
-        const last = lastPlace(user.id, b.id);
-        if (b.opened < last.reset) break;
+        const reset = one("select time from resets where id=?", b.id)?.time;
+        if (b.opened < reset) break;
         // Requests from one tab can arrive in another order than they were sent.
-        if (b.tab !== undefined && b.tab === last.tab && b.turn < last.turn) break;
-        Object.assign(last, { tab: b.tab, turn: b.turn });
+        if (b.tab !== undefined) {
+          check(typeof b.tab === "string" && b.tab.length <= 20);
+          check(Number.isSafeInteger(b.turn));
+          const key = [user.id, b.id, b.tab].join(" ");
+          if (b.turn < turns.get(key)) break;
+          // Forget the tabs that have been quiet the longest.
+          turns.delete(key);
+          turns.set(key, b.turn);
+          if (turns.size > 1000) turns.delete(turns.keys().next().value);
+        }
         run(
           "update readings set position=?,updated=? where id=?",
           b.position,
@@ -385,8 +389,8 @@ async function api(action, b, user) {
             b.status === "In progress" ? r.position : body[0][0].id,
             b.id,
           );
+          run("insert or replace into resets values(?,?)", b.id, Date.now());
         });
-        lastPlace(user.id, b.id).reset = Date.now();
         return { opened: Date.now() };
       }
       if (r.status === "Unread") r.status = "In progress";

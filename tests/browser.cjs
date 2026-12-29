@@ -411,9 +411,19 @@ async function slowConnection(browser) {
   await button("Back to library").click();
   await page.locator(".continue").click();
   await page.locator(".word").first().waitFor();
+  await page.waitForTimeout(500);
   assert.ok(Math.abs((await saved()) - 5) <= 2);
   assert.ok(await page.evaluate(() => window.scrollY > 100));
   await normal("position");
+  // A place that is never saved does not keep other readings from opening.
+  await page.route("**/api/position", () => {});
+  await scrollTo(9);
+  await page.waitForTimeout(100);
+  await button("Back to library").click();
+  await page.locator(".item .open").first().click();
+  await page.locator(".word").first().waitFor();
+  await normal("position");
+  await open("Page");
   // Closing the tab keeps the last place while an earlier one is being saved.
   await delayFirst("position", 1500);
   await scrollTo(middle);
@@ -446,8 +456,11 @@ async function slowConnection(browser) {
   );
   await button("Play reading").click();
   await page.locator("#player .count").waitFor();
+  await delayFirst("status", 400);
   await button("Mark as read").click();
+  await button("Play reading").click();
   await button("Next reading").waitFor();
+  await normal("status");
   assert.equal(await page.locator("#player").isVisible(), false);
   await page.waitForTimeout(300);
   assert.equal(await saved(), 0);
@@ -470,10 +483,17 @@ async function slowConnection(browser) {
   await page.getByRole("combobox", { name: "Provider" }).focus();
   await page.getByRole("combobox", { name: "Provider" }).selectOption("OpenAI");
   assert.ok(await button("Save model").isDisabled());
+  // Also after leaving Settings and coming back.
+  await button("Library").click();
+  await button("Settings").click();
+  await button("Save model").waitFor();
+  assert.ok(await button("Save model").isDisabled());
   await button("Save key").waitFor();
-  await page.waitForFunction(() =>
-    document.activeElement.classList.contains("provider"),
+  assert.equal(
+    await page.getByRole("combobox", { name: "Provider" }).inputValue(),
+    "OpenAI",
   );
+  assert.ok(await button("Save model").isEnabled());
   await normal("save");
 
   // While the next sentence loads, Resume does not repeat the last one.

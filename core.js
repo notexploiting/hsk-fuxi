@@ -150,6 +150,9 @@ PRAGMA user_version=1`);
   db.exec(
     "CREATE TABLE IF NOT EXISTS saved(w TEXT PRIMARY KEY,py TEXT,en TEXT,zh TEXT,translation TEXT)",
   );
+  // When each reading was last finished or reset. Older releases ignore this
+  // table, and backups leave it out.
+  db.exec("CREATE TABLE IF NOT EXISTS resets(id TEXT PRIMARY KEY,time INTEGER)");
   // Readings from an older release or an older backup have no kind yet.
   function fillKinds() {
     for (const { id, body } of all("select id,body from readings where kind is null")) {

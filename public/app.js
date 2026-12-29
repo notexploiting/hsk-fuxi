@@ -207,7 +207,8 @@ function closeLater() {
   };
 }
 // A short list of choices, all visible.
-function segments(values, value, change, label) {
+function segments(values, value, use, label) {
+  let changes = 0;
   const box = el("div", "segments"),
     group = "group" + ++groups;
   box.setAttribute("role", "radiogroup");
@@ -218,16 +219,20 @@ function segments(values, value, change, label) {
     radio.name = group;
     radio.checked = key === value;
     radio.setAttribute("aria-label", t(name));
-    radio.onchange = () =>
-      attempt(async () => {
+    radio.onchange = () => {
+      const change = ++changes;
+      return attempt(async () => {
         try {
-          await change(key);
+          await use(key);
           value = key;
         } catch (err) {
-          radios.forEach((x, i) => (x.checked = values[i][0] === value));
+          // A later choice may still be saved.
+          if (change === changes)
+            radios.forEach((x, i) => (x.checked = values[i][0] === value));
           throw err;
         }
       });
+    };
     box.append(el("label", "", radio, el("span", "", t(text))));
     return radio;
   });
@@ -235,6 +240,7 @@ function segments(values, value, change, label) {
 }
 // The subject tells apart controls that repeat in a list.
 function select(values, value, change, label, subject) {
+  let changes = 0;
   const e = el("select");
   e.setAttribute(
     "aria-label",
@@ -249,13 +255,14 @@ function select(values, value, change, label, subject) {
   e.value = value;
   e.onchange = () =>
     attempt(async () => {
-      const chosen = e.value;
+      const chosen = e.value,
+        latest = ++changes;
       try {
         await change(chosen);
         value = chosen;
       } catch (err) {
-        // The choice was not saved, so do not show it.
-        if (e.value === chosen) e.value = value;
+        // The choice was not saved, so do not show it. A later one may be.
+        if (latest === changes) e.value = value;
         throw err;
       }
     });
@@ -705,6 +712,7 @@ function readingRow(x) {
       async (status) => {
         const v = visit;
         await api("status", { id: x.id, status });
+        unsaved.delete(x.id);
         if (v === visit) await render();
       },
       "Reading status",
@@ -829,12 +837,17 @@ async function openRead(id) {
   if (page === "Library" && !r) libraryScroll = window.scrollY;
   clearTimeout(searchTimer);
   stop();
-  // A place just saved must arrive before the reading is opened again.
-  await placing;
+  // A place still being saved is newer than the one the server has.
+  const place = unsaved.get(id);
   const next = await api("read", { id });
   if (v !== visit) return;
+  if (place) next.position = place;
   clearNotice();
+  // The last reading could be used while this one loaded.
+  dialogs++;
   if (dialog.open) dialog.close();
+  closeGloss();
+  stop();
   r = next;
   active = r.position;
   reveals = new Set();
@@ -863,24 +876,28 @@ function scrollActive() {
 // The server uses the turn to ignore an earlier place that arrives late. They
 // are sent without waiting, because the page may be about to close.
 const tab = Math.random().toString(36).slice(2);
-let turn = 0,
-  placing = Promise.resolve();
+let turn = 0;
+const unsaved = new Map();
 async function position(s) {
   if (!r) return;
   active = s.id;
   document.querySelector(".current")?.classList.remove("current");
   document.getElementById(active)?.classList.add("current");
   const { id, status, opened } = r;
-  const saved = api("position", {
-    id,
-    position: active,
-    status,
-    opened,
-    tab,
-    turn: ++turn,
-  });
-  placing = Promise.allSettled([placing, saved]);
-  await saved;
+  const place = active;
+  unsaved.set(id, place);
+  try {
+    await api("position", {
+      id,
+      position: place,
+      status,
+      opened,
+      tab,
+      turn: ++turn,
+    });
+  } finally {
+    if (unsaved.get(id) === place) unsaved.delete(id);
+  }
 }
 async function pref(k, v) {
   const before = r;
@@ -1050,9 +1067,12 @@ function drawReader() {
                 finished,
                 await api("status", { id: finished.id, status: "Read" }),
               );
+              unsaved.delete(finished.id);
               finishedReading = true;
               finished.status = "Read";
               if (r !== finished) return;
+              // It may have been started again while this was saved.
+              stop();
               drawReader();
               $(".ending").scrollIntoView({ block: "nearest" });
               notice("Read");
@@ -1198,6 +1218,8 @@ async function finish() {
       finished,
       await api("status", { id: finished.id, status: "Read" }),
     );
+  unsaved.delete(finished.id);
+  if (r === finished) stop();
   finished.status = "Read";
   finished.finished = first;
   const { rows } = await api("library", {
@@ -1301,7 +1323,7 @@ async function gloss(target, token, s) {
     if (target.classList.contains("selected")) closeGloss();
     throw err;
   });
-  if (!target.classList.contains("selected")) return;
+  if (!target.isConnected || !target.classList.contains("selected")) return;
   const [form] = likelyFirst(x.forms, token.py);
   const found = inSentence(token, s);
   const common = form && withColon("Common meanings") + commonMeaning(form);
@@ -1727,7 +1749,11 @@ const deviceVoices = () =>
 const otherTabs = window.BroadcastChannel && new BroadcastChannel("luludu.sound");
 if (otherTabs)
   otherTabs.onmessage = () => {
-    if (reading && !paused) pause();
+    if (reading) return paused || pause();
+    // A word ends. The reading it interrupted can still be resumed.
+    const before = interrupted;
+    halt();
+    interrupted = before;
   };
 // A call or another app can pause the sound. Show that it can be resumed.
 player.addEventListener("pause", () => {
@@ -1941,6 +1967,7 @@ async function play(sentences, start) {
   await at(start);
 }
 const preview = "今天天气很好，我们一起去公园吧。";
+let providerChanging = false;
 async function settings() {
   const v = ++visit;
   const group = (name, ...kids) =>
@@ -1952,13 +1979,13 @@ async function settings() {
     );
   // The other fields belong to the provider, so they wait until it is saved.
   async function changeProvider(provider) {
-    const fields = providers.closest("fieldset");
-    fields.disabled = true;
+    providerChanging = true;
+    providers.closest("fieldset").disabled = true;
     try {
       await save({ provider });
-      if (page === "Settings") await render();
     } finally {
-      fields.disabled = false;
+      providerChanging = false;
+      if (page === "Settings") await render();
       if (document.activeElement === document.body) $(".provider")?.focus();
     }
   }
@@ -2093,6 +2120,7 @@ async function settings() {
       discovery,
     ),
   );
+  services.querySelector("fieldset").disabled = providerChanging;
   services.open = servicesOpen;
   services.ontoggle = () => (servicesOpen = services.open);
   const sections = [

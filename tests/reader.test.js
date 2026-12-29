@@ -769,6 +769,16 @@ test("a late place from another device does not move a finished reading", async 
   await place(2, { opened: now.opened, tab: "a", turn: 2 });
   await place(1, { opened: now.opened, tab: "a", turn: 1 });
   assert.equal(await at(), 2);
+  // Also when another tab has saved a place in between.
+  await place(1, { opened: now.opened, tab: "b", turn: 1 });
+  await place(2, { opened: now.opened, tab: "a", turn: 1 });
+  assert.equal(await at(), 1);
+  // Restored data is not changed by a reading opened before.
+  const kept = await api("backup");
+  await new Promise((done) => setTimeout(done, 5));
+  await api("restore", kept);
+  await place(0, { opened: now.opened, tab: "a", turn: 3 });
+  assert.equal(await at(), 1);
 });
 test("a job whose reading was replaced by a backup is not listed", async () => {
   const db = new DatabaseSync(join(tmp, "volume", "reader.sqlite"));
