@@ -103,6 +103,7 @@ before(async () => {
     "recordings.js",
     "server.js",
     "data",
+    "public",
     "package.json",
   ])
     cpSync(resolve(f), join(app, f), { recursive: true });
@@ -137,6 +138,21 @@ after(async () => {
   }
   await new Promise((r) => mock.close(r));
   rmSync(tmp, { recursive: true, force: true });
+});
+test("a new version gives every image a new address", async () => {
+  const { version } = JSON.parse(readFileSync("package.json", "utf8"));
+  let count = 0;
+  for (const page of ["/", "/style.css", "/manifest.webmanifest"]) {
+    const text = await (await fetch(url + page)).text();
+    for (const [address] of text.matchAll(/\/[\w-]+\.(svg|png|webp)[^"]*/g)) {
+      assert.ok(address.endsWith("?v=" + version), page + " has " + address);
+      const res = await fetch(url + address);
+      assert.equal(res.status, 200, address);
+      assert.match(res.headers.get("content-type"), /^image\//);
+      count++;
+    }
+  }
+  assert.equal(count, 6);
 });
 test("manifest counts, definitions, stable written forms, tone and English search", async () => {
   const rows = editions["2.0"];

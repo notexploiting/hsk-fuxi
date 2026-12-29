@@ -646,8 +646,10 @@ const server = http
         res.end("ok");
         return;
       }
-      if (req.method === "GET" && Object.hasOwn(files, req.url)) {
-        const [file, type] = files[req.url];
+      // Image addresses end in ?v= and the version, so a browser fetches them again after an upgrade.
+      const path = req.url.split("?")[0];
+      if (req.method === "GET" && Object.hasOwn(files, path)) {
+        const [file, type] = files[path];
         res.setHeader("Content-Type", type.startsWith("text/") ? type + "; charset=utf-8" : type);
         if (type.startsWith("image/")) res.setHeader("Cache-Control", "public, max-age=86400");
         res.end(readFileSync(new URL("./public/" + file, import.meta.url)));
