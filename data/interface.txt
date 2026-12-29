@@ -91,6 +91,7 @@ Restore backup|恢复备份
 Choose a backup file|请选择备份文件
 Replace readings and progress with this backup?|用此备份替换文章和学习进度吗？
 Restore|恢复
+Backup restored|已恢复备份
 Install a Mandarin speech voice in device settings.|请在设备设置中安装普通话语音。
 Playback failed|播放失败
 Queued|排队中

@@ -199,6 +199,8 @@ h2:focus,
   text-underline-offset: 3px;
 }
 select {
+  /* Safari ignores the minimum height. */
+  height: 44px;
   max-width: 100%;
   padding-right: 8px;
   text-overflow: ellipsis;
@@ -487,8 +489,12 @@ main {
   top: 10px;
   left: 10px;
 }
+#filters > select {
+  height: auto;
+}
 .find input {
   width: 100%;
+  height: 100%;
   padding-left: 42px;
 }
 .find input::-webkit-search-cancel-button {
@@ -994,6 +1000,9 @@ dialog::backdrop {
   align-items: center;
   justify-content: space-between;
   gap: 12px;
+}
+#panel > label input {
+  min-width: 0;
 }
 .option {
   display: grid;

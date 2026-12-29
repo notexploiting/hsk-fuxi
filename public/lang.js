@@ -371,6 +371,10 @@ export const strings={
     "恢复",
     5
   ],
+  "Backup restored": [
+    "已恢复备份",
+    7
+  ],
   "Install a Mandarin speech voice in device settings.": [
     "请在设备设置中安装普通话语音。",
     7

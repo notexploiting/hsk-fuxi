@@ -1054,6 +1054,7 @@ function drawReader() {
               finished.status = "Read";
               if (r !== finished) return;
               drawReader();
+              $(".ending").scrollIntoView({ block: "nearest" });
               notice("Read");
             },
             "primary",
@@ -1309,6 +1310,8 @@ async function gloss(target, token, s) {
   english.hidden = true;
   const translation = labelled("translate", "Translate", () => {
     english.hidden = !english.hidden;
+    // On a low screen the end of the note is out of view.
+    if (!english.hidden) box.scrollTop = box.scrollHeight;
     translation.setAttribute("aria-pressed", String(!english.hidden));
     uncover();
   });
@@ -2132,6 +2135,7 @@ async function settings() {
               await api("restore", data);
               close();
               await init();
+              notice("Backup restored");
             },
             "danger",
           ),
@@ -2172,12 +2176,15 @@ function fileButton(label, accept, name, use) {
 }
 function importAnki(group) {
   const label = "Choose a text file exported from Anki";
+  // The minus sign must stay with the search term.
+  const steps = t(
+    "In Anki, open Browse and search for your deck with -is:new, which leaves out cards you have not studied. Select all the cards, then choose Notes → Export Notes and Notes in Plain Text.",
+  )
+    .split(/(-is:new)/)
+    .map((part) => (part === "-is:new" ? el("span", "group", part) : part));
   return group(
     "Import known words from Anki",
-    head(
-      "p",
-      "In Anki, open Browse and search for your deck with -is:new, which leaves out cards you have not studied. Select all the cards, then choose Notes → Export Notes and Notes in Plain Text.",
-    ),
+    el("p", "", ...steps),
     fileButton(label, ".txt", "Anki file", async (text, wanted) => {
       const x = await api("importAnki", { text });
       if (!wanted()) return;
