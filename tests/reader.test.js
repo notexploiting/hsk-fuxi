@@ -690,6 +690,36 @@ test("restoring an older backup keeps newer library readings", async () => {
     backup.readings.length,
   );
 });
+test("repairing an older pack keeps the corrections of a newer one", async () => {
+  const folder = join(tmp, "repair");
+  mkdirSync(folder);
+  const make = (name, sound) => {
+    writeFileSync(join(folder, "same.m4a"), sound);
+    spawnSync("tar", ["-cf", join(folder, name), "-C", folder, "same.m4a"]);
+    const bytes = readFileSync(join(folder, name));
+    return {
+      file: name,
+      size: bytes.length,
+      sha256: createHash("sha256").update(bytes).digest("hex"),
+    };
+  };
+  const files = http.createServer((req, res) =>
+    res.end(readFileSync(join(folder, req.url.slice(1)))),
+  );
+  const made = [make("old.tar", "first"), make("new.tar", "corrected")];
+  process.env.RECORDINGS_URL = `http://127.0.0.1:${await port(files)}`;
+  const saved = packs.splice(0, packs.length, ...made);
+  try {
+    await downloadRecordings();
+    rmSync(join(recordingsDir, "old.tar.txt"));
+    await downloadRecordings();
+    assert.equal(String(recording("same.m4a")), "corrected");
+  } finally {
+    packs.splice(0, packs.length, ...saved);
+    delete process.env.RECORDINGS_URL;
+    files.close();
+  }
+});
 test("还给 is only huán when something is returned", () => {
   const py = (s) => tokenize(s).find((t) => t.w.startsWith("还")).py.slice(0, 4);
   assert.equal(py("他还给我写了一封信。"), "hái");
