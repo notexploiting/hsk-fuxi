@@ -387,11 +387,6 @@ main {
     padding: 0 16px calc(90px + env(safe-area-inset-bottom));
   }
 }
-@media (prefers-color-scheme: dark) {
-  .brand img {
-    filter: invert(1);
-  }
-}
 
 /* Lists */
 .generate {
