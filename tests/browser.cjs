@@ -360,6 +360,28 @@ async function slowConnection(browser) {
   await page.locator("#gloss strong").waitFor();
   await normal("position");
 
+  // The player stays in reach below the note about a word.
+  await button("Play reading").click();
+  await page.locator("#player .count").waitFor();
+  await page.locator(".word").nth(4).click();
+  await page.locator("#gloss strong").waitFor();
+  await page.waitForTimeout(250);
+  const note = await page.locator("#gloss").boundingBox();
+  const player = await page.locator("#player").boundingBox();
+  assert.ok(note.y + note.height <= player.y + 1);
+  await button("Stop").click();
+  // Each line of a song starts on its own line.
+  const [song] = (await call("library", { ...all, kind: "Songs", level: 0 })).rows;
+  await page.goto("about:blank");
+  await page.goto(home + "/#read/" + song.id);
+  await page.locator(".song .line").first().waitFor();
+  assert.ok(
+    await page.evaluate(() => {
+      const [a, b] = document.querySelectorAll(".song .line");
+      return b.getBoundingClientRect().top >= a.getBoundingClientRect().bottom - 1;
+    }),
+  );
+
   // Leaving at once after scrolling keeps the place. Finishing resets it.
   await call("position", { id, position: ids[0] });
   await open("Page");
@@ -776,6 +798,8 @@ async function slowConnection(browser) {
     );
     await button("Mark as read").click();
     await page.getByText("HSK 3 · Read").waitFor();
+    assert.equal(await button("Mark as read").count(), 0);
+    await button("Next reading").waitFor();
     await button("Back to library").click();
     await page.locator(".lulu.finished").waitFor();
     await button("Vocabulary").click();
@@ -788,6 +812,13 @@ async function slowConnection(browser) {
     const cards = readFileSync(await download.path(), "utf8");
     assert.match(cards, /^闻\twén<br>to smell<br>.*闻起来很香.*<br>.+$/m);
     await button("Settings").click();
+    await page.locator('input[aria-label="Restore backup"]').setInputFiles({
+      name: "other.json",
+      mimeType: "application/json",
+      buffer: Buffer.from('{"hello":1}'),
+    });
+    await page.getByText("Choose a backup file").waitFor();
+    assert.equal(await page.locator("dialog").isVisible(), false);
     await page.locator('input[aria-label="Anki file"]').setInputFiles({
       name: "deck.txt",
       mimeType: "text/plain",

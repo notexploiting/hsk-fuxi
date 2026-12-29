@@ -45,7 +45,9 @@ function el(tag, cls, ...kids) {
   return e;
 }
 const row = (...kids) => el("div", "row", ...kids),
-  head = (tag, s) => el(tag, "", t(s));
+  head = (tag, s) => el(tag, "", t(s)),
+  // Chinese labels take a Chinese colon.
+  withColon = (s) => t(s) + (/\p{Script=Han}$/u.test(t(s)) ? "：" : ": ");
 // Runs an action now and shows its error, if any.
 async function attempt(fn) {
   try {
@@ -398,6 +400,7 @@ function show(s) {
   savePlaceNow();
   leavePage();
   clearTimeout(searchTimer);
+  clearNotice();
   // A word still being looked up must not open over the next screen.
   dialogs++;
   if (dialog.open) dialog.close();
@@ -481,6 +484,8 @@ function filters(kind) {
     kind === "Library" ? "Search title or text" : "Hanzi, pinyin or English",
     "search",
   );
+  // The full label does not fit on a phone.
+  q.placeholder = t("Search");
   q.enterKeyHint = "search";
   const apply = () => {
     clearTimeout(searchTimer);
@@ -725,18 +730,11 @@ async function updateJobs(box) {
   const summary = el(
     "details",
     "",
-    el(
-      "summary",
-      "",
-      t("Generation history") +
-        " · " +
-        jobs.filter((j) => j.status === "Saved").length +
-        " " +
-        t("Saved"),
-    ),
+    head("summary", "Generation history"),
   );
   summary.open = before ?? jobs.some((j) => j.status !== "Saved");
   box.append(summary);
+  const cancellable = new Set();
   for (const [index, j] of jobs.entries()) {
     const line = row(el("small", "", String(index + 1) + ". " + t(j.status)));
     if (j.status === "Saved") line.append(btn(j.title, () => openRead(j.id)));
@@ -753,13 +751,16 @@ async function updateJobs(box) {
             )
           : "",
       );
-    else
+    else if (!cancellable.has(j.batch)) {
+      // One button stops all readings of a batch, so show it once.
+      cancellable.add(j.batch);
       line.append(
         btn("Cancel batch", async () => {
           await api("cancel", { batch: j.batch });
           await updateJobs(box);
         }),
       );
+    }
     summary.append(line);
   }
   if (jobs.some((j) => ["Generating", "Queued"].includes(j.status))) {
@@ -796,22 +797,26 @@ function generate() {
     field("Quantity", qty),
     field("Length", length),
     field("Optional topic", topic),
-    btn(
-      "Generate",
-      async () => {
-        const close = closeLater();
-        await api("generate", {
-          level: +level.value,
-          quantity: +qty.value,
-          topic: topic.value,
-          length: +length.value,
-        });
-        close();
-        if (page !== "Library" || r) return;
-        showJobs = true;
-        await render();
-      },
-      "primary",
+    el(
+      "div",
+      "sheet-actions",
+      btn(
+        "Generate",
+        async () => {
+          const close = closeLater();
+          await api("generate", {
+            level: +level.value,
+            quantity: +qty.value,
+            topic: topic.value,
+            length: +length.value,
+          });
+          close();
+          if (page !== "Library" || r) return;
+          showJobs = true;
+          await render();
+        },
+        "primary",
+      ),
     ),
   );
 }
@@ -1011,20 +1016,27 @@ function drawReader() {
         ...r.notes.map((note) => el("p", "", note.zh + " · " + note.en)),
       ),
     );
+  const read = r.status === "Read";
   main.append(
-    (r.status === "Read" && lulu("finished", true)) || "",
-    btn(
-      "Mark as read",
-      async () => {
-        const finished = r;
-        await api("status", { id: finished.id, status: "Read" });
-        finishedReading = true;
-        finished.status = "Read";
-        if (r !== finished) return;
-        drawReader();
-        notice("Read");
-      },
-      "primary",
+    el(
+      "div",
+      "ending row",
+      read ? lulu("finished", true) : null,
+      read
+        ? btn("Next reading", finish)
+        : btn(
+            "Mark as read",
+            async () => {
+              const finished = r;
+              await api("status", { id: finished.id, status: "Read" });
+              finishedReading = true;
+              finished.status = "Read";
+              if (r !== finished) return;
+              drawReader();
+              notice("Read");
+            },
+            "primary",
+          ),
     ),
   );
   showPlayer();
@@ -1067,6 +1079,8 @@ function drawPage() {
     ),
   );
   article.lang = "zh-CN";
+  const song = r.kind === "Songs";
+  article.classList.toggle("song", song);
   for (const para of r.body) {
     let block = null,
       open = false;
@@ -1086,6 +1100,7 @@ function drawPage() {
         article.append(block);
       }
       if (s.speaker) block.append(el("span", "speaker", s.speaker + "："));
+      if (song && block.childElementCount) block.append(el("br"));
       const sentence = el("span", "line");
       sentence.id = s.id;
       if (/^[“‘「（《"]/.test(s.zh)) block.append(el("wbr"));
@@ -1178,7 +1193,7 @@ async function finish() {
   );
   ending.lastChild.setAttribute(
     "aria-label",
-    next ? t("Next reading") + ": " + next.title : t("Back to library"),
+    next ? withColon("Next reading") + next.title : t("Back to library"),
   );
   ending.lastChild.focus({ preventScroll: true });
   ending.scrollIntoView({ block: "nearest" });
@@ -1261,7 +1276,7 @@ async function gloss(target, token, s) {
   if (!target.classList.contains("selected")) return;
   const [form] = likelyFirst(x.forms, token.py);
   const found = inSentence(token, s);
-  const common = form && t("Common meanings") + ": " + commonMeaning(form);
+  const common = form && withColon("Common meanings") + commonMeaning(form);
   const box = $("#gloss");
   const english = el("p", "", s.en);
   english.hidden = true;
@@ -1321,7 +1336,9 @@ async function gloss(target, token, s) {
     // The note may still be moving, so measure where it will be.
     const covered =
       target.getBoundingClientRect().bottom -
-      (window.innerHeight - box.offsetHeight);
+      (window.innerHeight -
+        box.offsetHeight -
+        parseFloat(getComputedStyle(box).bottom));
     if (covered > -16) window.scrollBy(0, covered + 16);
   }
   uncover();
@@ -1486,7 +1503,7 @@ async function word(w, context = "", py = "", exposure = true, found = {}) {
         t(s),
         t("Encounters") + " " + (x.encounters || 0),
         x.seen
-          ? t("Last seen") + " " + new Date(x.seen).toLocaleDateString()
+          ? t("Last seen") + " " + new Date(x.seen).toLocaleDateString(document.documentElement.lang)
           : null,
       ]
         .filter(Boolean)
@@ -1537,7 +1554,7 @@ async function character(c, back) {
     row(
       ...x.words.map((x) => {
         const b = btn("", () => word(x.w));
-        b.append(hanzi("span", x.w), " · " + x.level);
+        b.append(hanzi("span", x.w), " · HSK " + x.level);
         return b;
       }),
     ),
@@ -1962,7 +1979,7 @@ async function settings() {
         return o;
       }),
     );
-    notice("Connection successful");
+    notice("Connected. Choose a model under Model ID.");
     model.focus();
   });
   const voices = el("div", "row");
@@ -2053,7 +2070,7 @@ async function settings() {
       "Mandarin audio",
       field("Speed", speedSelector()),
       voices,
-      head("small", "Used when there is no recording."),
+      head("p", "Used when there is no recording."),
       row(
         btn("Preview voice", () => {
           stop();
@@ -2070,9 +2087,8 @@ async function settings() {
         let data;
         try {
           data = JSON.parse(text);
-        } catch {
-          throw Error("Choose a backup file");
-        }
+        } catch {}
+        if (data?.version !== 1) throw Error("Choose a backup file");
         modal(
           head("h2", "Replace readings and progress with this backup?"),
           btn(
@@ -2131,9 +2147,9 @@ function importAnki(group) {
     fileButton(label, ".txt", "Anki file", async (text, wanted) => {
       const x = await api("importAnki", { text });
       if (!wanted()) return;
-      const count = (name, n) => el("p", "", t(name) + ": " + n);
+      const count = (name, n) => el("p", "", withColon(name) + n);
       modal(
-        el("h2", "", t("Words to mark as known") + ": " + x.added),
+        el("h2", "", withColon("Words to mark as known") + x.added),
         ...Object.entries(x.levels).map(([level, n]) =>
           count(level === "0" ? "Outside this edition" : "HSK " + level, n),
         ),
@@ -2209,30 +2225,29 @@ async function users(group) {
         ai.checked = !ai.checked;
         notice(e.message);
       });
-    return row(
+    const remove = () =>
+      modal(
+        el("h2", "", t("Remove this user?") + " · " + person.name),
+        head("p", "Their progress and readings will be deleted."),
+        btn(
+          "Remove",
+          async () => {
+            const close = closeLater();
+            await api("removeUser", { id: person.id });
+            close();
+            if (page === "Settings") await render();
+          },
+          "danger",
+        ),
+      );
+    const line = row(
       el("span", "", person.name),
       field("Can use AI", ai),
       named(btn("Reset password", () => resetPassword(person)), person.name),
-      named(
-        btn("Remove", () =>
-        modal(
-          el("h2", "", t("Remove this person?") + " " + person.name),
-          head("p", "Their progress and readings will be deleted."),
-          btn(
-            "Remove",
-            async () => {
-              const close = closeLater();
-              await api("removeUser", { id: person.id });
-              close();
-              if (page === "Settings") await render();
-            },
-            "danger",
-          ),
-        ),
-      ),
-        person.name,
-      ),
+      named(btn("Remove", remove), person.name),
     );
+    line.classList.add("person");
+    return line;
   });
   return group(
     "Users",

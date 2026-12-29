@@ -85,7 +85,7 @@ function setting({ run }, k, v) {
         !u.hash &&
         u.pathname === "/" &&
         ["http:", "https:"].includes(u.protocol),
-      "Invalid Ollama URL",
+      "Enter an address like http://192.168.1.5:11434",
     );
   }
   run("insert or replace into settings values(?,?)", k, JSON.stringify(v));
@@ -690,7 +690,7 @@ const server = http
       res.end(
         JSON.stringify({
           error:
-            /^(Invalid |Configure |Select |Rate limit|Endpoint |Provider HTTP|Save an |Choose |Reading unavailable|Origin rejected|Finish or cancel|Set a password|Too many attempts|Wrong |Use |Choose |That username|Owner only|AI use|No recording|No dictionary words)/.test(
+            /^(Invalid |Enter |Configure |Select |Rate limit|Endpoint |Provider HTTP|Save an |Choose |Reading unavailable|Origin rejected|Finish or cancel|Set a password|Too many attempts|Wrong |Use |Choose |That username|Owner only|AI use|No recording|No dictionary words)/.test(
               e.message,
             )
               ? e.message

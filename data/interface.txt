@@ -4,6 +4,7 @@ Settings|设置
 Start reading|开始读
 Continue reading|继续读
 Generate readings|生成文章
+Search|查找
 Search title or text|查找标题或正文
 Hanzi, pinyin or English|汉字、拼音或英文
 All levels|所有级别
@@ -16,10 +17,10 @@ Read|已读
 Reading status|阅读状态
 Next|下一页
 Next reading|下一篇
-Remove the saved API key?|删除保存的 接口密钥吗？
+Remove the saved API key?|删除保存的接口密钥吗？
 API key removed|已删除接口密钥
 Previous|上一页
-No matching readings|没有找到文章
+No matching readings|没有找到内容
 Quantity|数量
 Length|长度
 Topic|话题
@@ -30,7 +31,7 @@ Long|长
 Generate|生成
 Choose a model in Settings|请在设置中选择模型
 Close|关闭
-Back to library|回到书架
+Back to library|回到我的书
 Level coverage|级别内词语占比
 Pinyin|拼音
 All words|所有词语
@@ -51,9 +52,9 @@ Outside this edition|本版本未收录
 No dictionary entry|词典未收录
 Play word|听读音
 New|新词
-Known|已掌握
+Known|认识
 Encounters|遇见次数
-Undo known|撤销已掌握
+Undo known|标为不认识
 I know this word|我认识这个词
 I know this character|我认识这个字
 Words containing this character|含这个字的词
@@ -76,7 +77,7 @@ Save model|保存模型
 Save|保存
 Saved|已保存
 Test connection and list models|测试连接并列出模型
-Connection successful|连接成功
+Connected. Choose a model under Model ID.|已连接。请在“模型标识”中选择模型。
 Mandarin audio|普通话语音
 Device voice|设备语音
 Used when there is no recording.|没有录音时使用。
@@ -87,7 +88,7 @@ Preview voice|试听声音
 Learner backup|学习数据备份
 Export backup|导出备份
 Restore backup|恢复备份
-Choose a backup file|请先选择备份文件
+Choose a backup file|请选择备份文件
 Replace readings and progress with this backup?|用此备份替换文章和学习进度吗？
 Restore|恢复
 Install a Mandarin speech voice in device settings.|请在设备设置中安装普通话语音。
@@ -112,7 +113,7 @@ Finish or cancel generation first|请先完成或取消生成任务
 Invalid rating|评分无效
 Unknown action|未知操作
 Invalid provider|服务商无效
-Invalid Ollama URL|Ollama 地址无效
+Enter an address like http://192.168.1.5:11434|请输入地址，例如 http://192.168.1.5:11434
 Generation history|生成记录
 All readings and senses|所有读音和释义
 Last seen|上次遇见
@@ -124,6 +125,7 @@ Too many attempts. Try again later.|尝试次数太多，请稍后再试。
 Set a password on the server first|请先在服务器上设置密码
 Username|用户名
 Wrong username or password|用户名或密码不对
+Wrong current password|当前密码不对
 Account|账号
 Current password|当前密码
 New password|新密码
@@ -135,13 +137,14 @@ Each person has their own settings and progress.|每个人都有自己的设置�
 Can use AI|可以使用 AI
 Reset password|重设密码
 Remove|删除
-Remove this person?|删除这个用户吗？
+Remove this user?|删除这个用户吗？
 Their progress and readings will be deleted.|对方的学习进度和文章会被删除。
 Add user|添加用户
 AI services|AI 服务
 Optional. The library and its recordings work without these.|可以不设置。不用这些服务，也可以阅读文章和听录音。
 Use at least 8 characters|密码至少要有八个字符
 Choose a username|请填写用户名
+Use at most 40 characters|最多四十个字符
 That username is taken|这个用户名已经有人用了
 Owner only|只有管理员可以操作
 AI use is not allowed|无法使用 AI 功能
@@ -176,10 +179,10 @@ In Anki, open Browse and search for your deck with -is:new, which leaves out car
 Choose a text file exported from Anki|请选择从 Anki 导出的文本文件
 No dictionary words found. Choose a text file exported from Anki.|没有找到词典里的词。请选择从 Anki 导出的文本文件。
 Notes without a dictionary word|没有词典词的笔记
-Words to mark as known|要标为已掌握的词
-Already known|早已掌握
+Words to mark as known|要标为认识的词
+Already known|已经认识
 Not in the dictionary|词典未收录
-Mark as known|标为已掌握
+Mark as known|标为认识
 Cannot reach the server|连不上服务器
 Try again|再试一次
 Previous sentence|上一句
@@ -194,6 +197,6 @@ Play|听
 Translate|翻译
 More|更多
 Characters|汉字
-Known words|会的词
+Known words|认识的词
 New words|新词
 View|视图

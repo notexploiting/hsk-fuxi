@@ -758,7 +758,7 @@ test("a job whose reading was replaced by a backup is not listed", async () => {
 });
 test("an Ollama address without http is explained", async () => {
   for (const ollama of ["127.0.0.1:11434", "http://127.0.0.1:11434/api"])
-    await assert.rejects(api("save", { ollama }), /Invalid Ollama URL/);
+    await assert.rejects(api("save", { ollama }), /Enter an address like/);
 });
 test("repairing an older pack keeps the corrections of a newer one", async () => {
   const folder = join(tmp, "repair");

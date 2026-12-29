@@ -1,6 +1,6 @@
 # LuluDu · 鹿鹿读
 
-A self-hosted Mandarin guided reader for simplified Chinese. It starts with a library of original bilingual readings, an offline dictionary and 5,000 HSK 2.0 vocabulary entries. Choose HSK 3 in Library and open **吃饭了吗？**. Tap any word to see its pronunciation and meanings. The default interface is English.
+A self-hosted Mandarin guided reader for simplified Chinese. It starts with a library of original bilingual readings, an offline dictionary and 5,000 HSK 2.0 vocabulary entries. In Library, choose HSK 3 and **Dialogues**, then open **吃饭了吗？**. Tap any word to see its pronunciation and meanings. The default interface is English.
 
 Choose how much of Lulu the deer to see in **Settings → Reading preferences → Show Lulu in this browser**. **Often** also shows her in the Library and after a finished reading. **Sometimes** keeps her to sign-in, a first visit, empty lists and errors. **Never** hides her. The choice applies to everyone using this browser. The logo stays visible.
 
@@ -33,9 +33,9 @@ docker compose up --pull never -d --wait
 - The Library has three tabs. Prose holds stories and articles, Dialogues holds conversations and chats, and Songs holds lyrics. The number on each tab follows the search, level and state.
 - Readings open in Page view, set like a printed Chinese article without pinyin, English or study labels. Select a word for its pinyin and meaning at the bottom of the screen. **Translate** shows the sentence in English, **Save** keeps the word for Anki and **More** opens the full entry. 听 reads the text aloud. 版式 changes the text size and background, and switches to Study view. The left and right arrow keys move between words, and Enter opens one.
 - Study view shows one sentence at a time with pinyin and translation options. The points below about pinyin and translation apply to it. The app remembers the view.
-- Open a reading to start it. Selecting a word, revealing a translation, selecting a sentence, or playing a sentence saves your place. **Mark as read** records exposure to the words in the reading. A finished reading opens at the start and keeps its status. The icon beside a reading in the Library also changes its status.
-- Pinyin can appear over all words, unfamiliar words, or no words. Each definition shows contextual pinyin and the meaning in that sentence, and highlights it among the dictionary senses. Readings generated in the app show common meanings instead. Some pronunciation choices depend on context, and automatic analysis can make mistakes. Punctuation retains its original position.
-- A word is **Known** after you select **I know this word** or import it from Anki. **Undo known** reverses this. All other words are **New** and receive ruby in unfamiliar mode regardless of selected level. Words that reached scheduled review in 0.8.0 or earlier also count as known.
+- Open a reading to start it. Selecting a word, revealing a translation, selecting a sentence, or playing a sentence saves your place. **Mark as read** at the end of Study view, or 读完 at the end of Page view, records exposure to the words in the reading and offers the next one. A finished reading opens at the start and keeps its status. The icon beside a reading in the Library also changes its status.
+- Pinyin can appear over all words, new words, or no words. Each definition shows contextual pinyin and the meaning in that sentence, and highlights it among the dictionary senses. Readings generated in the app show common meanings instead. Some pronunciation choices depend on context, and automatic analysis can make mistakes. Punctuation retains its original position.
+- A word is **Known** after you select **I know this word** or import it from Anki. **Undo known** reverses this. All other words are **New** and receive pinyin under **New words** regardless of selected level. Words that reached scheduled review in 0.8.0 or earlier also count as known.
 - Opening definitions records encounters. Characters have their own records. Vocabulary progress counts distinct words and distinct Hanzi separately.
 - The language selector in Settings stays labeled **English / 中文**. Choose English, a graded interface from HSK 1 to 6, or full Chinese. Graded modes show English when any word in a Chinese message exceeds the interface level. Reading level is independent.
 - Level coverage counts occurrences of segmented Hanzi words at or below the selected level divided by all segmented Hanzi-word occurrences. Unknown words are included in the denominator. Punctuation is excluded. The stored fraction uses the edition selected at creation.
@@ -56,7 +56,7 @@ To make cards from readings, select a word and then **Save**, or **Save for Anki
 
 ## Generate readings
 
-Open Settings, choose a provider, save its connection details, then **Test connection and list models**. Choose or enter an exact model ID and select **Save model**. Library → Generate readings takes a level and quantity, with optional topic and length. Generation runs on the server. You can leave the page. Each success is saved immediately. Interrupted or failed items can be retried using the current provider and model. Cancel stops pending work and signals the current request.
+Open Settings → AI services, choose a provider, save its connection details, then **Test connection and list models**. Choose or enter an exact model ID and select **Save model**. Library → Generate readings takes a level and quantity, with optional topic and length. Generation runs on the server. You can leave the page. Each success is saved immediately. Interrupted or failed items can be retried using the current provider and model. **Cancel batch** stops pending work and signals the current request.
 
 | Provider | Connection |
 | --- | --- |

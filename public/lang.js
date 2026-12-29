@@ -23,6 +23,10 @@ export const strings={
     "生成文章",
     7
   ],
+  "Search": [
+    "查找",
+    7
+  ],
   "Search title or text": [
     "查找标题或正文",
     7
@@ -72,7 +76,7 @@ export const strings={
     4
   ],
   "Remove the saved API key?": [
-    "删除保存的 接口密钥吗？",
+    "删除保存的接口密钥吗？",
     7
   ],
   "API key removed": [
@@ -84,7 +88,7 @@ export const strings={
     4
   ],
   "No matching readings": [
-    "没有找到文章",
+    "没有找到内容",
     7
   ],
   "Quantity": [
@@ -128,7 +132,7 @@ export const strings={
     5
   ],
   "Back to library": [
-    "回到书架",
+    "回到我的书",
     7
   ],
   "Level coverage": [
@@ -212,15 +216,15 @@ export const strings={
     7
   ],
   "Known": [
-    "已掌握",
-    7
+    "认识",
+    1
   ],
   "Encounters": [
     "遇见次数",
     7
   ],
   "Undo known": [
-    "撤销已掌握",
+    "标为不认识",
     7
   ],
   "I know this word": [
@@ -311,8 +315,8 @@ export const strings={
     "测试连接并列出模型",
     7
   ],
-  "Connection successful": [
-    "连接成功",
+  "Connected. Choose a model under Model ID.": [
+    "已连接。请在“模型标识”中选择模型。",
     7
   ],
   "Mandarin audio": [
@@ -356,7 +360,7 @@ export const strings={
     6
   ],
   "Choose a backup file": [
-    "请先选择备份文件",
+    "请选择备份文件",
     6
   ],
   "Replace readings and progress with this backup?": [
@@ -455,9 +459,9 @@ export const strings={
     "服务商无效",
     7
   ],
-  "Invalid Ollama URL": [
-    "Ollama 地址无效",
-    7
+  "Enter an address like http://192.168.1.5:11434": [
+    "请输入地址，例如 http://192.168.1.5:11434",
+    5
   ],
   "Generation history": [
     "生成记录",
@@ -501,6 +505,10 @@ export const strings={
   ],
   "Wrong username or password": [
     "用户名或密码不对",
+    7
+  ],
+  "Wrong current password": [
+    "当前密码不对",
     7
   ],
   "Account": [
@@ -547,7 +555,7 @@ export const strings={
     "删除",
     5
   ],
-  "Remove this person?": [
+  "Remove this user?": [
     "删除这个用户吗？",
     6
   ],
@@ -573,6 +581,10 @@ export const strings={
   ],
   "Choose a username": [
     "请填写用户名",
+    7
+  ],
+  "Use at most 40 characters": [
+    "最多四十个字符",
     7
   ],
   "That username is taken": [
@@ -712,19 +724,19 @@ export const strings={
     7
   ],
   "Words to mark as known": [
-    "要标为已掌握的词",
+    "要标为认识的词",
     7
   ],
   "Already known": [
-    "早已掌握",
-    7
+    "已经认识",
+    2
   ],
   "Not in the dictionary": [
     "词典未收录",
     7
   ],
   "Mark as known": [
-    "标为已掌握",
+    "标为认识",
     7
   ],
   "Cannot reach the server": [
@@ -784,7 +796,7 @@ export const strings={
     7
   ],
   "Known words": [
-    "会的词",
+    "认识的词",
     7
   ],
   "New words": [
