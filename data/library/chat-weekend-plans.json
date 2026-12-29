@@ -4,7 +4,7 @@
   "style": "chat",
   "topic": "friends",
   "title": "周末去哪儿玩？",
-  "english": "Where should we go this weekend?",
+  "english": "Where Should We Go This Weekend?",
   "agents": {
     "writer": "claude",
     "editor": "codex",

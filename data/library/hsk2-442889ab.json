@@ -4,7 +4,7 @@
   "style": "chat",
   "topic": "下雨没带伞",
   "title": "电影开始了",
-  "english": "The Movie’s Started",
+  "english": "The Movie's Started",
   "agents": {
     "writer": "codex-personal",
     "editor": "claude",

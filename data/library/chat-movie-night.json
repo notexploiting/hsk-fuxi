@@ -4,7 +4,7 @@
   "style": "chat",
   "topic": "friends",
   "title": "今晚看什么电影？",
-  "english": "What movie tonight?",
+  "english": "What Movie Tonight?",
   "agents": {
     "writer": "claude",
     "editor": "codex-personal",

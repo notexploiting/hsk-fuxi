@@ -4,7 +4,7 @@
   "style": "dialogue",
   "topic": "travel",
   "title": "请问，宾馆怎么走？",
-  "english": "Excuse me, how do I get to the hotel?",
+  "english": "Excuse Me, How Do I Get to the Hotel?",
   "agents": {
     "writer": "claude",
     "editor": "codex-personal",

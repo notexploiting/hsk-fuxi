@@ -4,7 +4,7 @@
   "style": "chat",
   "topic": "family",
   "title": "过年回家吗？",
-  "english": "Coming home for New Year?",
+  "english": "Coming Home for New Year?",
   "agents": {
     "writer": "claude",
     "editor": "codex",

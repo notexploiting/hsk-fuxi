@@ -4,7 +4,7 @@
   "style": "chat",
   "topic": "family",
   "title": "吃饭了吗？",
-  "english": "Have you eaten?",
+  "english": "Have You Eaten?",
   "agents": {
     "writer": "claude",
     "editor": "codex",

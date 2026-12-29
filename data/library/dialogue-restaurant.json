@@ -4,7 +4,7 @@
   "style": "dialogue",
   "topic": "food",
   "title": "在饭馆点菜",
-  "english": "Ordering at a restaurant",
+  "english": "Ordering at a Restaurant",
   "agents": {
     "writer": "claude",
     "editor": "codex",
