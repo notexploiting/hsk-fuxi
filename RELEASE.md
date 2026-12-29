@@ -1,13 +1,17 @@
-# LuluDu · 鹿鹿读 v0.15.1
+# LuluDu · 鹿鹿读 v0.16.0
 
-Some speakers in three of the readings added in v0.15.0 had the wrong voice. Their lines are recorded again.
+This release makes the app more reliable, easier to use on phones and more accurate.
 
-- **周一还是周三 (HSK 5):** The wife now has a woman's voice and the husband a man's.
-- **左边好像还有地方 (HSK 6):** The driver now has a man's voice.
-- **妈妈写了什么？ (HSK 2):** 张老师 no longer has the same voice as the daughter.
+- **Progress:** Your place is kept when you leave a reading quickly, close the tab or use a second device. Restoring a backup and importing words no longer overwrite newer data.
+- **Slow connections:** A late answer no longer opens over another screen, and settings are saved in order.
+- **Sound:** Only one tab plays at a time. Resume no longer repeats a sentence, and finishing a reading stops the sound.
+- **Phones and tablets:** Songs keep their lines, Settings fits narrow screens, controls are easier to tap, and the player stays in reach below a word's note.
+- **Study view:** The next reading is offered at the end.
+- **Text:** Corrected translations, meanings, pinyin, notes and quotation marks in the readings. English titles share one style, and error messages say what went wrong.
+- **Accounts:** `password.js` no longer creates an owner when the name is unknown.
 
-`npm run record` now stops if a speaker has no voice in scripts/voices.json. Before, it guessed one.
+The recordings are unchanged.
 
 ## Upgrade
 
-Back up the volume, then set the image in your existing Compose file to `ghcr.io/notexploiting/hsk-fuxi-reader:0.15.1`. Keep the project name, volume and any `FUXI_VOLUME` setting. Run `docker compose pull` and `docker compose up -d --wait`. The app downloads the new recordings when it starts. Existing backups, accounts, progress and recordings still work.
+Back up the volume, then set the image in your existing Compose file to `ghcr.io/notexploiting/hsk-fuxi-reader:0.16.0`. Keep the project name, volume and any `FUXI_VOLUME` setting. Run `docker compose pull` and `docker compose up -d --wait`. Existing backups, accounts, progress and recordings still work.
