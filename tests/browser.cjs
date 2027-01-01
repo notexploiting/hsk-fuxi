@@ -51,13 +51,19 @@ async function recordedPlayback(page, button) {
   await page.locator("#player select").selectOption("0.75");
   await page.waitForFunction(() => window.player.playbackRate === 0.75);
   await playing(two);
-  // A title word interrupts the reading. Resume returns to the same sentence.
-  await page.locator("h1 .token").first().click();
-  await page.waitForFunction(() => !document.querySelector(".playing"));
-  await button("Close").click();
-  assert.ok(requests.some((x) => !x.id && x.py));
-  await button("Resume").click();
-  await playing(two);
+  // A word of the text or the title interrupts the reading. Resume returns to
+  // the same sentence.
+  for (const word of [
+    sentences.nth(1).locator(".token").first(),
+    page.locator("h1 .token").first(),
+  ]) {
+    await word.click();
+    await page.waitForFunction(() => !document.querySelector(".playing"));
+    await button("Close").click();
+    assert.ok(requests.some((x) => !x.id && x.py));
+    await button("Resume").click();
+    await playing(two);
+  }
   await button("Pause").click();
   await button("Resume").waitFor();
   await button("Stop").click();

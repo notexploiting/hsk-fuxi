@@ -1576,7 +1576,7 @@ async function word(w, context = "", py = "", exposure = true, found = {}) {
         .filter(Boolean)
         .join(" · "),
     ),
-    found.title || found.en
+    found.en
       ? head("h3", found.title ? "In this title" : "In this sentence")
       : null,
     found.en ? el("p", "meaning", found.en) : null,
