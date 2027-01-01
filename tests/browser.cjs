@@ -735,13 +735,13 @@ async function slowConnection(browser) {
     await button("Library").click();
     await page.locator(".lulu.hello").waitFor();
     await pick("HSK 3");
+    const search = page.getByRole("searchbox", { name: "Search title or text" });
+    // HSK 3 has more than one page of readings.
+    await search.fill("borrowed bicycle");
     await page.locator(".item", { hasText: "The borrowed bicycle" }).waitFor();
-    await page
-      .getByRole("searchbox", { name: "Search title or text" })
-      .fill("library cat");
-    await page.waitForFunction(
-      () => document.querySelectorAll("main .item").length === 1,
-    );
+    await search.fill("library cat");
+    await page.locator(".item", { hasText: "图书馆的猫" }).waitFor();
+    assert.equal(await page.locator("main .item").count(), 1);
     await openFirst();
     await page.locator("article .word").first().waitFor();
     assert.equal(await page.locator(".lulu").count(), 0);
