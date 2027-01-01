@@ -133,33 +133,50 @@ function explainState(id, turn) {
   return { turn, reading, agents, done: ["write", "edit", "judge", "annotate", "audit"] };
 }
 
+async function prepareTitleBatch(batch, ask) {
+  const names = batch.flatMap((r) => r.paragraphs.flat().map((s) => s.speaker))
+    .filter(Boolean);
+  const agents = await explainTitles(batch, names, { ask, config });
+  for (const reading of batch) {
+    reading.agents ??= {};
+    reading.agents.title = agents;
+    checkReading(reading);
+  }
+  for (const reading of batch) {
+    const path = libraryDir + reading.id + ".json";
+    writeFileSync(path + ".tmp", format(reading));
+    renameSync(path + ".tmp", path);
+    console.log(reading.title + " (" + reading.id + ")");
+    for (const [word, pinyin, meaning] of reading.titleWords)
+      console.log("  " + word + " " + pinyin + " " + meaning);
+  }
+}
+
 async function prepareTitles(id) {
   if (!/^[a-z0-9-]+$/.test(id)) throw Error("--titles needs a reading ID or all");
   const readings = id === "all"
     ? readLibrary().filter((r) => r.titleWords === undefined)
         .sort((a, b) => a.id.localeCompare(b.id))
     : [readJson(libraryDir + id + ".json")];
-  const ask = createAsk(config.agents, (message) => console.log("titles: " + message));
   const batchSize = 10;
-  for (let i = 0; i < readings.length; i += batchSize) {
-    const batch = readings.slice(i, i + batchSize);
-    const names = batch.flatMap((r) => r.paragraphs.flat().map((s) => s.speaker))
-      .filter(Boolean);
-    const agents = await explainTitles(batch, names, { ask, config });
-    for (const reading of batch) {
-      reading.agents ??= {};
-      reading.agents.title = agents;
-      checkReading(reading);
-    }
-    for (const reading of batch) {
-      const path = libraryDir + reading.id + ".json";
-      writeFileSync(path + ".tmp", format(reading));
-      renameSync(path + ".tmp", path);
-      console.log(reading.title + " (" + reading.id + ")");
-      for (const [word, pinyin, meaning] of reading.titleWords)
-        console.log("  " + word + " " + pinyin + " " + meaning);
+  let next = 0;
+  let failed = false;
+  async function worker() {
+    while (!failed && next < readings.length) {
+      const batch = readings.slice(next, next + batchSize);
+      next += batchSize;
+      const label = "titles " + batch[0].id;
+      const ask = createAsk(config.agents, (message) => console.log(label + ": " + message));
+      try {
+        await prepareTitleBatch(batch, ask);
+      } catch (error) {
+        failed = true;
+        console.error(label + ": " + error.message);
+      }
     }
   }
+  await Promise.all(Array.from({ length: Math.min(jobs, Math.ceil(readings.length / batchSize)) }, worker));
+  if (failed) process.exitCode = 1;
 }
 
 // Start at a random writer, so that separate runs of one reading use them all.

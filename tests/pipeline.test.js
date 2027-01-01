@@ -1,6 +1,9 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { readFileSync, readdirSync } from "node:fs";
+import { spawnSync } from "node:child_process";
+import { mkdtempSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
 import {
   checkMeanings,
   checkReading,
@@ -190,6 +193,58 @@ test("title words take one line in a file", () => {
   assert.ok(formatted.includes('\n  "titleWords": [['));
   assert.ok(formatted.includes('\n  "titlePhrases": [["还钱","to pay back"]],\n  "paragraphs": ['));
   assert.deepEqual(JSON.parse(formatted), reading);
+});
+
+test("title batches run concurrently and save a running batch after another fails", (t) => {
+  const dir = mkdtempSync(join(tmpdir(), "luludu-title-test-"));
+  t.after(() => rmSync(dir, { recursive: true, force: true }));
+  mkdirSync(join(dir, "data/library"), { recursive: true });
+  mkdirSync(join(dir, "scripts"));
+  writeFileSync(join(dir, "scripts/agents.json"), JSON.stringify(config));
+  writeFileSync(join(dir, "scripts/topics.txt"), "钱\n");
+
+  const { titleWords, ...reading } = readingWithTitleWords();
+  const ids = Array.from({ length: 21 }, (_, i) => "reading-" + (i + 10));
+  for (const id of ids)
+    writeFileSync(join(dir, "data/library", id + ".json"), format({ ...reading, id }));
+
+  // The real CLI reads and writes the fixtures. Only batch preparation is stubbed.
+  const batchStub = `
+    export { independent, lengths, produce, Rejected, rotate, styles, vocabulary }
+      from ${JSON.stringify(new URL("../scripts/pipeline.js", import.meta.url).href)};
+    const concurrent = Promise.withResolvers();
+    export async function explainTitles(batch) {
+      console.log("started " + batch.map((r) => r.id).join(","));
+      if (batch[0].id === "reading-20") {
+        setImmediate(concurrent.resolve);
+        throw Error("failed on purpose");
+      }
+      await concurrent.promise;
+      for (const reading of batch) reading.titleWords = ${JSON.stringify(titleWords)};
+      return ["fake"];
+    }
+  `;
+  const result = spawnSync(process.execPath, ["--input-type=module", "-e", `
+    import { registerHooks } from "node:module";
+    registerHooks({ resolve(specifier, context, nextResolve) {
+      if (specifier === "./pipeline.js" && context.parentURL.endsWith("/generate.js"))
+        return { shortCircuit: true, url: ${JSON.stringify("data:text/javascript," + encodeURIComponent(batchStub))} };
+      return nextResolve(specifier, context);
+    } });
+    process.argv.push("--titles", "all", "--jobs", "2");
+    await import(${JSON.stringify(new URL("../scripts/generate.js", import.meta.url).href)});
+  `], { cwd: dir, encoding: "utf8" });
+
+  assert.equal(result.status, 1, result.stderr);
+  assert.match(result.stderr, /reading-20.*failed on purpose/);
+  assert.deepEqual(result.stdout.match(/^started .*$/gm), [
+    "started " + ids.slice(0, 10).join(","),
+    "started " + ids.slice(10, 20).join(","),
+  ]);
+  for (const [i, id] of ids.entries()) {
+    const saved = JSON.parse(readFileSync(join(dir, "data/library", id + ".json")));
+    assert.deepEqual(saved.titleWords, i < 10 ? titleWords : undefined, id);
+  }
 });
 
 test("every library file passes the checks and has a unique ID", () => {
