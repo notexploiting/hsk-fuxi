@@ -106,6 +106,9 @@ async function titleLookup(page, button, call) {
   const saved = (await call("backup")).saved.find((x) => x.w === "照片");
   assert.equal(saved.zh, "照片换不换");
   assert.equal(saved.translation, english);
+  // The other suites use the same data.
+  await noteButton("Saved").click();
+  await noteButton("Save").waitFor();
   await noteButton("Close").click();
   await words.last().focus();
   await page.keyboard.press("ArrowRight");
@@ -127,7 +130,31 @@ async function titleLookup(page, button, call) {
   await page.waitForTimeout(1000);
   assert.equal((await read()).position, middle);
   await noteButton("Close").click();
+  // Scrolling into the text while the meaning loads does save the new place.
+  await page.route("**/api/word", async (route) => {
+    await new Promise((done) => setTimeout(done, 400));
+    await route.continue();
+  });
+  await words.first().click();
+  await page.locator(".line").nth(4).evaluate((line) =>
+    window.scrollBy(0, line.getBoundingClientRect().top - 60),
+  );
+  await note.locator("strong").waitFor();
+  await page.waitForTimeout(1000);
+  const { position } = await read();
+  const place = sentences.findIndex((s) => s.id === position);
+  assert.ok(Math.abs(place - 4) <= 2, "Saved sentence " + place);
+  await page.unroute("**/api/word");
+  await noteButton("Close").click();
   await page.setViewportSize({ width: 1280, height: 2600 });
+  // Leaving the reading saves its place, so leave before setting another.
+  await button("Back to library").click();
+  await page.locator(".item").first().waitFor();
+  await page.waitForTimeout(1000);
+  await call("position", { id, position: middle });
+  await page.goto("about:blank");
+  await page.goto(home + "/#read/" + id);
+  await words.first().waitFor();
 
   await page.route("**/api/word", (route) => route.abort());
   await words.first().click();
@@ -164,6 +191,11 @@ async function titleLookup(page, button, call) {
   await page.getByRole("radio", { name: "Off", exact: true }).click();
   await titlePinyin.first().waitFor({ state: "detached" });
   await button("Close").click();
+  const sizes = await title.locator(".token").evaluateAll((all) =>
+    all.map((b) => b.getBoundingClientRect()).map((b) => [b.width, b.height]),
+  );
+  assert.ok(sizes.flat().every((size) => size >= 44), "Title buttons " + sizes);
+  await call("status", { id, status: "Unread" });
 }
 // A phone reader leaves, returns, loses the connection and taps twice.
 async function navigation(browser) {

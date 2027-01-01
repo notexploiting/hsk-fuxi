@@ -585,7 +585,7 @@ ${JSON.stringify(
   throw new Rejected(`The auditor still found errors after ${rounds} rounds`);
 }
 
-export async function explainTitles(readings, names, { ask, config }) {
+export async function explainTitles(readings, names, { ask, config, log = [] }) {
   // Otherwise the steps below would also add meanings to the text.
   for (const { title, paragraphs } of readings)
     if (paragraphs.flat().some((s) => !s.words?.every((word) => word[2])))
@@ -606,7 +606,7 @@ export async function explainTitles(readings, names, { ask, config }) {
       english: readings.map((r) => r.english).join("; "),
       paragraphs: readings.map((r, i) => [titles[i], ...r.paragraphs.flat()]),
     },
-    names: [...titleNames], agents: {}, log: [],
+    names: [...titleNames], agents: {}, log,
   };
   const tools = { ask, config, save() {} };
   await annotate(state, tools);
@@ -630,7 +630,10 @@ const steps = {
   audit,
   explain,
   title: async (state, tools) => {
-    state.agents.title = await explainTitles([state.reading], state.names, tools);
+    state.agents.title = await explainTitles([state.reading], state.names, {
+      ...tools,
+      log: state.log,
+    });
   },
 };
 function checkLevel(state) {

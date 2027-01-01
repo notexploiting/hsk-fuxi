@@ -185,6 +185,27 @@ test("titles are prepared together", async () => {
   assert.deepEqual(calls, []);
   assert.deepEqual(used, ["local", "codex", "claude"]);
 });
+test("a settled title meaning is in the log", async () => {
+  const reading = readingWithTitleWords();
+  const fake = fakeAgent({}, () => reading.title);
+  const ask = async (names, prompt, schema, accept) => {
+    if (schema.properties.words)
+      return {
+        name: "claude",
+        answer: accept({ words: [{ id: 1, sense: 0, en: "to repay" }], phrases: [] }),
+      };
+    const result = await fake.ask(names, prompt, schema, accept);
+    if (schema.properties.meanings && result.name === "codex")
+      result.answer[0].words[0].en = "still";
+    return result;
+  };
+  const log = [];
+  await explainTitles([reading], [], { ask, config, log });
+  assert.equal(reading.titleWords[0][2], "to repay");
+  assert.deepEqual(log.map(({ step, zh, w }) => [step, zh, w]), [
+    ["explain", reading.title, "还"],
+  ]);
+});
 test("a title is not prepared before its text has meanings", async () => {
   const reading = readingWithTitleWords();
   for (const s of reading.paragraphs.flat())

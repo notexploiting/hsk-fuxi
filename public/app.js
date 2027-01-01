@@ -1407,7 +1407,8 @@ async function gloss(target, token, s) {
       (window.innerHeight -
         box.offsetHeight -
         parseFloat(getComputedStyle(box).bottom));
-    if (covered > -16) window.scrollBy(0, covered + 16);
+    if (covered <= -16) return;
+    window.scrollBy(0, covered + 16);
     if (inTitle) ignoreScroll();
   }
   uncover();
