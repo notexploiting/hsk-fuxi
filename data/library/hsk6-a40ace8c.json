@@ -18,8 +18,15 @@
     "meanings": [
       "claude",
       "codex-personal"
+    ],
+    "title": [
+      "claude",
+      "codex",
+      "grace"
     ]
   },
+  "titleWords": [["桌","zhuō","table"],["上","shang","on","(noun suffix) on; above"],["多","duō","extra","too many; in excess"],["了","le","(marks a completed change)","(completed action marker)"],["一","yí","one","one"],["个","gè","(measure word for parts)","(classifier used before a noun that has no specific classifier)"],["零件","líng jiàn","part","part"]],
+  "titlePhrases": [["多了","to now have an extra item"]],
   "paragraphs": [
     [
       {"zh":"七月中旬的一个星期一，老婆带儿子回宜昌看外婆，要住十天。","en":"One Monday in mid-July, my wife took our son back to Yichang to see his grandma. They'd be staying ten days.","words":[["七","qī","seven","seven"],["月","yuè","month","month"],["中旬","zhōng xún","middle of the month","middle third of a month"],["的","de","(links description to noun)","(used after an attribute)"],["一","yí","a","a (article)"],["个","gè","(measure word for Mondays)","(classifier used before a noun that has no specific classifier)"],["星期","xīng qī","day of the week","day of the week"],["一","yī","one (Monday)","one"],["老婆","lǎo po","wife","(coll.) wife"],["带","dài","to take along","to take along"],["儿子","ér zi","son","son"],["回","huí","to go back to","to go back"],["宜昌","yí chāng","Yichang (city)"],["看","kàn","to visit","to visit; to call on"],["外婆","wài pó","maternal grandmother","maternal grandmother"],["要","yào","will","will; shall; about to"],["住","zhù","to stay","to stay"],["十","shí","ten","ten"],["天","tiān","day","day"]],"phrases":[["七月","July"],["星期一","Monday"]]},

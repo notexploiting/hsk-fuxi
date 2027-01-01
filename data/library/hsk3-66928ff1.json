@@ -18,8 +18,14 @@
     "meanings": [
       "claude",
       "codex-personal"
+    ],
+    "title": [
+      "claude",
+      "codex",
+      "grace"
     ]
   },
+  "titleWords": [["这","zhè","this","(bound form) this; these (followed by a classifier) (in this sense, commonly pr. [zhèi], esp. in Beijing)"],["回","huí","occasion","time"],["是不是","shì bu shì","(asks whether it is)","is or isn't"],["他","tā","him","he; him (used for either sex when the sex is unknown or unimportant)"]],
   "paragraphs": [
     [
       {"zh":"上星期，我教会了爷爷发语音。","en":"Last week, I taught Grandpa how to send voice messages.","words":[["上","shàng","last, previous","(bound form) up; upper; above; previous"],["星期","xīng qī","week","week"],["我","wǒ","I","I; me; my"],["教","jiāo","to teach","to teach"],["会","huì","to know how to","can; to have the skill; to know how to"],["了","le","(completed action)","(completed action marker)"],["爷爷","yé ye","Grandpa","(coll.) father's father"],["发","fā","to send","to send out"],["语音","yǔ yīn","voice message","voice message"]],"phrases":[["教会","to successfully teach someone to do something"]]},

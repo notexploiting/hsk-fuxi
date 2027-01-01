@@ -19,8 +19,13 @@
       "claude",
       "codex",
       "codex-personal"
+    ],
+    "title": [
+      "claude",
+      "codex"
     ]
   },
+  "titleWords": [["车","chē","car","car"],["里","li","inside","inside"],["的","de","(links description to noun)","(used after an attribute)"],["小","xiǎo","young","young"],["猫","māo","cat","cat"],["是","shì","to be","to be (followed by substantives only)"],["谁","shéi","who","who"],["的","de","(possessive, noun omitted)","(used to form a nominal expression)"]],
   "paragraphs": [
     [
       {"zh":"下午五点，下雨了，马师傅开出租车回家。","en":"It was five in the afternoon and raining, and Mr. Ma was driving his taxi home.","words":[["下午","xià wǔ","p.m.","p.m."],["五","wǔ","five","five"],["点","diǎn","o'clock","o'clock"],["下雨","xià yǔ","to rain","to rain"],["了","le","(new situation)","(modal particle indicating change of state, situation now)"],["马","mǎ","Ma (surname)","surname Ma"],["师傅","shī fu","Mr. (for a driver)","respectful form of address for older men"],["开","kāi","to drive","to turn on; to put in operation; to operate; to run"],["出租车","chū zū chē","taxi","taxi"],["回家","huí jiā","to go home","to return home"]]},

@@ -20,8 +20,15 @@
       "codex-personal",
       "grace",
       "personal"
+    ],
+    "title": [
+      "claude",
+      "codex",
+      "grace"
     ]
   },
+  "titleWords": [["还","hái","yet","yet"],["没","méi","(action hasn’t happened)","(negative prefix for verbs) have not; not"],["搬","bān","to move","to move (sth relatively heavy or bulky)"],["上","shàng","up","(directional complement) up"],["楼","lóu","floor","floor"],["的","de","(links description to noun)","(used after an attribute)"],["饭","fàn","meal","meal"],["桌","zhuō","table"]],
+  "titlePhrases": [["饭桌","dining table"]],
   "paragraphs": [
     [
       {"zh":"晚上七点刚过，我把旧饭桌推到一楼门口，回头一看，电梯上的数字灭了。","en":"It was just past seven in the evening when I pushed the old dining table to the ground-floor entrance, looked back, and saw that the numbers on the elevator display had gone dark.","words":[["晚上","wǎn shang","evening","evening"],["七","qī","seven","seven"],["点","diǎn","o'clock","o'clock"],["刚","gāng","just","just"],["过","guò","to pass","to pass (time)"],["我","wǒ","I","I; me; my"],["把","bǎ","(before the object)","(used to put the object before the verb: 把 + {noun} + {verb})"],["旧","jiù","old","old"],["饭","fàn","meal","meal"],["桌","zhuō","table"],["推","tuī","to push","to push"],["到","dào","to (a place)","(verb complement indicating arriving at a place or reaching a point)"],["一","yī","one","one"],["楼","lóu","floor","floor"],["门口","mén kǒu","entrance","doorway"],["回头","huí tóu","to look back","to turn round; to turn one's head"],["一","yí","(quick action, then a result)","as soon as"],["看","kàn","to look","to see; to look at"],["电梯","diàn tī","elevator","elevator"],["上","shàng","on","(noun suffix) on; above"],["的","de","(links description to noun)","(used after an attribute)"],["数字","shù zì","number","number"],["灭","miè","to go out","to go out (of a fire etc)"],["了","le","(change of state)","(modal particle indicating change of state, situation now)"]]},

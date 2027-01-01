@@ -16,8 +16,14 @@
     "auditor": "claude",
     "meanings": [
       "codex"
+    ],
+    "title": [
+      "claude",
+      "codex",
+      "grace"
     ]
   },
+  "titleWords": [["爬山","pá shān","to go hiking","hiking"],["还是","hái shi","or (in a question)","or"],["睡觉","shuì jiào","to sleep","to sleep"]],
   "paragraphs": [
     [
       {"speaker":"甲","zh":"明天早上六点去爬山，怎么样？","en":"How about going hiking at six tomorrow morning?","words":[["明天","míng tiān","tomorrow"],["早上","zǎo shang","morning"],["六","liù","six"],["点","diǎn","o'clock"],["去","qù","to go"],["爬山","pá shān","to hike"],["怎么样","zěn me yàng","how about it"]]},

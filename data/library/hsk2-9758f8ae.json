@@ -18,8 +18,14 @@
     "meanings": [
       "claude",
       "codex"
+    ],
+    "title": [
+      "claude",
+      "codex",
+      "grace"
     ]
   },
+  "titleWords": [["这","zhè","this","(pronoun) this; these"],["是","shì","to be","to be (followed by substantives only)"],["谁","shéi","who","who"],["的","de","(marks possession)","of; ~'s (possessive particle)"],["钱","qián","money","money"]],
   "paragraphs": [
     [
       {"speaker":"小东","zh":"姐，忙吗？","en":"Hey sis, you busy?","words":[["姐","jiě","older sister","older sister"],["忙","máng","busy","busy"],["吗","ma","(yes-no question)","(question particle for \"yes-no\" questions)"]]},

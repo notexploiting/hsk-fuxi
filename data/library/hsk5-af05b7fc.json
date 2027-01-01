@@ -18,8 +18,15 @@
     "meanings": [
       "claude",
       "codex-personal"
+    ],
+    "title": [
+      "claude",
+      "codex",
+      "grace"
     ]
   },
+  "titleWords": [["花生","huā shēng","peanut","peanut"],["已","yǐ","already","already"],["签","qiān","to sign","to sign one's name"],["收","shōu","to receive","to receive"]],
+  "titlePhrases": [["签收","to sign for a delivery"]],
   "paragraphs": [
     [
       {"zh":"周三晚上，我还在公司加班，我爸发来一条语音：“花生吃完没有？吃完我再寄。”","en":"On Wednesday night I was still at the office working late when my dad sent me a voice message: \"Have you finished the peanuts yet? I'll send more when you have.\"","words":[["周","zhōu","week (used in weekday names)","week"],["三","sān","three (third weekday)","three"],["晚上","wǎn shang","evening","evening"],["我","wǒ","I","I; me; my"],["还","hái","still","still"],["在","zài","at","(of sb or sth) to be (located) at"],["公司","gōng sī","company, office","company; firm; corporation"],["加班","jiā bān","to work overtime","to work overtime"],["我","wǒ","my","I; me; my"],["爸","bà","dad","dad"],["发","fā","to send","to send out"],["来","lái","(toward the speaker)","hither (directional complement for motion toward the speaker, as in 回来)"],["一","yì","a","a (article)"],["条","tiáo","(measure word for messages)","item"],["语音","yǔ yīn","voice message","voice message"],["花生","huā shēng","peanut","peanut"],["吃","chī","to eat","to eat; to consume"],["完","wán","to finish","to finish"],["没有","méi yǒu","(question: or not yet?)","haven't"],["吃","chī","to eat","to eat; to consume"],["完","wán","to finish","to finish"],["我","wǒ","I","I; me; my"],["再","zài","then (only after that)","then (after sth, and not until then)"],["寄","jì","to mail","to mail"]],"phrases":[["周三","Wednesday"]]},

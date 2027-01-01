@@ -20,8 +20,15 @@
       "claude",
       "grace",
       "personal"
+    ],
+    "title": [
+      "claude",
+      "codex",
+      "grace"
     ]
   },
+  "titleWords": [["买","mǎi","to buy","to buy"],["一","yì","a","a (article)"],["点","diǎn","(measure word for small amounts)","classifier for items"]],
+  "titlePhrases": [["一点","a little"]],
   "paragraphs": [
     [
       {"zh":"周六上午，一位年轻爸爸带着五岁的儿子到楼下玩。","en":"On Saturday morning, a young dad took his five-year-old son downstairs to play.","words":[["周","zhōu","week","week"],["六","liù","six","six"],["上午","shàng wǔ","morning","morning"],["一","yí","a","a (article)"],["位","wèi","(polite measure word for people)","classifier for people (honorific)"],["年轻","nián qīng","young","young"],["爸爸","bà ba","dad","(coll.) father; dad"],["带","dài","to take along","to take along"],["着","zhe","(ongoing action)","aspect particle indicating action in progress or ongoing state"],["五","wǔ","five","five"],["岁","suì","years old","years old"],["的","de","(links age to noun)","(used after an attribute)"],["儿子","ér zi","son","son"],["到","dào","to go to","to leave for; to go to"],["楼下","lóu xià","downstairs","downstairs"],["玩","wán","to play","to play"]],"phrases":[["周六","Saturday"]]},

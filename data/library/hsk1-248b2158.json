@@ -19,8 +19,13 @@
       "claude",
       "codex",
       "codex-personal"
+    ],
+    "title": [
+      "claude",
+      "codex"
     ]
   },
+  "titleWords": [["车","chē","taxi","car"],["上","shang","in","(noun suffix) on; above"],["的","de","(links description to noun)","(used after an attribute)"],["本子","běn zi","notebook","notebook"]],
   "paragraphs": [
     [
       {"zh":"今天早上七点半，下着大雨，我和爸爸坐出租车去学校。","en":"At seven thirty this morning, in the pouring rain, my dad and I took a taxi to school.","words":[["今天","jīn tiān","today","today"],["早上","zǎo shang","morning","early morning"],["七","qī","seven","seven"],["点","diǎn","o'clock","o'clock"],["半","bàn","half past","(after a number) and a half"],["下","xià","to fall (of rain)"],["着","zhe","(ongoing state)","aspect particle indicating action in progress or ongoing state"],["大","dà","heavy (of rain)","big; large; great"],["雨","yǔ","rain","rain"],["我","wǒ","I","I; me; my"],["和","hé","and","(joining two nouns) and; together with; with (Taiwan pr. [hàn])"],["爸爸","bà ba","dad","(coll.) father; dad"],["坐","zuò","to take (a vehicle)","to take (a bus, airplane etc)"],["出租车","chū zū chē","taxi","taxi"],["去","qù","to go to","to go to (a place)"],["学校","xué xiào","school","school"]]},

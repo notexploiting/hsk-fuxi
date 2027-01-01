@@ -20,8 +20,14 @@
       "codex",
       "grace",
       "personal"
+    ],
+    "title": [
+      "claude",
+      "codex",
+      "grace"
     ]
   },
+  "titleWords": [["桌子","zhuō zi","table","table"],["上","shang","on","(noun suffix) on; above"],["的","de","(links location to noun)","(used after an attribute)"],["两","liǎng","two","two"],["个","gè","(measure word for cups)","(classifier used before a noun that has no specific classifier)"],["杯子","bēi zi","cup","cup"]],
   "paragraphs": [
     [
       {"speaker":"周明","zh":"门开着呢，进来吧。","en":"The door's open, come on in.","words":[["门","mén","door","door"],["开","kāi","to be open","to open (transitive or intransitive)"],["着","zhe","(ongoing state)","aspect particle indicating action in progress or ongoing state"],["呢","ne","(state continuing now)","(at the end of a declarative sentence) particle indicating continuation of a state or action"],["进来","jìn lái","to come in","to come in"],["吧","ba","(suggestion)","(modal particle indicating suggestion or surmise)"]]},

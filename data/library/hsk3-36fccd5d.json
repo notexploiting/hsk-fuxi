@@ -23,8 +23,14 @@
       "claude",
       "codex",
       "codex-personal"
+    ],
+    "title": [
+      "claude",
+      "codex",
+      "grace"
     ]
   },
+  "titleWords": [["大家","dà jiā","everyone","everyone"],["都","dōu","all","all; both; entirely"],["在","zài","to be here","(of sb or sth) to be (located) at"]],
   "paragraphs": [
     [
       {"zh":"今天星期五，是我在公司上班的最后一天。","en":"It’s Friday, my last day working at the company.","words":[["今天","jīn tiān","today","today"],["星期","xīng qī","day of the week","day of the week"],["五","wǔ","five (Friday)","five"],["是","shì","to be","to be (followed by substantives only)"],["我","wǒ","I","I; me; my"],["在","zài","at","(of sb or sth) to be (located) at"],["公司","gōng sī","company","company; firm; corporation"],["上班","shàng bān","to work","to be on duty"],["的","de","(links description to noun)","(used after an attribute)"],["最后","zuì hòu","last","last"],["一","yì","one","one"],["天","tiān","day","day"]],"phrases":[["星期五","Friday"]]},

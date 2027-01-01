@@ -18,8 +18,14 @@
     "meanings": [
       "claude",
       "codex"
+    ],
+    "title": [
+      "claude",
+      "codex",
+      "grace"
     ]
   },
+  "titleWords": [["有人","yǒu rén","someone","someone"],["看","kàn","to read","to read"],["别","bié","don't","don't ...!"],["卖","mài","to sell","to sell"]],
   "paragraphs": [
     [
       {"zh":"从我家出来，走两分钟就有一家小书店，左边卖水果，右边卖药。","en":"Two minutes' walk from my home there's a little bookshop, with a fruit shop on its left and a pharmacy on its right.","words":[["从","cóng","from","from"],["我","wǒ","my","I; me; my"],["家","jiā","home","home"],["出来","chū lái","to come out","to come out"],["走","zǒu","to walk","to walk"],["两","liǎng","two","two"],["分钟","fēn zhōng","minute","minute"],["就","jiù","(as soon as that)","(after a clause of action) as soon as; immediately after"],["有","yǒu","there is","to have; there is"],["一","yì","a","a (article)"],["家","jiā","(measure word for shops)","classifier for families or businesses"],["小","xiǎo","small","small"],["书店","shū diàn","bookshop","bookstore"],["左边","zuǒ bian","left side","the left side"],["卖","mài","to sell","to sell"],["水果","shuǐ guǒ","fruit","fruit"],["右边","yòu bian","right side","right side"],["卖","mài","to sell","to sell"],["药","yào","medicine","medicine"]]},

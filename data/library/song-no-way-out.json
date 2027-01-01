@@ -18,8 +18,15 @@
     "meanings": [
       "claude",
       "codex-personal"
+    ],
+    "title": [
+      "claude",
+      "codex",
+      "grace"
     ]
   },
+  "titleWords": [["没","méi","to have no"],["办法","bàn fǎ","way","way (of doing sth)"],["不","bú","not","(bound form) not; un-"],["爱","ài","to love","to love; to be fond of; to like"],["你","nǐ","you","you (informal, as opposed to courteous 您)"]],
+  "titlePhrases": [["没办法不","can't help doing something"]],
   "paragraphs": [
     [
       {"zh":"我以为自己很聪明","en":"I thought I was so smart","words":[["我","wǒ","I","I; me; my"],["以为","yǐ wéi","to think (mistakenly)","to think (i.e. to take it to be true that ...) (Usually there is an implication that the notion is mistaken – except when expressing one's own current opinion.)"],["自己","zì jǐ","myself","oneself"],["很","hěn","very","very"],["聪明","cōng ming","smart","smart"]]},

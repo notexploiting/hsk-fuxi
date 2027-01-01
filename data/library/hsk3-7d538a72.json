@@ -23,8 +23,14 @@
       "claude",
       "codex",
       "codex-personal"
+    ],
+    "title": [
+      "claude",
+      "codex",
+      "grace"
     ]
   },
+  "titleWords": [["看","kàn","to watch","to watch"],["飞机","fēi jī","airplane","airplane"],["的","de","(links description to noun)","(used after an attribute)"],["爸爸","bà ba","dad","(coll.) father; dad"]],
   "paragraphs": [
     [
       {"zh":"爸爸从去年起就不上班了。","en":"Dad stopped working last year.","words":[["爸爸","bà ba","dad","(coll.) father; dad"],["从","cóng","from","from"],["去年","qù nián","last year","last year"],["起","qǐ","onward","starting from (a time, place, price etc)"],["就","jiù","(emphasizes the starting time)"],["不","bú","not","(bound form) not; un-"],["上班","shàng bān","to go to work","to go to work"],["了","le","(change of state)","(modal particle indicating change of state, situation now)"]],"phrases":[["从去年起","starting last year"],["不上班了","to no longer go to work"]]},

@@ -20,8 +20,13 @@
       "codex",
       "grace",
       "personal"
+    ],
+    "title": [
+      "claude",
+      "codex"
     ]
   },
+  "titleWords": [["奶奶","nǎi nai","grandma","(informal) grandma (paternal grandmother)"],["学","xué","to learn","to learn"],["用","yòng","to use","to use"],["手机","shǒu jī","mobile phone","mobile phone"]],
   "paragraphs": [
     [
       {"speaker":"奶奶","zh":"喂？喂？能听见吗？","en":"Hello? Hello? Can you hear me?","words":[["喂","wéi","hello (on the phone)","hello (when answering the phone)"],["喂","wéi","hello (on the phone)","hello (when answering the phone)"],["能","néng","can","to be able to"],["听见","tīng jiàn","to hear","to hear"],["吗","ma","(yes-no question)","(question particle for \"yes-no\" questions)"]]},

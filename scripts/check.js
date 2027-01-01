@@ -195,10 +195,9 @@ export function checkReading(reading) {
   if (!(reading.level >= 1 && reading.level <= 6)) throw Error("Invalid level");
   if (!reading.english?.trim()) throw Error("The title has no translation");
   const { title, titleWords, titlePhrases } = reading;
-  if (titleWords !== undefined) {
-    checkWords(title, titleWords);
-    checkMeanings({ zh: title, words: titleWords, phrases: titlePhrases });
-  }
+  if (!titleWords?.length) throw Error("The title has no words");
+  checkWords(title, titleWords);
+  checkMeanings({ zh: title, words: titleWords, phrases: titlePhrases });
   const sentences = reading.paragraphs.flat();
   // Meanings are added to a whole reading at once.
   const explained = sentences.some((s) => s.words.some((word) => word[2]));

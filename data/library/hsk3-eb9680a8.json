@@ -20,8 +20,14 @@
       "codex-personal",
       "grace",
       "personal"
+    ],
+    "title": [
+      "claude",
+      "codex",
+      "grace"
     ]
   },
+  "titleWords": [["没","méi","no","(negative prefix for verbs) have not; not"],["人","rén","person","person; people"],["来","lái","to come","to come"],["拿","ná","to pick up","to take"],["的","de","(links description to noun)","(used after an attribute)"],["白","bái","white","white"],["衬衫","chèn shān","shirt","shirt"]],
   "paragraphs": [
     [
       {"zh":"赵阿姨的洗衣店晚上八点关门。","en":"Ms. Zhao's laundry shop closes at eight in the evening.","words":[["赵","zhào","Zhao (surname)"],["阿姨","ā yí","Ms. (for an older woman)","woman of similar age to one's parents (term of address used by child)"],["的","de","(possessive, like 's)","of; ~'s (possessive particle)"],["洗","xǐ","to wash","to wash; to bathe"],["衣","yī","clothes"],["店","diàn","shop","(bound form) shop; store"],["晚上","wǎn shang","in the evening","in the evening"],["八","bā","eight","eight; 8"],["点","diǎn","o'clock","o'clock"],["关","guān","to close","to close; to shut; to turn off"],["门","mén","door","door"]],"phrases":[["洗衣店","laundry shop"],["关门","to close for the day"]]},

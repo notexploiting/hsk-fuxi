@@ -18,8 +18,14 @@
     "meanings": [
       "claude",
       "codex-personal"
+    ],
+    "title": [
+      "claude",
+      "codex",
+      "grace"
     ]
   },
+  "titleWords": [["四","sì","four","four"],["个","ge","(measure word for seasons)","(classifier used before a noun that has no specific classifier)"],["季节","jì jié","season","season"]],
   "paragraphs": [
     [
       {"zh":"春天的花开了","en":"In spring the flowers bloomed","words":[["春天","chūn tiān","spring","spring (season)"],["的","de","(links spring to flowers)","(used after an attribute)"],["花","huā","flower","flower"],["开","kāi","to bloom","to open (transitive or intransitive)"],["了","le","(change of state)","(modal particle indicating change of state, situation now)"]]},

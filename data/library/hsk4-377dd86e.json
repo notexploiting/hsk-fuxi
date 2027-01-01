@@ -18,8 +18,14 @@
     "meanings": [
       "claude",
       "codex-personal"
+    ],
+    "title": [
+      "claude",
+      "codex",
+      "grace"
     ]
   },
+  "titleWords": [["这","zhè","this","(bound form) this; these (followed by a classifier) (in this sense, commonly pr. [zhèi], esp. in Beijing)"],["盆","pén","(measure word for potted plants)"],["花","huā","flowering plant","flower"],["你","nǐ","you","you (informal, as opposed to courteous 您)"],["先","xiān","for now","first"],["养","yǎng","to tend a plant"],["几","jǐ","a few","a few"],["天","tiān","day","day"]],
   "paragraphs": [
     [
       {"speaker":"何佳","zh":"给，这盆花你先帮我养几天。","en":"Here, look after this plant for me for a few days.","words":[["给","gěi","here (handing something over)","to give"],["这","zhè","this","(bound form) this; these (followed by a classifier) (in this sense, commonly pr. [zhèi], esp. in Beijing)"],["盆","pén","(measure word for potted plants)","flower pot"],["花","huā","plant","flower"],["你","nǐ","you","you (informal, as opposed to courteous 您)"],["先","xiān","for now","first"],["帮","bāng","for (as a favor)","for sb (i.e. as a help)"],["我","wǒ","me","I; me; my"],["养","yǎng","to look after","to keep (pets)"],["几","jǐ","a few","a few"],["天","tiān","day","day"]]},

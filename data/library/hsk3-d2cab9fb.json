@@ -18,8 +18,14 @@
     "meanings": [
       "claude",
       "codex-personal"
+    ],
+    "title": [
+      "claude",
+      "codex",
+      "grace"
     ]
   },
+  "titleWords": [["门口","mén kǒu","doorway","doorway"],["那","nà","that","(specifier) that; the; those (colloquial pr. [nèi])"],["袋","dài","(measure word for bagfuls)","bag"],["外卖","wài mài","takeout","takeout (meal)"]],
   "paragraphs": [
     [
       {"zh":"（中午，小林拿着一袋外卖进了办公室。）","en":"(At noon, Xiao Lin walks into the office carrying a bag of takeout.)","words":[["中午","zhōng wǔ","noon","noon"],["小林","xiǎo lín","Xiao Lin (name)"],["拿","ná","to hold","to hold"],["着","zhe","(ongoing state)","aspect particle indicating action in progress or ongoing state"],["一","yí","one","one"],["袋","dài","(measure word for bags of something)","bag"],["外卖","wài mài","takeout food","takeout (meal)"],["进","jìn","to enter","to enter"],["了","le","(completed action)","(completed action marker)"],["办公室","bàn gōng shì","office","office"]]},

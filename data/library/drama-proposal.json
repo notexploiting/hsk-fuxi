@@ -20,8 +20,13 @@
       "codex",
       "grace",
       "personal"
+    ],
+    "title": [
+      "claude",
+      "codex"
     ]
   },
+  "titleWords": [["生日","shēng rì","birthday","birthday"],["蛋糕","dàn gāo","cake","cake"],["里","lǐ","inside","inside"],["的","de","(links description to noun)","(used after an attribute)"],["秘密","mì mì","secret","a secret"]],
   "paragraphs": [
     [
       {"zh":"（晚上，一家小饭店。今天是小月的生日。大海很紧张。）","en":"(Evening, a small restaurant. It's Xiaoyue's birthday. Dahai is very nervous.)","words":[["晚上","wǎn shang","evening","evening"],["一","yì","a","a (article)"],["家","jiā","(measure word for businesses)","classifier for families or businesses"],["小","xiǎo","small","small"],["饭店","fàn diàn","restaurant","restaurant"],["今天","jīn tiān","today","today"],["是","shì","to be","to be (followed by substantives only)"],["小月","xiǎo yuè","Xiaoyue (name)"],["的","de","(possessive, like 's)","of; ~'s (possessive particle)"],["生日","shēng rì","birthday","birthday"],["大海","dà hǎi","Dahai (name)"],["很","hěn","very","very"],["紧张","jǐn zhāng","nervous","nervous"]]},

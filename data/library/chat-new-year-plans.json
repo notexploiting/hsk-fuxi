@@ -18,8 +18,13 @@
     "meanings": [
       "claude",
       "codex"
+    ],
+    "title": [
+      "claude",
+      "codex"
     ]
   },
+  "titleWords": [["过年","guò nián","to celebrate Chinese New Year","to celebrate the Chinese New Year"],["回家","huí jiā","to return home","to return home"],["吗","ma","(yes-no question)","(question particle for \"yes-no\" questions)"]],
   "paragraphs": [
     [
       {"speaker":"爸爸","zh":"机票买了吗？","en":"Did you buy your plane ticket?","words":[["机票","jī piào","plane ticket","air ticket"],["买","mǎi","to buy","to buy"],["了","le","(completed action)","(completed action marker)"],["吗","ma","(yes-no question)","(question particle for \"yes-no\" questions)"]]},

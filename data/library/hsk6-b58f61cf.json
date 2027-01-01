@@ -21,8 +21,14 @@
       "codex-personal",
       "grace",
       "personal"
+    ],
+    "title": [
+      "claude",
+      "codex",
+      "grace"
     ]
   },
+  "titleWords": [["再","zài","again","again; once more; re-"],["排","pái","to line up","to line up"],["一","yí","one","one"],["次","cì","(measure word for occasions)","classifier for enumerated events: time"]],
   "paragraphs": [
     [
       {"zh":"卷帘门还没开，许川就把早点袋子换到了左手，腾出右手拍了张照片，给方姐发过去。","en":"The roll-up door was still shut when Xu Chuan switched his breakfast bag to his left hand, freeing his right to take a picture and send it to Ms. Fang.","words":[["卷","juǎn","to roll up","to roll up"],["帘","lián","curtain"],["门","mén","door","door"],["还","hái","still","still"],["没","méi","not","(negative prefix for verbs) have not; not"],["开","kāi","to open","to open (transitive or intransitive)"],["许川","xǔ chuān","Xu Chuan (name)"],["就","jiù","already"],["把","bǎ","(before the object)","(used to put the object before the verb: 把 + {noun} + {verb})"],["早","zǎo","morning","morning"],["点","diǎn","light food"],["袋","dài","bag","bag"],["子","zi","(noun suffix)","(noun suffix)"],["换","huàn","to switch","to switch"],["到","dào","to (a new place)","(verb complement indicating arriving at a place or reaching a point)"],["了","le","(completed action)","(completed action marker)"],["左","zuǒ","left","left"],["手","shǒu","hand","hand"],["腾","téng","to free up","to make room; to clear out; to vacate"],["出","chū","(successful result)","(used after a verb to indicate an outward direction or a positive result)"],["右","yòu","right","(bound form) right; right-hand side"],["手","shǒu","hand","hand"],["拍","pāi","to take (a photo)","to take (a photo)"],["了","le","(completed action)","(completed action marker)"],["张","zhāng","(measure word for photos)","classifier for flat objects, sheet"],["照片","zhào piàn","photo","photograph"],["给","gěi","to","to"],["方姐","fāng jiě","Fang Jie (name)"],["发","fā","to send","to send out"],["过去","guò qu","over (to her)","(verb suffix)"]],"phrases":[["卷帘门","roll-up door"],["早点","breakfast"],["腾出","to free up"],["发过去","to send over"]]},

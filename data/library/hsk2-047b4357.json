@@ -18,8 +18,13 @@
     "meanings": [
       "claude",
       "codex-personal"
+    ],
+    "title": [
+      "claude",
+      "codex"
     ]
   },
+  "titleWords": [["我","wǒ","I","I; me; my"],["为什么","wèi shén me","why","why?"],["喜欢","xǐ huan","to like","to like; to be fond of"],["走路","zǒu lù","to go on foot","to go on foot"],["去","qù","to go (to do something)","(when used either before or after a verb) to go in order to do sth"],["上班","shàng bān","to go to work","to go to work"]],
   "paragraphs": [
     [
       {"zh":"我家离公司不远，坐公共汽车要十分钟，走路要二十多分钟。","en":"I live fairly close to work, about ten minutes by bus or a little over twenty minutes on foot.","words":[["我","wǒ","my","I; me; my"],["家","jiā","home","home"],["离","lí","from (in distances)","(in giving distances) from"],["公司","gōng sī","company, office","company; firm; corporation"],["不","bù","not","(bound form) not; un-"],["远","yuǎn","far","far"],["坐","zuò","to take (a bus)","to take (a bus, airplane etc)"],["公共汽车","gōng gòng qì chē","bus","bus"],["要","yào","to need, to take (time)","to want; to need; to ask for"],["十","shí","ten","ten"],["分钟","fēn zhōng","minute","minute"],["走路","zǒu lù","to go on foot","to go on foot"],["要","yào","to need, to take (time)","to want; to need; to ask for"],["二","èr","two (in \"twenty\")","two"],["十","shí","ten (in \"twenty\")","ten"],["多","duō","a little over","(after a numeral) ... odd"],["分钟","fēn zhōng","minute","minute"]]},

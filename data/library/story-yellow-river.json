@@ -20,8 +20,14 @@
       "codex-personal",
       "grace",
       "personal"
+    ],
+    "title": [
+      "claude",
+      "codex",
+      "grace"
     ]
   },
+  "titleWords": [["爷爷","yé ye","paternal grandfather","paternal grandfather"],["和","hé","and","(joining two nouns) and; together with; with (Taiwan pr. [hàn])"],["黄河","huáng hé","Yellow River"]],
   "paragraphs": [
     [
       {"zh":"我的爷爷是北方人，他是在黄河边上长大的。","en":"My grandpa is a northerner — he grew up on the banks of the Yellow River.","words":[["我","wǒ","my","I; me; my"],["的","de","(possessive)","of; ~'s (possessive particle)"],["爷爷","yé ye","grandpa","paternal grandfather"],["是","shì","to be","to be (followed by substantives only)"],["北方","běi fāng","the north","the northern part a country"],["人","rén","person","person; people"],["他","tā","he","he; him (used for either sex when the sex is unknown or unimportant)"],["是","shì","(emphasis, with 的)","(adverb for emphatic assertion)"],["在","zài","at","(of sb or sth) to be (located) at"],["黄","huáng","yellow","yellow"],["河","hé","river","river"],["边","biān","side","side"],["上","shang","on","(noun suffix) on; above"],["长大","zhǎng dà","to grow up","to grow up"],["的","de","(emphasis, with 是)","(used at the end of a declarative sentence for emphasis)"]],"phrases":[["黄河","the Yellow River"]]},

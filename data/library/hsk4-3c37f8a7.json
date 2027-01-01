@@ -23,8 +23,14 @@
       "claude",
       "codex",
       "codex-personal"
+    ],
+    "title": [
+      "claude",
+      "codex",
+      "grace"
     ]
   },
+  "titleWords": [["六","liù","six","six"],["杯","bēi","(measure word for cupfuls)","classifier for certain containers of liquids: glass, cup"],["茶","chá","tea","tea"]],
   "paragraphs": [
     [
       {"zh":"我在苏州上班，办公室在六楼。","en":"I work in Suzhou, and my office is on the sixth floor.","words":[["我","wǒ","I","I; me; my"],["在","zài","in","(of sb or sth) to be (located) at"],["苏州","sū zhōu","Suzhou (city)"],["上班","shàng bān","to work","to go to work"],["办公室","bàn gōng shì","office","office"],["在","zài","to be on","(of sb or sth) to be (located) at"],["六","liù","six","six"],["楼","lóu","floor","floor"]]},

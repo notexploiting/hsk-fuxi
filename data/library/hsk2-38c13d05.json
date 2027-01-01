@@ -18,8 +18,13 @@
     "meanings": [
       "claude",
       "codex-personal"
+    ],
+    "title": [
+      "claude",
+      "codex"
     ]
   },
+  "titleWords": [["左边","zuǒ bian","left side","the left side"],["没有","méi yǒu","there is not","doesn't exist"],["你","nǐ","you","you (informal, as opposed to courteous 您)"],["啊","a","(adds emphasis)","modal particle ending sentence, showing affirmation, approval, or consent"]],
   "paragraphs": [
     [
       {"speaker":"姐姐","zh":"我出站了，你在哪儿呢？","en":"I'm out of the station. Where are you?","words":[["我","wǒ","I","I; me; my"],["出","chū","to come out of","to come out"],["站","zhàn","station","station"],["了","le","(new situation)","(modal particle indicating change of state, situation now)"],["你","nǐ","you","you (informal, as opposed to courteous 您)"],["在","zài","to be at","(of sb or sth) to be (located) at"],["哪儿","nǎ r","where","where?"],["呢","ne","(asking where)","particle for inquiring about location (\"Where is ...?\")"]]},

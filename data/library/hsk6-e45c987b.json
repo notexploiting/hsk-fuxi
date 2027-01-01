@@ -19,8 +19,14 @@
       "claude",
       "codex",
       "codex-personal"
+    ],
+    "title": [
+      "claude",
+      "codex",
+      "grace"
     ]
   },
+  "titleWords": [["等","děng","to wait until","to wait for"],["我","wǒ","I","I; me; my"],["弄","nòng","to work on","to do"],["完","wán","(marks completion)","to finish"],["这","zhè","this","(bound form) this; these (followed by a classifier) (in this sense, commonly pr. [zhèi], esp. in Beijing)"],["条","tiáo","(measure word for pants)","classifier for long thin things (ribbon, river, road, trousers etc)"],["裤子","kù zi","pants","pants"]],
   "paragraphs": [
     [
       {"zh":"国庆放假，我回外婆家，正赶上舅舅要卖她那台缝纫机。","en":"I went back to my grandma's for the National Day holiday, just as my uncle was about to sell her sewing machine.","words":[["国庆","guó qìng","National Day","National Day"],["放假","fàng jià","to have a holiday","to have a holiday or vacation"],["我","wǒ","I","I; me; my"],["回","huí","to go back","to go back"],["外婆","wài pó","maternal grandmother","maternal grandmother"],["家","jiā","home","home"],["正","zhèng","just (at that time)","just (at that time)"],["赶上","gǎn shàng","to happen upon","to chance upon"],["舅舅","jiù jiu","maternal uncle","maternal uncle (informal)"],["要","yào","to be about to","will; shall; about to"],["卖","mài","to sell","to sell"],["她","tā","her","she"],["那","nà","that","(specifier) that; the; those (colloquial pr. [nèi])"],["台","tái","(measure word for machines)","classifier for vehicles or machines"],["缝","féng","to sew","to sew"],["纫","rèn","to stitch"],["机","jī","machine"]]},

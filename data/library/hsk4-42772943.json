@@ -18,8 +18,15 @@
     "meanings": [
       "claude",
       "codex-personal"
+    ],
+    "title": [
+      "claude",
+      "codex",
+      "grace"
     ]
   },
+  "titleWords": [["理发","lǐ fà","to cut hair","to cut (sb's) hair; to give (sb) a haircut"],["店","diàn","shop","(bound form) shop; store"],["里","li","inside","inside"],["的","de","(links location to noun)","(used after an attribute)"],["那","nà","that","(specifier) that; the; those (colloquial pr. [nèi])"],["杯","bēi","(measure word for cupfuls)","classifier for certain containers of liquids: glass, cup"],["茶","chá","tea","tea"]],
+  "titlePhrases": [["理发店","barbershop"]],
   "paragraphs": [
     [
       {"zh":"我家楼下有一家理发店，每次去，都能看见镜子旁边放着一杯茶。","en":"There's a barbershop downstairs from my apartment, and every time I go, I see a cup of tea sitting next to the mirror.","words":[["我","wǒ","my","I; me; my"],["家","jiā","home","home"],["楼下","lóu xià","downstairs","downstairs"],["有","yǒu","there is","to have; there is"],["一","yì","a","a (article)"],["家","jiā","(measure word for businesses)","classifier for families or businesses"],["理发","lǐ fà","to get a haircut","to get a haircut; to have one's hair done"],["店","diàn","shop","(bound form) shop; store"],["每","měi","every","every"],["次","cì","time (occasion)","classifier for enumerated events: time"],["去","qù","to go","to go"],["都","dōu","(without exception, after 每)","all; both; entirely"],["能","néng","can","can"],["看见","kàn jiàn","to see","to see"],["镜子","jìng zi","mirror","mirror"],["旁边","páng biān","place beside","side; adjacent place"],["放","fàng","to place","to place"],["着","zhe","(ongoing state)","aspect particle indicating action in progress or ongoing state"],["一","yì","a","a (article)"],["杯","bēi","(measure word for cups of drink)","classifier for certain containers of liquids: glass, cup"],["茶","chá","tea","tea"]]},

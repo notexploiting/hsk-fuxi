@@ -20,8 +20,15 @@
       "codex-personal",
       "grace",
       "personal"
+    ],
+    "title": [
+      "claude",
+      "codex",
+      "grace"
     ]
   },
+  "titleWords": [["楼下","lóu xià","downstairs","downstairs"],["的","de","(links location to noun)","(used after an attribute)"],["修理","xiū lǐ","to repair","to repair"],["店","diàn","shop","(bound form) shop; store"]],
+  "titlePhrases": [["修理店","repair shop"]],
   "paragraphs": [
     [
       {"zh":"旧台灯坏了，我拿着它下楼去扔，却看见楼下新开了一家修理店。","en":"My old desk lamp had broken. I was taking it downstairs to throw it away when I saw that a repair shop had just opened there.","words":[["旧","jiù","old","old"],["台灯","tái dēng","desk lamp","desk lamp"],["坏","huài","to break down","to break down"],["了","le","(change of state)","(modal particle indicating change of state, situation now)"],["我","wǒ","I","I; me; my"],["拿","ná","to hold","to hold"],["着","zhe","(ongoing state)","aspect particle indicating action in progress or ongoing state"],["它","tā","it","it"],["下楼","xià lóu","to go downstairs","to go downstairs"],["去","qù","(marks purpose)","(when used either before or after a verb) to go in order to do sth"],["扔","rēng","to throw away","to throw away"],["却","què","but","but"],["看见","kàn jiàn","to see","to see"],["楼下","lóu xià","downstairs","downstairs"],["新","xīn","newly","newly"],["开","kāi","to open","to open (transitive or intransitive)"],["了","le","(completed action)","(completed action marker)"],["一","yì","a","a (article)"],["家","jiā","(measure word for businesses)","classifier for families or businesses"],["修理","xiū lǐ","to repair","to repair"],["店","diàn","shop","(bound form) shop; store"]]},

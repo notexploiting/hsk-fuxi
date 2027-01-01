@@ -16,8 +16,14 @@
     "auditor": "claude",
     "meanings": [
       "codex"
+    ],
+    "title": [
+      "claude",
+      "codex",
+      "grace"
     ]
   },
+  "titleWords": [["先","xiān","first","first"],["交","jiāo","to deliver","to deliver"],["两","liǎng","two","two"],["百","bǎi","hundred","hundred"],["件","jiàn","(measure word for individual items)","classifier for events, things, clothes etc"]],
   "paragraphs": [
     [
       {"speaker":"甲","zh":"对方又打电话来了，问咱们能不能接这批货。","en":"They called again to ask if we can take on this order.","words":[["对方","duì fāng","the other party"],["又","yòu","again"],["打电话","dǎ diàn huà","to call"],["来","lái","indicates an incoming call"],["了","le","marks the new event"],["问","wèn","to ask"],["咱们","zán men","we, including the listener"],["能","néng","can"],["不","bu","negation in a yes-or-no question"],["能","néng","can"],["接","jiē","to take on"],["这","zhè","this"],["批","pī","batch"],["货","huò","goods"]]},

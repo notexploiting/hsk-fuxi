@@ -20,8 +20,14 @@
       "codex",
       "grace",
       "personal"
+    ],
+    "title": [
+      "claude",
+      "codex"
     ]
   },
+  "titleWords": [["今","jīn","this (today's)"],["晚","wǎn","evening","evening"],["看","kàn","to watch","to watch"],["什么","shén me","what","what?"],["电影","diàn yǐng","movie","movie; film"]],
+  "titlePhrases": [["今晚","tonight"]],
   "paragraphs": [
     [
       {"speaker":"小白","zh":"今天晚上去看电影吗？","en":"Want to see a movie tonight?","words":[["今天","jīn tiān","today","today"],["晚上","wǎn shang","evening","evening"],["去","qù","to go (and do)","(when used either before or after a verb) to go in order to do sth"],["看","kàn","to watch","to watch"],["电影","diàn yǐng","movie","movie; film"],["吗","ma","(yes-no question)","(question particle for \"yes-no\" questions)"]]},

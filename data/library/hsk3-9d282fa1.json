@@ -23,8 +23,14 @@
       "claude",
       "codex",
       "codex-personal"
+    ],
+    "title": [
+      "claude",
+      "codex",
+      "grace"
     ]
   },
+  "titleWords": [["左","zuǒ","left","left"],["脚","jiǎo","foot","foot"]],
   "paragraphs": [
     [
       {"zh":"小陈在北京工作，每天照顾一只老熊猫。","en":"Xiao Chen works in Beijing and looks after an old panda every day.","words":[["小陈","xiǎo chén","Xiao Chen (name)"],["在","zài","in","(of sb or sth) to be (located) at"],["北京","běi jīng","Beijing","Beijing, capital of the People's Republic of China"],["工作","gōng zuò","to work","to work"],["每","měi","every","every"],["天","tiān","day","day"],["照顾","zhào gù","to look after","to look after"],["一","yì","a","a (article)"],["只","zhī","(measure word for animals)","classifier for birds and certain animals, one of a pair, some utensils, vessels etc"],["老","lǎo","old","old (of people)"],["熊猫","xióng māo","panda","panda"]]},

@@ -19,8 +19,13 @@
       "claude",
       "codex",
       "codex-personal"
+    ],
+    "title": [
+      "claude",
+      "codex"
     ]
   },
+  "titleWords": [["今天","jīn tiān","today","today"],["谁","shéi","who","who"],["请","qǐng","to treat (pay for others)","to treat (to a meal etc)"]],
   "paragraphs": [
     [
       {"speaker":"小雨","zh":"在哪儿呢？","en":"Where are you?","words":[["在","zài","to be at","(of sb or sth) to be (located) at"],["哪儿","nǎ r","where","where?"],["呢","ne","(question about location)","particle for inquiring about location (\"Where is ...?\")"]]},

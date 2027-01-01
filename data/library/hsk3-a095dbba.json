@@ -23,8 +23,14 @@
       "claude",
       "codex",
       "codex-personal"
+    ],
+    "title": [
+      "claude",
+      "codex",
+      "grace"
     ]
   },
+  "titleWords": [["用","yòng","to use","to use"],["左","zuǒ","left","left"],["手","shǒu","hand","hand"],["写","xiě","to write","to write"],["字","zì","Chinese character","character"]],
   "paragraphs": [
     [
       {"zh":"星期五下午，姐姐给小雪打了个电话。","en":"On Friday afternoon, Xiaoxue’s older sister called her.","words":[["星期","xīng qī","day of the week","day of the week"],["五","wǔ","five (Friday)","five"],["下午","xià wǔ","afternoon","afternoon"],["姐姐","jiě jie","older sister","older sister"],["给","gěi","to","to"],["小","xiǎo","little (in Xiaoxue)","small"],["雪","xuě","snow (in Xiaoxue)","snow"],["打","dǎ","to make a call","to make"],["了","le","(completed action)","(completed action marker)"],["个","ge","(measure word for phone calls)","(classifier used before a noun that has no specific classifier)"],["电话","diàn huà","phone call","phone call"]],"phrases":[["星期五","Friday"],["小雪","Xiaoxue (name)"],["打了个电话","to make a phone call"]]},

@@ -21,8 +21,14 @@
       "grace",
       "personal"
     ],
-    "pinyinJudge": "grace"
+    "pinyinJudge": "grace",
+    "title": [
+      "claude",
+      "codex",
+      "grace"
+    ]
   },
+  "titleWords": [["下午","xià wǔ","afternoon","afternoon"],["的","de","(links time to noun)","(used after an attribute)"],["秘密","mì mì","secret","a secret"]],
   "paragraphs": [
     [
       {"zh":"下午休息的时候，她戴着一顶大帽子，低着头，悄悄走进公司楼下的奶茶店。","en":"During the afternoon break, she was wearing a big hat and kept her head down as she quietly walked into the bubble tea shop below her office.","words":[["下午","xià wǔ","afternoon","afternoon"],["休息","xiū xi","to take a break","to rest"],["的","de","(links activity to time)","(used after an attribute)"],["时候","shí hou","time","time"],["她","tā","she","she"],["戴","dài","to wear","to put on or wear (glasses, hat, gloves etc)"],["着","zhe","(ongoing state)","aspect particle indicating action in progress or ongoing state"],["一","yì","a","a (article)"],["顶","dǐng","(measure word for hats)","classifier for headwear, hats, veils etc"],["大","dà","big","big; large; great"],["帽子","mào zi","hat","hat"],["低","dī","to lower","to lower (one's head)"],["着","zhe","(ongoing state)","aspect particle indicating action in progress or ongoing state"],["头","tóu","head","head"],["悄悄","qiāo qiāo","stealthily","surreptitious; stealthy"],["走进","zǒu jìn","to walk into","to enter"],["公司","gōng sī","company","company; firm; corporation"],["楼下","lóu xià","downstairs","downstairs"],["的","de","(links location to shop)","(used after an attribute)"],["奶茶","nǎi chá","bubble tea; milk tea","milk tea"],["店","diàn","shop","(bound form) shop; store"]]},

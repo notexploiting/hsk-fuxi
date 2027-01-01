@@ -19,8 +19,15 @@
       "claude",
       "codex",
       "codex-personal"
+    ],
+    "title": [
+      "claude",
+      "codex",
+      "grace"
     ]
   },
+  "titleWords": [["给","gěi","(marks who receives the directions)","to"],["收","shōu","to collect","to collect"],["旧","jiù","used","old"],["家电","jiā diàn","home appliance","household electric appliance"],["的","de","(links description to noun)","(used after an attribute)"],["师傅","shī fu","man (respectful title)","respectful form of address for older men"],["指","zhǐ","to point out","to point at or to"],["路","lù","way","route"]],
+  "titlePhrases": [["指路","to give directions"]],
   "paragraphs": [
     [
       {"zh":"上个月回台州，正好赶上我妈换洗衣机。","en":"I went back to Taizhou last month, just as my mom was replacing her washing machine.","words":[["上个月","shàng ge yuè","last month","last month"],["回","huí","to go back to","to go back"],["台州","tāi zhōu","Taizhou (city)"],["正好","zhèng hǎo","to happen to","to happen to"],["赶上","gǎn shàng","to happen to coincide with","to chance upon"],["我","wǒ","my","I; me; my"],["妈","mā","mom","mom"],["换","huàn","to replace","to substitute"],["洗衣机","xǐ yī jī","washing machine","washing machine; washer"]]},

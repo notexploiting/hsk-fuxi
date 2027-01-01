@@ -19,8 +19,15 @@
       "claude",
       "codex",
       "codex-personal"
+    ],
+    "title": [
+      "claude",
+      "codex",
+      "grace"
     ]
   },
+  "titleWords": [["外婆","wài pó","maternal grandmother","maternal grandmother"],["说","shuō","to say","to speak; to talk; to say"],["的","de","(links description to noun)","(used after an attribute)"],["下","xià","to go with"],["饭","fàn","cooked rice","cooked rice"],["不","bú","not","(bound form) not; un-"],["是","shì","to be","to be (followed by substantives only)"],["饭","fàn","cooked rice","cooked rice"]],
+  "titlePhrases": [["下饭","dish eaten with rice (Ningbo dialect)"]],
   "paragraphs": [
     [
       {"zh":"七月的一个早上，我打开冰箱拿牛奶，看见电饭锅的内胆端端正正地摆在中间那层，里面还有小半锅米饭。","en":"One morning in July, I opened the fridge to get some milk and saw the inner pot of the rice cooker sitting squarely on the middle shelf, with a little rice still in it, not quite half a pot.","words":[["七","qī","seven","seven"],["月","yuè","month","month"],["的","de","(links time to noun)","(used after an attribute)"],["一","yí","a","a (article)"],["个","gè","(measure word for mornings)","(classifier used before a noun that has no specific classifier)"],["早上","zǎo shang","morning","early morning"],["我","wǒ","I","I; me; my"],["打开","dǎ kāi","to open","to open"],["冰箱","bīng xiāng","fridge","refrigerator"],["拿","ná","to get","to take"],["牛奶","niú nǎi","milk","cow's milk"],["看见","kàn jiàn","to see","to see"],["电饭锅","diàn fàn guō","rice cooker","electric rice cooker"],["的","de","(possessive)","of; ~'s (possessive particle)"],["内","nèi","inner","inner"],["胆","dǎn","inner container","inner container (e.g. bladder of a football, inner container of a thermos)"],["端","duān","upright (doubled for emphasis)","regular"],["端正","duān zhèng","upright","upright"],["正","zhèng","straight (doubled for emphasis)","upright"],["地","de","(marks manner)","structural particle: used before a verb or adjective, linking it to preceding modifying adverbial adjunct"],["摆","bǎi","to be placed","to arrange"],["在","zài","on","(of sb or sth) to be (located) at"],["中间","zhōng jiān","middle","the middle; the inside"],["那","nà","that","(specifier) that; the; those (colloquial pr. [nèi])"],["层","céng","shelf","layer; stratum"],["里面","lǐ mian","inside","inside"],["还","hái","still","still"],["有","yǒu","there is","to have; there is"],["小","xiǎo","slightly less than","small"],["半","bàn","half","half"],["锅","guō","(measure word for potfuls)"],["米饭","mǐ fàn","cooked rice","(cooked) rice"]],"phrases":[["内胆","inner pot"],["端端正正","neatly and squarely"],["小半","a little less than half"]]},

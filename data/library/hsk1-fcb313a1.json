@@ -18,8 +18,13 @@
     "meanings": [
       "claude",
       "codex-personal"
+    ],
+    "title": [
+      "claude",
+      "codex"
     ]
   },
+  "titleWords": [["爸爸","bà ba","dad","(coll.) father; dad"],["做","zuò","to cook","to make; to produce"],["的","de","(links the description to the noun)","(used after an attribute)"],["鱼","yú","fish","fish"]],
   "paragraphs": [
     [
       {"zh":"今天星期天，上午回爸妈家吃饭，妈妈在看电视，做菜的是爸爸！","en":"It's Sunday today. I went back to my parents' place for lunch this morning. Mom was watching TV, and the one cooking was Dad!","words":[["今天","jīn tiān","today","today"],["星期天","xīng qī tiān","Sunday","Sunday"],["上午","shàng wǔ","morning","morning"],["回","huí","to go back to","to go back"],["爸","bà","dad","dad"],["妈","mā","mom","mom"],["家","jiā","home","home"],["吃饭","chī fàn","to have a meal","to have a meal"],["妈妈","mā ma","mom","mother"],["在","zài","(action in progress)","(used before a verb to indicate an action in progress)"],["看","kàn","to watch","to watch"],["电视","diàn shì","TV","television; TV"],["做","zuò","to cook","to make; to produce"],["菜","cài","dish","dish (type of food)"],["的","de","the one who","(used to form a nominal expression)"],["是","shì","to be","to be (followed by substantives only)"],["爸爸","bà ba","dad","(coll.) father; dad"]]},

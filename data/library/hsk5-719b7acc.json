@@ -23,8 +23,15 @@
       "claude",
       "codex",
       "codex-personal"
+    ],
+    "title": [
+      "claude",
+      "codex",
+      "grace"
     ]
   },
+  "titleWords": [["七","qī","seven (marks July)","seven"],["月","yuè","month","month"],["最","zuì","most","most"],["常","cháng","often","often"],["穿","chuān","to wear","to wear"],["的","de","(links description to noun)","(used after an attribute)"],["衬衫","chèn shān","shirt","shirt"]],
+  "titlePhrases": [["七月","July"]],
   "paragraphs": [
     [
       {"zh":"三月，同事小蒋买了件长衬衫。","en":"In March, my coworker Xiao Jiang bought a long shirt.","words":[["三","sān","three","three"],["月","yuè","month","month"],["同事","tóng shì","coworker","colleague; co-worker"],["小蒋","xiǎo jiǎng","Xiao Jiang (name)"],["买","mǎi","to buy","to buy"],["了","le","(completed action)","(completed action marker)"],["件","jiàn","(measure word for garments)","classifier for events, things, clothes etc"],["长","cháng","long","long"],["衬衫","chèn shān","shirt","shirt"]],"phrases":[["三月","March"]]},

@@ -18,8 +18,15 @@
     "meanings": [
       "claude",
       "codex-personal"
+    ],
+    "title": [
+      "claude",
+      "codex",
+      "grace"
     ]
   },
+  "titleWords": [["第","dì","(marks ordinal numbers)","(prefix indicating ordinal number, as in 六 \"sixth\")"],["十","shí","ten","ten"],["六","liù","six","six"],["页","yè","page","page"],["的","de","(links location to noun)","(used after an attribute)"],["铅笔","qiān bǐ","pencil","(lead) pencil"],["字","zì","written character","character"]],
+  "titlePhrases": [["铅笔字","writing in pencil"]],
   "paragraphs": [
     [
       {"zh":"上个月搬家，从纸箱底下翻出一本侦探小说，是好几年前在旧书摊上花八块钱买的，一直没看。","en":"When I moved last month, I dug a detective novel out from under a cardboard box. I'd bought it for eight yuan at a secondhand bookstall years ago and never read it.","words":[["上","shàng","last, previous","(bound form) up; upper; above; previous"],["个","ge","(measure word for months)","(classifier used before a noun that has no specific classifier)"],["月","yuè","month","month"],["搬家","bān jiā","to move house","to move house; to relocate"],["从","cóng","from","from"],["纸","zhǐ","paper, cardboard","paper"],["箱","xiāng","box","box"],["底下","dǐ xia","underneath","the location below sth"],["翻","fān","to rummage","to rummage through"],["出","chū","out","(used after a verb to indicate an outward direction or a positive result)"],["一","yì","one, a","one"],["本","běn","(measure word for books)","classifier for books, periodicals, files etc"],["侦探","zhēn tàn","detective","detective"],["小说","xiǎo shuō","novel","novel"],["是","shì","(emphasizes when, where, how)","(adverb for emphatic assertion)"],["好","hǎo","quite (many)","(before an adjective for exclamatory effect) so"],["几","jǐ","several","several"],["年","nián","year","year"],["前","qián","ago","ago"],["在","zài","at","(of sb or sth) to be (located) at"],["旧","jiù","old, secondhand","old"],["书","shū","book","book"],["摊","tān","stall","vendor's stand"],["上","shang","at, on","(noun suffix) on; above"],["花","huā","to spend","to spend (money, time)"],["八","bā","eight","eight; 8"],["块","kuài","yuan","(coll.) classifier for money and currency units"],["钱","qián","money","money"],["买","mǎi","to buy","to buy"],["的","de","(stresses the details, with 是)","(used at the end of a declarative sentence for emphasis)"],["一直","yì zhí","all along","continuously; always; all the way through"],["没","méi","have not","(negative prefix for verbs) have not; not"],["看","kàn","to read","to read"]],"phrases":[["翻出","to dig out"],["好几","quite a few"]]},

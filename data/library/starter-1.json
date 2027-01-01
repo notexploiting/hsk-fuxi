@@ -18,8 +18,14 @@
       "claude",
       "codex",
       "codex-personal"
+    ],
+    "title": [
+      "claude",
+      "codex",
+      "grace"
     ]
   },
+  "titleWords": [["两","liǎng","two","two"],["杯","bēi","(measure word for cupfuls)","classifier for certain containers of liquids: glass, cup"],["茶","chá","tea","tea"]],
   "paragraphs": [
     [
       {"zh":"今天，妈妈来我家。","en":"Mom is coming to my home today.","words":[["今天","jīn tiān","today","today"],["妈妈","mā ma","Mom","mother"],["来","lái","to come","to come"],["我","wǒ","my","I; me; my"],["家","jiā","home","home"]]},

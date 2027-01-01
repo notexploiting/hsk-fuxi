@@ -23,8 +23,14 @@
       "claude",
       "codex",
       "codex-personal"
+    ],
+    "title": [
+      "claude",
+      "codex",
+      "grace"
     ]
   },
+  "titleWords": [["左边","zuǒ bian","the left side","the left side"],["好像","hǎo xiàng","to seem","to seem like"],["还","hái","still","still"],["有","yǒu","there is","to have; there is"],["地方","dì fang","room","room"]],
   "paragraphs": [
     [
       {"speaker":"小高","zh":"您是今天新来上班的吧？","en":"You're the new hire starting today, right?","words":[["您","nín","you (polite)","you (courteous, as opposed to informal 你)"],["是","shì","to be","to be (followed by substantives only)"],["今天","jīn tiān","today","today"],["新","xīn","newly","newly"],["来","lái","to come","to come"],["上班","shàng bān","to start work","to start work"],["的","de","(the one who…)","(used to form a nominal expression)"],["吧","ba","(..., right?)","...right?"]]},

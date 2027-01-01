@@ -20,8 +20,13 @@
       "codex",
       "grace",
       "personal"
+    ],
+    "title": [
+      "claude",
+      "codex"
     ]
   },
+  "titleWords": [["妈妈","mā ma","mom","mother"],["突然","tū rán","suddenly","sudden; abrupt; unexpected"],["来","lái","to come","to come"],["了","le","(marks a new situation)","(modal particle indicating change of state, situation now)"]],
   "paragraphs": [
     [
       {"zh":"（星期天上午，有人敲门。大明还在睡觉。）","en":"(Sunday morning, someone knocks at the door. Daming is still asleep.)","words":[["星期天","xīng qī tiān","Sunday","Sunday"],["上午","shàng wǔ","morning","morning"],["有人","yǒu rén","someone","someone"],["敲门","qiāo mén","to knock on the door","to knock on a door"],["大明","dà míng","Daming (name)"],["还","hái","still","still"],["在","zài","(action in progress)","(used before a verb to indicate an action in progress)"],["睡觉","shuì jiào","to sleep","to sleep"]]},

@@ -19,8 +19,13 @@
       "claude",
       "codex",
       "codex-personal"
+    ],
+    "title": [
+      "claude",
+      "codex"
     ]
   },
+  "titleWords": [["茶","chá","tea","tea"],["呢","ne","(asks where something is)","particle for inquiring about location (\"Where is ...?\")"]],
   "paragraphs": [
     [
       {"zh":"星期六下午，妈妈在家做饭，叫乐乐去买苹果和茶。","en":"On Saturday afternoon, Mom was cooking at home and told Lele to go buy some apples and tea.","words":[["星期","xīng qī","day of the week","day of the week"],["六","liù","six (Saturday)","six"],["下午","xià wǔ","afternoon","afternoon"],["妈妈","mā ma","mom","mother"],["在","zài","at","(of sb or sth) to be (located) at"],["家","jiā","home","home"],["做饭","zuò fàn","to cook","to cook"],["叫","jiào","to tell (someone to do something)","to order"],["乐乐","lè le","Lele (name)"],["去","qù","to go (to do something)","(when used either before or after a verb) to go in order to do sth"],["买","mǎi","to buy","to buy"],["苹果","píng guǒ","apple","apple"],["和","hé","and","(joining two nouns) and; together with; with (Taiwan pr. [hàn])"],["茶","chá","tea","tea"]],"phrases":[["星期六","Saturday"]]},

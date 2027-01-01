@@ -19,8 +19,14 @@
       "claude",
       "codex",
       "codex-personal"
+    ],
+    "title": [
+      "claude",
+      "codex"
     ]
   },
+  "titleWords": [["今天","jīn tiān","today","today"],["几","jǐ","how many","how many"],["点","diǎn","o'clock","o'clock"],["唱歌","chàng gē","to sing","to sing a song"]],
+  "titlePhrases": [["几点","what time"]],
   "paragraphs": [
     [
       {"speaker":"我","zh":"昨天下午在家唱歌，唱了三个小时。","en":"Yesterday afternoon I was singing at home, and I sang for three hours.","words":[["昨天","zuó tiān","yesterday","yesterday"],["下午","xià wǔ","afternoon","afternoon"],["在家","zài jiā","to be at home","to be at home"],["唱歌","chàng gē","to sing","to sing a song"],["唱","chàng","to sing","to sing"],["了","le","(completed action)","(completed action marker)"],["三","sān","three","three"],["个","ge","(measure word for hours)","(classifier used before a noun that has no specific classifier)"],["小时","xiǎo shí","hour","hour"]]},

@@ -18,8 +18,14 @@
     "meanings": [
       "claude",
       "codex-personal"
+    ],
+    "title": [
+      "claude",
+      "codex",
+      "grace"
     ]
   },
+  "titleWords": [["换","huàn","to switch","to switch"],["碗","wǎn","bowl","bowl"],["以后","yǐ hòu","after","after"],["面","miàn","noodles","noodles"],["咸","xián","salty","salty"],["了","le","(change of state)","(modal particle indicating change of state, situation now)"]],
   "paragraphs": [
     [
       {"zh":"槐树街的秦家面馆开了三十年，菜单上一直只有牛肉面和素面两种。","en":"The Qin family's noodle shop on Huaishu Street has been open for thirty years, and there have only ever been two things on the menu: beef noodles and vegetarian noodles.","words":[["槐树街","huái shù jiē","Huaishu Street (name)"],["的","de","(links a modifier to a noun)","(used after an attribute)"],["秦","qín","Qin (surname)"],["家","jiā","family","family"],["面","miàn","noodles","noodles"],["馆","guǎn","restaurant"],["开","kāi","to run (a business)","to turn on; to put in operation; to operate; to run"],["了","le","(completed action)","(completed action marker)"],["三","sān","three","three"],["十","shí","ten","ten"],["年","nián","year","year"],["菜单","cài dān","menu","menu"],["上","shang","on","(noun suffix) on; above"],["一直","yì zhí","always","continuously; always; all the way through"],["只","zhǐ","only","only"],["有","yǒu","there is","to have; there is"],["牛","niú","cow","cow"],["肉","ròu","meat","meat"],["面","miàn","noodles","noodles"],["和","hé","and","(joining two nouns) and; together with; with (Taiwan pr. [hàn])"],["素","sù","vegetarian","vegetarian (food)"],["面","miàn","noodles","noodles"],["两","liǎng","two","two"],["种","zhǒng","(measure word for kinds)","classifier for types, kinds, sorts"]]},

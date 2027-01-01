@@ -23,8 +23,14 @@
       "claude",
       "codex",
       "codex-personal"
+    ],
+    "title": [
+      "claude",
+      "codex",
+      "grace"
     ]
   },
+  "titleWords": [["医院","yī yuàn","hospital","hospital"],["的","de","(links location to noun)","(used after an attribute)"],["电梯","diàn tī","elevator","elevator"]],
   "paragraphs": [
     [
       {"zh":"中午十二点，小张拿着一碗热面条，站在医院一楼的电梯门口。","en":"At twelve noon, Xiao Zhang was standing in front of the elevator on the first floor of the hospital, holding a bowl of hot noodles.","words":[["中午","zhōng wǔ","noon","noon"],["十","shí","ten","ten"],["二","èr","two","two"],["点","diǎn","o'clock","o'clock"],["小张","xiǎo zhāng","Xiao Zhang (name)"],["拿","ná","to hold","to hold"],["着","zhe","(ongoing state)","aspect particle indicating action in progress or ongoing state"],["一","yì","a","a (article)"],["碗","wǎn","(measure word for bowlfuls)","bowl"],["热","rè","hot"],["面条","miàn tiáo","noodles","noodles"],["站","zhàn","to stand","to stand"],["在","zài","at","(of sb or sth) to be (located) at"],["医院","yī yuàn","hospital","hospital"],["一","yī","first","one"],["楼","lóu","floor","floor"],["的","de","(links location to noun)","(used after an attribute)"],["电梯","diàn tī","elevator","elevator"],["门口","mén kǒu","doorway","doorway"]]},

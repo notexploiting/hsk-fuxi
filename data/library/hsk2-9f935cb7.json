@@ -18,8 +18,14 @@
     "meanings": [
       "claude",
       "codex"
+    ],
+    "title": [
+      "claude",
+      "codex",
+      "grace"
     ]
   },
+  "titleWords": [["唱","chàng","to sing","to sing"],["完","wán","(marks completion)","to finish"],["就","jiù","right after","(after a clause of action) as soon as; immediately after"],["走","zǒu","to leave","to leave"]],
   "paragraphs": [
     [
       {"zh":"（小林看了看手机。）","en":"(Xiaolin checks their phone.)","words":[["小林","xiǎo lín","Xiaolin (name)"],["看","kàn","to look at","to see; to look at"],["了","le","(completed action)","(completed action marker)"],["看","kan","(repeated verb: a quick look)","to see; to look at"],["手机","shǒu jī","cell phone","cell phone"]],"phrases":[["看了看","to take a quick look at"]]},

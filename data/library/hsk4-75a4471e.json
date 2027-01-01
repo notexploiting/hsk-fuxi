@@ -18,8 +18,14 @@
     "meanings": [
       "claude",
       "codex-personal"
+    ],
+    "title": [
+      "claude",
+      "codex",
+      "grace"
     ]
   },
+  "titleWords": [["邻居","lín jū","neighbor","neighbor"],["家","jiā","home","home"],["的","de","(marks possession)","of; ~'s (possessive particle)"],["钢琴","gāng qín","piano","piano"],["声","shēng","sound","sound"]],
   "paragraphs": [
     [
       {"zh":"那天晚上，楼上又弹起了钢琴，还是那首《月亮代表我的心》。","en":"That evening, someone upstairs started playing the piano again, and it was still the same song, \"The Moon Represents My Heart.\"","words":[["那","nà","that","(specifier) that; the; those (colloquial pr. [nèi])"],["天","tiān","day","day"],["晚上","wǎn shang","evening","evening"],["楼上","lóu shàng","upstairs","upstairs"],["又","yòu","again","(once) again"],["弹","tán","to play (an instrument)","to play (a string instrument)"],["起","qǐ","(starting to do)","verb suffix, to start"],["了","le","(completed action)","(completed action marker)"],["钢琴","gāng qín","piano","piano"],["还是","hái shì","still","still (as before)"],["那","nà","that","(specifier) that; the; those (colloquial pr. [nèi])"],["首","shǒu","(measure word for songs)","classifier for poems, songs etc"],["月亮","yuè liang","moon","the moon"],["代表","dài biǎo","to represent","to represent"],["我","wǒ","my","I; me; my"],["的","de","(possessive)","of; ~'s (possessive particle)"],["心","xīn","heart","heart"]],"phrases":[["弹起","to start playing"]]},

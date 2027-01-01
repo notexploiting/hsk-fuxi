@@ -19,8 +19,14 @@
       "claude",
       "grace",
       "personal"
+    ],
+    "title": [
+      "claude",
+      "codex",
+      "grace"
     ]
   },
+  "titleWords": [["爸爸","bà ba","dad","(coll.) father; dad"],["的","de","(shows possession)","of; ~'s (possessive particle)"],["手表","shǒu biǎo","wristwatch","wristwatch"]],
   "paragraphs": [
     [
       {"speaker":"甲","zh":"你爸留给你的那块表修好了吗？","en":"Did you get that watch your dad left you fixed?","words":[["你","nǐ","your"],["爸","bà","dad"],["留","liú","to leave"],["给","gěi","for"],["你","nǐ","you"],["的","de","links the description to the watch"],["那","nà","that"],["块","kuài","measure word for watches"],["表","biǎo","watch"],["修","xiū","to repair"],["好","hǎo","successfully"],["了","le","marks the new state"],["吗","ma","marks a question"]]},

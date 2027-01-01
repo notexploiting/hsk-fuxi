@@ -19,8 +19,15 @@
       "claude",
       "codex",
       "codex-personal"
+    ],
+    "title": [
+      "claude",
+      "codex",
+      "grace"
     ]
   },
+  "titleWords": [["鞋","xié","shoe","shoe"],["修","xiū","to repair","to repair"],["好","hǎo","(marks successful completion)","(verb complement indicating completion)"],["了","le","(marks a new state)","(modal particle indicating change of state, situation now)"],["人","rén","the customer","person; people"],["呢","ne","(asks where someone is)","particle for inquiring about location (\"Where is ...?\")"]],
+  "titlePhrases": [["修好","to finish fixing"]],
   "paragraphs": [
     [
       {"zh":"我们小区门口有个修鞋的，姓鲁，大家都叫他鲁师傅。","en":"There's a shoe repairman at the entrance to our apartment complex. His last name is Lu, and everyone calls him Master Lu.","words":[["我们","wǒ men","our","our"],["小区","xiǎo qū","apartment complex","neighborhood"],["门口","mén kǒu","entrance","gate"],["有","yǒu","there is","to have; there is"],["个","ge","(measure word for people)","(classifier used before a noun that has no specific classifier)"],["修","xiū","to repair","to repair"],["鞋","xié","shoe","shoe"],["的","de","(person who does this)","(used to form a nominal expression)"],["姓","xìng","to be surnamed","to be surnamed"],["鲁","lǔ","Lu (surname)"],["大家","dà jiā","everyone","everyone"],["都","dōu","all","all; both; entirely"],["叫","jiào","to call","to call"],["他","tā","him","he; him (used for either sex when the sex is unknown or unimportant)"],["鲁","lǔ","Lu (surname)"],["师傅","shī fu","Master (respectful title)","respectful form of address for older men"]],"phrases":[["修鞋的","shoe repairman"]]},

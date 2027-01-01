@@ -20,8 +20,14 @@
       "codex-personal",
       "grace",
       "personal"
+    ],
+    "title": [
+      "claude",
+      "codex",
+      "grace"
     ]
   },
+  "titleWords": [["换","huàn","to switch","to switch"],["一","yí","a","a (article)"],["个","gè","(measure word for seats)","(classifier used before a noun that has no specific classifier)"],["位置","wèi zhi","seat","seat"]],
   "paragraphs": [
     [
       {"zh":"会议开始前，我发现最后一排看不清屏幕。","en":"Before the meeting I realize I cannot see the screen clearly from the back row.","words":[["会议","huì yì","meeting","meeting"],["开始","kāi shǐ","to begin","to begin"],["前","qián","before","before"],["我","wǒ","I","I; me; my"],["发现","fā xiàn","to notice","to notice; to become aware of"],["最后","zuì hòu","last","last"],["一","yì","one","one"],["排","pái","row","a row"],["看","kàn","to see","to see; to look at"],["不","bu","(marks an unattainable result)","(bound form) not; un-"],["清","qīng","clear","clear; distinct"],["屏幕","píng mù","screen","screen (TV, computer or movie)"]],"phrases":[["看不清","to be unable to see clearly"]]},

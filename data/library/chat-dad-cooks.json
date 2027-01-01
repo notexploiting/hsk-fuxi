@@ -20,8 +20,14 @@
       "codex",
       "grace",
       "personal"
+    ],
+    "title": [
+      "claude",
+      "codex"
     ]
   },
+  "titleWords": [["爸爸","bà ba","dad","(coll.) father; dad"],["第一","dì yī","first","first"],["次","cì","(measure word for occurrences)","classifier for enumerated events: time"],["做饭","zuò fàn","to cook","to cook"]],
+  "titlePhrases": [["第一次","for the first time"]],
   "paragraphs": [
     [
       {"speaker":"妈妈","zh":"告诉你一件事，你爸今天做饭了！","en":"Let me tell you something — your dad cooked today!","words":[["告诉","gào su","to tell","to tell; to inform; to let know"],["你","nǐ","you","you (informal, as opposed to courteous 您)"],["一","yí","a","a (article)"],["件","jiàn","(measure word for matters)","classifier for events, things, clothes etc"],["事","shì","thing","thing"],["你","nǐ","your","you (informal, as opposed to courteous 您)"],["爸","bà","dad","dad"],["今天","jīn tiān","today","today"],["做饭","zuò fàn","to cook","to cook"],["了","le","(completed action)","(completed action marker)"]]},

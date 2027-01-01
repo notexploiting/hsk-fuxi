@@ -23,8 +23,14 @@
       "claude",
       "codex",
       "codex-personal"
+    ],
+    "title": [
+      "claude",
+      "codex",
+      "grace"
     ]
   },
+  "titleWords": [["早上","zǎo shang","morning","early morning"],["四","sì","four","four"],["点","diǎn","o'clock","o'clock"],["的","de","(links time to noun)","(used after an attribute)"],["鸟","niǎo","bird","bird"]],
   "paragraphs": [
     [
       {"zh":"六月，老罗搬到了河边。","en":"In June, Lao Luo moved to a place by the river.","words":[["六","liù","six","six"],["月","yuè","month","month"],["老罗","lǎo luó","Lao Luo (name)"],["搬","bān","to move house","to move (i.e. relocate oneself)"],["到","dào","(marks the destination)","(verb complement indicating arriving at a place or reaching a point)"],["了","le","(completed action)","(completed action marker)"],["河","hé","river","river"],["边","biān","side","side"]],"phrases":[["六月","June"]]},

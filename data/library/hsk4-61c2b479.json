@@ -20,8 +20,14 @@
       "codex-personal",
       "grace",
       "personal"
+    ],
+    "title": [
+      "claude",
+      "codex",
+      "grace"
     ]
   },
+  "titleWords": [["左边","zuǒ bian","on the left","the left side"],["那","nà","that","(specifier) that; the; those (colloquial pr. [nèi])"],["块","kuài","(measure word for cake slices)","classifier for pieces of cloth, cake, soap etc"],["蛋糕","dàn gāo","cake","cake"]],
   "paragraphs": [
     [
       {"zh":"许宁和陈放合租快一年了。","en":"Xu Ning and Chen Fang had been sharing a rented apartment for almost a year.","words":[["许宁","xǔ níng","Xu Ning (name)"],["和","hé","and","(joining two nouns) and; together with; with (Taiwan pr. [hàn])"],["陈放","chén fàng","Chen Fang (name)"],["合","hé","together","together"],["租","zū","to rent","to rent"],["快","kuài","almost","almost"],["一","yì","one","one"],["年","nián","year","year"],["了","le","(situation by now)","(modal particle indicating change of state, situation now)"]],"phrases":[["合租","to share a rented home"]]},

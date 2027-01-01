@@ -20,8 +20,14 @@
       "codex-personal",
       "grace",
       "personal"
+    ],
+    "title": [
+      "claude",
+      "codex",
+      "grace"
     ]
   },
+  "titleWords": [["中秋节","zhōng qiū jié","Mid-Autumn Festival","the Mid-Autumn Festival on 15th of 8th lunar month"],["快乐","kuài lè","happy","happy; joyful"]],
   "paragraphs": [
     [
       {"speaker":"我","zh":"中秋节快乐！🥮🌕 今年第一次在外面过中秋。","en":"Happy Mid-Autumn Festival! 🥮🌕 This is my first time spending the festival away from home.","words":[["中秋节","zhōng qiū jié","Mid-Autumn Festival","the Mid-Autumn Festival on 15th of 8th lunar month"],["快乐","kuài lè","happy","happy; joyful"],["今年","jīn nián","this year","this year"],["第一","dì yī","first","first"],["次","cì","(measure word for occurrences)","classifier for enumerated events: time"],["在","zài","(marks location)","(of sb or sth) to be (located) at"],["外面","wài mian","away from home","outside (also pr. [wài mian] for this sense)"],["过","guò","to celebrate","to celebrate (a holiday)"],["中","zhōng","mid-","middle; center"],["秋","qiū","autumn","autumn"]],"phrases":[["中秋","Mid-Autumn Festival"]]},

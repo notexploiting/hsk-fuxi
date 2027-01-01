@@ -23,8 +23,14 @@
       "claude",
       "codex",
       "codex-personal"
+    ],
+    "title": [
+      "claude",
+      "codex",
+      "grace"
     ]
   },
+  "titleWords": [["冰箱","bīng xiāng","refrigerator","refrigerator"],["门","mén","door","door"]],
   "paragraphs": [
     [
       {"zh":"我家的冰箱是去年新换的，门开久了，它就会叫。","en":"We got a new fridge last year, and if the door is left open too long, it beeps.","words":[["我","wǒ","my","I; me; my"],["家","jiā","family","family"],["的","de","(marks possession)","of; ~'s (possessive particle)"],["冰箱","bīng xiāng","refrigerator","refrigerator"],["是","shì","(emphasizes when it happened)","(adverb for emphatic assertion)"],["去年","qù nián","last year","last year"],["新","xīn","newly","newly"],["换","huàn","to replace","to substitute"],["的","de","(completes the 是 emphasis pattern)","(used at the end of a declarative sentence for emphasis)"],["门","mén","door","door"],["开","kāi","to be open","to open (transitive or intransitive)"],["久","jiǔ","for a long time","(long) duration of time"],["了","le","(marks a change of state)","(modal particle indicating change of state, situation now)"],["它","tā","it","it"],["就","jiù","then","(after a suppositional clause) in that case; then"],["会","huì","will","to be likely to; to be sure to"],["叫","jiào","to beep","to call"]],"phrases":[["开久了","to stay open too long"],["是去年新换的","to have been replaced last year"]]},

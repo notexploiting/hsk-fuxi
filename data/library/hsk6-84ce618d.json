@@ -21,8 +21,14 @@
       "codex",
       "grace",
       "personal"
+    ],
+    "title": [
+      "claude",
+      "codex",
+      "grace"
     ]
   },
+  "titleWords": [["摔","shuāi","to throw down","to throw down"],["在","zài","(marks where it lands)","(of sb or sth) to be (located) at"],["地上","dì shang","on the floor","on the floor"],["的","de","(links description to noun)","(used after an attribute)"],["手表","shǒu biǎo","wristwatch","wristwatch"]],
   "paragraphs": [
     [
       {"zh":"许师傅刚把店门打开，就有个三十来岁的女人跟了进去，从包里拿出一只男表。","en":"Mr. Xu had just opened his shop when a woman around thirty followed him inside and took a men's watch out of her bag.","words":[["许","xǔ","Xu (surname)","surname Xu"],["师傅","shī fu","Mr. (for a skilled worker)","respectful form of address for older men"],["刚","gāng","just","just"],["把","bǎ","(before the object)","(used to put the object before the verb: 把 + {noun} + {verb})"],["店","diàn","shop","(bound form) shop; store"],["门","mén","door","door"],["打开","dǎ kāi","to open","to open"],["就","jiù","right after that","(after a clause of action) as soon as; immediately after"],["有","yǒu","there is","to have; there is"],["个","gè","(measure word for people)","(classifier used before a noun that has no specific classifier)"],["三","sān","three","three"],["十","shí","ten","ten"],["来","lái","about","(after a round number) approximately"],["岁","suì","years old","years old"],["的","de","(links description to noun)","(used after an attribute)"],["女人","nǚ rén","woman","woman"],["跟","gēn","to follow","to follow closely"],["了","le","(completed action)","(completed action marker)"],["进去","jìn qu","to go in","to go in"],["从","cóng","from","from"],["包","bāo","bag","bag"],["里","lǐ","inside","inside"],["拿出","ná chū","to take out","to take out"],["一","yì","a","a (article)"],["只","zhī","(measure word for watches)","classifier for birds and certain animals, one of a pair, some utensils, vessels etc"],["男","nán","men's","male"],["表","biǎo","watch","watch (timepiece)"]],"phrases":[["三十来岁","around thirty years old"]]},

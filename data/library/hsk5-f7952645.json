@@ -23,8 +23,15 @@
       "claude",
       "codex",
       "codex-personal"
+    ],
+    "title": [
+      "claude",
+      "codex",
+      "grace"
     ]
   },
+  "titleWords": [["周","zhōu","week","week"],["一","yī","one (Monday)","one"],["还是","hái shi","or","or"],["周","zhōu","week","week"],["三","sān","three (Wednesday)","three"]],
+  "titlePhrases": [["周一","Monday"],["周三","Wednesday"]],
   "paragraphs": [
     [
       {"zh":"（下午四点，面包店里没什么客人，玻璃门上有一张招聘广告。）","en":"(Four in the afternoon. There are hardly any customers in the bakery, and there's a help-wanted ad on the glass door.)","words":[["下午","xià wǔ","p.m.","p.m."],["四","sì","four","four"],["点","diǎn","o'clock","o'clock"],["面包","miàn bāo","bread","bread"],["店","diàn","shop","(bound form) shop; store"],["里","li","inside","inside"],["没","méi","(negates existence)","(negative prefix for verbs) have not; not"],["什么","shén me","any","anything"],["客人","kè ren","customer","customer"],["玻璃","bō li","glass","glass"],["门","mén","door","door"],["上","shang","on","(noun suffix) on; above"],["有","yǒu","there is","to have; there is"],["一","yì","a","a (article)"],["张","zhāng","(measure word for flat objects)","classifier for flat objects, sheet"],["招聘","zhāo pìn","to recruit","to recruit"],["广告","guǎng gào","advertisement","advertisement"]],"phrases":[["没什么","hardly any"]]},

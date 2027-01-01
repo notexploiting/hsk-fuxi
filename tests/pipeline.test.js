@@ -147,6 +147,15 @@ test("title words must match the title", () => {
     titlePhrases: [["钱还", "pay back"]],
   }), /phrase/);
 });
+
+test("a reading must have title words", () => {
+  const reading = readingWithTitleWords();
+  delete reading.titleWords;
+  assert.throws(() => checkReading(reading), { message: "The title has no words" });
+  assert.throws(() => checkReading({ ...reading, titleWords: [] }), {
+    message: "The title has no words",
+  });
+});
 test("titles are prepared together", async () => {
   const first = readingWithTitleWords();
   first.titlePhrases = [["还钱", "to pay back"]];
@@ -255,6 +264,7 @@ test("every library file passes the checks and has a unique ID", () => {
     const reading = checkReading(JSON.parse(text));
     // Without this the lookup falls back to the first dictionary senses.
     assert.ok(reading.paragraphs[0][0].words[0][2], file + " has no meanings");
+    assert.ok(reading.titleWords?.[0][2], file + " has no title words");
     assert.equal(reading.id + ".json", file);
     assert.equal(format(reading), text);
   }

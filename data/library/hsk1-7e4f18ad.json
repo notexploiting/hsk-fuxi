@@ -19,8 +19,13 @@
       "claude",
       "codex",
       "codex-personal"
+    ],
+    "title": [
+      "claude",
+      "codex"
     ]
   },
+  "titleWords": [["坐","zuò","to sit","to sit"],["在","zài","at","(of sb or sth) to be (located) at"],["字","zì","written character","character"],["上","shàng","on","(noun suffix) on; above"],["的","de","(links the description to the noun)","(used after an attribute)"],["小","xiǎo","little","small"],["狗","gǒu","dog","dog"]],
   "paragraphs": [
     [
       {"zh":"北京这几天太热，我和儿子早上六点多去了公园。","en":"It's been too hot in Beijing these past few days, so my son and I went to the park a little after six in the morning.","words":[["北京","běi jīng","Beijing","Beijing, capital of the People's Republic of China"],["这","zhè","these","(bound form) this; these (followed by a classifier) (in this sense, commonly pr. [zhèi], esp. in Beijing)"],["几","jǐ","a few","a few"],["天","tiān","day","day"],["太","tài","too","too (much)"],["热","rè","hot","hot (of weather)"],["我","wǒ","I","I; me; my"],["和","hé","and","(joining two nouns) and; together with; with (Taiwan pr. [hàn])"],["儿子","ér zi","son","son"],["早上","zǎo shang","early morning","early morning"],["六","liù","six","six"],["点","diǎn","o'clock","o'clock"],["多","duō","a little past","(after a numeral) ... odd"],["去","qù","to go to","to go to (a place)"],["了","le","(completed action)","(completed action marker)"],["公园","gōng yuán","park","park (for public recreation)"]],"phrases":[["六点多","a little after six"]]},

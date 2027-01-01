@@ -17,8 +17,15 @@
     "meanings": [
       "codex",
       "qwen"
+    ],
+    "title": [
+      "claude",
+      "codex",
+      "grace"
     ]
   },
+  "titleWords": [["包","bāo","to wrap","to wrap"],["饺子","jiǎo zi","dumpling","dumpling"]],
+  "titlePhrases": [["包饺子","to make dumplings"]],
   "paragraphs": [
     [
       {"speaker":"女儿","zh":"妈，您歇着吧，包饺子我自己来就行。","en":"Mom, you take a rest, I can make the dumplings by myself.","words":[["妈","mā","Mom","mom"],["您","nín","you (polite)","you (courteous, as opposed to informal 你)"],["歇","xiē","to rest","to rest"],["着","zhe","(ongoing state)","aspect particle indicating action in progress or ongoing state"],["吧","ba","(gentle suggestion)","(modal particle indicating suggestion or surmise)"],["包","bāo","to wrap","to wrap"],["饺子","jiǎo zi","dumpling","dumpling"],["我","wǒ","I","I; me; my"],["自己","zì jǐ","myself","oneself"],["来","lái","to do it","(used as a substitute for a more specific verb)"],["就","jiù","just","(same as 是) merely; nothing else but; simply; just; precisely; exactly"],["行","xíng","to be enough","will do"]],"phrases":[["就行","to be all that's needed"]]},

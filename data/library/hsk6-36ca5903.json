@@ -20,8 +20,15 @@
       "codex-personal",
       "grace",
       "personal"
+    ],
+    "title": [
+      "claude",
+      "codex",
+      "grace"
     ]
   },
+  "titleWords": [["凌晨","líng chén","very early morning","very early in the morning"],["四","sì","four","four"],["点","diǎn","o'clock","o'clock"],["去","qù","to go to","to go to (a place)"],["花","huā","flower","flower"],["市","shì","market","market"],["买","mǎi","to buy","to buy"],["向","xiàng","to face","to face"],["日","rì","sun","sun"],["葵","kuí","sunflower plant"]],
+  "titlePhrases": [["向日葵","sunflower"],["花市","flower market"]],
   "paragraphs": [
     [
       {"zh":"凌晨四点，花店老板许姐把车停在花市门口，从后备箱里拿出两个空桶，叫我跟上。","en":"At four in the morning, the flower shop owner, Ms. Xu, parked her car at the entrance to the flower market, took two empty buckets out of the trunk, and told me to follow her.","words":[["凌晨","líng chén","early morning, before dawn","very early in the morning"],["四","sì","four","four"],["点","diǎn","o'clock","o'clock"],["花","huā","flower","flower"],["店","diàn","shop","(bound form) shop; store"],["老板","lǎo bǎn","shop owner","business proprietor"],["许姐","xǔ jiě","Xu Jie (name)"],["把","bǎ","(before the object)","(used to put the object before the verb: 把 + {noun} + {verb})"],["车","chē","car","car"],["停","tíng","to park","to park (a car)"],["在","zài","at","(of sb or sth) to be (located) at"],["花","huā","flower","flower"],["市","shì","market","market"],["门口","mén kǒu","entrance","doorway"],["从","cóng","from","from"],["后备箱","hòu bèi xiāng","car trunk","trunk"],["里","lǐ","inside","inside"],["拿出","ná chū","to take out","to take out"],["两","liǎng","two","two"],["个","ge","(measure word for buckets)","(classifier used before a noun that has no specific classifier)"],["空","kōng","empty","empty"],["桶","tǒng","bucket","bucket"],["叫","jiào","to tell (someone to do something)","to ask"],["我","wǒ","me","I; me; my"],["跟上","gēn shàng","to follow along","to keep pace with"]]},

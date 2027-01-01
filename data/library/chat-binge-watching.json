@@ -20,8 +20,13 @@
       "codex",
       "grace",
       "personal"
+    ],
+    "title": [
+      "claude",
+      "codex"
     ]
   },
+  "titleWords": [["你","nǐ","you","you (informal, as opposed to courteous 您)"],["也","yě","too","(adverb) also; both ... and ... (before predicates only)"],["在","zài","(action in progress)","(used before a verb to indicate an action in progress)"],["追","zhuī","to follow (a TV show)"],["这","zhè","this","(bound form) this; these (followed by a classifier) (in this sense, commonly pr. [zhèi], esp. in Beijing)"],["部","bù","(measure word for TV dramas)","classifier for works of literature, films, machines etc"],["剧","jù","TV drama","theatrical work (play, opera, TV series etc)"]],
   "paragraphs": [
     [
       {"speaker":"小白","zh":"你看了昨天那一集吗？？？","en":"Did you watch yesterday's episode???","words":[["你","nǐ","you","you (informal, as opposed to courteous 您)"],["看","kàn","to watch","to watch"],["了","le","(completed action)","(completed action marker)"],["昨天","zuó tiān","yesterday","yesterday"],["那","nà","that","(specifier) that; the; those (colloquial pr. [nèi])"],["一","yì","one","one"],["集","jí","episode","classifier for sections of a TV series etc: episode"],["吗","ma","(yes-no question)","(question particle for \"yes-no\" questions)"]]},

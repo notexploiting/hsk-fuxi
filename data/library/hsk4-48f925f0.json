@@ -20,8 +20,14 @@
       "codex-personal",
       "grace",
       "personal"
+    ],
+    "title": [
+      "claude",
+      "codex",
+      "grace"
     ]
   },
+  "titleWords": [["学","xué","to learn","to learn"],["游泳","yóu yǒng","to swim","to swim"],["那","nà","that","(specifier) that; the; those (colloquial pr. [nèi])"],["年","nián","year","year"],["我","wǒ","I","I; me; my"],["三","sān","three","three"],["十","shí","ten","ten"],["四","sì","four","four"],["岁","suì","years old","years old"]],
   "paragraphs": [
     [
       {"zh":"第一次上游泳课是个星期二，晚上七点。","en":"My first swimming lesson was on a Tuesday, at seven in the evening.","words":[["第一","dì yī","first","first"],["次","cì","time (occasion)","classifier for enumerated events: time"],["上","shàng","to attend (class)","to attend (class or university)"],["游泳","yóu yǒng","swimming","swimming"],["课","kè","lesson","lesson"],["是","shì","to be","to be (followed by substantives only)"],["个","ge","(measure word for days)","(classifier used before a noun that has no specific classifier)"],["星期","xīng qī","day of the week","day of the week"],["二","èr","two (here: Tuesday)","two"],["晚上","wǎn shang","in the evening","in the evening"],["七","qī","seven","seven"],["点","diǎn","o'clock","o'clock"]],"phrases":[["星期二","Tuesday"]]},

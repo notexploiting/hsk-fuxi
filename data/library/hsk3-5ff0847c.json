@@ -23,8 +23,14 @@
       "claude",
       "codex",
       "codex-personal"
+    ],
+    "title": [
+      "claude",
+      "codex",
+      "grace"
     ]
   },
+  "titleWords": [["奶奶","nǎi nai","grandma","(informal) grandma (paternal grandmother)"],["卖","mài","to sell","to sell"],["自行车","zì xíng chē","bicycle","bicycle; bike"]],
   "paragraphs": [
     [
       {"zh":"奶奶有一辆旧自行车，在楼下的大树旁边放了好几年。","en":"Grandma had an old bike that had been sitting next to the big tree downstairs for years.","words":[["奶奶","nǎi nai","grandma","(informal) grandma (paternal grandmother)"],["有","yǒu","to have","to have; there is"],["一","yí","a","a (article)"],["辆","liàng","(measure word for vehicles)","classifier for vehicles"],["旧","jiù","old","old"],["自行车","zì xíng chē","bicycle","bicycle; bike"],["在","zài","(marks the location)","(of sb or sth) to be (located) at"],["楼下","lóu xià","downstairs","downstairs"],["的","de","(links location to noun)","(used after an attribute)"],["大","dà","big","big; large; great"],["树","shù","tree","tree"],["旁边","páng biān","next to","side; adjacent place"],["放","fàng","to be left somewhere","to place"],["了","le","(marks elapsed time)","(completed action marker)"],["好","hǎo","(emphasizes the quantity)"],["几","jǐ","several","several"],["年","nián","year","year"]],"phrases":[["好几","quite a few"]]},

@@ -16,8 +16,15 @@
     "auditor": "claude",
     "meanings": [
       "codex"
+    ],
+    "title": [
+      "claude",
+      "codex",
+      "grace"
     ]
   },
+  "titleWords": [["没","méi","(negates a past action)","(negative prefix for verbs) have not; not"],["吃","chī","to eat","to eat; to consume"],["到","dào","(marks achieving the result)","(verb complement indicating arriving at a place or reaching a point)"],["的","de","(links description to noun)","(used after an attribute)"],["鱼","yú","fish","fish"]],
+  "titlePhrases": [["吃到","to get to eat"]],
   "paragraphs": [
     [
       {"speaker":"甲","zh":"今天中午我请你吃饭吧。","en":"Let me treat you to lunch today.","words":[["今天","jīn tiān","today"],["中午","zhōng wǔ","noon"],["我","wǒ","I"],["请","qǐng","to treat"],["你","nǐ","you"],["吃饭","chī fàn","to have a meal"],["吧","ba","softens a suggestion"]]},

@@ -23,8 +23,14 @@
       "claude",
       "codex",
       "codex-personal"
+    ],
+    "title": [
+      "claude",
+      "codex",
+      "grace"
     ]
   },
+  "titleWords": [["中间","zhōng jiān","in the middle","in the middle; within; between; among"],["那","nà","that","(specifier) that; the; those (colloquial pr. [nèi])"],["家","jiā","(measure word for businesses)","classifier for families or businesses"],["店","diàn","hair salon","(bound form) shop; store"],["的","de","(marks possession)","of; ~'s (possessive particle)"],["椅子","yǐ zi","chair","chair"]],
   "paragraphs": [
     [
       {"zh":"我家楼下那条路不长，做头发的店就有三家。","en":"The street outside my building isn't long, but it has three hair salons.","words":[["我","wǒ","my","I; me; my"],["家","jiā","home","home"],["楼下","lóu xià","downstairs","downstairs"],["那","nà","that","(specifier) that; the; those (colloquial pr. [nèi])"],["条","tiáo","(measure word for roads)","classifier for long thin things (ribbon, river, road, trousers etc)"],["路","lù","street","road"],["不","bù","not","(bound form) not; un-"],["长","cháng","long","long"],["做","zuò","to style","to do; to engage in; to hold (a party etc)"],["头发","tóu fa","hair","hair (on the head)"],["的","de","(links a description to a noun)","(used after an attribute)"],["店","diàn","shop","(bound form) shop; store"],["就","jiù","as many as","as much as; as many as"],["有","yǒu","there are","to have; there is"],["三","sān","three","three"],["家","jiā","(measure word for shops)","classifier for families or businesses"]],"phrases":[["做头发","to style hair"]]},

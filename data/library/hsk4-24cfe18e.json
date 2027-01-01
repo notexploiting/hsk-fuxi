@@ -18,8 +18,14 @@
     "meanings": [
       "claude",
       "codex-personal"
+    ],
+    "title": [
+      "claude",
+      "codex",
+      "grace"
     ]
   },
+  "titleWords": [["夜里","yè li","at night","at night"],["一","yī","one","one"],["点","diǎn","o'clock","o'clock"],["医院","yī yuàn","hospital","hospital"],["对面","duì miàn","across from","across (the street)"],["还","hái","still","still"],["有","yǒu","there is","to have; there is"],["粥","zhōu","porridge","porridge"]],
   "paragraphs": [
     [
       {"zh":"夜里十二点一过，医院东门对面的水果店关了，卖包子的也关了，整条街就剩何姐的粥店还亮着灯。","en":"Once it's past midnight, the fruit shop across from the hospital's east gate is closed, the steamed bun place is closed too, and the only light still on along the whole street is at He Jie's porridge shop.","words":[["夜里","yè li","at night","at night"],["十","shí","ten","ten"],["二","èr","two","two"],["点","diǎn","o'clock","o'clock"],["一","yí","as soon as","as soon as"],["过","guò","to pass","to pass (time)"],["医院","yī yuàn","hospital","hospital"],["东","dōng","east","east"],["门","mén","gate","gate"],["对面","duì miàn","across the street","across (the street)"],["的","de","(links description to noun)","(used after an attribute)"],["水果","shuǐ guǒ","fruit","fruit"],["店","diàn","shop","(bound form) shop; store"],["关","guān","to close","to close; to shut; to turn off"],["了","le","(change of state)","(modal particle indicating change of state, situation now)"],["卖","mài","to sell","to sell"],["包子","bāo zi","steamed stuffed bun","bao (steamed stuffed bun)"],["的","de","(the one that ...)","(used to form a nominal expression)"],["也","yě","also","(adverb) also; both ... and ... (before predicates only)"],["关","guān","to close","to close; to shut; to turn off"],["了","le","(change of state)","(modal particle indicating change of state, situation now)"],["整","zhěng","whole","whole"],["条","tiáo","(measure word for streets)","classifier for long thin things (ribbon, river, road, trousers etc)"],["街","jiē","street","street"],["就","jiù","only","only; as little as"],["剩","shèng","to be left","to be left"],["何姐","hé jiě","He Jie (name)"],["的","de","(possessive)","of; ~'s (possessive particle)"],["粥","zhōu","porridge","porridge"],["店","diàn","shop","(bound form) shop; store"],["还","hái","still","still"],["亮","liàng","to shine","to shine"],["着","zhe","(ongoing state)","aspect particle indicating action in progress or ongoing state"],["灯","dēng","light","light"]],"phrases":[["一过","as soon as it is past (a time)"],["卖包子的","steamed bun seller"],["亮着灯","to have the lights on"]]},

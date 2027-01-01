@@ -19,8 +19,15 @@
       "codex-personal",
       "grace",
       "personal"
+    ],
+    "title": [
+      "claude",
+      "codex",
+      "grace"
     ]
   },
+  "titleWords": [["一","yì","one","one"],["天","tiān","day","day"],["看","kàn","to look at","to see; to look at"],["几","jǐ","how many","how many"],["个","ge","(measure word for hours)","(classifier used before a noun that has no specific classifier)"],["小时","xiǎo shí","hour","hour"],["手机","shǒu jī","cell phone","cell phone"]],
+  "titlePhrases": [["一天","per day"]],
   "paragraphs": [
     [
       {"speaker":"我","zh":"眼睛又红又疼，今天早上请了半天假，去了趟医院。","en":"My eyes were red and sore, so I took the morning off today and went to the hospital.","words":[["眼睛","yǎn jing","eye","eye"],["又","yòu","both","both... and..."],["红","hóng","red","red"],["又","yòu","and","both... and..."],["疼","téng","sore","(it) hurts; sore"],["今天","jīn tiān","today","today"],["早上","zǎo shang","morning","early morning"],["请","qǐng","to request","to request"],["了","le","(completed action)","(completed action marker)"],["半天","bàn tiān","half a day","half of the day"],["假","jià","time off","vacation"],["去","qù","to go to","to go to (a place)"],["了","le","(completed action)","(completed action marker)"],["趟","tàng","(measure word for trips)","classifier for times, round trips or rows"],["医院","yī yuàn","hospital","hospital"]],"phrases":[["又红又疼","both red and sore"],["请了半天假","to take half a day off"]]},

@@ -19,8 +19,14 @@
       "claude",
       "codex",
       "codex-personal"
+    ],
+    "title": [
+      "claude",
+      "codex",
+      "grace"
     ]
   },
+  "titleWords": [["咖啡","kā fēi","coffee","coffee (loanword)"],["店","diàn","shop","(bound form) shop; store"],["里","li","inside","inside"],["的","de","(links a location to a noun)","(used after an attribute)"],["叔叔","shū shu","middle-aged man"]],
   "paragraphs": [
     [
       {"zh":"上周六下午下大雨，我家附近那家咖啡店坐满了人。","en":"Last Saturday afternoon it was pouring, and the coffee shop near my place was packed.","words":[["上","shàng","last","(bound form) up; upper; above; previous"],["周","zhōu","week","week"],["六","liù","six (here: Saturday)","six"],["下午","xià wǔ","afternoon","afternoon"],["下","xià","to fall (of rain)","to go down"],["大","dà","heavy","big; large; great"],["雨","yǔ","rain","rain"],["我","wǒ","my","I; me; my"],["家","jiā","home","home"],["附近","fù jìn","vicinity","(in the) vicinity (of); neighborhood"],["那","nà","that","(specifier) that; the; those (colloquial pr. [nèi])"],["家","jiā","(measure word for businesses)","classifier for families or businesses"],["咖啡","kā fēi","coffee","coffee (loanword)"],["店","diàn","shop","(bound form) shop; store"],["坐","zuò","to sit","to sit"],["满","mǎn","full","full"],["了","le","(completed action)","(completed action marker)"],["人","rén","people","person; people"]],"phrases":[["坐满了人","to be packed with people"]]},

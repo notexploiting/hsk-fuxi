@@ -23,8 +23,15 @@
       "claude",
       "codex",
       "codex-personal"
+    ],
+    "title": [
+      "claude",
+      "codex",
+      "grace"
     ]
   },
+  "titleWords": [["一直","yì zhí","all this time","continuously; always; all the way through"],["没","méi","(negates a past action)","(negative prefix for verbs) have not; not"],["换","huàn","to change","to switch"],["的","de","(links description to noun)","(used after an attribute)"],["手机","shǒu jī","cell phone","cell phone"],["号","hào","number"]],
+  "titlePhrases": [["手机号","mobile phone number"]],
   "paragraphs": [
     [
       {"zh":"我的手机号是在西安读书的时候买的。","en":"I got my phone number when I was a student in Xi'an.","words":[["我","wǒ","I","I; me; my"],["的","de","(marks possession)","of; ~'s (possessive particle)"],["手机","shǒu jī","cell phone","cell phone"],["号","hào","number"],["是","shì","(emphasizes when)","(adverb for emphatic assertion)"],["在","zài","in","(of sb or sth) to be (located) at"],["西安","xī ān","Xi'an (city)"],["读书","dú shū","to attend school","to attend school"],["的","de","(links clause to time)","(used after an attribute)"],["时候","shí hou","time","time"],["买","mǎi","to buy","to buy"],["的","de","(closes the 是…的 pattern)","(used at the end of a declarative sentence for emphasis)"]],"phrases":[["的时候","when"]]},

@@ -20,8 +20,14 @@
       "codex",
       "grace",
       "personal"
+    ],
+    "title": [
+      "claude",
+      "codex",
+      "grace"
     ]
   },
+  "titleWords": [["五","wǔ","five","five"],["点","diǎn","o'clock","o'clock"],["先","xiān","first","first"],["给","gěi","for","for"],["爸","bà","dad","dad"],["下","xià","to put into boiling water"],["一","yì","one","one"],["碗","wǎn","(measure word for bowlfuls)","bowl"],["面","miàn","noodles","noodles"]],
   "paragraphs": [
     [
       {"zh":"早上五点，路上还没什么人，路边的小面馆已经开门了。","en":"It was five in the morning, and there were still hardly any people on the street, but the little noodle shop by the road was already open.","words":[["早上","zǎo shang","early morning","early morning"],["五","wǔ","five","five"],["点","diǎn","o'clock","o'clock"],["路上","lù shang","on the street","on the road"],["还","hái","still","still"],["没","méi","to not have","(negative prefix for verbs) have not; not"],["什么","shén me","any (to speak of)","anything"],["人","rén","person","person; people"],["路边","lù biān","roadside","curb; roadside; wayside"],["的","de","(links description to noun)","(used after an attribute)"],["小","xiǎo","small","small"],["面","miàn","noodles","noodles"],["馆","guǎn","shop"],["已经","yǐ jīng","already","already"],["开","kāi","to open","to open (transitive or intransitive)"],["门","mén","door","door"],["了","le","(change of situation)","(modal particle indicating change of state, situation now)"]],"phrases":[["没什么","hardly any"],["开门","to open for business"],["面馆","noodle shop"]]},

@@ -22,8 +22,13 @@
       "claude",
       "codex",
       "codex-personal"
+    ],
+    "title": [
+      "claude",
+      "codex"
     ]
   },
+  "titleWords": [["写","xiě","to write","to write"],["我","wǒ","my","I; me; my"],["的","de","(possessive)","of; ~'s (possessive particle)"],["名字","míng zi","name","name (of a person or thing)"]],
   "paragraphs": [
     [
       {"speaker":"我","zh":"小许，在吗？","en":"Xiao Xu, are you there?","words":[["小许","xiǎo xǔ","Xiao Xu (name)"],["在","zài","to be there","(of sb or sth) to be (located) at"],["吗","ma","(yes-or-no question)","(question particle for \"yes-no\" questions)"]]},
