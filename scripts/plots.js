@@ -22,7 +22,8 @@ const suggestions = 3,
 const standard = `A good plot:
 - Is one small thing that really happens to ordinary people in mainland China today, with a particular person, place and object.
 - Has someone who wants something, and something in the way. What happens next follows from what they do.
-- Ends on something concrete that a reader would smile at, recognise or think about, and that could not be guessed from the first line.
+- Ends on something concrete that a reader would smile at, recognise or think about, and that could not be guessed from the first line or from the middle.
+- Stops there. The last line does not explain the point, add up the numbers or repeat what the reader already knows.
 - For an article or essay, has a specific observation that most readers have not put into words, shown through scenes. For a chat or a post, has people whose relationship shows in how they talk.
 - Can be told in the given length with the vocabulary of the given HSK level.
 Overused, so avoid them: a misheard word; the wrong door, bag, phone or number; the lost thing was in a pocket all along; two people secretly did the same thing for each other; the one who gave the advice breaks it too; an old person turns out to be better at it; a child says something wise; a stranger's hidden kindness; a lesson at the end.`;

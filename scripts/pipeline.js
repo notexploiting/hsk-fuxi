@@ -85,7 +85,7 @@ const nativeStandard = `Standard: a native speaker from mainland China would bel
 const pinyinStandard = `Pinyin rules:
 - Give the reading used in this sentence, as spoken in standard Mainland Putonghua. Check every character with more than one reading (还 得 地 着 了 长 行 都 觉 教 重 发 好 种 为 只 便 空 干 差).
 - Lower case with tone marks. One syllable per character, separated by spaces: 银行 is "yín háng".
-- Write the changed tones of 一 and 不 as spoken: yí gè, yì qǐ, bú shì. Keep yī for numbers, dates and ordinals.
+- Write the changed tones of 一 and 不 as spoken: yí gè, yì qǐ, bú shì, yì bǎi, yì qiān. Keep yī for dates, ordinals and the last digit of a number: 十一 is "shí yī".
 - Do not mark third-tone changes: 你好 is "nǐ hǎo".
 - Use the neutral tone where Mainland speakers do: 妈妈 mā ma, 朋友 péng you, 东西 (thing) dōng xi, 看看 kàn kan, 知道 zhī dào but 不知道 bù zhī dào.
 - 儿 that only colours the syllable before it is the separate syllable "r": 一点儿 is "yì diǎn r". In 女儿 and 儿子 it is ér.
