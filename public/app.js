@@ -1325,6 +1325,8 @@ async function gloss(target, token, s) {
   if (target.classList.contains("selected")) return closeGloss();
   closeGloss();
   target.classList.add("selected");
+  const inTitle = s === r.titleSentence;
+  if (inTitle) ignoreScroll();
   playWord(token.w, token.py);
   // A place that cannot be saved must not hide the meaning.
   attempt(() => position(s));
@@ -1406,6 +1408,7 @@ async function gloss(target, token, s) {
         box.offsetHeight -
         parseFloat(getComputedStyle(box).bottom));
     if (covered > -16) window.scrollBy(0, covered + 16);
+    if (inTitle) ignoreScroll();
   }
   uncover();
 }
@@ -1436,6 +1439,12 @@ function savePlace() {
   if ((reading && !paused) || r?.finished) return;
   const s = r?.body.flat().find((s) => s.id === topLine()?.id);
   if (s && s.id !== active) attempt(() => position(s));
+}
+// Leaves the saved place alone until the reader scrolls from here.
+function ignoreScroll() {
+  clearTimeout(scrollTimer);
+  scrollTimer = null;
+  placed = window.scrollY;
 }
 // Saves the place without waiting when the reader leaves soon after scrolling.
 function savePlaceNow() {

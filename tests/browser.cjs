@@ -57,10 +57,11 @@ async function recordedPlayback(page, button) {
     sentences.nth(1).locator(".token").first(),
     page.locator("h1 .token").first(),
   ]) {
+    const before = requests.length;
     await word.click();
     await page.waitForFunction(() => !document.querySelector(".playing"));
     await button("Close").click();
-    assert.ok(requests.some((x) => !x.id && x.py));
+    assert.ok(requests.slice(before).some((x) => !x.id && x.py));
     await button("Resume").click();
     await playing(two);
   }
@@ -111,6 +112,22 @@ async function titleLookup(page, button, call) {
   await page.waitForFunction(
     () => document.activeElement === document.querySelector(".line .word"),
   );
+
+  // Neither a scroll that has just ended nor the note moving the title saves a
+  // new place.
+  await page.setViewportSize({ width: 844, height: 260 });
+  await page.goto("about:blank");
+  await page.goto(home + "/#read/" + id);
+  await words.first().waitFor();
+  assert.ok(await page.evaluate(() => window.scrollY > 100));
+  await page.evaluate(() => window.scrollTo(0, 0));
+  await words.first().click();
+  await note.locator("strong").waitFor();
+  await noteButton("Translate").click();
+  await page.waitForTimeout(1000);
+  assert.equal((await read()).position, middle);
+  await noteButton("Close").click();
+  await page.setViewportSize({ width: 1280, height: 2600 });
 
   await page.route("**/api/word", (route) => route.abort());
   await words.first().click();
