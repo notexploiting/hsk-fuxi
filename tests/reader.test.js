@@ -689,6 +689,17 @@ test("a backup made before readings had a kind can be restored", async () => {
   await api("restore", older);
   assert.deepEqual(await api("backup"), now);
 });
+test("a restored reading without a title still opens", async () => {
+  const backup = await api("backup");
+  const changed = structuredClone(backup);
+  const row = changed.readings.find((r) => r.title === article.title);
+  row.title = null;
+  await api("restore", changed);
+  const { body, titleSentence } = await api("read", { id: row.id });
+  assert.ok(body.length);
+  assert.deepEqual(titleSentence.tokens, []);
+  await api("restore", backup);
+});
 test("a corrected library file replaces the text and keeps the learner's place", async () => {
   const path = join(tmp, "app/data/library/chat-mom-have-you-eaten.json");
   const file = JSON.parse(readFileSync(path));

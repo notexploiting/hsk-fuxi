@@ -409,7 +409,7 @@ async function api(action, b, user) {
       const { body: [[titleSentence]] } = prepare(
         r.id + ".title",
         [[{
-          zh: r.title,
+          zh: r.title ?? "",
           en: r.en,
           words: file?.titleWords,
           phrases: file?.titlePhrases,

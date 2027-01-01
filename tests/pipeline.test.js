@@ -276,7 +276,7 @@ test("every library file passes the checks and has a unique ID", () => {
   for (const file of files) {
     const text = readFileSync("data/library/" + file, "utf8");
     const reading = JSON.parse(text);
-    assert.ok(reading.titleWords?.[0][2], file + " has no title words");
+    assert.ok(reading.titleWords?.[0]?.[2], file + " has no title words");
     checkReading(reading);
     // Without this the lookup falls back to the first dictionary senses.
     assert.ok(reading.paragraphs[0][0].words[0][2], file + " has no meanings");
