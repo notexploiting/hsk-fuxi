@@ -195,6 +195,20 @@ test("a title is not prepared before its text has meanings", async () => {
   assert.deepEqual(reading, before);
   assert.deepEqual(titleCalls, []);
 });
+test("a title keeps names whole and splits other words the dictionary lacks", async () => {
+  const reading = {
+    title: "小林的泳衣",
+    english: "Xiaolin's swimsuit",
+    paragraphs: [[{
+      zh: "小林，泳衣！",
+      en: "Xiaolin, the swimsuit!",
+      words: [["小林", "xiǎo lín", "Xiaolin (name)"], ["泳衣", "yǒng yī", "swimsuit"]],
+    }]],
+  };
+  const { ask } = fakeAgent({}, () => reading.title);
+  await explainTitles([reading], [], { ask, config });
+  assert.deepEqual(reading.titleWords.map(([w]) => w), ["小林", "的", "泳", "衣"]);
+});
 test("title words take one line in a file", () => {
   const reading = readingWithTitleWords();
   reading.titlePhrases = [["还钱", "to pay back"]];
@@ -261,10 +275,11 @@ test("every library file passes the checks and has a unique ID", () => {
   assert.ok(files.length >= 30);
   for (const file of files) {
     const text = readFileSync("data/library/" + file, "utf8");
-    const reading = checkReading(JSON.parse(text));
+    const reading = JSON.parse(text);
+    assert.ok(reading.titleWords?.[0][2], file + " has no title words");
+    checkReading(reading);
     // Without this the lookup falls back to the first dictionary senses.
     assert.ok(reading.paragraphs[0][0].words[0][2], file + " has no meanings");
-    assert.ok(reading.titleWords?.[0][2], file + " has no title words");
     assert.equal(reading.id + ".json", file);
     assert.equal(format(reading), text);
   }

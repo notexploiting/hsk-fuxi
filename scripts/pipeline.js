@@ -590,11 +590,13 @@ export async function explainTitles(readings, names, { ask, config }) {
   for (const { title, paragraphs } of readings)
     if (paragraphs.flat().some((s) => !s.words?.every((word) => word[2])))
       throw Error("Add meanings to the text with --explain first: " + title);
+  // A name has an English meaning with a capital letter. Other words that the
+  // dictionary lacks are split, so that tapping one finds an entry.
   const titleNames = new Set(names);
   for (const reading of readings)
     for (const sentence of reading.paragraphs.flat())
-      for (const [word] of sentence.words)
-        if ([...word].length >= 2 && !dictionary[word]) titleNames.add(word);
+      for (const [word, , meaning] of sentence.words)
+        if (!dictionary[word] && /^\p{Lu}/u.test(meaning)) titleNames.add(word);
 
   // The title is the first sentence of each paragraph, and the text follows it.
   const titles = readings.map((r) => ({ speaker: "标题", zh: r.title, en: r.english }));
