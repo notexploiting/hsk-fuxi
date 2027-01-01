@@ -879,7 +879,8 @@ const tab = Math.random().toString(36).slice(2);
 let turn = 0;
 const unsaved = new Map();
 async function position(s) {
-  if (!r) return;
+  // The title is not a place in the text.
+  if (!r || s === r.titleSentence) return;
   active = s.id;
   document.querySelector(".current")?.classList.remove("current");
   document.getElementById(active)?.classList.add("current");
@@ -938,14 +939,57 @@ function readingBar() {
   bar.id = "bar";
   return bar;
 }
+function addWords(line, s) {
+  // A line must not start with a closing mark or end with an opening one, so
+  // each word is kept together with the marks beside it.
+  let group = null,
+    opening = "";
+  for (const token of s.tokens) {
+    if (!token.word) {
+      const [, closing, between, next] = token.w.match(
+        /^([\p{Pe}\p{Pf}\p{Po}]*)(.*?)([\p{Ps}\p{Pi}]*)$/su,
+      );
+      (group ?? line).append(closing);
+      line.append(between);
+      opening = next;
+      group = null;
+      continue;
+    }
+    const b = btn(
+      "",
+      async () => {
+        returnFocus = wordAt(s.id, token.at);
+        playWord(token.w, token.py);
+        attempt(() => position(s));
+        await word(token.w, s.zh, token.py, true, inSentence(token, s));
+      },
+      "token",
+    );
+    b.dataset.offset = token.at;
+    b.append(
+      token.py &&
+        (p.pinyin === "All" ||
+          (p.pinyin === "Unfamiliar" && !r.familiar.includes(token.w)))
+        ? el("ruby", "", token.w, el("rt", "", token.py))
+        : token.w,
+    );
+    group = el("span", "group", opening, b);
+    opening = "";
+    line.append(group);
+  }
+  line.append(opening);
+}
 function drawReader() {
   if (p.view === "Page") return drawPage();
   leavePage();
   document.body.className = "study";
   const refocus = rememberFocus(main);
+  const title = hanzi("h1", "");
+  title.id = r.titleSentence.id;
+  addWords(title, r.titleSentence);
   main.replaceChildren(
     readingBar(),
-    hanzi("h1", r.title),
+    title,
     el("p", "muted", r.en),
     el(
       "small",
@@ -966,44 +1010,7 @@ function drawReader() {
     for (const s of para) {
       const line = el("div", "han");
       line.lang = "zh-CN";
-      // A line must not start with a closing mark or end with an opening one, so
-      // each word is kept together with the marks beside it.
-      let group = null,
-        opening = "";
-      for (const token of s.tokens) {
-        if (!token.word) {
-          const [, closing, between, next] = token.w.match(
-            /^([\p{Pe}\p{Pf}\p{Po}]*)(.*?)([\p{Ps}\p{Pi}]*)$/su,
-          );
-          (group ?? line).append(closing);
-          line.append(between);
-          opening = next;
-          group = null;
-          continue;
-        }
-        const b = btn(
-          "",
-          async () => {
-            returnFocus = wordAt(s.id, token.at);
-            playWord(token.w, token.py);
-            attempt(() => position(s));
-            await word(token.w, s.zh, token.py, true, inSentence(token, s));
-          },
-          "token",
-        );
-        b.dataset.offset = token.at;
-        b.append(
-          token.py &&
-            (p.pinyin === "All" ||
-              (p.pinyin === "Unfamiliar" && !r.familiar.includes(token.w)))
-            ? el("ruby", "", token.w, el("rt", "", token.py))
-            : token.w,
-        );
-        group = el("span", "group", opening, b);
-        opening = "";
-        line.append(group);
-      }
-      line.append(opening);
+      addWords(line, s);
       const section = el(
         "section",
         "sentence" + (active === s.id ? " current" : ""),
@@ -1095,6 +1102,21 @@ function quiet(zh, label, fn) {
   b.setAttribute("aria-label", t(label));
   return b;
 }
+function pageWord(token, s) {
+  // A button cannot sit inside a line of justified text.
+  const w = el("span", "word", token.w);
+  w.tabIndex = -1;
+  w.dataset.offset = token.at;
+  w.setAttribute("role", "button");
+  w.onclick = () => attempt(() => gloss(w, token, s));
+  w.onkeydown = async (e) => {
+    if (e.key !== "Enter" && e.key !== " ") return;
+    e.preventDefault();
+    await attempt(() => gloss(w, token, s));
+    $("#gloss button")?.focus();
+  };
+  return w;
+}
 function drawPage() {
   // Changing the text size moves every line, so find the place by sentence.
   const before = window.scrollY && topLine();
@@ -1109,10 +1131,14 @@ function drawPage() {
   const length = sentences
     .map((s) => s.zh.match(/\p{Script=Han}/gu)?.length ?? 0)
     .reduce((a, b) => a + b, 0);
+  const title = hanzi("h1", "");
+  title.id = r.titleSentence.id;
+  for (const token of r.titleSentence.tokens)
+    title.append(token.word ? pageWord(token, r.titleSentence) : token.w);
   const article = el(
     "article",
     "",
-    el("h1", "", r.title),
+    title,
     // Native adults read about 300 to 500 characters a minute.
     el(
       "p",
@@ -1151,19 +1177,7 @@ function drawPage() {
           sentence.append(...punctuation(token.w));
           continue;
         }
-        // A button cannot sit inside a line of justified text.
-        const w = el("span", "word", token.w);
-        w.tabIndex = -1;
-        w.dataset.offset = token.at;
-        w.setAttribute("role", "button");
-        w.onclick = () => attempt(() => gloss(w, token, s));
-        w.onkeydown = async (e) => {
-          if (e.key !== "Enter" && e.key !== " ") return;
-          e.preventDefault();
-          await attempt(() => gloss(w, token, s));
-          $("#gloss button")?.focus();
-        };
-        sentence.append(w);
+        sentence.append(pageWord(token, s));
       }
       block.append(sentence);
     }
@@ -1460,8 +1474,9 @@ function otherReadings(forms, py) {
     return true;
   });
 }
-// What a library reading says about a word in its sentence.
+// What a reading says about a word in its sentence or title.
 const inSentence = (token, s) => ({
+  title: s === r.titleSentence,
   at: token.at,
   translation: s.en,
   en: token.en,
@@ -1561,7 +1576,9 @@ async function word(w, context = "", py = "", exposure = true, found = {}) {
         .filter(Boolean)
         .join(" · "),
     ),
-    found.en ? head("h3", "In this sentence") : null,
+    found.title || found.en
+      ? head("h3", found.title ? "In this title" : "In this sentence")
+      : null,
     found.en ? el("p", "meaning", found.en) : null,
     ...phraseLines(found),
     example(w, context || x.context || "", context ? found.at : undefined),
