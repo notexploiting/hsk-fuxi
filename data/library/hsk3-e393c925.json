@@ -23,8 +23,14 @@
       "claude",
       "codex",
       "codex-personal"
+    ],
+    "title": [
+      "claude",
+      "codex",
+      "grace"
     ]
   },
+  "titleWords": [["右边","yòu bian","right side","right side"],["的","de","(links location to noun)","(used after an attribute)"],["头发","tóu fa","hair","hair (on the head)"]],
   "paragraphs": [
     [
       {"zh":"小周早上起晚了，没时间洗头。","en":"Xiao Zhou got up late this morning and didn't have time to wash her hair.","words":[["小周","xiǎo zhōu","Xiao Zhou (name)"],["早上","zǎo shang","morning","early morning"],["起","qǐ","to get up","to get up"],["晚","wǎn","late","late"],["了","le","(completed action)","(completed action marker)"],["没","méi","to not have","(negative prefix for verbs) have not; not"],["时间","shí jiān","time","time"],["洗","xǐ","to wash","to wash; to bathe"],["头","tóu","hair"]],"phrases":[["起晚了","to get up too late"],["洗头","to wash one's hair"]]},

@@ -23,8 +23,14 @@
       "claude",
       "codex",
       "codex-personal"
+    ],
+    "title": [
+      "claude",
+      "codex",
+      "grace"
     ]
   },
+  "titleWords": [["纸","zhǐ","paper","paper"],["上","shang","on","(noun suffix) on; above"],["的","de","(links location to noun)","(used after an attribute)"],["三","sān","three","three"],["件","jiàn","(measure word for tasks)","classifier for events, things, clothes etc"],["事","shì","thing to do","thing"]],
   "paragraphs": [
     [
       {"speaker":"沈悦","zh":"老板，我想把猫放您这儿三天，行吗？","en":"Excuse me, could I leave my cat with you for three days?","words":[["老板","lǎo bǎn","shop owner","business proprietor"],["我","wǒ","I","I; me; my"],["想","xiǎng","to want to","to desire; to want (to)"],["把","bǎ","(before the object)","(used to put the object before the verb: 把 + {noun} + {verb})"],["猫","māo","cat","cat"],["放","fàng","to leave","to place"],["您","nín","you (polite)","you (courteous, as opposed to informal 你)"],["这儿","zhè r","here","here"],["三","sān","three","three"],["天","tiān","day","day"],["行","xíng","to be okay","all right"],["吗","ma","(yes-or-no question)","(question particle for \"yes-no\" questions)"]],"phrases":[["您这儿","here with you"]]},

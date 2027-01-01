@@ -18,8 +18,14 @@
     "meanings": [
       "claude",
       "codex-personal"
+    ],
+    "title": [
+      "claude",
+      "codex",
+      "grace"
     ]
   },
+  "titleWords": [["师傅","shī fu","sir","respectful form of address for older men"],["您","nín","you (polite)","you (courteous, as opposed to informal 你)"],["这儿","zhè r","here","here"],["怎么","zěn me","why","why?"],["挂","guà","to hang","to hang or suspend (from a hook etc)"],["着","zhe","(ongoing state)","aspect particle indicating action in progress or ongoing state"],["我","wǒ","my","I; me; my"],["妈","mā","mom","mom"],["的","de","(links photo to its subject)","of; ~'s (possessive particle)"],["照片","zhào piàn","photo","photograph"]],
   "paragraphs": [
     [
       {"zh":"老汽车站对面有家红光照相馆，门不大，窗户擦得很亮。","en":"Across from the old bus station is the Hongguang Photo Studio. It has a small storefront, and its windows are polished bright.","words":[["老","lǎo","old","of long standing"],["汽车","qì chē","bus","bus"],["站","zhàn","station","station"],["对面","duì miàn","across the street","across (the street)"],["有","yǒu","there is","to have; there is"],["家","jiā","(measure word for businesses)","classifier for families or businesses"],["红光照相馆","hóng guāng zhào xiàng guǎn","Hongguang Photo Studio (name)"],["门","mén","door","door"],["不","bú","not","no; not so"],["大","dà","big","big; large; great"],["窗户","chuāng hu","window","window"],["擦","cā","to wipe","to towel; to wipe with a towel"],["得","de","(introduces the result)","structural particle: used after a verb (or adjective as main verb), linking it to following phrase indicating effect, degree, possibility etc"],["很","hěn","very","very"],["亮","liàng","bright","bright"]]},

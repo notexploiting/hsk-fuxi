@@ -23,8 +23,14 @@
       "claude",
       "codex",
       "codex-personal"
+    ],
+    "title": [
+      "claude",
+      "codex",
+      "grace"
     ]
   },
+  "titleWords": [["你们","nǐ men","you (plural)","you (plural)"],["听","tīng","to listen","to listen to; to hear"]],
   "paragraphs": [
     [
       {"zh":"学校里只有一个学生，叫方宁。","en":"There was only one student at the school, and her name was Fang Ning.","words":[["学校","xué xiào","school","school"],["里","li","in","inside"],["只有","zhǐ yǒu","there is only","there is only ..."],["一","yí","one","one"],["个","gè","(measure word for people)","(classifier used before a noun that has no specific classifier)"],["学生","xué sheng","student","student"],["叫","jiào","to be called","to be called"],["方宁","fāng níng","Fang Ning (name)"]]},

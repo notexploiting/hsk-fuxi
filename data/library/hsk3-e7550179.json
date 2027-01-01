@@ -23,8 +23,14 @@
       "claude",
       "codex",
       "codex-personal"
+    ],
+    "title": [
+      "claude",
+      "codex",
+      "grace"
     ]
   },
+  "titleWords": [["小","xiǎo","small","small"],["饭馆","fàn guǎn","restaurant","restaurant"],["哪","nǎ","which","which"],["天","tiān","day","day"],["休息","xiū xi","to close for the holiday","to rest"]],
   "paragraphs": [
     [
       {"zh":"我家楼下有个小饭馆，环境一般，但是菜好吃，邻居们下了班经常去。","en":"There's a little restaurant downstairs from my place. It's nothing fancy, but the food is good, and the neighbors often go there after work.","words":[["我","wǒ","my","I; me; my"],["家","jiā","home","home"],["楼下","lóu xià","downstairs","downstairs"],["有","yǒu","there is","to have; there is"],["个","ge","(measure word for restaurants)","(classifier used before a noun that has no specific classifier)"],["小","xiǎo","small","small"],["饭馆","fàn guǎn","restaurant","restaurant"],["环境","huán jìng","surroundings","surroundings"],["一般","yì bān","so-so","so-so"],["但是","dàn shì","but","but; however"],["菜","cài","dish","dish (type of food)"],["好吃","hǎo chī","tasty","tasty"],["邻居","lín jū","neighbor","neighbor"],["们","men","(plural marker)","plural marker for pronouns, and nouns referring to individuals"],["下","xià","to finish work"],["了","le","(completed action)","(completed action marker)"],["班","bān","work shift","work shift"],["经常","jīng cháng","often","frequently; constantly; regularly; often"],["去","qù","to go","to go"]],"phrases":[["下了班","after getting off work"]]},

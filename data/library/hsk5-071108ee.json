@@ -20,8 +20,15 @@
       "codex-personal",
       "grace",
       "personal"
+    ],
+    "title": [
+      "claude",
+      "codex",
+      "grace"
     ]
   },
+  "titleWords": [["最后","zuì hòu","last","last"],["一","yí","one","one"],["道","dào","(measure word for exam questions)","classifier for long thin things (rivers, cracks etc), barriers (walls, doors etc), questions (in an exam etc), commands, courses in a meal, steps in a process"],["大","dà","major","big; large; great"],["题","tí","exam problem","exam question"]],
+  "titlePhrases": [["大题","long-form exam problem"]],
   "paragraphs": [
     [
       {"zh":"贺敏在大学后门开了家二手书店，店不大，收书倒经常要跑远路。","en":"He Min runs a secondhand bookstore by the back gate of a university. It's a small shop, but she often has to travel a long way to buy books.","words":[["贺敏","hè mǐn","He Min (name)"],["在","zài","at","(of sb or sth) to be (located) at"],["大学","dà xué","university","university"],["后","hòu","back","back"],["门","mén","gate","gate"],["开","kāi","to run (a business)","to turn on; to put in operation; to operate; to run"],["了","le","(completed action)","(completed action marker)"],["家","jiā","(measure word for businesses)","classifier for families or businesses"],["二手","èr shǒu","secondhand","second-hand (information, equipment etc)"],["书店","shū diàn","bookstore","bookstore"],["店","diàn","shop","(bound form) shop; store"],["不","bú","not","(bound form) not; un-"],["大","dà","big","big; large; great"],["收","shōu","to buy in","to collect"],["书","shū","book","book"],["倒","dào","yet, contrary to expectation","contrary to what one might expect; but; yet"],["经常","jīng cháng","often","frequently; constantly; regularly; often"],["要","yào","to have to","need to; should"],["跑","pǎo","to travel around (for work)","to run around (on errands etc)"],["远","yuǎn","far","far"],["路","lù","journey","journey"]],"phrases":[["跑远路","to travel a long way"]]},

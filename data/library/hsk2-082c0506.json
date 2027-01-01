@@ -23,8 +23,13 @@
       "claude",
       "codex",
       "codex-personal"
+    ],
+    "title": [
+      "claude",
+      "codex"
     ]
   },
+  "titleWords": [["黑","hēi","black","black"],["衣服","yī fu","clothes","clothes"]],
   "paragraphs": [
     [
       {"zh":"姐姐在北京上学。","en":"Xiao Ji’s older sister goes to school in Beijing.","words":[["姐姐","jiě jie","older sister","older sister"],["在","zài","in","(of sb or sth) to be (located) at"],["北京","běi jīng","Beijing","Beijing, capital of the People's Republic of China"],["上学","shàng xué","to attend school","to attend school"]]},

@@ -23,8 +23,14 @@
       "claude",
       "codex",
       "codex-personal"
+    ],
+    "title": [
+      "claude",
+      "codex",
+      "grace"
     ]
   },
+  "titleWords": [["明天","míng tiān","tomorrow","tomorrow"],["考试","kǎo shì","to take an exam","to take an exam"],["今天","jīn tiān","today","today"],["问","wèn","to ask","to ask; to inquire"],["什么","shén me","what","what?"]],
   "paragraphs": [
     [
       {"zh":"成都有个外语班，同学们白天上班，晚上来上课。","en":"In Chengdu, there’s a foreign language class for students who work during the day and come to class in the evening.","words":[["成都","chéng dū","Chengdu (city)"],["有","yǒu","there is","to have; there is"],["个","ge","(measure word for classes)","(classifier used before a noun that has no specific classifier)"],["外语","wài yǔ","foreign language","foreign language"],["班","bān","class","team; class; grade"],["同学","tóng xué","student","fellow student"],["们","men","(plural marker)","plural marker for pronouns, and nouns referring to individuals"],["白天","bái tiān","during the day","during the day"],["上班","shàng bān","to work","to be on duty"],["晚上","wǎn shang","in the evening","in the evening"],["来","lái","to come","to come"],["上课","shàng kè","to attend class","to attend class"]]},

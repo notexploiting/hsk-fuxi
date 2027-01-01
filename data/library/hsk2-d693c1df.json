@@ -21,8 +21,14 @@
       "grace",
       "personal"
     ],
-    "pinyinJudge": "grace"
+    "pinyinJudge": "grace",
+    "title": [
+      "claude",
+      "codex",
+      "grace"
+    ]
   },
+  "titleWords": [["你","nǐ","you","you (informal, as opposed to courteous 您)"],["在","zài","(action in progress)","(used before a verb to indicate an action in progress)"],["看","kàn","to look at","to see; to look at"],["什么","shén me","what","what?"]],
   "paragraphs": [
     [
       {"speaker":"甲","zh":"今天天气真好，下了车你想去哪儿？","en":"The weather is really nice today. Where do you want to go after we get off?","words":[["今天","jīn tiān","today","today"],["天气","tiān qì","weather","weather"],["真","zhēn","really","really"],["好","hǎo","nice","good"],["下","xià","to get off","to go down"],["了","le","(marks completion before the next action)","(completed action marker)"],["车","chē","bus","vehicle"],["你","nǐ","you","you (informal, as opposed to courteous 您)"],["想","xiǎng","to want to","to desire; to want (to)"],["去","qù","to go to","to go to (a place)"],["哪儿","nǎ r","where","where?"]]},

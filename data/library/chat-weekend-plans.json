@@ -18,8 +18,13 @@
     "meanings": [
       "claude",
       "codex"
+    ],
+    "title": [
+      "claude",
+      "codex"
     ]
   },
+  "titleWords": [["周末","zhōu mò","weekend","weekend"],["去","qù","to go to","to go to (a place)"],["哪儿","nǎ r","where","where?"],["玩","wán","to have fun","to have fun"]],
   "paragraphs": [
     [
       {"speaker":"小马","zh":"周末有空吗？出去玩吧！","en":"Free this weekend? Let's go out!","words":[["周末","zhōu mò","weekend","weekend"],["有","yǒu","to have","to have; there is"],["空","kòng","free time","free time"],["吗","ma","(yes-no question)","(question particle for \"yes-no\" questions)"],["出去","chū qu","to go out","to go out"],["玩","wán","to have fun","to have fun"],["吧","ba","(suggestion)","(modal particle indicating suggestion or surmise)"]],"phrases":[["有空","to be free, to have time"]]},

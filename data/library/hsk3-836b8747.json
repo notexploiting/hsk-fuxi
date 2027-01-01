@@ -23,8 +23,14 @@
       "claude",
       "codex",
       "codex-personal"
+    ],
+    "title": [
+      "claude",
+      "codex",
+      "grace"
     ]
   },
+  "titleWords": [["下午","xià wǔ","afternoon","afternoon"],["开会","kāi huì","to have a meeting","to hold a meeting"]],
   "paragraphs": [
     [
       {"speaker":"陈明","zh":"吃饭了吗？","en":"Have you eaten yet?","words":[["吃饭","chī fàn","to have a meal","to have a meal"],["了","le","(completed action)","(completed action marker)"],["吗","ma","(yes-or-no question)","(question particle for \"yes-no\" questions)"]]},

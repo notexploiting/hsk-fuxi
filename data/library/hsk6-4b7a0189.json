@@ -17,8 +17,15 @@
     "meanings": [
       "codex",
       "qwen"
+    ],
+    "title": [
+      "claude",
+      "codex",
+      "grace"
     ]
   },
+  "titleWords": [["老家","lǎo jiā","hometown","native place"],["天","tiān","day","day"],["天","tiān","day","day"],["吃","chī","to eat","to eat; to consume"]],
+  "titlePhrases": [["天天","every day"]],
   "paragraphs": [
     [
       {"zh":"周末下午，妈妈从老家来北京看我，我说带她尝尝这里最有名的小吃。","en":"On a weekend afternoon, Mom came from our hometown to visit me in Beijing, and I said I'd take her to try the most famous local snacks.","words":[["周末","zhōu mò","weekend","weekend"],["下午","xià wǔ","afternoon","afternoon"],["妈妈","mā ma","Mom","mother"],["从","cóng","from","from"],["老家","lǎo jiā","hometown","native place"],["来","lái","to come","to come"],["北京","běi jīng","Beijing","Beijing, capital of the People's Republic of China"],["看","kàn","to visit","to visit; to call on"],["我","wǒ","me","I; me; my"],["我","wǒ","I","I; me; my"],["说","shuō","to say","to speak; to talk; to say"],["带","dài","to take along","to take along"],["她","tā","her","she"],["尝","cháng","to taste","to taste; to try (food)"],["尝","chang","(repeated for a brief try)","to taste; to try (food)"],["这里","zhè lǐ","here","here"],["最","zuì","the most","the most"],["有名","yǒu míng","famous","famous"],["的","de","(links description to noun)","(used after an attribute)"],["小吃","xiǎo chī","snack","snack"]],"phrases":[["尝尝","to have a taste"]]},

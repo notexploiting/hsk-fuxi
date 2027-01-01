@@ -19,8 +19,13 @@
       "claude",
       "codex",
       "codex-personal"
+    ],
+    "title": [
+      "claude",
+      "codex"
     ]
   },
+  "titleWords": [["老板","lǎo bǎn","shopkeeper","business proprietor"],["的","de","(possessive)","of; ~'s (possessive particle)"],["女儿","nǚ ér","daughter","daughter"]],
   "paragraphs": [
     [
       {"speaker":"客人","zh":"老板，苹果多少钱一斤？","en":"Hi, how much are the apples per jin?","words":[["老板","lǎo bǎn","shopkeeper","business proprietor"],["苹果","píng guǒ","apple","apple"],["多少","duō shao","how much","how much?"],["钱","qián","money","money"],["一","yì","one","one"],["斤","jīn","jin (500 grams)","(PRC) weight equal to 500 g"]]},

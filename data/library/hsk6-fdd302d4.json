@@ -23,8 +23,15 @@
       "claude",
       "codex",
       "codex-personal"
+    ],
+    "title": [
+      "claude",
+      "codex",
+      "grace"
     ]
   },
+  "titleWords": [["没","méi","have not","(negative prefix for verbs) have not; not"],["退","tuì","to leave a group","to retreat; to withdraw"],["的","de","(links description to noun)","(used after an attribute)"],["邻居","lín jū","neighbor","neighbor"],["群","qún","group chat","group"]],
+  "titlePhrases": [["邻居群","building group chat"]],
   "paragraphs": [
     [
       {"zh":"我从长沙搬到合肥快一年了，原来那栋楼的邻居群一直没退。","en":"It's been almost a year since I moved from Changsha to Hefei, and I still haven't left the group chat for my old building.","words":[["我","wǒ","I","I; me; my"],["从","cóng","from","from"],["长沙","cháng shā","Changsha (city)"],["搬","bān","to move house","to move (i.e. relocate oneself)"],["到","dào","(marks the destination)","(verb complement indicating arriving at a place or reaching a point)"],["合肥","hé féi","Hefei (city)"],["快","kuài","almost","almost"],["一","yì","one","one"],["年","nián","year","year"],["了","le","(marks time elapsed by now)","(modal particle indicating change of state, situation now)"],["原来","yuán lái","former","former"],["那","nà","that","(specifier) that; the; those (colloquial pr. [nèi])"],["栋","dòng","(measure word for buildings)","classifier for houses or buildings"],["楼","lóu","building","storied building"],["的","de","(links group to building)","of; ~'s (possessive particle)"],["邻居","lín jū","neighbor","neighbor"],["群","qún","group chat","group"],["一直","yì zhí","all this time","continuously; always; all the way through"],["没","méi","have not","(negative prefix for verbs) have not; not"],["退","tuì","to leave a group","to retreat; to withdraw"]]},

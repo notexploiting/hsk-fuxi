@@ -757,7 +757,13 @@ main > .lulu.peek {
   margin-top: 24px;
 }
 .study main h1 {
-  font: 700 30px/1.4 var(--song);
+  font: 600 30px/1.4 var(--song);
+}
+.study main h1:has(rt) {
+  line-height: 2.2;
+}
+.study h1 .token {
+  min-width: 44px;
 }
 .study article {
   margin: 16px -12px;

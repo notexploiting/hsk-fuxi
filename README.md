@@ -31,9 +31,9 @@ docker compose up --pull never -d --wait
 ## Reading
 
 - The Library has three tabs. Prose holds stories and articles, Dialogues holds conversations and chats, and Songs holds lyrics. The number on each tab follows the search, level and state.
-- Readings open in Page view, set like a printed Chinese article without pinyin, English or study labels. Select a word for its pinyin and meaning at the bottom of the screen. **Translate** shows the sentence in English, **Save** keeps the word for Anki and **More** opens the full entry. 听 reads the text aloud. 版式 changes the text size and background, and switches to Study view. The left and right arrow keys move between words, and Enter opens one.
+- Readings open in Page view, set like a printed Chinese article without pinyin, English or study labels. Select a word for its pinyin and meaning at the bottom of the screen. **Translate** shows the sentence or title in English, **Save** keeps the word for Anki and **More** opens the full entry. 听 reads the text aloud. 版式 changes the text size and background, and switches to Study view. The left and right arrow keys move between words, and Enter opens one.
 - Study view shows one sentence at a time with pinyin and translation options. The points below about pinyin and translation apply to it. The app remembers the view.
-- Open a reading to start it. Selecting a word, revealing a translation, selecting a sentence, or playing a sentence saves your place. **Mark as read** at the end of Study view, or 读完 at the end of Page view, records exposure to the words in the reading and offers the next one. A finished reading opens at the start and keeps its status. The icon beside a reading in the Library also changes its status.
+- Open a reading to start it. Selecting a word in the text, revealing a translation, selecting a sentence, or playing a sentence saves your place. You can also select words in the title without changing your saved place. **Mark as read** at the end of Study view, or 读完 at the end of Page view, records exposure to the words in the reading and offers the next one. A finished reading opens at the start and keeps its status. The icon beside a reading in the Library also changes its status.
 - Pinyin can appear over all words, new words, or no words. Each definition shows contextual pinyin and the meaning in that sentence, and highlights it among the dictionary senses. Readings generated in the app show common meanings instead. Some pronunciation choices depend on context, and automatic analysis can make mistakes. Punctuation retains its original position.
 - A word is **Known** after you select **I know this word** or import it from Anki. **Undo known** reverses this. All other words are **New** and receive pinyin under **New words** regardless of selected level. Words that reached scheduled review in 0.8.0 or earlier also count as known.
 - Opening definitions records encounters. Characters have their own records. Vocabulary progress counts distinct words and distinct Hanzi separately.
@@ -79,6 +79,8 @@ npm run generate -- --level 3 --topic 租房子 --style chat --length long
 npm run generate -- --resume
 npm run generate -- --audit READING-ID
 npm run generate -- --explain READING-ID
+npm run generate -- --titles READING-ID
+npm run generate -- --titles all
 ```
 
 | Step | Who | Result |
@@ -91,6 +93,7 @@ npm run generate -- --explain READING-ID
 | Pinyin | Two agents separately | Word boundaries and pinyin. A third agent settles any difference |
 | Audit | A different model family than the writer | Checks Chinese, pinyin, English and notes. Corrected Chinese, pinyin or meaning is checked again |
 | Meanings | Two agents from different model families separately | The meaning of each word in its sentence, the matching dictionary sense, and phrases. A further agent settles differences and checks the phrases |
+| Title | Pinyin and meaning agents | Word boundaries, pinyin, meanings, dictionary senses and phrases for the audited title |
 | Check | Code | Vocabulary level, one valid syllable for each character, no missing translation |
 
 The library pipeline checks the title and body against HSK 2.0 during drafting, after editing and after corrections. Listed words count at their own level. The title must stay within level. At most 5% of body word occurrences may fall outside the level, with one distinct exception per 40 words rounded up. Readings of six sentences or more must use at least two distinct words introduced at the requested level. The checker also accepts common forms that the list leaves out, such as 吃饭, 他们, 哪儿 and 上面, from the level in `commonForms` in scripts/check.js. These forms give no target-word credit. Review grammar and word boundaries separately. Automatic segmentation can misread a phrase such as 扣押金.
@@ -98,6 +101,8 @@ The library pipeline checks the title and body against HSK 2.0 during drafting, 
 Topics come from scripts/topics.txt, least used first. Styles are chat, dialogue, story, diary, drama, article, essay and post. Lengths are short, medium, long and full. A full reading is a page of prose in paragraphs, from 200–300 characters at HSK 1 to 1,500–2,000 at HSK 6. Use it with story, essay, article or diary. `--jobs` sets how many readings run at once. The default is 1, which suits a computer with 8 GB of memory, because each reading starts up to two Claude or Codex processes.
 
 A run can be stopped at any time. `--resume` continues from the last finished step. `--explain` adds meanings to an existing reading, or to every reading without them when given `all`. When an account fails or reaches its limit, another agent takes over for 15 minutes. If no suitable agent is left, the reading waits for `--resume`. Finished states in var/finished list every correction and its reason. Rejected readings are in var/rejected.
+
+`--titles` prepares the words of an existing title. `--titles all` prepares titles that still need words in batches of ten. Run it again after an interruption to finish the remaining titles.
 
 To check glosses even when both annotators agree, set `glossReviewers` in scripts/agents.json to two distinct configured agent names, for example `["gemma", "local"]` after adding Gemma as a second Ollama agent. The first proposes changes and the second verifies them. This optional pass checks four sentences at a time. Each proposal records the original gloss, replacement, reason and decision in the run log. The pipeline clears the original dictionary sense when the meaning changes.
 
@@ -117,7 +122,7 @@ Text without a recording, such as a reading generated in the app, uses the devic
 
 ### Make recordings
 
-`npm run record` finds everything in the library and dictionary that has no recording, records it on another computer and copies the results to var/recordings. A corrected sentence is recorded again. `npm run generate` does this after saving new readings when `RECORD_HOST` is set. If a run is interrupted, start it again to continue. `npm run record -- --collect` only copies finished recordings.
+`npm run record` finds everything in the library and dictionary that has no recording, records it on another computer and copies the results to var/recordings. This includes words in reading titles. A corrected sentence is recorded again. `npm run generate` does this after saving new readings when `RECORD_HOST` is set. If a run is interrupted, start it again to continue. `npm run record -- --collect` only copies finished recordings.
 
 The recording computer needs a Mac with Apple silicon and about 16 GB of free memory. In ~/Projects/hsk-fuxi-recordings on that computer, create a Python 3.12 environment in .venv with qwen-tts, qwen-asr, pypinyin and pedalboard. They ask for different versions of transformers. 4.57.6 works for both. Then set these in .env here:
 

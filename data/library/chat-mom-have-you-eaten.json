@@ -21,8 +21,13 @@
       "codex-personal",
       "grace",
       "personal"
+    ],
+    "title": [
+      "claude",
+      "codex"
     ]
   },
+  "titleWords": [["吃饭","chī fàn","to have a meal","to have a meal"],["了","le","(completed action)","(completed action marker)"],["吗","ma","(yes-no question)","(question particle for \"yes-no\" questions)"]],
   "paragraphs": [
     [
       {"speaker":"妈妈","zh":"宝贝，吃饭了吗？","en":"Sweetie, have you eaten?","words":[["宝贝","bǎo bei","sweetie","darling"],["吃饭","chī fàn","to eat a meal","to have a meal"],["了","le","(completed action)","(completed action marker)"],["吗","ma","(yes-no question)","(question particle for \"yes-no\" questions)"]]},

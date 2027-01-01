@@ -19,8 +19,13 @@
       "claude",
       "codex",
       "codex-personal"
+    ],
+    "title": [
+      "claude",
+      "codex"
     ]
   },
+  "titleWords": [["杯子","bēi zi","cup","cup"],["去","qù","to go to","to go to (a place)"],["哪儿","nǎ r","where","where?"],["了","le","(change of situation)","(modal particle indicating change of state, situation now)"]],
   "paragraphs": [
     [
       {"speaker":"我","zh":"谁看见我新买的杯子了？","en":"Has anyone seen the cup I just bought?","words":[["谁","shéi","who","who"],["看见","kàn jiàn","to see","to see"],["我","wǒ","I","I; me; my"],["新","xīn","newly","newly"],["买","mǎi","to buy","to buy"],["的","de","(links description to noun)","(used after an attribute)"],["杯子","bēi zi","cup","cup"],["了","le","(completed action)","(completed action marker)"]]},

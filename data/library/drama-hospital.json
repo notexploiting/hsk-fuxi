@@ -18,8 +18,14 @@
     "meanings": [
       "claude",
       "codex"
+    ],
+    "title": [
+      "claude",
+      "codex"
     ]
   },
+  "titleWords": [["篮球","lán qiú","basketball","basketball"],["场","chǎng","court","large place used for a specific purpose"],["上","shàng","on","(noun suffix) on; above"],["的","de","(links description to noun)","(used after an attribute)"],["意外","yì wài","accident","accident"]],
+  "titlePhrases": [["篮球场","basketball court"]],
   "paragraphs": [
     [
       {"zh":"（医院里。大海坐在椅子上，脚上放着一袋冰。他的女朋友小月跑进来。）","en":"(At the hospital. Dahai sits in a chair with a bag of ice on his foot. His girlfriend, Xiaoyue, runs in.)","words":[["医院","yī yuàn","hospital","hospital"],["里","li","inside","inside"],["大海","dà hǎi","Dahai (name)"],["坐","zuò","to sit","to sit"],["在","zài","(located) at","(of sb or sth) to be (located) at"],["椅子","yǐ zi","chair","chair"],["上","shang","on","(noun suffix) on; above"],["脚","jiǎo","foot","foot"],["上","shang","on","(noun suffix) on; above"],["放","fàng","to place","to place"],["着","zhe","(ongoing state)","aspect particle indicating action in progress or ongoing state"],["一","yí","one","one"],["袋","dài","(measure word for bags of something)","bag"],["冰","bīng","ice","ice"],["他","tā","he","he; him (used for either sex when the sex is unknown or unimportant)"],["的","de","(possessive)","of; ~'s (possessive particle)"],["女朋友","nǚ péng you","girlfriend","girlfriend"],["小月","xiǎo yuè","Xiaoyue (name)"],["跑","pǎo","to run","to run"],["进来","jìn lai","to come in","to come in"]]},

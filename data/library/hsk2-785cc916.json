@@ -19,8 +19,13 @@
       "claude",
       "codex-personal",
       "codex"
+    ],
+    "title": [
+      "claude",
+      "codex"
     ]
   },
+  "titleWords": [["今天","jīn tiān","today","today"],["吃","chī","to eat","to eat; to consume"],["鸡蛋","jī dàn","egg","(chicken) egg"]],
   "paragraphs": [
     [
       {"zh":"星期三下午，方宁下班到学校的时候，女儿还在打篮球。","en":"On Wednesday afternoon, when Fang Ning got to the school after work, her daughter was still playing basketball.","words":[["星期","xīng qī","day of the week","day of the week"],["三","sān","three (Wednesday)","three"],["下午","xià wǔ","afternoon","afternoon"],["方宁","fāng níng","Fang Ning (name)"],["下班","xià bān","to get off work","to get off work"],["到","dào","to arrive at","to reach; to arrive"],["学校","xué xiào","school","school"],["的","de","(links description to noun)","(used after an attribute)"],["时候","shí hou","time","time"],["女儿","nǚ ér","daughter","daughter"],["还","hái","still","still"],["在","zài","(action in progress)","(used before a verb to indicate an action in progress)"],["打","dǎ","to play","to play (a game)"],["篮球","lán qiú","basketball","basketball"]],"phrases":[["星期三","Wednesday"],["的时候","when"]]},

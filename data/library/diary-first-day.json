@@ -20,8 +20,13 @@
       "codex",
       "grace",
       "personal"
+    ],
+    "title": [
+      "claude",
+      "codex"
     ]
   },
+  "titleWords": [["上班","shàng bān","to go to work","to go to work"],["第一","dì yī","first","first"],["天","tiān","day","day"]],
   "paragraphs": [
     [
       {"zh":"三月四日 星期一 阴","en":"Monday, March 4th. Cloudy.","words":[["三","sān","three","three"],["月","yuè","month","month"],["四","sì","four","four"],["日","rì","day of the month","date, day of the month"],["星期","xīng qī","day of the week","day of the week"],["一","yī","one (Monday)","one"],["阴","yīn","cloudy","cloudy"]],"phrases":[["星期一","Monday"]]}

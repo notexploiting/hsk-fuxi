@@ -20,8 +20,14 @@
       "codex-personal",
       "grace",
       "personal"
+    ],
+    "title": [
+      "claude",
+      "codex",
+      "grace"
     ]
   },
+  "titleWords": [["图书馆","tú shū guǎn","library","library"],["的","de","(marks association)","of; ~'s (possessive particle)"],["猫","māo","cat","cat"]],
   "paragraphs": [
     [
       {"zh":"我家附近有一个小图书馆。图书馆里有一只白色的猫，大家都叫它“书书”。","en":"There's a small library near my home. It has a white cat, and everyone calls it \"Shushu\" (Booky).","words":[["我","wǒ","my","I; me; my"],["家","jiā","home","home"],["附近","fù jìn","near","(in the) vicinity (of); neighborhood"],["有","yǒu","there is","to have; there is"],["一","yí","a","a (article)"],["个","gè","(measure word for libraries)","(classifier used before a noun that has no specific classifier)"],["小","xiǎo","small","small"],["图书馆","tú shū guǎn","library","library"],["图书馆","tú shū guǎn","library","library"],["里","li","inside","inside"],["有","yǒu","there is","to have; there is"],["一","yì","a","a (article)"],["只","zhī","(measure word for cats)","classifier for birds and certain animals, one of a pair, some utensils, vessels etc"],["白色","bái sè","white","white"],["的","de","(links description to noun)","(used after an attribute)"],["猫","māo","cat","cat"],["大家","dà jiā","everyone","everyone"],["都","dōu","all","all; both; entirely"],["叫","jiào","to call","to call"],["它","tā","it","it"],["书","shū","book (in the cat's name)","book"],["书","shu","book (repeated in the name)","book"]],"phrases":[["书书","Shushu (the cat's name, meaning Booky)"]]},

@@ -19,8 +19,13 @@
       "claude",
       "codex",
       "codex-personal"
+    ],
+    "title": [
+      "claude",
+      "codex"
     ]
   },
+  "titleWords": [["等","děng","to wait for","to wait for"],["爸爸","bà ba","dad","(coll.) father; dad"],["来","lái","to come over","to come"],["吃饭","chī fàn","to have a meal","to have a meal"]],
   "paragraphs": [
     [
       {"zh":"星期天，上午九点多，爸爸打电话说中午来我家吃饭。","en":"A little after nine on Sunday morning, Dad called and said he’d come over to my place at noon for lunch.","words":[["星期天","xīng qī tiān","Sunday","Sunday"],["上午","shàng wǔ","morning","morning"],["九","jiǔ","nine","nine"],["点","diǎn","o'clock","o'clock"],["多","duō","a little after","(after a numeral) ... odd"],["爸爸","bà ba","dad","(coll.) father; dad"],["打电话","dǎ diàn huà","to make a phone call","to make a telephone call"],["说","shuō","to say","to speak; to talk; to say"],["中午","zhōng wǔ","noon","noon"],["来","lái","to come","to come"],["我","wǒ","my","I; me; my"],["家","jiā","home","home"],["吃饭","chī fàn","to have a meal","to have a meal"]],"phrases":[["九点多","a little after nine"]]},

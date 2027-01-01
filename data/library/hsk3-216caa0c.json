@@ -23,8 +23,15 @@
       "claude",
       "codex",
       "codex-personal"
+    ],
+    "title": [
+      "claude",
+      "codex",
+      "grace"
     ]
   },
+  "titleWords": [["星期","xīng qī","day of the week","day of the week"],["三","sān","three (marks Wednesday)","three"],["下午","xià wǔ","afternoon","afternoon"],["的","de","(links a time to a noun)","(used after an attribute)"],["电影","diàn yǐng","movie","movie; film"]],
+  "titlePhrases": [["星期三","Wednesday"]],
   "paragraphs": [
     [
       {"zh":"上个星期六，我在公司忙了一天，经理让我这个星期找个下午休息。","en":"Last Saturday I was busy at the office all day, and my manager told me to take an afternoon off this week.","words":[["上","shàng","last","(bound form) up; upper; above; previous"],["个","ge","(measure word for weeks)","(classifier used before a noun that has no specific classifier)"],["星期","xīng qī","day of the week","day of the week"],["六","liù","six (Saturday)","six"],["我","wǒ","I","I; me; my"],["在","zài","at","(of sb or sth) to be (located) at"],["公司","gōng sī","company","company; firm; corporation"],["忙","máng","busy","busy"],["了","le","(completed action)","(completed action marker)"],["一","yì","whole","entire; whole; all; throughout"],["天","tiān","day","day"],["经理","jīng lǐ","manager","manager"],["让","ràng","to tell someone to","to have sb do sth"],["我","wǒ","me","I; me; my"],["这","zhè","this","(bound form) this; these (followed by a classifier) (in this sense, commonly pr. [zhèi], esp. in Beijing)"],["个","ge","(measure word for weeks)","(classifier used before a noun that has no specific classifier)"],["星期","xīng qī","week","week"],["找","zhǎo","to find","to find"],["个","ge","(measure word for afternoons)","(classifier used before a noun that has no specific classifier)"],["下午","xià wǔ","afternoon","afternoon"],["休息","xiū xi","to take time off","to rest"]],"phrases":[["星期六","Saturday"],["一天","all day"]]},

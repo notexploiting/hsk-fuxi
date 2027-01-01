@@ -23,8 +23,13 @@
       "claude",
       "codex",
       "codex-personal"
+    ],
+    "title": [
+      "claude",
+      "codex"
     ]
   },
+  "titleWords": [["那","nà","that","(specifier) that; the; those (colloquial pr. [nèi])"],["条","tiáo","(measure word for skirts)","classifier for long thin things (ribbon, river, road, trousers etc)"],["蓝","lán","blue","blue"],["裙子","qún zi","skirt","skirt"]],
   "paragraphs": [
     [
       {"zh":"星期六上午，陈姐去广州图书馆借书。","en":"On Saturday morning, Ms. Chen went to Guangzhou Library to borrow some books.","words":[["星期","xīng qī","day of the week","day of the week"],["六","liù","six (marks Saturday)","six"],["上午","shàng wǔ","morning","morning"],["陈姐","chén jiě","Ms. Chen (friendly and respectful)"],["去","qù","to go to","to go to (a place)"],["广州","guǎng zhōu","Guangzhou (city)"],["图书馆","tú shū guǎn","library","library"],["借","jiè","to borrow","to borrow"],["书","shū","book","book"]],"phrases":[["星期六","Saturday"]]},

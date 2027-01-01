@@ -18,8 +18,14 @@
     "meanings": [
       "claude",
       "codex"
+    ],
+    "title": [
+      "claude",
+      "codex"
     ]
   },
+  "titleWords": [["表","biǎo","(cousin relationship)","family relationship via females"],["妹","mèi","younger female relative","younger sister"],["的","de","'s (possessive)","of; ~'s (possessive particle)"],["数学","shù xué","maths","mathematics"],["考试","kǎo shì","test","exam"]],
+  "titlePhrases": [["表妹","younger female cousin"]],
   "paragraphs": [
     [
       {"speaker":"小雨","zh":"救命！明天有数学考试 😭","en":"Help! I have a maths test tomorrow 😭","words":[["救命","jiù mìng","Help!","(interj.) Help!"],["明天","míng tiān","tomorrow","tomorrow"],["有","yǒu","there is","to have; there is"],["数学","shù xué","maths","mathematics"],["考试","kǎo shì","test","exam"]]},

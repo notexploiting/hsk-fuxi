@@ -20,8 +20,14 @@
       "codex",
       "grace",
       "personal"
+    ],
+    "title": [
+      "claude",
+      "codex"
     ]
   },
+  "titleWords": [["十","shí","ten","ten"],["年","nián","year","year"],["后","hòu","later","later"],["的","de","(links description to noun)","(used after an attribute)"],["同学","tóng xué","classmate","classmate"],["会","huì","gathering","meeting; gathering"]],
+  "titlePhrases": [["同学会","class reunion"]],
   "paragraphs": [
     [
       {"zh":"（饭店里，老同学们十年来第一次见面。）","en":"(In a restaurant, old classmates meet for the first time in ten years.)","words":[["饭店","fàn diàn","restaurant","restaurant"],["里","lǐ","inside","inside"],["老","lǎo","former","of the past"],["同学","tóng xué","classmate","classmate"],["们","men","(plural marker)","plural marker for pronouns, and nouns referring to individuals"],["十","shí","ten","ten"],["年","nián","year","year"],["来","lái","(marks time up to now)","for the past (amount of time)"],["第一","dì yī","first","first"],["次","cì","(measure word for occurrences)","classifier for enumerated events: time"],["见面","jiàn miàn","to meet","to meet; to see each other"]]},

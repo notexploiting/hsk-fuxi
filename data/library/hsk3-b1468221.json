@@ -23,8 +23,14 @@
       "claude",
       "codex",
       "codex-personal"
+    ],
+    "title": [
+      "claude",
+      "codex",
+      "grace"
     ]
   },
+  "titleWords": [["走","zǒu","to walk","to walk"],["到","dào","(marks the destination)","(verb complement indicating arriving at a place or reaching a point)"],["树","shù","tree","tree"],["下","xià","under","below"]],
   "paragraphs": [
     [
       {"zh":"小时候，每年夏天我都去奶奶家住一个月。","en":"When I was little, I spent a month at my grandma's house every summer.","words":[["小时候","xiǎo shí hou","when I was little","in one's childhood"],["每","měi","every","every"],["年","nián","year","year"],["夏天","xià tiān","summer","summer"],["我","wǒ","I","I; me; my"],["都","dōu","(applies to every summer)","all; both; entirely"],["去","qù","to go to","to go to (a place)"],["奶奶","nǎi nai","grandma","(informal) grandma (paternal grandmother)"],["家","jiā","home","home"],["住","zhù","to stay","to stay"],["一","yí","one","one"],["个","gè","(measure word for months)","(classifier used before a noun that has no specific classifier)"],["月","yuè","month","month"]]},

@@ -19,8 +19,14 @@
       "claude",
       "codex",
       "codex-personal"
+    ],
+    "title": [
+      "claude",
+      "codex",
+      "grace"
     ]
   },
+  "titleWords": [["爸","bà","dad","dad"],["你","nǐ","you","you (informal, as opposed to courteous 您)"],["在","zài","to be at","(of sb or sth) to be (located) at"],["哪","nǎ","which","which? (interrogative, followed by classifier or numeral-classifier)"],["个","ge","(measure word for stations)","(classifier used before a noun that has no specific classifier)"],["站","zhàn","station","station"]],
   "paragraphs": [
     [
       {"zh":"（除夕下午，周宁出了高铁站，一手拖着箱子，一手举着手机，冻得直缩脖子。）","en":"(On the afternoon of Lunar New Year’s Eve, Zhou Ning came out of the high-speed rail station, pulling a suitcase with one hand and holding up her phone with the other, hunching her shoulders against the cold.)","words":[["除夕","chú xī","Lunar New Year's Eve","lunar New Year's Eve"],["下午","xià wǔ","afternoon","afternoon"],["周宁","zhōu níng","Zhou Ning (name)"],["出","chū","to come out of","to come out"],["了","le","(completed action)","(completed action marker)"],["高铁","gāo tiě","high-speed rail","high speed rail"],["站","zhàn","station","station"],["一手","yì shǒu","with one hand"],["拖","tuō","to drag","to drag"],["着","zhe","(ongoing action)","aspect particle indicating action in progress or ongoing state"],["箱子","xiāng zi","suitcase","suitcase"],["一手","yì shǒu","with the other hand"],["举","jǔ","to hold up","to hold up"],["着","zhe","(ongoing action)","aspect particle indicating action in progress or ongoing state"],["手机","shǒu jī","cell phone","cell phone"],["冻","dòng","to feel very cold","to feel very cold"],["得","de","(introduces the result)","structural particle: used after a verb (or adjective as main verb), linking it to following phrase indicating effect, degree, possibility etc"],["直","zhí","continuously","(indicates continuing motion or action)"],["缩","suō","to pull in","to pull back"],["脖子","bó zi","neck","neck"]],"phrases":[["缩脖子","to tuck one's head into one's shoulders"]]},

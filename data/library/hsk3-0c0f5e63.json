@@ -20,8 +20,15 @@
       "claude",
       "grace",
       "personal"
+    ],
+    "title": [
+      "claude",
+      "codex",
+      "grace"
     ]
   },
+  "titleWords": [["妈妈","mā ma","mom","mother"],["看","kàn","to look at","to see; to look at"],["手机","shǒu jī","cell phone","cell phone"],["的","de","(links an action to its time)","(used after an attribute)"],["时候","shí hou","time","time"]],
+  "titlePhrases": [["的时候","when"]],
   "paragraphs": [
     [
       {"speaker":"女儿","zh":"妈妈，你看，这个好看吗？","en":"Mommy, look, is this pretty?","words":[["妈妈","mā ma","Mommy","mommy"],["你","nǐ","you","you (informal, as opposed to courteous 您)"],["看","kàn","to look","to see; to look at"],["这","zhè","this","(bound form) this; these (followed by a classifier) (in this sense, commonly pr. [zhèi], esp. in Beijing)"],["个","ge","(measure word for things)","(classifier used before a noun that has no specific classifier)"],["好看","hǎo kàn","pretty","nice-looking"],["吗","ma","(yes-or-no question)","(question particle for \"yes-no\" questions)"]]},

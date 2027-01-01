@@ -23,8 +23,13 @@
       "claude",
       "codex",
       "codex-personal"
+    ],
+    "title": [
+      "claude",
+      "codex"
     ]
   },
+  "titleWords": [["和","hé","with","(joining two nouns) and; together with; with (Taiwan pr. [hàn])"],["老师","lǎo shī","teacher","teacher"],["一起","yì qǐ","together","together"],["坐","zuò","to take (a vehicle)","to take (a bus, airplane etc)"],["车","chē","bus","vehicle"]],
   "paragraphs": [
     [
       {"zh":"今天有个题我不会做，下了课就去找老师。","en":"There was a problem I couldn't do today, so I went to see my teacher right after class.","words":[["今天","jīn tiān","today","today"],["有","yǒu","there is","to have; there is"],["个","ge","(measure word for problems)","(classifier used before a noun that has no specific classifier)"],["题","tí","exercise problem","exam question"],["我","wǒ","I","I; me; my"],["不","bú","not","(bound form) not; un-"],["会","huì","to know how to","can; to have the skill; to know how to"],["做","zuò","to do","to do; to engage in; to hold (a party etc)"],["下","xià","to finish"],["了","le","(completed action)","(completed action marker)"],["课","kè","class","class"],["就","jiù","right afterward","(after a clause of action) as soon as; immediately after"],["去","qù","to go","(when used either before or after a verb) to go in order to do sth"],["找","zhǎo","to see","to call on sb"],["老师","lǎo shī","teacher","teacher"]],"phrases":[["下了课","after class ended"]]},

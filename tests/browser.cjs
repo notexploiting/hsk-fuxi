@@ -51,13 +51,20 @@ async function recordedPlayback(page, button) {
   await page.locator("#player select").selectOption("0.75");
   await page.waitForFunction(() => window.player.playbackRate === 0.75);
   await playing(two);
-  // A word interrupts the reading. Resume returns to the same sentence.
-  await sentences.nth(1).locator(".token").first().click();
-  await page.waitForFunction(() => !document.querySelector(".playing"));
-  await button("Close").click();
-  assert.ok(requests.some((x) => !x.id && x.py));
-  await button("Resume").click();
-  await playing(two);
+  // A word of the text or the title interrupts the reading. Resume returns to
+  // the same sentence.
+  for (const word of [
+    sentences.nth(1).locator(".token").first(),
+    page.locator("h1 .token").first(),
+  ]) {
+    const before = requests.length;
+    await word.click();
+    await page.waitForFunction(() => !document.querySelector(".playing"));
+    await button("Close").click();
+    assert.ok(requests.slice(before).some((x) => !x.id && x.py));
+    await button("Resume").click();
+    await playing(two);
+  }
   await button("Pause").click();
   await button("Resume").waitFor();
   await button("Stop").click();
@@ -66,6 +73,132 @@ async function recordedPlayback(page, button) {
   await sentences.nth(1).click({ position: { x: 2, y: 2 } });
   await page.unroute("**/api/speech");
   await open();
+}
+async function titleLookup(page, button, call) {
+  const id = "hsk6-43137c23";
+  const english = "Should We Change the Photo?";
+  const read = () => call("read", { id });
+  const sentences = (await read()).body.flat();
+  const middle = sentences[Math.floor(sentences.length / 2)].id;
+  await call("position", { id, position: middle });
+  await call("save", { view: "Page", pinyin: "All", textSize: "Medium" });
+  // Fit the article on screen so scrolling cannot save a new place.
+  await page.setViewportSize({ width: 1280, height: 2600 });
+  await page.goto("about:blank");
+  await page.goto(home + "/#read/" + id);
+  const title = page.locator("main h1");
+  const words = title.locator(".word");
+  const note = page.locator("#gloss");
+  const noteButton = (name) => note.getByRole("button", { name, exact: true });
+  assert.equal((await read()).position, middle);
+  await words.first().click();
+  await note.locator("strong").waitFor();
+  assert.equal(await note.locator("strong").innerText(), "照片");
+  assert.equal(await note.locator(".word-head span").innerText(), "zhào piàn");
+  assert.equal(await note.locator("p").first().innerText(), "photo");
+  await noteButton("Translate").click();
+  await note.getByText(english, { exact: true }).waitFor();
+  assert.equal((await read()).position, middle);
+  assert.equal(await title.evaluate((h) => h.classList.contains("current")), false);
+  assert.equal((await call("word", { w: "照片" })).encounters, 1);
+  await noteButton("Save").click();
+  await noteButton("Saved").waitFor();
+  const saved = (await call("backup")).saved.find((x) => x.w === "照片");
+  assert.equal(saved.zh, "照片换不换");
+  assert.equal(saved.translation, english);
+  // The other suites use the same data.
+  await noteButton("Saved").click();
+  await noteButton("Save").waitFor();
+  await noteButton("Close").click();
+  await words.last().focus();
+  await page.keyboard.press("ArrowRight");
+  await page.waitForFunction(
+    () => document.activeElement === document.querySelector(".line .word"),
+  );
+
+  // Neither a scroll that has just ended nor the note moving the title saves a
+  // new place.
+  await page.setViewportSize({ width: 844, height: 260 });
+  await page.goto("about:blank");
+  await page.goto(home + "/#read/" + id);
+  await words.first().waitFor();
+  assert.ok(await page.evaluate(() => window.scrollY > 100));
+  await page.evaluate(() => window.scrollTo(0, 0));
+  await words.first().click();
+  await note.locator("strong").waitFor();
+  await noteButton("Translate").click();
+  await page.waitForTimeout(1000);
+  assert.equal((await read()).position, middle);
+  await noteButton("Close").click();
+  // Scrolling into the text while the meaning loads does save the new place.
+  let scrolled;
+  const afterScroll = new Promise((done) => (scrolled = done));
+  await page.route("**/api/word", async (route) => {
+    await afterScroll;
+    await route.continue();
+  });
+  await words.first().click();
+  await page.locator(".line").nth(4).evaluate((line) =>
+    window.scrollBy(0, line.getBoundingClientRect().top - 60),
+  );
+  scrolled();
+  await note.locator("strong").waitFor();
+  await page.waitForTimeout(1000);
+  const { position } = await read();
+  const place = sentences.findIndex((s) => s.id === position);
+  assert.ok(Math.abs(place - 4) <= 2, "Saved sentence " + place);
+  await page.unroute("**/api/word");
+  await noteButton("Close").click();
+  await page.setViewportSize({ width: 1280, height: 2600 });
+  // Leaving the reading saves its place, so leave before setting another.
+  await button("Back to library").click();
+  await page.locator(".item").first().waitFor();
+  await page.waitForTimeout(1000);
+  await call("position", { id, position: middle });
+  await page.goto("about:blank");
+  await page.goto(home + "/#read/" + id);
+  await words.first().waitFor();
+
+  await page.route("**/api/word", (route) => route.abort());
+  await words.first().click();
+  await page.getByText("Cannot reach the server", { exact: true }).first().waitFor();
+  assert.equal(await page.locator(".word.selected").count(), 0);
+  await page.unroute("**/api/word");
+  await words.first().click();
+  await note.locator("strong").waitFor();
+  await noteButton("Close").click();
+
+  await button("Text and view").click();
+  await page.getByRole("radio", { name: "Study view" }).click();
+  const titlePinyin = title.locator("rt");
+  await titlePinyin.first().waitFor();
+  assert.equal(await titlePinyin.count(), 4);
+  const repeated = title.locator(".token").filter({ hasText: "换" });
+  assert.equal(await repeated.count(), 2);
+  await repeated.nth(1).click();
+  const details = page.getByRole("dialog");
+  await details.getByText("In this title", { exact: true }).waitFor();
+  assert.equal(await details.getByText("In this sentence", { exact: true }).count(), 0);
+  await details.getByRole("button", { name: "Close", exact: true }).click();
+  await page.waitForFunction(
+    () => document.activeElement === document.querySelector("h1 .group:last-child .token"),
+  );
+  assert.equal((await read()).position, middle);
+  assert.equal(await page.locator(".sentence.current").getAttribute("id"), middle);
+  assert.equal(
+    await page.getByText(english, { exact: true }).filter({ visible: true }).count(),
+    1,
+  );
+  assert.equal(await page.locator("h1 + p").innerText(), english);
+  await button("Text and view").click();
+  await page.getByRole("radio", { name: "Off", exact: true }).click();
+  await titlePinyin.first().waitFor({ state: "detached" });
+  await button("Close").click();
+  const sizes = await title.locator(".token").evaluateAll((all) =>
+    all.map((b) => b.getBoundingClientRect()).map((b) => [b.width, b.height]),
+  );
+  assert.ok(sizes.flat().every((size) => size >= 44), "Title buttons " + sizes);
+  await call("status", { id, status: "Unread" });
 }
 // A phone reader leaves, returns, loses the connection and taps twice.
 async function navigation(browser) {
@@ -145,10 +278,10 @@ async function navigation(browser) {
     () => document.querySelectorAll("main .item").length === 1,
   );
   await page.locator(".item .open").click();
-  await page.locator(".word").first().waitFor();
+  await page.locator(".line .word").first().waitFor();
   assert.match(page.url(), /#read\//);
   await page.evaluate(() => scrollTo(0, 0));
-  await page.locator(".word").nth(2).click();
+  await page.locator(".line .word").nth(2).click();
   await page.locator("#gloss strong").waitFor();
   await page.goBack();
   await page.locator("#gloss").waitFor({ state: "hidden" });
@@ -158,7 +291,7 @@ async function navigation(browser) {
   assert.equal(await search.inputValue(), title);
   assert.ok(await page.getByRole("radio", { name: "All levels" }).isChecked());
   await page.goForward();
-  await page.locator(".word").first().waitFor();
+  await page.locator(".line .word").first().waitFor();
   await button("Back to library").click();
   await search.waitFor();
   // Text typed while the list loads stays.
@@ -173,18 +306,18 @@ async function navigation(browser) {
   await page.unroute("**/api/library");
   // The keyboard opens the note, reaches its buttons and returns to the word.
   await page.goto(home + "/#read/" + id);
-  await page.locator(".word").first().focus();
+  await page.locator(".line .word").first().focus();
   await page.keyboard.press("ArrowRight");
   await page.keyboard.press("Enter");
   await page.waitForFunction(() => document.activeElement.closest("#gloss"));
   await page.keyboard.press("Escape");
   await page.waitForFunction(
-    () => document.activeElement === document.querySelectorAll(".word")[1],
+    () => document.activeElement === document.querySelectorAll(".line .word")[1],
   );
   // The note does not cover the word on a phone held sideways.
   await page.setViewportSize({ width: 844, height: 390 });
   for (const n of [10, 40]) {
-    await page.locator(".word").nth(n).click();
+    await page.locator(".line .word").nth(n).click();
     await page.locator("#gloss strong").waitFor();
     await page.waitForTimeout(250);
     const [word, note] = await page.evaluate(() =>
@@ -232,6 +365,7 @@ async function navigation(browser) {
     ),
     [],
   );
+  await titleLookup(page, button, call);
   await call("save", before);
   await call("status", { id, status: "Unread" });
   await page.close();
@@ -291,7 +425,7 @@ async function slowConnection(browser) {
     await call("save", { view });
     await page.goto("about:blank");
     await page.goto(home + "/#read/" + id);
-    await page.locator(view === "Page" ? ".word" : ".token").first().waitFor();
+    await page.locator(view === "Page" ? ".line .word" : ".sentence .token").first().waitFor();
   };
 
   // Of two chosen Anki files, only the later one is shown.
@@ -348,7 +482,7 @@ async function slowConnection(browser) {
   // place does not hold back its meaning.
   await open("Study");
   await delayFirst("word", 500);
-  await page.locator(".token").first().click();
+  await page.locator(".sentence .token").first().click();
   await button("Back to library").click();
   await page.locator(".item").first().waitFor();
   await page.waitForTimeout(700);
@@ -356,14 +490,14 @@ async function slowConnection(browser) {
   await normal("word");
   await open("Page");
   await page.route("**/api/position", (route) => route.abort());
-  await page.locator(".word").nth(2).click();
+  await page.locator(".line .word").nth(2).click();
   await page.locator("#gloss strong").waitFor();
   await normal("position");
 
   // The player stays in reach below the note about a word.
   await button("Play reading").click();
   await page.locator("#player .count").waitFor();
-  await page.locator(".word").nth(4).click();
+  await page.locator(".line .word").nth(4).click();
   await page.locator("#gloss strong").waitFor();
   await page.waitForTimeout(250);
   const note = await page.locator("#gloss").boundingBox();
@@ -410,7 +544,7 @@ async function slowConnection(browser) {
   await page.waitForTimeout(100);
   await button("Back to library").click();
   await page.locator(".continue").click();
-  await page.locator(".word").first().waitFor();
+  await page.locator(".line .word").first().waitFor();
   await page.waitForTimeout(500);
   assert.ok(Math.abs((await saved()) - 5) <= 2);
   assert.ok(await page.evaluate(() => window.scrollY > 100));
@@ -421,7 +555,7 @@ async function slowConnection(browser) {
   await page.waitForTimeout(100);
   await button("Back to library").click();
   await page.locator(".item .open").first().click();
-  await page.locator(".word").first().waitFor();
+  await page.locator(".line .word").first().waitFor();
   await normal("position");
   await open("Page");
   // Closing the tab keeps the last place while an earlier one is being saved.
@@ -465,7 +599,7 @@ async function slowConnection(browser) {
   await page.waitForTimeout(300);
   assert.equal(await saved(), 0);
   await delayFirst("word", 600);
-  await page.locator(".token").first().click();
+  await page.locator(".sentence .token").first().click();
   await button("Next reading").click();
   await button("Mark as read").waitFor();
   await page.waitForTimeout(700);
@@ -743,12 +877,12 @@ async function slowConnection(browser) {
     await page.locator(".item", { hasText: "图书馆的猫" }).waitFor();
     assert.equal(await page.locator("main .item").count(), 1);
     await openFirst();
-    await page.locator("article .word").first().waitFor();
+    await page.locator("article .line .word").first().waitFor();
     assert.equal(await page.locator(".lulu").count(), 0);
     // The page itself has no pinyin, English or study labels.
     assert.doesNotMatch(await page.locator("main").innerText(), /[a-zāáǎà]/i);
     assert.equal(await page.locator("header").isVisible(), false);
-    await page.locator("article .word").nth(3).click();
+    await page.locator("article .line .word").nth(3).click();
     await page.locator("#gloss strong").waitFor();
     // Selecting a word says it, with the device voice when it has no recording.
     await page.waitForFunction(
@@ -802,7 +936,7 @@ async function slowConnection(browser) {
     assert.doesNotMatch(await smell.innerText(), /news/);
     // 还 is hái here. The lookup also gives huán.
     await page
-      .locator(".word")
+      .locator(".line .word")
       .filter({ hasText: /^还$/ })
       .first()
       .click();

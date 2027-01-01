@@ -19,8 +19,15 @@
       "claude",
       "codex",
       "codex-personal"
+    ],
+    "title": [
+      "claude",
+      "codex",
+      "grace"
     ]
   },
+  "titleWords": [["一","yì","one","one"],["只","zhī","(measure word for one of a pair)","classifier for birds and certain animals, one of a pair, some utensils, vessels etc"],["袖","xiù","sleeve"],["子","zi","(noun suffix)","(noun suffix)"]],
+  "titlePhrases": [["袖子","sleeve"]],
   "paragraphs": [
     [
       {"zh":"毕业典礼前一天晚上，宿舍里的东西打包得差不多了，地上堆的全是纸箱，走路得侧着身子。","en":"The night before graduation, we'd packed up most of the things in our dorm room, and the floor was so covered in cardboard boxes that you had to walk sideways to get through.","words":[["毕业","bì yè","graduation","graduation"],["典礼","diǎn lǐ","ceremony","ceremony"],["前","qián","before","before"],["一","yì","one","one"],["天","tiān","day","day"],["晚上","wǎn shang","night","night"],["宿舍","sù shè","dorm room","dorm room"],["里","li","inside","inside"],["的","de","(links description to noun)","(used after an attribute)"],["东西","dōng xi","stuff","stuff"],["打包","dǎ bāo","to pack","to wrap; to pack"],["得","de","(introduces the degree)","structural particle: used after a verb (or adjective as main verb), linking it to following phrase indicating effect, degree, possibility etc"],["差不多","chà bu duō","almost done","almost"],["了","le","(new situation)","(modal particle indicating change of state, situation now)"],["地上","dì shang","on the floor","on the floor"],["堆","duī","to pile up","to pile up"],["的","de","(makes a noun phrase)","(used to form a nominal expression)"],["全","quán","all","all"],["是","shì","to be","to be (followed by substantives only)"],["纸","zhǐ","cardboard","paper"],["箱","xiāng","box","box"],["走路","zǒu lù","to walk","to walk"],["得","děi","to have to","to have to"],["侧","cè","to turn sideways","lean on one side"],["着","zhe","(ongoing state)","aspect particle indicating action in progress or ongoing state"],["身子","shēn zi","body","body"]]},

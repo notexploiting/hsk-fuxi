@@ -18,8 +18,14 @@
     "meanings": [
       "claude",
       "codex-personal"
+    ],
+    "title": [
+      "claude",
+      "codex",
+      "grace"
     ]
   },
+  "titleWords": [["晚","wǎn","late","late"],["送","sòng","to deliver","to send; to deliver; to transmit"],["了","le","(completed action)","(completed action marker)"],["十","shí","ten","ten"],["四","sì","four","four"],["年","nián","year","year"]],
   "paragraphs": [
     [
       {"zh":"搬家公司的车下午两点到，都上午十点了，我还坐在地上收拾书。","en":"The moving truck was coming at two in the afternoon. It was already ten in the morning, and I was still sitting on the floor packing books.","words":[["搬家","bān jiā","to move house","to move house; to relocate"],["公司","gōng sī","company","company; firm; corporation"],["的","de","(possessive)","of; ~'s (possessive particle)"],["车","chē","truck","vehicle"],["下午","xià wǔ","afternoon","afternoon"],["两","liǎng","two","two"],["点","diǎn","o'clock","o'clock"],["到","dào","to arrive","to reach; to arrive"],["都","dōu","already","already"],["上午","shàng wǔ","morning","morning"],["十","shí","ten","ten"],["点","diǎn","o'clock","o'clock"],["了","le","(new situation)","(modal particle indicating change of state, situation now)"],["我","wǒ","I","I; me; my"],["还","hái","still","still"],["坐","zuò","to sit","to sit"],["在","zài","on","(of sb or sth) to be (located) at"],["地上","dì shang","on the floor","on the floor"],["收拾","shōu shi","to pack","to pack"],["书","shū","book","book"]],"phrases":[["搬家公司","moving company"]]},

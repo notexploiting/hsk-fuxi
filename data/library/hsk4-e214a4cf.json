@@ -23,8 +23,15 @@
       "claude",
       "codex",
       "codex-personal"
+    ],
+    "title": [
+      "claude",
+      "codex",
+      "grace"
     ]
   },
+  "titleWords": [["打","dǎ","to open (with 开)"],["不","bu","(marks inability to achieve the result)","(bound form) not; un-"],["开","kāi","open (result)","to open (transitive or intransitive)"],["的","de","(links description to noun)","(used after an attribute)"],["门","mén","door","door"]],
+  "titlePhrases": [["打不开","to be unable to open"]],
   "paragraphs": [
     [
       {"speaker":"爸爸","zh":"来看看，我用鞋盒子做的，像不像咱们家？","en":"Come take a look. I made it out of a shoebox. Doesn't it look like our place?","words":[["来","lái","to come","to come"],["看","kàn","to look","to see; to look at"],["看","kan","(repeated for a brief look)","to see; to look at"],["我","wǒ","I","I; me; my"],["用","yòng","to use","to use"],["鞋","xié","shoe","shoe"],["盒子","hé zi","box","box"],["做","zuò","to make","to make; to produce"],["的","de","(emphasizes the material used)","(used at the end of a declarative sentence for emphasis)"],["像","xiàng","to look like","to resemble"],["不","bu","(forms a yes-or-no question)","(bound form) not; un-"],["像","xiàng","to look like","to resemble"],["咱们","zán men","our (including you)","we or us (including both the speaker and the person(s) spoken to)"],["家","jiā","home","home"]],"phrases":[["像不像","does it look like ... or not?"],["看看","to take a quick look"]]},

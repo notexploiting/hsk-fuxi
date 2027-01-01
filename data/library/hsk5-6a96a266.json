@@ -23,8 +23,14 @@
       "claude",
       "codex",
       "codex-personal"
+    ],
+    "title": [
+      "claude",
+      "codex",
+      "grace"
     ]
   },
+  "titleWords": [["红","hóng","red","red"],["椅子","yǐ zi","chair","chair"]],
   "paragraphs": [
     [
       {"zh":"六月初，路边老魏家那块地里的麦子黄了，再过一个星期就能收了。","en":"In early June, the wheat in Lao Wei's roadside field had turned golden, and in another week it would be ready to harvest.","words":[["六","liù","six","six"],["月","yuè","month","month"],["初","chū","beginning","(at the) beginning"],["路边","lù biān","roadside","curb; roadside; wayside"],["老魏","lǎo wèi","Lao Wei (name)"],["家","jiā","family","family"],["那","nà","that","(specifier) that; the; those (colloquial pr. [nèi])"],["块","kuài","(measure word for plots of land)","classifier for pieces of cloth, cake, soap etc"],["地","dì","field","field"],["里","li","in","inside"],["的","de","(links a description to a noun)","(used after an attribute)"],["麦","mài","wheat"],["子","zi","(noun suffix)","(noun suffix)"],["黄","huáng","golden yellow","yellow"],["了","le","(change of state)","(modal particle indicating change of state, situation now)"],["再","zài","another","second; another"],["过","guò","to pass (of time)","to pass (time)"],["一","yí","one","one"],["个","ge","(measure word for weeks)","(classifier used before a noun that has no specific classifier)"],["星期","xīng qī","week","week"],["就","jiù","then","(after a clause of action) as soon as; immediately after"],["能","néng","to be able to","to be able to"],["收","shōu","to harvest","to collect"],["了","le","(marks a new situation)","(modal particle indicating change of state, situation now)"]]},

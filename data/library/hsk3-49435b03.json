@@ -23,8 +23,14 @@
       "claude",
       "codex",
       "codex-personal"
+    ],
+    "title": [
+      "claude",
+      "codex",
+      "grace"
     ]
   },
+  "titleWords": [["楼下","lóu xià","downstairs","downstairs"],["的","de","(links location to noun)","(used after an attribute)"],["人","rén","people","person; people"]],
   "paragraphs": [
     [
       {"zh":"在北京上学的时候，我住在学校附近，房间在二楼。","en":"When I was going to school in Beijing, I lived near the school, and my room was on the second floor.","words":[["在","zài","in","(of sb or sth) to be (located) at"],["北京","běi jīng","Beijing","Beijing, capital of the People's Republic of China"],["上学","shàng xué","to attend school","to attend school"],["的","de","(links clause to time)","(used after an attribute)"],["时候","shí hou","time","time"],["我","wǒ","I","I; me; my"],["住","zhù","to live","to live"],["在","zài","(marks location)","(of sb or sth) to be (located) at"],["学校","xué xiào","school","school"],["附近","fù jìn","vicinity","(in the) vicinity (of); neighborhood"],["房间","fáng jiān","room","room"],["在","zài","to be on","(of sb or sth) to be (located) at"],["二","èr","second","two"],["楼","lóu","floor","floor"]],"phrases":[["的时候","when"]]},

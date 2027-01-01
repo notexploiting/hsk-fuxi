@@ -18,8 +18,15 @@
     "meanings": [
       "claude",
       "codex-personal"
+    ],
+    "title": [
+      "claude",
+      "codex",
+      "grace"
     ]
   },
+  "titleWords": [["信","xìn","letter","letter"],["里","li","in","inside"],["涂","tú","to blot out","to blot out"],["黑","hēi","black","black"],["的","de","(links description to noun)","(used after an attribute)"],["那","nà","that","(specifier) that; the; those (colloquial pr. [nèi])"],["一","yì","one","one"],["行","háng","line of text","line"]],
+  "titlePhrases": [["涂黑","to black out"]],
   "paragraphs": [
     [
       {"zh":"林悦收到一封信，第二页中间有一行字被涂黑了。","en":"Lin Yue got a letter, and in the middle of the second page, one line had been blacked out.","words":[["林悦","lín yuè","Lin Yue (name)"],["收到","shōu dào","to receive","to receive"],["一","yì","a","a (article)"],["封","fēng","(measure word for letters)","classifier for sealed objects, esp. letters"],["信","xìn","letter","letter"],["第二","dì èr","second","second"],["页","yè","page","page"],["中间","zhōng jiān","middle","the middle; the inside"],["有","yǒu","there is","to have; there is"],["一","yì","one","one"],["行","háng","line (of text)","line"],["字","zì","character","character"],["被","bèi","(passive marker)","used to indicate passive voice (placed before the doer of the action like \"by\" in English passive-voice sentences, or, if the doer is not mentioned, before the verb)"],["涂","tú","to blot out","to blot out"],["黑","hēi","black","black"],["了","le","(completed action)","(completed action marker)"]],"phrases":[["涂黑","to black out"]]},

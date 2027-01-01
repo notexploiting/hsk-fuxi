@@ -18,8 +18,14 @@
     "meanings": [
       "claude",
       "codex"
+    ],
+    "title": [
+      "claude",
+      "codex"
     ]
   },
+  "titleWords": [["雨","yǔ","rain","rain"],["天","tiān","day","day"],["的","de","(links description to noun)","(used after an attribute)"],["伞","sǎn","umbrella","umbrella"]],
+  "titlePhrases": [["雨天","rainy day"]],
   "paragraphs": [
     [
       {"zh":"（下雨了。地铁站门口，很多人在等雨停。）","en":"(It's raining. At the entrance to the subway station, lots of people are waiting for the rain to stop.)","words":[["下雨","xià yǔ","to rain","to rain"],["了","le","(new situation)","(modal particle indicating change of state, situation now)"],["地铁站","dì tiě zhàn","subway station","subway station"],["门口","mén kǒu","entrance","doorway"],["很","hěn","very","very"],["多","duō","many","many; much"],["人","rén","person","person; people"],["在","zài","(action in progress)","(used before a verb to indicate an action in progress)"],["等","děng","to wait for","to wait for"],["雨","yǔ","rain","rain"],["停","tíng","to stop","to stop"]]},

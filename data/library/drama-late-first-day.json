@@ -18,8 +18,13 @@
     "meanings": [
       "claude",
       "codex"
+    ],
+    "title": [
+      "claude",
+      "codex"
     ]
   },
+  "titleWords": [["第一","dì yī","first","first"],["天","tiān","day","day"],["就","jiù","(stresses how early)","(same as 是) merely; nothing else but; simply; just; precisely; exactly"],["迟到","chí dào","to arrive late","to arrive late"]],
   "paragraphs": [
     [
       {"zh":"（星期一早上九点十分。办公室里，大家已经开始工作了。小高跑进来。）","en":"(Monday, 9:10 a.m. In the office, everyone's already working. Xiao Gao rushes in.)","words":[["星期","xīng qī","day of the week","day of the week"],["一","yī","one (Monday)","one"],["早上","zǎo shang","morning","early morning"],["九","jiǔ","nine","nine"],["点","diǎn","o'clock","o'clock"],["十","shí","ten","ten"],["分","fēn","minute","minute (unit of time)"],["办公室","bàn gōng shì","office","office"],["里","lǐ","inside","inside"],["大家","dà jiā","everyone","everyone"],["已经","yǐ jīng","already","already"],["开始","kāi shǐ","to start","to start"],["工作","gōng zuò","to work","to work"],["了","le","(new situation)","(modal particle indicating change of state, situation now)"],["小高","xiǎo gāo","Xiao Gao (name)"],["跑","pǎo","to run","to run"],["进来","jìn lai","to come in","to come in"]]},

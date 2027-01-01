@@ -20,8 +20,14 @@
       "codex",
       "grace",
       "personal"
+    ],
+    "title": [
+      "claude",
+      "codex"
     ]
   },
+  "titleWords": [["在","zài","at","(of sb or sth) to be (located) at"],["饭馆","fàn guǎn","restaurant","restaurant"],["点","diǎn","to order","to order (food in a restaurant)"],["菜","cài","dish","dish (type of food)"]],
+  "titlePhrases": [["点菜","to order food"]],
   "paragraphs": [
     [
       {"speaker":"服务员","zh":"欢迎光临！几位？","en":"Welcome! How many of you?","words":[["欢迎","huān yíng","to welcome","to welcome"],["光临","guāng lín","to honor with your presence","(formal) to honor with one's presence"],["几","jǐ","how many","how many"],["位","wèi","(polite measure word for people)","classifier for people (honorific)"]],"phrases":[["欢迎光临","welcome (greeting to customers)"]]},

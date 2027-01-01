@@ -23,8 +23,14 @@
       "claude",
       "codex",
       "codex-personal"
+    ],
+    "title": [
+      "claude",
+      "codex",
+      "grace"
     ]
   },
+  "titleWords": [["把","bǎ","(puts the object before the verb)","(used to put the object before the verb: 把 + {noun} + {verb})"],["桌子","zhuō zi","table","table"],["搬","bān","to move","to move (sth relatively heavy or bulky)"],["出去","chū qu","out (away from here)","to go out"]],
   "paragraphs": [
     [
       {"zh":"我和丈夫住在二楼，李姐一家也住这层楼，两家一起用一个厨房。","en":"My husband and I live on the second floor, and Ms. Li and her family live on the same floor, so our two households share a kitchen.","words":[["我","wǒ","I","I; me; my"],["和","hé","and","(joining two nouns) and; together with; with (Taiwan pr. [hàn])"],["丈夫","zhàng fu","husband","husband"],["住","zhù","to live","to live"],["在","zài","on","(of sb or sth) to be (located) at"],["二","èr","second","two"],["楼","lóu","floor","floor"],["李姐","lǐ jiě","Ms. Li (friendly and respectful)"],["一","yì","whole","entire; whole; all; throughout"],["家","jiā","family","family"],["也","yě","also","(adverb) also; both ... and ... (before predicates only)"],["住","zhù","to live","to live"],["这","zhè","this","(bound form) this; these (followed by a classifier) (in this sense, commonly pr. [zhèi], esp. in Beijing)"],["层","céng","(measure word for floors)","classifier for layers"],["楼","lóu","floor","floor"],["两","liǎng","two","two"],["家","jiā","household","family"],["一起","yì qǐ","together","together"],["用","yòng","to use","to use"],["一","yí","one","one"],["个","gè","(measure word for kitchens)","(classifier used before a noun that has no specific classifier)"],["厨房","chú fáng","kitchen","kitchen"]],"phrases":[["一家","the whole family"]]},

@@ -20,8 +20,15 @@
       "codex-personal",
       "grace",
       "personal"
+    ],
+    "title": [
+      "claude",
+      "codex",
+      "grace"
     ]
   },
+  "titleWords": [["不","bú","not","(bound form) not; un-"],["看","kàn","to look at","to see; to look at"],["手机","shǒu jī","cell phone","cell phone"],["的","de","(links description to noun)","(used after an attribute)"],["星期","xīng qī","(introduces a weekday)","day of the week"],["六","liù","six (marks Saturday)","six"]],
+  "titlePhrases": [["星期六","Saturday"]],
   "paragraphs": [
     [
       {"zh":"上个星期五晚上，女儿跟我说好了：星期六从早上八点到晚上八点，她不看电视，我不看手机，谁没做到，谁就洗一个星期的碗。","en":"Last Friday night, my daughter and I made a deal: from eight in the morning to eight in the evening on Saturday, she wouldn't watch TV and I wouldn't look at my phone, and whoever slipped up would do the dishes for a week.","words":[["上","shàng","last","(bound form) up; upper; above; previous"],["个","ge","(measure word for weeks)","(classifier used before a noun that has no specific classifier)"],["星期","xīng qī","day of the week","day of the week"],["五","wǔ","five (Friday)","five"],["晚上","wǎn shang","night","night"],["女儿","nǚ ér","daughter","daughter"],["跟","gēn","with","with"],["我","wǒ","me","I; me; my"],["说","shuō","to discuss","to speak; to talk; to say"],["好","hǎo","(agreement reached)","(verb complement indicating completion)"],["了","le","(completed action)","(completed action marker)"],["星期","xīng qī","day of the week","day of the week"],["六","liù","six (Saturday)","six"],["从","cóng","from","from"],["早上","zǎo shang","morning","early morning"],["八","bā","eight","eight; 8"],["点","diǎn","o'clock","o'clock"],["到","dào","until","to (a place); until (a time); up to (a point)"],["晚上","wǎn shang","evening","evening"],["八","bā","eight","eight; 8"],["点","diǎn","o'clock","o'clock"],["她","tā","she","she"],["不","bú","not","(bound form) not; un-"],["看","kàn","to watch","to watch"],["电视","diàn shì","TV","television; TV"],["我","wǒ","I","I; me; my"],["不","bú","not","(bound form) not; un-"],["看","kàn","to look at","to see; to look at"],["手机","shǒu jī","cell phone","cell phone"],["谁","shéi","whoever","who"],["没","méi","(negates the action)","(negative prefix for verbs) have not; not"],["做到","zuò dào","to follow through","to accomplish"],["谁","shéi","that person","who"],["就","jiù","then","(after a suppositional clause) in that case; then"],["洗","xǐ","to wash","to wash; to bathe"],["一","yí","one","one"],["个","gè","(measure word for weeks)","(classifier used before a noun that has no specific classifier)"],["星期","xīng qī","week","week"],["的","de","(links duration to object)","(used after an attribute)"],["碗","wǎn","bowl","bowl"]],"phrases":[["说好","to agree on something"],["星期六","Saturday"],["星期五","Friday"]]},

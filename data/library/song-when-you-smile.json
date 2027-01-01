@@ -18,8 +18,15 @@
     "meanings": [
       "claude",
       "codex-personal"
+    ],
+    "title": [
+      "claude",
+      "codex",
+      "grace"
     ]
   },
+  "titleWords": [["你","nǐ","you","you (informal, as opposed to courteous 您)"],["笑","xiào","to smile","to laugh; to smile"],["起来","qǐ lai","(marks the start of an action)","(after a verb) indicating the beginning and continuation of an action or a state"]],
+  "titlePhrases": [["笑起来","to start smiling"]],
   "paragraphs": [
     [
       {"zh":"你笑起来","en":"When you smile","words":[["你","nǐ","you","you (informal, as opposed to courteous 您)"],["笑","xiào","to smile","to laugh; to smile"],["起来","qǐ lai","(action starts and continues)","(after a verb) indicating the beginning and continuation of an action or a state"]],"phrases":[["笑起来","to smile (when smiling)"]]},

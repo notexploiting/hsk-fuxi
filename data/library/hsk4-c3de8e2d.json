@@ -20,8 +20,15 @@
       "codex-personal",
       "grace",
       "personal"
+    ],
+    "title": [
+      "claude",
+      "codex",
+      "grace"
     ]
   },
+  "titleWords": [["寄","jì","to mail","to mail"],["到","dào","(marks the destination)","(verb complement indicating arriving at a place or reaching a point)"],["三","sān","three","3"],["零","líng","zero","zero"],["二","èr","two","2"],["的","de","(links description to noun)","(used after an attribute)"],["信","xìn","letter","letter"]],
+  "titlePhrases": [["三零二","Apartment 302"]],
   "paragraphs": [
     [
       {"zh":"星期六吃过午饭，陈宁下楼取报纸，发现信箱里还有一封信。","en":"After lunch on Saturday, Chen Ning went downstairs to get the newspaper and found a letter in the mailbox too.","words":[["星期","xīng qī","day of the week","day of the week"],["六","liù","six (Saturday)","six"],["吃","chī","to eat","to eat; to consume"],["过","guo","(finished doing)"],["午饭","wǔ fàn","lunch","lunch"],["陈宁","chén níng","Chen Ning (name)"],["下楼","xià lóu","to go downstairs","to go downstairs"],["取","qǔ","to fetch","to fetch"],["报纸","bào zhǐ","newspaper","newspaper"],["发现","fā xiàn","to find","to discover; to find; to detect"],["信箱","xìn xiāng","mailbox","mailbox"],["里","li","inside","inside"],["还","hái","also","also"],["有","yǒu","there is","to have; there is"],["一","yì","one","one"],["封","fēng","(measure word for letters)","classifier for sealed objects, esp. letters"],["信","xìn","letter","letter"]],"phrases":[["星期六","Saturday"]]},

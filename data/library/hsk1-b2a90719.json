@@ -19,8 +19,13 @@
       "claude",
       "codex",
       "codex-personal"
+    ],
+    "title": [
+      "claude",
+      "codex"
     ]
   },
+  "titleWords": [["六","liù","six","six"],["个","ge","(general measure word)","(classifier used before a noun that has no specific classifier)"],["大","dà","big","big; large; great"],["什么","shén me","what","what?"]],
   "paragraphs": [
     [
       {"speaker":"小雨","zh":"老师，这个字怎么读？","en":"Ms. Wang, how do you read this character?","words":[["老师","lǎo shī","teacher","teacher"],["这","zhè","this","(bound form) this; these (followed by a classifier) (in this sense, commonly pr. [zhèi], esp. in Beijing)"],["个","ge","(measure word for characters)","(classifier used before a noun that has no specific classifier)"],["字","zì","character","character"],["怎么","zěn me","how","how?"],["读","dú","to pronounce","to pronounce"]]},

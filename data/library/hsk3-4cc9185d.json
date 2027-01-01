@@ -23,8 +23,14 @@
       "claude",
       "codex",
       "codex-personal"
+    ],
+    "title": [
+      "claude",
+      "codex",
+      "grace"
     ]
   },
+  "titleWords": [["面包","miàn bāo","bread","bread"],["还","hái","still","still"],["在","zài","to be here","(of sb or sth) to be (located) at"],["呢","ne","(marks a continuing state)","(at the end of a declarative sentence) particle indicating continuation of a state or action"]],
   "paragraphs": [
     [
       {"zh":"老方在大学旁边卖了十二年面包，今天是最后一天。","en":"Lao Fang had been selling bread next to the university for twelve years, and today was his last day.","words":[["老方","lǎo fāng","Lao Fang (name)"],["在","zài","at","(of sb or sth) to be (located) at"],["大学","dà xué","university","university"],["旁边","páng biān","next to","side; adjacent place"],["卖","mài","to sell","to sell"],["了","le","(completed action)","(completed action marker)"],["十","shí","ten","ten"],["二","èr","two","two"],["年","nián","year","year"],["面包","miàn bāo","bread","bread"],["今天","jīn tiān","today","today"],["是","shì","to be","to be (followed by substantives only)"],["最后","zuì hòu","last","last"],["一","yì","one","one"],["天","tiān","day","day"]]},

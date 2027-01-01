@@ -18,8 +18,15 @@
     "meanings": [
       "claude",
       "codex-personal"
+    ],
+    "title": [
+      "claude",
+      "codex",
+      "grace"
     ]
   },
+  "titleWords": [["昨","zuó","yesterday"],["晚","wǎn","night","night"],["吃","chī","to take (medicine)","to eat; to consume"],["的","de","(stresses a past detail)","(used at the end of a declarative sentence for emphasis)"],["什么","shén me","what","what?"],["药","yào","medicine","medicine"]],
+  "titlePhrases": [["昨晚","last night"]],
   "paragraphs": [
     [
       {"speaker":"我","zh":"妈，昨晚你给我吃的那片药叫什么啊？","en":"Mom, what’s the name of that pill you gave me last night?","words":[["妈","mā","Mom","mom"],["昨","zuó","yesterday"],["晚","wǎn","night","night"],["你","nǐ","you","you (informal, as opposed to courteous 您)"],["给","gěi","to give","to give"],["我","wǒ","me","I; me; my"],["吃","chī","to take (medicine)","to eat; to consume"],["的","de","(links description to noun)","(used after an attribute)"],["那","nà","that","(specifier) that; the; those (colloquial pr. [nèi])"],["片","piàn","(measure word for pills)","classifier for slices, tablets, tract of land, area of water"],["药","yào","medicine","medicine"],["叫","jiào","to be called","to be called"],["什么","shén me","what","what?"],["啊","a","(softens the question)"]]},

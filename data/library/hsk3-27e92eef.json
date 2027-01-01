@@ -18,8 +18,15 @@
     "meanings": [
       "claude",
       "codex-personal"
+    ],
+    "title": [
+      "claude",
+      "codex",
+      "grace"
     ]
   },
+  "titleWords": [["搬","bān","to move house","to move (i.e. relocate oneself)"],["了","le","(completed action)","(completed action marker)"],["三","sān","three","three"],["次","cì","(measure word for occurrences)","classifier for enumerated events: time"],["家","jiā","home","home"],["那","nà","that","(specifier) that; the; those (colloquial pr. [nèi])"],["把","bǎ","(measure word for chairs)","classifier for things with handles"],["旧","jiù","old","old"],["椅子","yǐ zi","chair","chair"],["还","hái","still","still"],["在","zài","to be there","to exist; to be alive"]],
+  "titlePhrases": [["搬了三次家","to move house three times"]],
   "paragraphs": [
     [
       {"zh":"第三次搬家那天，东西都搬进屋了，只有那把旧椅子还在外面。","en":"On the day of our third move, we’d brought everything inside, and only that old chair was still outside.","words":[["第","dì","(makes a number ordinal)","(prefix indicating ordinal number, as in 六 \"sixth\")"],["三","sān","three","three"],["次","cì","time (occasion)","classifier for enumerated events: time"],["搬家","bān jiā","to move house","to move house; to relocate"],["那","nà","that","(specifier) that; the; those (colloquial pr. [nèi])"],["天","tiān","day","day"],["东西","dōng xi","things, belongings","stuff"],["都","dōu","all","all; both; entirely"],["搬","bān","to carry, to move","to move (sth relatively heavy or bulky)"],["进","jìn","into","to go in"],["屋","wū","house","(bound form) house"],["了","le","(new situation)","(modal particle indicating change of state, situation now)"],["只有","zhǐ yǒu","only","there is only ..."],["那","nà","that","(specifier) that; the; those (colloquial pr. [nèi])"],["把","bǎ","(measure word for chairs)","classifier for things with handles"],["旧","jiù","old","old"],["椅子","yǐ zi","chair","chair"],["还","hái","still","still"],["在","zài","to be at","(of sb or sth) to be (located) at"],["外面","wài mian","outside","outside (also pr. [wài mian] for this sense)"]]},

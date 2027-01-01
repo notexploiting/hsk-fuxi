@@ -23,8 +23,14 @@
       "claude",
       "codex",
       "codex-personal"
+    ],
+    "title": [
+      "claude",
+      "codex",
+      "grace"
     ]
   },
+  "titleWords": [["四","sì","four","four"],["块","kuài","(measure word for yuan)","(coll.) classifier for money and currency units"],["钱","qián","money","money"]],
   "paragraphs": [
     [
       {"zh":"妈妈有个小本子，总是放在厨房的桌子上。","en":"Mom has a little notebook that she always keeps on the kitchen table.","words":[["妈妈","mā ma","mom","mother"],["有","yǒu","to have","to have; there is"],["个","gè","(measure word for notebooks)","(classifier used before a noun that has no specific classifier)"],["小","xiǎo","small","small"],["本子","běn zi","notebook","notebook"],["总是","zǒng shì","always","always"],["放","fàng","to keep","to place"],["在","zài","(marks the location)","(of sb or sth) to be (located) at"],["厨房","chú fáng","kitchen","kitchen"],["的","de","(links kitchen to table)","(used after an attribute)"],["桌子","zhuō zi","table","table"],["上","shang","on","(noun suffix) on; above"]]},

@@ -16,8 +16,15 @@
     "auditor": "claude",
     "meanings": [
       "codex"
+    ],
+    "title": [
+      "claude",
+      "codex",
+      "grace"
     ]
   },
+  "titleWords": [["第一","dì yī","first","first"],["次","cì","(measure word for occasions)","classifier for enumerated events: time"],["带","dài","to supervise","to lead"],["实习","shí xí","to intern","to intern"],["生","shēng","student","student"]],
+  "titlePhrases": [["实习生","intern"]],
   "paragraphs": [
     [
       {"zh":"上个月来了个实习生，领导让我带她。","en":"An intern joined us last month, and my boss asked me to supervise her.","words":[["上个月","shàng gè yuè","last month"],["来","lái","to arrive"],["了","le","marks a completed event"],["个","gè","measure word for people"],["实习生","shí xí shēng","intern"],["领导","lǐng dǎo","boss"],["让","ràng","to ask someone to"],["我","wǒ","me"],["带","dài","to supervise"],["她","tā","her"]]},

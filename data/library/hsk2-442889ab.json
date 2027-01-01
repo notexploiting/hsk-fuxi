@@ -23,8 +23,13 @@
       "claude",
       "codex",
       "codex-personal"
+    ],
+    "title": [
+      "claude",
+      "codex"
     ]
   },
+  "titleWords": [["电影","diàn yǐng","movie","movie; film"],["开始","kāi shǐ","to start","to start"],["了","le","(change of state)","(modal particle indicating change of state, situation now)"]],
   "paragraphs": [
     [
       {"speaker":"我","zh":"我在商店里呢。","en":"I’m in the store.","words":[["我","wǒ","I","I; me; my"],["在","zài","to be at","(of sb or sth) to be (located) at"],["商店","shāng diàn","store","store; shop"],["里","li","inside","inside"],["呢","ne","(ongoing state)","(at the end of a declarative sentence) particle indicating continuation of a state or action"]]},

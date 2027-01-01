@@ -19,8 +19,14 @@
       "claude",
       "codex-personal",
       "codex"
+    ],
+    "title": [
+      "claude",
+      "codex"
     ]
   },
+  "titleWords": [["红","hóng","red","red"],["衣服","yī fu","shirt","clothes"],["没","méi","did not","(negative prefix for verbs) have not; not"],["来","lái","to come","to come"]],
+  "titlePhrases": [["红衣服","Red Shirt (nickname)"]],
   "paragraphs": [
     [
       {"zh":"我家后面有个公园，每天早上六点，我都去那儿跑步。","en":"There's a park behind my home, and I go running there at six every morning.","words":[["我","wǒ","my","I; me; my"],["家","jiā","home","home"],["后面","hòu mian","behind","behind; near the end; at the back"],["有","yǒu","there is","to have; there is"],["个","ge","(measure word for parks)","(classifier used before a noun that has no specific classifier)"],["公园","gōng yuán","park","park (for public recreation)"],["每","měi","every","every"],["天","tiān","day","day"],["早上","zǎo shang","morning","early morning"],["六","liù","six","six"],["点","diǎn","o'clock","o'clock"],["我","wǒ","I","I; me; my"],["都","dōu","(every time, without exception)","all; both; entirely"],["去","qù","to go to","to go to (a place)"],["那儿","nà r","there","there"],["跑步","pǎo bù","to run","to run"]]},

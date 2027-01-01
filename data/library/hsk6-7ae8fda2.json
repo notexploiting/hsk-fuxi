@@ -18,8 +18,14 @@
     "meanings": [
       "claude",
       "codex-personal"
+    ],
+    "title": [
+      "claude",
+      "codex",
+      "grace"
     ]
   },
+  "titleWords": [["老何","lǎo hé","Lao He (name)"],["墙","qiáng","wall","wall"],["上","shàng","on","(noun suffix) on; above"],["的","de","(links description to noun)","(used after an attribute)"],["钥匙","yào shi","key","key"]],
   "paragraphs": [
     [
       {"zh":"槐树街口有个配钥匙的小门脸，不到四平米，放下一台机器、一把折叠椅，顾客就只能站在外头了。","en":"At the entrance to Huaishu Street there's a tiny key-cutting shop, less than four square meters. Once you've fitted in a machine and a folding chair, customers have to stand outside.","words":[["槐树街","huái shù jiē","Huaishu Street (name)"],["口","kǒu","entrance"],["有","yǒu","there is","to have; there is"],["个","gè","(general measure word)","(classifier used before a noun that has no specific classifier)"],["配","pèi","to cut (a key)","to fit"],["钥匙","yào shi","key","key"],["的","de","(links description to noun)","(used after an attribute)"],["小","xiǎo","tiny","tiny"],["门","mén","door","door"],["脸","liǎn","face, front","face"],["不","bú","not","no; not so"],["到","dào","to reach","to reach; to arrive"],["四","sì","four","four"],["平","píng","square (in measurements)"],["米","mǐ","meter","meter (classifier)"],["放下","fàng xià","to fit in","to put down"],["一","yì","one","one"],["台","tái","(measure word for machines)","classifier for vehicles or machines"],["机器","jī qì","machine","machine"],["一","yì","one","one"],["把","bǎ","(measure word for chairs)","classifier for things with handles"],["折叠","zhé dié","folding","collapsible; folding (bicycle, antenna, bed etc)"],["椅","yǐ","chair"],["顾客","gù kè","customer","customer; client"],["就","jiù","then","(after a suppositional clause) in that case; then"],["只能","zhǐ néng","can only","can only"],["站","zhàn","to stand","to stand"],["在","zài","at","(of sb or sth) to be (located) at"],["外头","wài tou","outside","outside"],["了","le","(resulting situation)","(modal particle indicating change of state, situation now)"]],"phrases":[["门脸","small shop, shopfront"],["不到","less than"],["配钥匙","to cut keys"],["平米","square meter"]]},

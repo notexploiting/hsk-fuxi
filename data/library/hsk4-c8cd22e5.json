@@ -17,8 +17,14 @@
     "meanings": [
       "codex",
       "qwen"
+    ],
+    "title": [
+      "claude",
+      "codex",
+      "grace"
     ]
   },
+  "titleWords": [["太","tài","too","too (much)"],["甜","tián","sweet","sweet"],["了","le","(emphasizes the degree)","(modal particle intensifying preceding clause)"]],
   "paragraphs": [
     [
       {"zh":"周末下午，女儿陪妈妈逛街，想请妈妈喝奶茶。","en":"One weekend afternoon, a daughter went shopping with her mom and wanted to treat her to some milk tea.","words":[["周末","zhōu mò","weekend","weekend"],["下午","xià wǔ","afternoon","afternoon"],["女儿","nǚ ér","daughter","daughter"],["陪","péi","to accompany","to accompany"],["妈妈","mā ma","mom","mother"],["逛","guàng","to stroll","to stroll"],["街","jiē","street","street"],["想","xiǎng","to want to","to desire; to want (to)"],["请","qǐng","to treat someone to","to treat (to a meal etc)"],["妈妈","mā ma","mom","mother"],["喝","hē","to drink","to drink"],["奶茶","nǎi chá","milk tea","milk tea"]],"phrases":[["逛街","to go shopping"]]},

@@ -166,6 +166,7 @@ Dialogues|对话
 Songs|歌曲
 characters|字
 In this sentence|在这句话里
+In this title|在这个标题里
 Common meanings|常用意思
 Save for Anki|存到 Anki 词表
 Remove from Anki list|从 Anki 词表删除

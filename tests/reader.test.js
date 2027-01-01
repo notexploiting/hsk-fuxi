@@ -24,6 +24,7 @@ const tmp = mkdtempSync(join(tmpdir(), "luludu-tests-"));
 process.env.DATA_DIR = join(tmp, "unit");
 const { editions, membership, dictionary, tokenize, fold, align, prepare } =
   await import("../core.js");
+const { library } = await import("../language.js");
 const adapters = await import("../providers.js");
 const {
   downloadRecordings,
@@ -34,6 +35,7 @@ const {
   wordFile,
 } = await import("../recordings.js");
 const {
+  allJobs,
   castVoices,
   phraseTimes,
   sentenceJobs,
@@ -340,6 +342,16 @@ test("partial batch retry preserves completed IDs", async () => {
     5,
   );
 });
+test("a generated title is split automatically", async () => {
+  const { rows } = await api("library", { level: 0, q: article.title, status: "" });
+  const { id } = rows.find((r) => r.title === article.title);
+  const { titleSentence } = await api("read", { id });
+  assert.equal(titleSentence.en, article.english);
+  const words = titleSentence.tokens.filter((t) => t.word);
+  assert.deepEqual(words.map((t) => t.w), ["早上"]);
+  assert.ok(words[0].py);
+  assert.equal(words[0].en, undefined);
+});
 test("exposure, independent characters, FSRS, edition switch, backup restore and upgrade persistence", async () => {
   const w = "学生",
     id = "starter-3",
@@ -450,6 +462,16 @@ test("missing packs of recordings are downloaded once and checked", async () => 
     files.close();
   }
 });
+test("words in titles are recorded", () => {
+  const files = new Set(allJobs().map((job) => job.file));
+  for (const { title, titleWords = [] } of library)
+    for (const [w, py] of titleWords)
+      assert.ok(
+        files.has(wordFile(w, py)),
+        `Missing recording job for ${w} (${py}) in ${title}`,
+      );
+});
+
 test("words to record are spelled so that only one reading is possible", () => {
   assert.equal(spelling("长", "zhǎng"), "掌");
   assert.equal(spelling("长", "cháng"), "常");
@@ -569,6 +591,22 @@ test("library readings use stored pinyin, speakers and notes", async () => {
     file.paragraphs.flat().map((s) => s.words.map(([w, py]) => [w, py])),
   );
   assert.throws(() => align("我还钱。", [["我", "wǒ"]]));
+  assert.equal(r.titleSentence.id, file.id + ".title.1");
+  assert.equal(r.titleSentence.zh, file.title);
+  assert.equal(r.titleSentence.en, file.english);
+  assert.deepEqual(
+    r.titleSentence.tokens.filter((t) => t.word).map((t) => [t.w, t.py]),
+    file.titleWords.map(([w, py]) => [w, py]),
+  );
+  assert.ok(!sentences.some((s) => s.id === r.titleSentence.id));
+});
+test("digits in a title are not a word", async () => {
+  const { titleSentence } = await api("read", { id: "hsk2-a6920cd6" });
+  assert.deepEqual(
+    titleSentence.tokens.filter((t) => t.word).map((t) => t.w),
+    ["五", "车"],
+  );
+  assert.equal(titleSentence.tokens.map((t) => t.w).join(""), "五车10F");
 });
 test("the library separates prose, dialogues and songs", async () => {
   const list = (kind, more = {}) =>
@@ -663,6 +701,17 @@ test("a backup made before readings had a kind can be restored", async () => {
   await api("restore", older);
   assert.deepEqual(await api("backup"), now);
 });
+test("a restored reading without a title still opens", async () => {
+  const backup = await api("backup");
+  const changed = structuredClone(backup);
+  const row = changed.readings.find((r) => r.title === article.title);
+  row.title = null;
+  await api("restore", changed);
+  const { body, titleSentence } = await api("read", { id: row.id });
+  assert.ok(body.length);
+  assert.deepEqual(titleSentence.tokens, []);
+  await api("restore", backup);
+});
 test("a corrected library file replaces the text and keeps the learner's place", async () => {
   const path = join(tmp, "app/data/library/chat-mom-have-you-eaten.json");
   const file = JSON.parse(readFileSync(path));
@@ -670,6 +719,9 @@ test("a corrected library file replaces the text and keeps the learner's place",
   await api("status", { id: file.id, status: "Read" });
   await api("position", { id: file.id, position });
   file.paragraphs[0][0].en = "Corrected zebra translation";
+  file.title = "你吃饭了吗";
+  file.titleWords.unshift(["你", "nǐ", "you"]);
+  delete file.titlePhrases;
   child.kill();
   await once(child, "exit");
   writeFileSync(path, JSON.stringify(file));
@@ -678,6 +730,13 @@ test("a corrected library file replaces the text and keeps the learner's place",
   assert.deepEqual(
     rows.map((r) => [r.id, r.status, r.position]),
     [[file.id, "Read", position]],
+  );
+  const { title, titleSentence } = await api("read", { id: file.id });
+  assert.equal(title, file.title);
+  assert.equal(titleSentence.zh, file.title);
+  assert.deepEqual(
+    titleSentence.tokens.filter((t) => t.word).map((t) => [t.w, t.py]),
+    file.titleWords.map(([w, py]) => [w, py]),
   );
 });
 test("the usual meaning of a word comes first", async () => {

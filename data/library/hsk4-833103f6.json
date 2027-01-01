@@ -18,8 +18,14 @@
     "meanings": [
       "claude",
       "codex-personal"
+    ],
+    "title": [
+      "claude",
+      "codex",
+      "grace"
     ]
   },
+  "titleWords": [["慢车","màn chē","slow train","slow train with many stops"],["在","zài","at","(of sb or sth) to be (located) at"],["小","xiǎo","small","small"],["站","zhàn","station","station"],["停","tíng","to stop","to stop"],["六","liù","six","six"],["分钟","fēn zhōng","minute","minute"]],
   "paragraphs": [
     [
       {"zh":"去年冬天去丹东，我买了张慢车票。","en":"Last winter, I bought a slow-train ticket for a trip to Dandong.","words":[["去年","qù nián","last year","last year"],["冬天","dōng tiān","winter","winter"],["去","qù","to go to","to go to (a place)"],["丹东","dān dōng","Dandong (city)"],["我","wǒ","I","I; me; my"],["买","mǎi","to buy","to buy"],["了","le","(completed action)","(completed action marker)"],["张","zhāng","(measure word for tickets)","classifier for flat objects, sheet"],["慢车","màn chē","slow train","slow train with many stops"],["票","piào","ticket","ticket"]]},

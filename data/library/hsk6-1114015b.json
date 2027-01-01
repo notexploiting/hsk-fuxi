@@ -20,8 +20,15 @@
       "codex-personal",
       "grace",
       "personal"
+    ],
+    "title": [
+      "claude",
+      "codex",
+      "grace"
     ]
   },
+  "titleWords": [["门","mén","door","door"],["框","kuàng","frame","frame (e.g. door frame)"],["上","shang","on","(noun suffix) on; above"],["的","de","(links location to noun)","(used after an attribute)"],["身高","shēn gāo","height","(a person's) height"],["线","xiàn","height mark","line"]],
+  "titlePhrases": [["门框","doorframe"]],
   "paragraphs": [
     [
       {"zh":"拆房子的前一天，我和姐姐回去量门框上的几道线。","en":"The day before the house was to be torn down, my older sister and I went back to measure the marks on the doorframe.","words":[["拆","chāi","to tear down","to tear down"],["房子","fáng zi","house","house"],["的","de","(links description to noun)","(used after an attribute)"],["前","qián","before","before"],["一","yì","one","one"],["天","tiān","day","day"],["我","wǒ","I","I; me; my"],["和","hé","and","(joining two nouns) and; together with; with (Taiwan pr. [hàn])"],["姐姐","jiě jie","older sister","older sister"],["回去","huí qù","to go back","to go back"],["量","liáng","to measure","to measure"],["门","mén","door","door"],["框","kuàng","frame","frame (e.g. door frame)"],["上","shang","on","(noun suffix) on; above"],["的","de","(links description to noun)","(used after an attribute)"],["几","jǐ","a few","a few"],["道","dào","(measure word for lines)","classifier for long thin things (rivers, cracks etc), barriers (walls, doors etc), questions (in an exam etc), commands, courses in a meal, steps in a process"],["线","xiàn","line","line"]],"phrases":[["前一天","the day before"]]},

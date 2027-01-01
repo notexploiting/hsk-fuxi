@@ -20,8 +20,15 @@
       "codex-personal",
       "grace",
       "personal"
+    ],
+    "title": [
+      "claude",
+      "codex",
+      "grace"
     ]
   },
+  "titleWords": [["借","jiè","to borrow","to borrow"],["来","lái","(toward the borrower)","hither (directional complement for motion toward the speaker, as in 回来)"],["的","de","(links description to noun)","(used after an attribute)"],["自行车","zì xíng chē","bicycle","bicycle; bike"]],
+  "titlePhrases": [["借来","to get by borrowing"]],
   "paragraphs": [
     [
       {"zh":"周末，我想骑自行车去公园。","en":"This weekend I want to cycle to the park.","words":[["周末","zhōu mò","weekend","weekend"],["我","wǒ","I","I; me; my"],["想","xiǎng","to want to","to desire; to want (to)"],["骑","qí","to ride","to ride (a horse, bike etc)"],["自行车","zì xíng chē","bicycle","bicycle; bike"],["去","qù","to go to","to go to (a place)"],["公园","gōng yuán","park","park (for public recreation)"]]},

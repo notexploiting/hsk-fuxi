@@ -20,8 +20,13 @@
       "codex",
       "grace",
       "personal"
+    ],
+    "title": [
+      "claude",
+      "codex"
     ]
   },
+  "titleWords": [["你","nǐ","you","you (informal, as opposed to courteous 您)"],["看","kàn","to look at","to see; to look at"],["我","wǒ","my","I; me; my"],["的","de","(possessive)","of; ~'s (possessive particle)"],["新","xīn","new","new"],["衣服","yī fu","clothes","clothes"]],
   "paragraphs": [
     [
       {"speaker":"小美","zh":"[图片] 你看，这条裙子好看吗？","en":"[photo] Look, is this skirt cute?","words":[["图片","tú piàn","picture","picture; photograph"],["你","nǐ","you","you (informal, as opposed to courteous 您)"],["看","kàn","to look","to see; to look at"],["这","zhè","this","(bound form) this; these (followed by a classifier) (in this sense, commonly pr. [zhèi], esp. in Beijing)"],["条","tiáo","(measure word for skirts)","classifier for long thin things (ribbon, river, road, trousers etc)"],["裙子","qún zi","skirt","skirt"],["好看","hǎo kàn","nice-looking","nice-looking"],["吗","ma","(question)","(question particle for \"yes-no\" questions)"]]},

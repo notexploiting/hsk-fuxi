@@ -20,8 +20,14 @@
       "codex-personal",
       "grace",
       "personal"
+    ],
+    "title": [
+      "claude",
+      "codex",
+      "grace"
     ]
   },
+  "titleWords": [["豆豆","dòu dou","Doudou (dog's name)"],["不见","bú jiàn","to be missing","to be missing"],["了","le","(change of state)","(modal particle indicating change of state, situation now)"]],
   "paragraphs": [
     [
       {"zh":"星期天下午，邻居家的狗豆豆不见了。","en":"On Sunday afternoon, the neighbours' dog Doudou went missing.","words":[["星期天","xīng qī tiān","Sunday","Sunday"],["下午","xià wǔ","afternoon","afternoon"],["邻居","lín jū","neighbor","neighbor"],["家","jiā","family, household","family"],["的","de","(possessive, like 's)","of; ~'s (possessive particle)"],["狗","gǒu","dog","dog"],["豆","dòu","bean (in the name Doudou)"],["豆","dou","bean (in the name Doudou)"],["不见","bú jiàn","to go missing","to be missing"],["了","le","(change of situation)","(modal particle indicating change of state, situation now)"]],"phrases":[["豆豆","Doudou (the dog's name)"]]},

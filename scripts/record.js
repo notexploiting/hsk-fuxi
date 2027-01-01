@@ -204,6 +204,7 @@ export function allJobs() {
     ...library.flatMap((r) =>
       r.paragraphs.flat().flatMap((s) => s.words.map(([w, py]) => [w, py])),
     ),
+    ...library.flatMap((r) => r.titleWords ?? []),
     ...Object.entries(dictionary).flatMap(([w, forms]) =>
       forms.map((f) => [w, f[0]]),
     ),

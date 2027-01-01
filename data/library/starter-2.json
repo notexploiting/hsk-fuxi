@@ -20,8 +20,14 @@
       "codex-personal",
       "grace",
       "personal"
+    ],
+    "title": [
+      "claude",
+      "codex",
+      "grace"
     ]
   },
+  "titleWords": [["雨","yǔ","rain","rain"],["中","zhōng","in","within; among; in"],["的","de","(links description to noun)","(used after an attribute)"],["车站","chē zhàn","bus stop","bus stop"]],
   "paragraphs": [
     [
       {"zh":"下雨了，我在车站等朋友。","en":"It starts raining while I wait for my friend at the bus stop.","words":[["下雨","xià yǔ","to rain","to rain"],["了","le","(change of situation)","(modal particle indicating change of state, situation now)"],["我","wǒ","I","I; me; my"],["在","zài","at","(of sb or sth) to be (located) at"],["车站","chē zhàn","bus stop","bus stop"],["等","děng","to wait for","to wait for"],["朋友","péng you","friend","friend"]]},

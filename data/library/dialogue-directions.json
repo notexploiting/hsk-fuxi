@@ -20,8 +20,14 @@
       "codex",
       "grace",
       "personal"
+    ],
+    "title": [
+      "claude",
+      "codex"
     ]
   },
+  "titleWords": [["请问","qǐng wèn","excuse me","Excuse me, may I ask...?"],["宾馆","bīn guǎn","hotel","hotel"],["怎么","zěn me","how","how?"],["走","zǒu","to go","to go"]],
+  "titlePhrases": [["怎么走","how to get (to a place)"]],
   "paragraphs": [
     [
       {"speaker":"我","zh":"您好，请问长城宾馆怎么走？","en":"Hello, excuse me — how do I get to the Great Wall Hotel?","words":[["您","nín","you (polite)","you (courteous, as opposed to informal 你)"],["好","hǎo","hello (after 您)","(after a personal pronoun) hello"],["请问","qǐng wèn","excuse me, may I ask","Excuse me, may I ask...?"],["长城","cháng chéng","Great Wall","the Great Wall"],["宾馆","bīn guǎn","hotel","hotel"],["怎么","zěn me","how","how?"],["走","zǒu","to go","to go"]],"phrases":[["您好","hello (polite)"],["怎么走","how to get there"]]},

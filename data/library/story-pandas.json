@@ -20,8 +20,14 @@
       "codex-personal",
       "grace",
       "personal"
+    ],
+    "title": [
+      "claude",
+      "codex",
+      "grace"
     ]
   },
+  "titleWords": [["去","qù","to go to","to go to (a place)"],["成都","chéng dū","Chengdu (city)"],["看","kàn","to see","to see; to look at"],["熊猫","xióng māo","panda","panda"]],
   "paragraphs": [
     [
       {"zh":"我一直想去成都看熊猫。今年五一，我终于去了。","en":"I'd always wanted to go to Chengdu to see the pandas. This May Day holiday, I finally went.","words":[["我","wǒ","I","I; me; my"],["一直","yì zhí","always, all along","continuously; always; all the way through"],["想","xiǎng","to want to","to desire; to want (to)"],["去","qù","to go to","to go to (a place)"],["成","chéng","Cheng- (part of Chengdu)"],["都","dū","city (part of Chengdu)","metropolis"],["看","kàn","to see","to see; to look at"],["熊猫","xióng māo","panda","panda"],["今年","jīn nián","this year","this year"],["五","wǔ","five (May)","five"],["一","yī","one (1st day)","one"],["我","wǒ","I","I; me; my"],["终于","zhōng yú","finally","finally"],["去","qù","to go","to go"],["了","le","(completed action)","(completed action marker)"]],"phrases":[["成都","Chengdu (city in Sichuan)"],["五一","May Day holiday (May 1st)"]]},

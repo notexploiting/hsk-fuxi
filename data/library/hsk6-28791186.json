@@ -16,8 +16,14 @@
     "auditor": "claude",
     "meanings": [
       "codex"
+    ],
+    "title": [
+      "claude",
+      "codex",
+      "grace"
     ]
   },
+  "titleWords": [["听","tīng","to listen to","to listen to; to hear"],["完","wán","to finish","to finish"],["录音","lù yīn","sound recording","sound recording"],["以后","yǐ hòu","after","after"]],
   "paragraphs": [
     [
       {"zh":"前几天给新来的同事做培训，讲了差不多两个小时，讲完以后总觉得哪里不太对。","en":"A few days ago I ran a training session for new colleagues. I talked for nearly two hours, and afterwards I kept feeling something wasn't quite right.","words":[["前","qián","preceding"],["几","jǐ","a few"],["天","tiān","days"],["给","gěi","for"],["新","xīn","newly"],["来","lái","to arrive"],["的","de","links the description to colleagues"],["同事","tóng shì","colleagues"],["做","zuò","to conduct"],["培训","péi xùn","training"],["讲","jiǎng","to speak"],["了","le","marks a completed action"],["差不多","chà bu duō","nearly"],["两","liǎng","two"],["个","gè","measure word for hours"],["小时","xiǎo shí","hour"],["讲","jiǎng","to speak"],["完","wán","to finish"],["以后","yǐ hòu","after"],["总","zǒng","continually"],["觉得","jué de","to feel"],["哪里","nǎ lǐ","somewhere"],["不","bú","not"],["太","tài","very"],["对","duì","right"]]},

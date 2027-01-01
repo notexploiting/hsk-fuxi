@@ -1,10 +1,11 @@
 // Produces one reading. Each step saves the state, so a stopped run continues
 // from the last finished step.
 //
-//   write -> edit -> judge -> translate + pinyin -> audit -> explain -> checkReading
+//   write -> edit -> judge -> translate + pinyin -> audit -> explain -> title -> checkReading
 //
 // The editor and auditor come from a different model family than the writer.
 // The plot comes from plots.js.
+import { dictionary } from "../language.js";
 import {
   checkChinese,
   checkReading,
@@ -584,6 +585,41 @@ ${JSON.stringify(
   throw new Rejected(`The auditor still found errors after ${rounds} rounds`);
 }
 
+export async function explainTitles(readings, names, { ask, config, log = [] }) {
+  // Otherwise the steps below would also add meanings to the text.
+  for (const { title, paragraphs } of readings)
+    if (paragraphs.flat().some((s) => !s.words?.every((word) => word[2])))
+      throw Error("Add meanings to the text with --explain first: " + title);
+  // A name has an English meaning with a capital letter. Other words that the
+  // dictionary lacks are split, so that tapping one finds an entry.
+  const titleNames = new Set(names);
+  for (const reading of readings)
+    for (const sentence of reading.paragraphs.flat())
+      for (const [word, , meaning] of sentence.words)
+        if (!dictionary[word] && /^\p{Lu}/u.test(meaning)) titleNames.add(word);
+
+  // The title is the first sentence of each paragraph, and the text follows it.
+  const titles = readings.map((r) => ({ speaker: "标题", zh: r.title, en: r.english }));
+  const state = {
+    reading: {
+      title: readings.map((r) => r.title).join("；"),
+      english: readings.map((r) => r.english).join("; "),
+      paragraphs: readings.map((r, i) => [titles[i], ...r.paragraphs.flat()]),
+    },
+    names: [...titleNames], agents: {}, log,
+  };
+  const tools = { ask, config, save() {} };
+  await annotate(state, tools);
+  await explain(state, tools);
+  readings.forEach((reading, i) => {
+    const { words, phrases } = titles[i];
+    reading.titleWords = words;
+    if (phrases?.length) reading.titlePhrases = phrases;
+    else delete reading.titlePhrases;
+  });
+  return [...new Set(Object.values(state.agents).flat())];
+}
+
 const steps = {
   write,
   edit,
@@ -593,6 +629,12 @@ const steps = {
   },
   audit,
   explain,
+  title: async (state, tools) => {
+    state.agents.title = await explainTitles([state.reading], state.names, {
+      ...tools,
+      log: state.log,
+    });
+  },
 };
 function checkLevel(state) {
   const issues = levelIssues(state.reading, state.request.level, state.names);

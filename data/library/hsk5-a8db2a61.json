@@ -18,8 +18,15 @@
     "meanings": [
       "claude",
       "codex-personal"
+    ],
+    "title": [
+      "claude",
+      "codex",
+      "grace"
     ]
   },
+  "titleWords": [["泳","yǒng","swimming"],["衣","yī","clothing"],["带","dài","to take along","to take along"],["不","bu","(forms a yes-or-no question)","(bound form) not; un-"],["带","dài","to take along","to take along"]],
+  "titlePhrases": [["带不带","to take it along or not"],["泳衣","swimsuit"]],
   "paragraphs": [
     [
       {"zh":"（晚上九点多，杭州，孩子刚睡着，陈浩和林悦坐在沙发上，中间放着一部手机。）","en":"(A little after nine at night, Hangzhou. Their child has just fallen asleep. Chen Hao and Lin Yue are sitting on the sofa with a cell phone between them.)","words":[["晚上","wǎn shang","night","night"],["九","jiǔ","nine","nine"],["点","diǎn","o'clock","o'clock"],["多","duō","a little past","(after a numeral) ... odd"],["杭州","háng zhōu","Hangzhou (city)"],["孩子","hái zi","child","child"],["刚","gāng","just now","just"],["睡着","shuì zháo","to fall asleep","to fall asleep"],["陈浩","chén hào","Chen Hao (name)"],["和","hé","and","(joining two nouns) and; together with; with (Taiwan pr. [hàn])"],["林悦","lín yuè","Lin Yue (name)"],["坐","zuò","to sit","to sit"],["在","zài","to be located at","(of sb or sth) to be (located) at"],["沙发","shā fā","sofa","sofa (loanword)"],["上","shang","on","(noun suffix) on; above"],["中间","zhōng jiān","in between","in the middle; within; between; among"],["放","fàng","to place","to place"],["着","zhe","(ongoing state)","aspect particle indicating action in progress or ongoing state"],["一","yí","one","one"],["部","bù","(measure word for phones)","classifier for works of literature, films, machines etc"],["手机","shǒu jī","cell phone","cell phone"]]},

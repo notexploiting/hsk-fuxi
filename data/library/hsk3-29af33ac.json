@@ -23,8 +23,14 @@
       "claude",
       "codex",
       "codex-personal"
+    ],
+    "title": [
+      "claude",
+      "codex",
+      "grace"
     ]
   },
+  "titleWords": [["店","diàn","store","(bound form) shop; store"],["里","lǐ","inside","inside"],["的","de","(links a location to a noun)","(used after an attribute)"],["音乐","yīn yuè","music","music"]],
   "paragraphs": [
     [
       {"zh":"我在一家卖衣服的商店上班。","en":"I work at a clothing store.","words":[["我","wǒ","I","I; me; my"],["在","zài","at","(of sb or sth) to be (located) at"],["一","yì","a","a (article)"],["家","jiā","(measure word for businesses)","classifier for families or businesses"],["卖","mài","to sell","to sell"],["衣服","yī fu","clothes","clothes"],["的","de","(links description to noun)","(used after an attribute)"],["商店","shāng diàn","store","store; shop"],["上班","shàng bān","to work","to be on duty"]]},

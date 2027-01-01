@@ -18,8 +18,13 @@
     "meanings": [
       "claude",
       "codex-personal"
+    ],
+    "title": [
+      "claude",
+      "codex"
     ]
   },
+  "titleWords": [["穿","chuān","to wear","to wear"],["白","bái","white","white"],["衣服","yī fu","clothes","clothes"],["的","de","(links description to noun)","(used after an attribute)"],["女人","nǚ rén","woman","woman"]],
   "paragraphs": [
     [
       {"zh":"星期六下午下大雨，出不了门，老高就在房间里看报纸。","en":"It was pouring on Saturday afternoon and there was no going out, so Lao Gao stayed in his room reading the newspaper.","words":[["星期","xīng qī","day of the week","day of the week"],["六","liù","six (sixth day)","six"],["下午","xià wǔ","afternoon","afternoon"],["下","xià","to fall (of rain)","to go down"],["大","dà","heavy","big; large; great"],["雨","yǔ","rain","rain"],["出","chū","to go out","to go out"],["不","bu","not","no; not so"],["了","liǎo","to be able to","to achieve"],["门","mén","door","door"],["老高","lǎo gāo","Lao Gao (name)"],["就","jiù","so, then","(after a suppositional clause) in that case; then"],["在","zài","in, at","(of sb or sth) to be (located) at"],["房间","fáng jiān","room","room"],["里","lǐ","inside","inside"],["看","kàn","to read","to read"],["报纸","bào zhǐ","newspaper","newspaper"]],"phrases":[["星期六","Saturday"],["出不了门","to be unable to go out"]]},

@@ -23,8 +23,14 @@
       "claude",
       "codex",
       "codex-personal"
+    ],
+    "title": [
+      "claude",
+      "codex",
+      "grace"
     ]
   },
+  "titleWords": [["车","chē","subway train","vehicle"],["门","mén","door","door"],["关上","guān shàng","to close","to close (a door)"],["以前","yǐ qián","before","before"]],
   "paragraphs": [
     [
       {"zh":"早上六点不到，第一班地铁上没几个人，哪儿都能坐。","en":"Just before six in the morning, there are only a few people on the first subway train, and you can sit anywhere.","words":[["早上","zǎo shang","in the morning","early morning"],["六","liù","six","six"],["点","diǎn","o'clock","o'clock"],["不","bú","not","(bound form) not; un-"],["到","dào","to reach","to reach; to arrive"],["第一","dì yī","first","first"],["班","bān","(measure word for scheduled trains)","classifier for groups of people and scheduled transport vehicles"],["地铁","dì tiě","subway train","subway train"],["上","shang","on","(noun suffix) on; above"],["没","méi","there aren't","(negative prefix for verbs) have not; not"],["几","jǐ","a few","a few"],["个","ge","(measure word for people)","(classifier used before a noun that has no specific classifier)"],["人","rén","person","person; people"],["哪儿","nǎ r","anywhere","wherever; anywhere; somewhere"],["都","dōu","(applies to every place)","all; both; entirely"],["能","néng","can","can"],["坐","zuò","to sit","to sit"]],"phrases":[["不到","just before (a stated time)"],["没几个","only a few"],["哪儿都","anywhere"]]},

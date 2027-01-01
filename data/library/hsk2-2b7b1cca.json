@@ -18,8 +18,13 @@
     "meanings": [
       "claude",
       "codex-personal"
+    ],
+    "title": [
+      "claude",
+      "codex"
     ]
   },
+  "titleWords": [["八","bā","eight","eight; 8"],["号","hào","day of the month","day of a month"],["的","de","(links description to noun)","(used after an attribute)"],["生日","shēng rì","birthday","birthday"],["面","miàn","noodles","noodles"]],
   "paragraphs": [
     [
       {"zh":"早上六点多，哥哥就来叫我起床。","en":"It was only six-something in the morning when my big brother came to wake me up.","words":[["早上","zǎo shang","morning","early morning"],["六","liù","six","six"],["点","diǎn","o'clock","o'clock"],["多","duō","a little past","(after a numeral) ... odd"],["哥哥","gē ge","older brother","older brother"],["就","jiù","as early as that"],["来","lái","to come","to come"],["叫","jiào","to tell (someone to)","to ask"],["我","wǒ","me","I; me; my"],["起床","qǐ chuáng","to get up","to get up"]]},

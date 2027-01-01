@@ -20,8 +20,13 @@
       "codex",
       "grace",
       "personal"
+    ],
+    "title": [
+      "claude",
+      "codex"
     ]
   },
+  "titleWords": [["搬家","bān jiā","to move house","to move house; to relocate"]],
   "paragraphs": [
     [
       {"speaker":"我","zh":"妈，我下个月要搬家了。","en":"Mom, I'm moving next month.","words":[["妈","mā","mom","mom"],["我","wǒ","I","I; me; my"],["下个月","xià gè yuè","next month","next month"],["要","yào","to be going to","will; shall; about to"],["搬家","bān jiā","to move house","to move house; to relocate"],["了","le","(new situation)","(modal particle indicating change of state, situation now)"]]},

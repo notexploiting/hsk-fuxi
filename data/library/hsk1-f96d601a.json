@@ -18,8 +18,13 @@
     "meanings": [
       "claude",
       "codex-personal"
+    ],
+    "title": [
+      "claude",
+      "codex"
     ]
   },
+  "titleWords": [["桌子","zhuō zi","table","table"],["上","shàng","on","(noun suffix) on; above"],["的","de","(links the place to the noun)","(used after an attribute)"],["天气","tiān qì","weather","weather"]],
   "paragraphs": [
     [
       {"zh":"我家吃饭的桌子上有个小本子，爸爸天天在上面记天气。","en":"There's a little notebook on the table where my family eats, and every day my dad writes down the weather in it.","words":[["我","wǒ","my","I; me; my"],["家","jiā","family","family"],["吃饭","chī fàn","to have a meal","to have a meal"],["的","de","(links description to noun)","(used after an attribute)"],["桌子","zhuō zi","table","table"],["上","shàng","on","(noun suffix) on; above"],["有","yǒu","there is","to have; there is"],["个","ge","(measure word for notebooks)","(classifier used before a noun that has no specific classifier)"],["小","xiǎo","small","small"],["本子","běn zi","notebook","notebook"],["爸爸","bà ba","dad","(coll.) father; dad"],["天","tiān","day","day"],["天","tiān","day (repeated: every day)","day"],["在","zài","in","(of sb or sth) to be (located) at"],["上面","shàng mian","on it","on top of"],["记","jì","to write down","to record"],["天气","tiān qì","weather","weather"]],"phrases":[["天天","every day"]]},

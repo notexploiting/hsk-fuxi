@@ -18,8 +18,14 @@
     "meanings": [
       "claude",
       "codex-personal"
+    ],
+    "title": [
+      "claude",
+      "codex",
+      "grace"
     ]
   },
+  "titleWords": [["回家","huí jiā","to go home","to return home"],["的","de","(links description to noun)","(used after an attribute)"],["路","lù","road","road"]],
   "paragraphs": [
     [
       {"zh":"离开家的那天","en":"The day I left home","words":[["离开","lí kāi","to leave","to depart; to leave"],["家","jiā","home","home"],["的","de","(links description to noun)","(used after an attribute)"],["那","nà","that","(specifier) that; the; those (colloquial pr. [nèi])"],["天","tiān","day","day"]]},

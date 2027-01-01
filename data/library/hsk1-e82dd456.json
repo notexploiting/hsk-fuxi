@@ -18,8 +18,13 @@
     "meanings": [
       "claude",
       "codex-personal"
+    ],
+    "title": [
+      "claude",
+      "codex"
     ]
   },
+  "titleWords": [["来","lái","to come","to come"],["我","wǒ","my","I; me; my"],["家","jiā","home","home"],["看","kàn","to watch","to watch"],["电影","diàn yǐng","movie","movie; film"],["吧","ba","(makes a suggestion)","(modal particle indicating suggestion or surmise)"]],
   "paragraphs": [
     [
       {"speaker":"小雨","zh":"下午在家吗？","en":"Are you home this afternoon?","words":[["下午","xià wǔ","afternoon","afternoon"],["在家","zài jiā","to be at home","to be at home"],["吗","ma","(yes-no question)","(question particle for \"yes-no\" questions)"]]},

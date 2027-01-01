@@ -20,8 +20,14 @@
       "codex-personal",
       "grace",
       "personal"
+    ],
+    "title": [
+      "claude",
+      "codex",
+      "grace"
     ]
   },
+  "titleWords": [["地图","dì tú","map","map"],["上","shang","on","(noun suffix) on; above"],["的","de","(links location to noun)","(used after an attribute)"],["空白","kòng bái","blank space","blank space"]],
   "paragraphs": [
     [
       {"zh":"整理旧地图时，我发现河边的一块空地始终没有名称。","en":"While sorting old maps, I notice a vacant lot beside the river that has always lacked a name.","words":[["整理","zhěng lǐ","to sort","to sort out"],["旧","jiù","old","old"],["地图","dì tú","map","map"],["时","shí","when, while","when"],["我","wǒ","I","I; me; my"],["发现","fā xiàn","to notice","to notice; to become aware of"],["河","hé","river","river"],["边","biān","beside","suffix of a noun of locality"],["的","de","(links description to noun)","(used after an attribute)"],["一","yí","a","a (article)"],["块","kuài","(measure word for plots of land)","classifier for pieces of cloth, cake, soap etc"],["空地","kòng dì","vacant lot","vacant land"],["始终","shǐ zhōng","all along","all along"],["没有","méi yǒu","to not have","to not have"],["名称","míng chēng","name","name (of a thing)"]]},

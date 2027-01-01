@@ -23,8 +23,14 @@
       "claude",
       "codex",
       "codex-personal"
+    ],
+    "title": [
+      "claude",
+      "codex",
+      "grace"
     ]
   },
+  "titleWords": [["会","huì","can","can; to have the skill; to know how to"],["叫","jiào","to squeak","to call"],["的","de","(links description to noun)","(used after an attribute)"],["新","xīn","new","new"],["鞋","xié","shoe","shoe"]],
   "paragraphs": [
     [
       {"zh":"星期六，晴。","en":"Saturday, sunny.","words":[["星期","xīng qī","day of the week","day of the week"],["六","liù","six (Saturday)","six"],["晴","qíng","sunny","clear"]],"phrases":[["星期六","Saturday"]]},

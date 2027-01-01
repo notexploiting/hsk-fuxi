@@ -17,8 +17,14 @@
     "meanings": [
       "codex",
       "qwen"
+    ],
+    "title": [
+      "claude",
+      "codex",
+      "grace"
     ]
   },
+  "titleWords": [["楼下","lóu xià","downstairs","downstairs"],["的","de","(links location to noun)","(used after an attribute)"],["小","xiǎo","small","small"],["店","diàn","shop","(bound form) shop; store"]],
   "paragraphs": [
     [
       {"zh":"来北京工作一年了，每天早上还是随便吃点东西。","en":"It's been a year since I came to Beijing for work, and I still just grab whatever's handy for breakfast every morning.","words":[["来","lái","to come","to come"],["北京","běi jīng","Beijing","Beijing, capital of the People's Republic of China"],["工作","gōng zuò","to work","to work"],["一","yì","one","one"],["年","nián","year","year"],["了","le","(time elapsed so far)","(modal particle indicating change of state, situation now)"],["每","měi","every","every"],["天","tiān","day","day"],["早上","zǎo shang","morning","early morning"],["还是","hái shi","still","still (as before)"],["随便","suí biàn","without much fuss","casual"],["吃","chī","to eat","to eat; to consume"],["点","diǎn","a little","classifier for items"],["东西","dōng xi","food","stuff"]]},

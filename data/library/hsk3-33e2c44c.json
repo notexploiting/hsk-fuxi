@@ -23,8 +23,14 @@
       "claude",
       "codex",
       "codex-personal"
+    ],
+    "title": [
+      "claude",
+      "codex",
+      "grace"
     ]
   },
+  "titleWords": [["雪","xuě","snow","snow"],["上","shang","on","(noun suffix) on; above"],["的","de","(links a location to a noun)","(used after an attribute)"],["字","zì","Chinese character","character"]],
   "paragraphs": [
     [
       {"zh":"早上六点多，哈尔滨还看不见太阳，医院门口的灯还开着。","en":"It was a little past six in the morning, the sun still wasn’t visible in Harbin, and the lights at the hospital entrance were still on.","words":[["早上","zǎo shang","morning","early morning"],["六","liù","six","six"],["点","diǎn","o'clock","o'clock"],["多","duō","a little past","(after a numeral) ... odd"],["哈尔滨","hā ěr bīn","Harbin (city)"],["还","hái","still","still"],["看","kàn","to see","to see; to look at"],["不见","bu jiàn","(after 看) not able to see"],["太阳","tài yang","sun","sun"],["医院","yī yuàn","hospital","hospital"],["门口","mén kǒu","entrance","doorway"],["的","de","(links location to noun)","(used after an attribute)"],["灯","dēng","light","light"],["还","hái","still","still"],["开","kāi","to be on","to turn on; to put in operation; to operate; to run"],["着","zhe","(ongoing state)","aspect particle indicating action in progress or ongoing state"]],"phrases":[["看不见","to be unable to see"]]},

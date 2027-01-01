@@ -17,8 +17,13 @@
     "meanings": [
       "codex",
       "qwen"
+    ],
+    "title": [
+      "claude",
+      "codex"
     ]
   },
+  "titleWords": [["妈妈","mā ma","mom","mother"],["在","zài","to be at","(of sb or sth) to be (located) at"],["医院","yī yuàn","hospital","hospital"]],
   "paragraphs": [
     [
       {"zh":"今天中午我回家，妈妈不在。","en":"I went home at noon today, but Mom wasn't there.","words":[["今天","jīn tiān","today","today"],["中午","zhōng wǔ","noon","noon"],["我","wǒ","I","I; me; my"],["回家","huí jiā","to go home","to return home"],["妈妈","mā ma","Mom","mother"],["不","bú","not","(bound form) not; un-"],["在","zài","to be there","(of sb or sth) to be (located) at"]]},

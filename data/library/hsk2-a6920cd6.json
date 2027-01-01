@@ -18,8 +18,14 @@
     "meanings": [
       "claude",
       "codex"
+    ],
+    "title": [
+      "claude",
+      "codex",
+      "grace"
     ]
   },
+  "titleWords": [["五","wǔ","number five","five"],["车","chē","train car","car"]],
   "paragraphs": [
     [
       {"zh":"去年十月，我第一次一个人坐火车，从苏州去南京看姐姐。","en":"Last October, I took a train by myself for the first time, going from Suzhou to Nanjing to see my older sister.","words":[["去年","qù nián","last year","last year"],["十","shí","ten","ten"],["月","yuè","month","month"],["我","wǒ","I","I; me; my"],["第一","dì yī","first","first"],["次","cì","time (occasion)","classifier for enumerated events: time"],["一","yí","one","one"],["个","gè","(measure word for people)","(classifier used before a noun that has no specific classifier)"],["人","rén","person","person; people"],["坐","zuò","to take (a train)","to take (a bus, airplane etc)"],["火车","huǒ chē","train","train"],["从","cóng","from","from"],["苏州","sū zhōu","Suzhou (city)"],["去","qù","to go to","to go to (a place)"],["南京","nán jīng","Nanjing (city)"],["看","kàn","to visit","to visit; to call on"],["姐姐","jiě jie","older sister","older sister"]],"phrases":[["一个人","alone, by oneself"]]},

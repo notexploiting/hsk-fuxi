@@ -20,8 +20,15 @@
       "claude",
       "grace",
       "personal"
+    ],
+    "title": [
+      "claude",
+      "codex",
+      "grace"
     ]
   },
+  "titleWords": [["周","zhōu","week","week"],["五","wǔ","five (marks Friday)","five"],["晚上","wǎn shang","night","night"]],
+  "titlePhrases": [["周五","Friday"]],
   "paragraphs": [
     [
       {"speaker":"甲","zh":"你别笑了行不行，十点半了，我还想早点睡呢。","en":"Can you stop laughing? It's already ten-thirty and I want to go to sleep early.","words":[["你","nǐ","you","you (informal, as opposed to courteous 您)"],["别","bié","don't","don't ...!"],["笑","xiào","to laugh","to laugh; to smile"],["了","le","(signals stopping an action)","(modal particle indicating change of state, situation now)"],["行","xíng","okay","all right"],["不行","bu xíng","not okay","won't do"],["十","shí","ten","ten"],["点","diǎn","o'clock","o'clock"],["半","bàn","and a half","(after a number) and a half"],["了","le","(marks the time now)","(modal particle indicating change of state, situation now)"],["我","wǒ","I","I; me; my"],["还","hái","still","still"],["想","xiǎng","to want to","to desire; to want (to)"],["早","zǎo","early","early"],["点","diǎn","a little"],["睡","shuì","to sleep","to sleep"],["呢","ne","(emphasizes the speaker’s wish)","particle indicating strong affirmation"]],"phrases":[["别笑了","to stop laughing"],["行不行","could you please?"]]},

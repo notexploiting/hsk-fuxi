@@ -20,8 +20,15 @@
       "codex-personal",
       "grace",
       "personal"
+    ],
+    "title": [
+      "claude",
+      "codex",
+      "grace"
     ]
   },
+  "titleWords": [["差","chà","to fall short","to fall short; to lack"],["点","diǎn","a little bit"],["就","jiù","(emphasizes the near outcome)"],["记住","jì zhù","to memorize","to learn by heart"],["了","le","(marks the imagined result)","(completed action marker)"]],
+  "titlePhrases": [["差点就","almost"]],
   "paragraphs": [
     [
       {"zh":"晚上打完羽毛球回来，站在门口输了两次密码，都不对。","en":"I got back from playing badminton tonight and stood at the door punching in the code twice, getting it wrong both times.","words":[["晚上","wǎn shang","in the evening","in the evening"],["打","dǎ","to play","to play (a game)"],["完","wán","to finish","to finish"],["羽毛球","yǔ máo qiú","badminton","badminton"],["回来","huí lái","to come back","to return; to come back"],["站","zhàn","to stand","to stand"],["在","zài","at","(of sb or sth) to be (located) at"],["门口","mén kǒu","doorway","doorway"],["输","shū","to enter (a code)","(coll.) to enter (a password)"],["了","le","(completed action)","(completed action marker)"],["两","liǎng","two","two"],["次","cì","(measure word for times)","classifier for enumerated events: time"],["密码","mì mǎ","door code","password; PIN"],["都","dōu","both","all; both; entirely"],["不","bú","not","(bound form) not; un-"],["对","duì","correct","right; correct"]]},

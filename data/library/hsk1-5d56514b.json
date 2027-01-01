@@ -23,8 +23,13 @@
       "claude",
       "codex",
       "codex-personal"
+    ],
+    "title": [
+      "claude",
+      "codex"
     ]
   },
+  "titleWords": [["狗","gǒu","dog","dog"],["回家","huí jiā","to return home","to return home"],["了","le","(completed action)","(completed action marker)"],["吗","ma","(yes-no question)","(question particle for \"yes-no\" questions)"]],
   "paragraphs": [
     [
       {"zh":"星期一，李先生在电脑上买了一本书，叫《北京的饭馆》，四十块钱。","en":"On Monday, Mr. Li bought a book on his computer. It was called Beijing Restaurants, and it cost forty yuan.","words":[["星期","xīng qī","day of the week","day of the week"],["一","yī","one (Monday)","one"],["李","lǐ","Li (surname)"],["先生","xiān sheng","Mr.","gentleman; sir; mister (Mr.)"],["在","zài","(marks where)","(of sb or sth) to be (located) at"],["电脑","diàn nǎo","computer","computer"],["上","shang","on","(noun suffix) on; above"],["买","mǎi","to buy","to buy"],["了","le","(completed action)","(completed action marker)"],["一","yì","a","a (article)"],["本","běn","(measure word for books)","classifier for books, periodicals, files etc"],["书","shū","book","book"],["叫","jiào","to be called","to be called"],["北京","běi jīng","Beijing","Beijing, capital of the People's Republic of China"],["的","de","(links Beijing to restaurants)","(used after an attribute)"],["饭馆","fàn guǎn","restaurant","restaurant"],["四","sì","four","four"],["十","shí","ten","ten"],["块","kuài","(measure word for yuan)","(coll.) classifier for money and currency units"],["钱","qián","money","money"]],"phrases":[["星期一","Monday"]]},

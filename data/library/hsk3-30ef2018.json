@@ -23,8 +23,14 @@
       "claude",
       "codex",
       "codex-personal"
+    ],
+    "title": [
+      "claude",
+      "codex",
+      "grace"
     ]
   },
+  "titleWords": [["给","gěi","(marks who is called)","to"],["爸爸","bà ba","dad","(coll.) father; dad"],["打电话","dǎ diàn huà","to make a phone call","to make a telephone call"]],
   "paragraphs": [
     [
       {"zh":"我在北京工作，每个星期六晚上给家里打电话。","en":"I work in Beijing, and I call home every Saturday night.","words":[["我","wǒ","I","I; me; my"],["在","zài","in","(of sb or sth) to be (located) at"],["北京","běi jīng","Beijing","Beijing, capital of the People's Republic of China"],["工作","gōng zuò","to work","to work"],["每","měi","every","every"],["个","ge","(measure word for Saturday evenings)","(classifier used before a noun that has no specific classifier)"],["星期","xīng qī","day of the week","day of the week"],["六","liù","six (marks Saturday)","six"],["晚上","wǎn shang","night","night"],["给","gěi","(marks the call recipient)","to"],["家里","jiā li","home","home"],["打","dǎ","to make (a call)","to make"],["电话","diàn huà","phone call","phone call"]],"phrases":[["星期六","Saturday"],["打电话","to make a phone call"]]},

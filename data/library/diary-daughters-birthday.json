@@ -21,8 +21,13 @@
       "codex-personal",
       "grace",
       "personal"
+    ],
+    "title": [
+      "claude",
+      "codex"
     ]
   },
+  "titleWords": [["女儿","nǚ ér","daughter","daughter"],["六","liù","six","six"],["岁","suì","years old","years old"],["生日","shēng rì","birthday","birthday"]],
   "paragraphs": [
     [
       {"zh":"十月十二日 星期六 晴","en":"Saturday, October 12th. Sunny.","words":[["十","shí","ten","ten"],["月","yuè","month","month"],["十","shí","ten","ten"],["二","èr","two","two"],["日","rì","day of the month","date, day of the month"],["星期","xīng qī","day of the week","day of the week"],["六","liù","six","six"],["晴","qíng","sunny","fine (weather)"]],"phrases":[["星期六","Saturday"]]}

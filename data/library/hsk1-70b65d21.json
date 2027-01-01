@@ -19,8 +19,14 @@
       "claude",
       "codex",
       "codex-personal"
+    ],
+    "title": [
+      "claude",
+      "codex"
     ]
   },
+  "titleWords": [["六","liù","six","six"],["点","diǎn","o'clock","o'clock"],["二","èr","two","two"],["十","shí","ten","ten"],["的","de","(links the time to the noun)","(used after an attribute)"],["车","chē","bus","vehicle"]],
+  "titlePhrases": [["二十","twenty"]],
   "paragraphs": [
     [
       {"zh":"陈老师住在我家楼上，今年七十二岁了。","en":"Mr. Chen lives upstairs from me and is seventy-two this year.","words":[["陈","chén","Chen (surname)"],["老师","lǎo shī","teacher (used as a title)","teacher"],["住","zhù","to live","to live"],["在","zài","at","(of sb or sth) to be (located) at"],["我","wǒ","my","I; me; my"],["家","jiā","home","home"],["楼上","lóu shàng","upstairs","upstairs"],["今年","jīn nián","this year","this year"],["七","qī","seven","seven"],["十","shí","ten","ten"],["二","èr","two","two"],["岁","suì","years old","years old"],["了","le","(situation now)","(modal particle indicating change of state, situation now)"]]},

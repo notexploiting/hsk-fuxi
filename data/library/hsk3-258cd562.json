@@ -23,8 +23,14 @@
       "claude",
       "codex",
       "codex-personal"
+    ],
+    "title": [
+      "claude",
+      "codex",
+      "grace"
     ]
   },
+  "titleWords": [["到","dào","to go to","to leave for; to go to"],["门","mén","door","door"],["外","wài","outside","outside"],["站","zhàn","to stand","to stand"],["一会儿","yí huì r","for a bit","a while"]],
   "paragraphs": [
     [
       {"zh":"小周十月从广州来北京工作，这是他在北方的第一个冬天。","en":"Xiao Zhou came to Beijing from Guangzhou for work in October, and this was his first winter up north.","words":[["小周","xiǎo zhōu","Xiao Zhou (name)"],["十","shí","ten","ten"],["月","yuè","month","month"],["从","cóng","from","from"],["广州","guǎng zhōu","Guangzhou (city)"],["来","lái","to come","to come"],["北京","běi jīng","Beijing","Beijing, capital of the People's Republic of China"],["工作","gōng zuò","to work","to work"],["这","zhè","this","(pronoun) this; these"],["是","shì","to be","to be (followed by substantives only)"],["他","tā","he","he; him (used for either sex when the sex is unknown or unimportant)"],["在","zài","in","(of sb or sth) to be (located) at"],["北方","běi fāng","northern China","the northern part a country"],["的","de","(links a description to a noun)","(used after an attribute)"],["第一","dì yī","first","first"],["个","gè","(measure word for winters)","(classifier used before a noun that has no specific classifier)"],["冬天","dōng tiān","winter","winter"]],"phrases":[["十月","October"]]},

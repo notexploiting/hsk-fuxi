@@ -23,8 +23,15 @@
       "claude",
       "codex",
       "codex-personal"
+    ],
+    "title": [
+      "claude",
+      "codex",
+      "grace"
     ]
   },
+  "titleWords": [["给","gěi","(marks the recipient)","to"],["周","zhōu","Zhou (surname)","surname Zhou"],["老师","lǎo shī","teacher","teacher"]],
+  "titlePhrases": [["周老师","Mr. Zhou"]],
   "paragraphs": [
     [
       {"zh":"十五年前，周老师教三年级。","en":"Fifteen years ago, Mr. Zhou taught third grade.","words":[["十","shí","ten","ten"],["五","wǔ","five","five"],["年","nián","year","year"],["前","qián","ago","ago"],["周","zhōu","Zhou (surname)","surname Zhou"],["老师","lǎo shī","teacher","teacher"],["教","jiāo","to teach","to teach"],["三","sān","third","three"],["年级","nián jí","grade","grade"]]},

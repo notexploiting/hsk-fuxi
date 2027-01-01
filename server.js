@@ -11,6 +11,7 @@ import {
   formsOf,
   kinds,
   library,
+  prepare,
 } from "./core.js";
 import {
   saveKey,
@@ -403,8 +404,20 @@ async function api(action, b, user) {
       const familiar = all(
         "select w from learning where known=1 or state='Review'",
       ).map((x) => x.w);
-      const notes = library.find((x) => x.id === r.id)?.notes ?? [];
-      return { ...r, body, familiar, notes, opened: Date.now() };
+      const file = library.find((x) => x.id === r.id);
+      const notes = file?.notes ?? [];
+      const { body: [[titleSentence]] } = prepare(
+        r.id + ".title",
+        [[{
+          zh: r.title ?? "",
+          en: r.en,
+          words: file?.titleWords,
+          phrases: file?.titlePhrases,
+        }]],
+        new Map(),
+        r.level,
+      );
+      return { ...r, body, titleSentence, familiar, notes, opened: Date.now() };
     }
     case "word": {
       const w = b.w;

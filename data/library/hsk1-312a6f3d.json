@@ -17,8 +17,13 @@
     "meanings": [
       "codex",
       "qwen"
+    ],
+    "title": [
+      "claude",
+      "codex"
     ]
   },
+  "titleWords": [["一","yì","one","one"],["杯","bēi","(measure word for cups of drink)","classifier for certain containers of liquids: glass, cup"],["茶","chá","tea","tea"]],
   "paragraphs": [
     [
       {"zh":"今天上午，一个学生去学校看老师。","en":"This morning, a student went to school to see a teacher.","words":[["今天","jīn tiān","today","today"],["上午","shàng wǔ","morning","morning"],["一","yí","a","a (article)"],["个","gè","(measure word for people)","(classifier used before a noun that has no specific classifier)"],["学生","xué sheng","student","student"],["去","qù","to go to","to go to (a place)"],["学校","xué xiào","school","school"],["看","kàn","to visit","to visit; to call on"],["老师","lǎo shī","teacher","teacher"]]},

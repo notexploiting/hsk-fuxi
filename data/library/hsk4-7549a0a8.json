@@ -18,8 +18,15 @@
     "meanings": [
       "claude",
       "codex-personal"
+    ],
+    "title": [
+      "claude",
+      "codex",
+      "grace"
     ]
   },
+  "titleWords": [["今天","jīn tiān","today","today"],["吃","chī","to eat","to eat; to consume"],["还是","hái shi","or","or"],["明天","míng tiān","tomorrow","tomorrow"],["吃","chī","to eat","to eat; to consume"],["年轻","nián qīng","young","young"],["人","rén","people","person; people"],["为什么","wèi shén me","why","why?"],["爱","ài","to love","to love; to be fond of; to like"],["上","shàng","(marks onset of a feeling)"],["了","le","(completed action)","(completed action marker)"],["菜市场","cài shì chǎng","food market","food market"]],
+  "titlePhrases": [["爱上","to fall in love with"],["年轻人","young people"]],
   "paragraphs": [
     [
       {"zh":"同事小林二十七岁，以前周末不到中午不起床，最近一到星期六，七点多就出门了，去的是家附近的菜市场。","en":"My coworker Xiao Lin is twenty-seven. She never used to get up before noon on weekends, but lately, every Saturday, she's out the door soon after seven, heading for the food market near her home.","words":[["同事","tóng shì","coworker","colleague; co-worker"],["小林","xiǎo lín","Xiao Lin (name)"],["二","èr","two","two"],["十","shí","ten","ten"],["七","qī","seven","seven"],["岁","suì","years old","years old"],["以前","yǐ qián","formerly","formerly"],["周末","zhōu mò","weekend","weekend"],["不","bú","not","(bound form) not; un-"],["到","dào","to reach (a time)","to reach; to arrive"],["中午","zhōng wǔ","noon","noon"],["不","bù","not","(bound form) not; un-"],["起床","qǐ chuáng","to get up","to get up"],["最近","zuì jìn","recently","recently"],["一","yí","as soon as","as soon as"],["到","dào","to reach (a time)","to reach; to arrive"],["星期","xīng qī","day of the week","day of the week"],["六","liù","six (here: Saturday)","six"],["七","qī","seven","seven"],["点","diǎn","o'clock","o'clock"],["多","duō","a little past","(after a numeral) ... odd"],["就","jiù","(stresses how early)","(after a clause of action) as soon as; immediately after"],["出门","chū mén","to leave home","to leave home"],["了","le","(new situation)","(modal particle indicating change of state, situation now)"],["去","qù","to go to","to go to (a place)"],["的","de","(makes a noun: the place)","(used to form a nominal expression)"],["是","shì","to be","to be (followed by substantives only)"],["家","jiā","home","home"],["附近","fù jìn","vicinity","(in the) vicinity (of); neighborhood"],["的","de","(links description to noun)","(used after an attribute)"],["菜市场","cài shì chǎng","food market","food market"]],"phrases":[["一到","whenever (a certain time) comes"],["七点多","a little after seven o'clock"]]},

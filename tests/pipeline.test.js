@@ -1,6 +1,9 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { readFileSync, readdirSync } from "node:fs";
+import { spawnSync } from "node:child_process";
+import { mkdtempSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
 import {
   checkMeanings,
   checkReading,
@@ -12,7 +15,7 @@ import {
   levelIssues,
 } from "../scripts/check.js";
 import { createAsk } from "../scripts/agents.js";
-import { produce, Rejected } from "../scripts/pipeline.js";
+import { explainTitles, produce, Rejected } from "../scripts/pipeline.js";
 import { choosePlots } from "../scripts/plots.js";
 
 const agents = {
@@ -54,11 +57,32 @@ const explainAll = (prompt) =>
     }),
   );
 // Answers each step by recognising its schema.
-function fakeAgent(overrides = {}) {
+function fakeAgent(overrides = {}, getTitle = () => "还钱") {
   const calls = [];
+  const titleCalls = [];
   const run = async (agent, prompt, schema) => {
     const name = Object.keys(agents).find((n) => agents[n] === agent);
     const key = Object.keys(schema.properties)[0];
+    const title = getTitle();
+    if (prompt.split("\n").includes("1. " + title)) {
+      if (key === "sentences") {
+        titleCalls.push([key, name]);
+        const draft = prompt.split("Return words for these sentences:\n")[1];
+        return {
+          sentences: [...draft.matchAll(/^(\d+)\. (.*)$/gm)].map(
+            ([, n, listed]) => ({
+              n: +n,
+              words: [...listed.matchAll(/([^ ]+)\(([^)]+)\)/g)]
+                .map(([, w, py]) => ({ w, py })),
+            }),
+          ),
+        };
+      }
+      if (key === "meanings") return { meanings: explainAll(prompt) };
+    }
+    if (key === "corrections" &&
+        prompt.endsWith("Sentences covered by these glosses, in order:\n" + title))
+      return { corrections: [] };
     calls.push([key, name]);
     if (overrides[key]) return overrides[key](name, prompt);
     if (key === "meanings") return { meanings: explainAll(prompt) };
@@ -79,19 +103,202 @@ function fakeAgent(overrides = {}) {
       errors: { errors: [] },
     }[key];
   };
-  return { calls, ask: createAsk(agents, () => {}, { fake: run }) };
+  return { calls, titleCalls, ask: createAsk(agents, () => {}, { fake: run }) };
 }
 const produceWith = (overrides, state = newState()) => {
-  const { calls, ask } = fakeAgent(overrides);
+  const { calls, ask } = fakeAgent(overrides, () => state.reading.title);
   return { calls, result: produce(state, { ask, config, save() {} }) };
 };
+
+function readingWithTitleWords() {
+  return {
+    id: "hsk2-test",
+    level: 2,
+    title: "还钱",
+    english: "Paying it back",
+    titleWords: [["还", "huán", "to give back"], ["钱", "qián", "money"]],
+    paragraphs: [[{
+      zh: "还钱。",
+      en: "Pay it back.",
+      words: [["还", "huán", "to give back"], ["钱", "qián", "money"]],
+    }]],
+    notes: [],
+  };
+}
+
+test("a finished reading has the words of its title", async () => {
+  const reading = await produceWith().result;
+  assert.deepEqual(reading.titleWords.map(([w, py]) => [w, py]), [
+    ["还", "huán"], ["钱", "qián"],
+  ]);
+  assert.ok(reading.titleWords.every(([, , meaning]) => meaning));
+  assert.ok(reading.agents.title.length);
+});
+test("title words must match the title", () => {
+  const reading = readingWithTitleWords();
+  checkReading(reading);
+  assert.throws(() => checkReading({ ...reading, title: "蛋糕" }), /do not match/);
+  assert.throws(() => checkReading({
+    ...reading,
+    titleWords: [reading.titleWords[0], ["钱", "qián"]],
+  }), /no meaning/);
+  assert.throws(() => checkReading({
+    ...reading,
+    titlePhrases: [["钱还", "pay back"]],
+  }), /phrase/);
+});
+
+test("a reading must have title words", () => {
+  const reading = readingWithTitleWords();
+  delete reading.titleWords;
+  assert.throws(() => checkReading(reading), { message: "The title has no words" });
+  assert.throws(() => checkReading({ ...reading, titleWords: [] }), {
+    message: "The title has no words",
+  });
+});
+test("titles are prepared together", async () => {
+  const first = readingWithTitleWords();
+  first.titlePhrases = [["还钱", "to pay back"]];
+  const second = {
+    title: "小林还钱",
+    english: "Xiaolin pays it back",
+    paragraphs: [[{
+      zh: "小林还钱。",
+      en: "Xiaolin pays it back.",
+      words: [["小林", "xiǎo lín", "Xiaolin (name)"], ...first.titleWords],
+    }]],
+  };
+  const readings = [first, second];
+  const paragraphs = structuredClone(readings.map((r) => r.paragraphs));
+  const { ask, calls, titleCalls } = fakeAgent({}, () => first.title);
+  const used = await explainTitles(readings, [], { ask, config });
+  assert.deepEqual(first.titleWords.map(([w, py]) => [w, py]), [
+    ["还", "huán"], ["钱", "qián"],
+  ]);
+  assert.deepEqual(second.titleWords.map(([w, py]) => [w, py]), [
+    ["小林", "xiǎo lín"], ["还", "huán"], ["钱", "qián"],
+  ]);
+  assert.ok(readings.every((r) => r.titleWords.every(([, , meaning]) => meaning)));
+  assert.ok(!("titlePhrases" in first));
+  assert.deepEqual(readings.map((r) => r.paragraphs), paragraphs);
+  assert.deepEqual(titleCalls, [["sentences", "local"], ["sentences", "codex"]]);
+  assert.deepEqual(calls, []);
+  assert.deepEqual(used, ["local", "codex", "claude"]);
+});
+test("a settled title meaning is in the log", async () => {
+  const reading = readingWithTitleWords();
+  const fake = fakeAgent({}, () => reading.title);
+  const ask = async (names, prompt, schema, accept) => {
+    if (schema.properties.words)
+      return {
+        name: "claude",
+        answer: accept({ words: [{ id: 1, sense: 0, en: "to repay" }], phrases: [] }),
+      };
+    const result = await fake.ask(names, prompt, schema, accept);
+    if (schema.properties.meanings && result.name === "codex")
+      result.answer[0].words[0].en = "still";
+    return result;
+  };
+  const log = [];
+  await explainTitles([reading], [], { ask, config, log });
+  assert.equal(reading.titleWords[0][2], "to repay");
+  assert.deepEqual(log.map(({ step, zh, w }) => [step, zh, w]), [
+    ["explain", reading.title, "还"],
+  ]);
+});
+test("a title is not prepared before its text has meanings", async () => {
+  const reading = readingWithTitleWords();
+  for (const s of reading.paragraphs.flat())
+    s.words = s.words.map(([w, py]) => [w, py]);
+  const before = structuredClone(reading);
+  const { ask, titleCalls } = fakeAgent({}, () => reading.title);
+  await assert.rejects(explainTitles([reading], [], { ask, config }), /--explain/);
+  assert.deepEqual(reading, before);
+  assert.deepEqual(titleCalls, []);
+});
+test("a title keeps names whole and splits other words the dictionary lacks", async () => {
+  const reading = {
+    title: "小林的泳衣",
+    english: "Xiaolin's swimsuit",
+    paragraphs: [[{
+      zh: "小林，泳衣！",
+      en: "Xiaolin, the swimsuit!",
+      words: [["小林", "xiǎo lín", "Xiaolin (name)"], ["泳衣", "yǒng yī", "swimsuit"]],
+    }]],
+  };
+  const { ask } = fakeAgent({}, () => reading.title);
+  await explainTitles([reading], [], { ask, config });
+  assert.deepEqual(reading.titleWords.map(([w]) => w), ["小林", "的", "泳", "衣"]);
+});
+test("title words take one line in a file", () => {
+  const reading = readingWithTitleWords();
+  reading.titlePhrases = [["还钱", "to pay back"]];
+  const formatted = format(reading);
+  assert.ok(formatted.includes('\n  "titleWords": [['));
+  assert.ok(formatted.includes('\n  "titlePhrases": [["还钱","to pay back"]],\n  "paragraphs": ['));
+  assert.deepEqual(JSON.parse(formatted), reading);
+});
+
+test("title batches run concurrently and save a running batch after another fails", (t) => {
+  const dir = mkdtempSync(join(tmpdir(), "luludu-title-test-"));
+  t.after(() => rmSync(dir, { recursive: true, force: true }));
+  mkdirSync(join(dir, "data/library"), { recursive: true });
+  mkdirSync(join(dir, "scripts"));
+  writeFileSync(join(dir, "scripts/agents.json"), JSON.stringify(config));
+  writeFileSync(join(dir, "scripts/topics.txt"), "钱\n");
+
+  const { titleWords, ...reading } = readingWithTitleWords();
+  const ids = Array.from({ length: 21 }, (_, i) => "reading-" + (i + 10));
+  for (const id of ids)
+    writeFileSync(join(dir, "data/library", id + ".json"), format({ ...reading, id }));
+
+  // The real CLI reads and writes the fixtures. Only batch preparation is stubbed.
+  const batchStub = `
+    export { independent, lengths, produce, Rejected, rotate, styles, vocabulary }
+      from ${JSON.stringify(new URL("../scripts/pipeline.js", import.meta.url).href)};
+    const concurrent = Promise.withResolvers();
+    export async function explainTitles(batch) {
+      console.log("started " + batch.map((r) => r.id).join(","));
+      if (batch[0].id === "reading-20") {
+        setImmediate(concurrent.resolve);
+        throw Error("failed on purpose");
+      }
+      await concurrent.promise;
+      for (const reading of batch) reading.titleWords = ${JSON.stringify(titleWords)};
+      return ["fake"];
+    }
+  `;
+  const result = spawnSync(process.execPath, ["--input-type=module", "-e", `
+    import { registerHooks } from "node:module";
+    registerHooks({ resolve(specifier, context, nextResolve) {
+      if (specifier === "./pipeline.js" && context.parentURL.endsWith("/generate.js"))
+        return { shortCircuit: true, url: ${JSON.stringify("data:text/javascript," + encodeURIComponent(batchStub))} };
+      return nextResolve(specifier, context);
+    } });
+    process.argv.push("--titles", "all", "--jobs", "2");
+    await import(${JSON.stringify(new URL("../scripts/generate.js", import.meta.url).href)});
+  `], { cwd: dir, encoding: "utf8" });
+
+  assert.equal(result.status, 1, result.stderr);
+  assert.match(result.stderr, /reading-20.*failed on purpose/);
+  assert.deepEqual(result.stdout.match(/^started .*$/gm), [
+    "started " + ids.slice(0, 10).join(","),
+    "started " + ids.slice(10, 20).join(","),
+  ]);
+  for (const [i, id] of ids.entries()) {
+    const saved = JSON.parse(readFileSync(join(dir, "data/library", id + ".json")));
+    assert.deepEqual(saved.titleWords, i < 10 ? titleWords : undefined, id);
+  }
+});
 
 test("every library file passes the checks and has a unique ID", () => {
   const files = readdirSync("data/library");
   assert.ok(files.length >= 30);
   for (const file of files) {
     const text = readFileSync("data/library/" + file, "utf8");
-    const reading = checkReading(JSON.parse(text));
+    const reading = JSON.parse(text);
+    assert.ok(reading.titleWords?.[0]?.[2], file + " has no title words");
+    checkReading(reading);
     // Without this the lookup falls back to the first dictionary senses.
     assert.ok(reading.paragraphs[0][0].words[0][2], file + " has no meanings");
     assert.equal(reading.id + ".json", file);
@@ -510,7 +717,7 @@ test("context review fixes a shared wrong sense and rejects mismatched word ids"
     }] };
     },
     approved: () => ({ approved: [2] }),
-  });
+  }, () => state.reading.title);
   const reading = await produce(state, { ask, config: { ...config, glossReviewers: ["local", "codex"] }, save() {} });
   assert.equal(reviews, 2);
   assert.deepEqual(reading.paragraphs[0][0].words[0], ["周", "zhōu", "week"]);

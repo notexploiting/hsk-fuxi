@@ -20,8 +20,13 @@
       "codex",
       "grace",
       "personal"
+    ],
+    "title": [
+      "claude",
+      "codex"
     ]
   },
+  "titleWords": [["经理","jīng lǐ","manager","manager"],["的","de","(possessive, like 's)","of; ~'s (possessive particle)"],["消息","xiāo xi","message","information"]],
   "paragraphs": [
     [
       {"speaker":"李经理","zh":"在吗？明天上午的会议你能参加吗？","en":"Are you there? Can you join tomorrow morning's meeting?","words":[["在","zài","to be there","(of sb or sth) to be (located) at"],["吗","ma","(question)","(question particle for \"yes-no\" questions)"],["明天","míng tiān","tomorrow","tomorrow"],["上午","shàng wǔ","morning","morning"],["的","de","(links description to noun)","(used after an attribute)"],["会议","huì yì","meeting","meeting"],["你","nǐ","you","you (informal, as opposed to courteous 您)"],["能","néng","to be able to","to be able to"],["参加","cān jiā","to join","to join"],["吗","ma","(question)","(question particle for \"yes-no\" questions)"]]},

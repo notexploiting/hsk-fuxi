@@ -23,8 +23,14 @@
       "claude",
       "codex",
       "codex-personal"
+    ],
+    "title": [
+      "claude",
+      "codex",
+      "grace"
     ]
   },
+  "titleWords": [["陈姐","chén jiě","Ms. Chen (familiar title)"],["很","hěn","very","very"],["少","shǎo","seldom","seldom"],["说","shuō","to say","to speak; to talk; to say"],["再见","zài jiàn","goodbye","goodbye"]],
   "paragraphs": [
     [
       {"zh":"晚上十一点，六楼的房间差不多都关灯了。","en":"It was eleven at night, and the lights were off in almost all the rooms on the sixth floor.","words":[["晚上","wǎn shang","at night","night"],["十","shí","ten","ten"],["一","yī","one","one"],["点","diǎn","o'clock","o'clock"],["六","liù","six","six"],["楼","lóu","floor","floor"],["的","de","(links floor to rooms)","(used after an attribute)"],["房间","fáng jiān","room","room"],["差不多","chà bu duō","almost","almost"],["都","dōu","all","all; both; entirely"],["关","guān","to turn off","to close; to shut; to turn off"],["灯","dēng","light","light"],["了","le","(marks the resulting state)","(modal particle indicating change of state, situation now)"]]},

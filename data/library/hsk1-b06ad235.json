@@ -19,8 +19,13 @@
       "claude",
       "codex",
       "codex-personal"
+    ],
+    "title": [
+      "claude",
+      "codex"
     ]
   },
+  "titleWords": [["五","wǔ","five","five"],["点","diǎn","o'clock","o'clock"],["的","de","(links the time to the noun)","(used after an attribute)"],["火车","huǒ chē","train","train"]],
   "paragraphs": [
     [
       {"speaker":"小雨","zh":"妈，火车几点开？","en":"Mom, what time does the train leave?","words":[["妈","mā","mom","mom"],["火车","huǒ chē","train","train"],["几","jǐ","which (number)","how many"],["点","diǎn","o'clock","o'clock"],["开","kāi","to depart","(of ships, vehicles, troops etc) to start"]]},

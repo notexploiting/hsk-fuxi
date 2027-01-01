@@ -23,8 +23,14 @@
       "claude",
       "codex",
       "codex-personal"
+    ],
+    "title": [
+      "claude",
+      "codex",
+      "grace"
     ]
   },
+  "titleWords": [["两","liǎng","two","two"],["把","bǎ","(measure word for chairs)","classifier for things with handles"],["椅子","yǐ zi","chair","chair"]],
   "paragraphs": [
     [
       {"zh":"公园里有一把旧椅子，就在大树下。","en":"There was an old chair in the park, right under the big tree.","words":[["公园","gōng yuán","park","park (for public recreation)"],["里","li","in","inside"],["有","yǒu","there is","to have; there is"],["一","yì","a","a (article)"],["把","bǎ","(measure word for chairs)","classifier for things with handles"],["旧","jiù","old","old"],["椅子","yǐ zi","chair","chair"],["就","jiù","right","(same as 是) merely; nothing else but; simply; just; precisely; exactly"],["在","zài","to be located","(of sb or sth) to be (located) at"],["大","dà","big","big; large; great"],["树","shù","tree","tree"],["下","xià","under","below"]]},

@@ -18,8 +18,15 @@
     "meanings": [
       "claude",
       "codex-personal"
+    ],
+    "title": [
+      "claude",
+      "codex",
+      "grace"
     ]
   },
+  "titleWords": [["叔叔","shū shu","mister"],["那","nà","that","(specifier) that; the; those (colloquial pr. [nèi])"],["个","ge","(general measure word)","(classifier used before a noun that has no specific classifier)"],["是","shì","to be","to be (followed by substantives only)"],["我","wǒ","my","I; me; my"],["的","de","(forms a stand-alone possessive)","(used to form a nominal expression)"]],
+  "titlePhrases": [["那个","that one (the seat belt)"]],
   "paragraphs": [
     [
       {"zh":"7月12日，星期日，晴。","en":"Sunday, July 12. Sunny.","words":[["月","yuè","month","month"],["日","rì","day of the month","date, day of the month"],["星期日","xīng qī rì","Sunday","Sunday"],["晴","qíng","sunny","fine (weather)"]]},

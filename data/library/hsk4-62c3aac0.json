@@ -23,8 +23,14 @@
       "claude",
       "codex",
       "codex-personal"
+    ],
+    "title": [
+      "claude",
+      "codex",
+      "grace"
     ]
   },
+  "titleWords": [["问路","wèn lù","to ask for directions","to ask for directions"]],
   "paragraphs": [
     [
       {"zh":"今天坐火车去一个小城市，给一家公司送材料。","en":"Today I took the train to a small city to deliver some documents to a company.","words":[["今天","jīn tiān","today","today"],["坐","zuò","to take","to take (a bus, airplane etc)"],["火车","huǒ chē","train","train"],["去","qù","to go to","to go to (a place)"],["一","yí","a","a (article)"],["个","gè","(measure word for cities)","(classifier used before a noun that has no specific classifier)"],["小","xiǎo","small","small"],["城市","chéng shì","city","city; town"],["给","gěi","to","to"],["一","yì","a","a (article)"],["家","jiā","(measure word for businesses)","classifier for families or businesses"],["公司","gōng sī","company","company; firm; corporation"],["送","sòng","to deliver","to send; to deliver; to transmit"],["材料","cái liào","document"]]},

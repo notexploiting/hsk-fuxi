@@ -18,8 +18,15 @@
     "meanings": [
       "claude",
       "codex-personal"
+    ],
+    "title": [
+      "claude",
+      "codex",
+      "grace"
     ]
   },
+  "titleWords": [["菜市场","cài shì chǎng","food market","food market"],["里","li","inside","inside"],["的","de","(links location to noun)","(used after an attribute)"],["一","yí","a","a (article)"],["副","fù","(measure word for sets of couplets)","classifier for pairs, sets of things & facial expressions"],["春","chūn","spring","spring (season)"],["联","lián","couplet"]],
+  "titlePhrases": [["春联","Spring Festival couplet"]],
   "paragraphs": [
     [
       {"zh":"腊月二十八，菜市场卖豆腐的摊子旁边多了一张小桌子。","en":"On the twenty-eighth day of the twelfth lunar month, a small table had appeared next to the tofu stall at the market.","words":[["腊月","là yuè","twelfth lunar month","twelfth lunar month"],["二","èr","two","two"],["十","shí","ten","ten"],["八","bā","eight","eight; 8"],["菜市场","cài shì chǎng","food market","food market"],["卖","mài","to sell","to sell"],["豆腐","dòu fu","tofu","tofu"],["的","de","(links description to noun)","(used after an attribute)"],["摊","tān","vendor's stand","vendor's stand"],["子","zi","(noun suffix)","(noun suffix)"],["旁边","páng biān","beside","side; adjacent place"],["多","duō","to be added"],["了","le","(completed action)","(completed action marker)"],["一","yì","a","a (article)"],["张","zhāng","(measure word for tables)","classifier for flat objects, sheet"],["小","xiǎo","small","small"],["桌子","zhuō zi","table","table"]]},
