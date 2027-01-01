@@ -24,6 +24,7 @@ const tmp = mkdtempSync(join(tmpdir(), "luludu-tests-"));
 process.env.DATA_DIR = join(tmp, "unit");
 const { editions, membership, dictionary, tokenize, fold, align, prepare } =
   await import("../core.js");
+const { library } = await import("../language.js");
 const adapters = await import("../providers.js");
 const {
   downloadRecordings,
@@ -34,6 +35,7 @@ const {
   wordFile,
 } = await import("../recordings.js");
 const {
+  allJobs,
   castVoices,
   phraseTimes,
   sentenceJobs,
@@ -460,6 +462,16 @@ test("missing packs of recordings are downloaded once and checked", async () => 
     files.close();
   }
 });
+test("words in titles are recorded", () => {
+  const files = new Set(allJobs().map((job) => job.file));
+  for (const { title, titleWords = [] } of library)
+    for (const [w, py] of titleWords)
+      assert.ok(
+        files.has(wordFile(w, py)),
+        `Missing recording job for ${w} (${py}) in ${title}`,
+      );
+});
+
 test("words to record are spelled so that only one reading is possible", () => {
   assert.equal(spelling("长", "zhǎng"), "掌");
   assert.equal(spelling("长", "cháng"), "常");

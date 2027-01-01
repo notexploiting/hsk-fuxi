@@ -122,7 +122,7 @@ Text without a recording, such as a reading generated in the app, uses the devic
 
 ### Make recordings
 
-`npm run record` finds everything in the library and dictionary that has no recording, records it on another computer and copies the results to var/recordings. A corrected sentence is recorded again. `npm run generate` does this after saving new readings when `RECORD_HOST` is set. If a run is interrupted, start it again to continue. `npm run record -- --collect` only copies finished recordings.
+`npm run record` finds everything in the library and dictionary that has no recording, records it on another computer and copies the results to var/recordings. This includes words in reading titles. A corrected sentence is recorded again. `npm run generate` does this after saving new readings when `RECORD_HOST` is set. If a run is interrupted, start it again to continue. `npm run record -- --collect` only copies finished recordings.
 
 The recording computer needs a Mac with Apple silicon and about 16 GB of free memory. In ~/Projects/hsk-fuxi-recordings on that computer, create a Python 3.12 environment in .venv with qwen-tts, qwen-asr, pypinyin and pedalboard. They ask for different versions of transformers. 4.57.6 works for both. Then set these in .env here:
 
