@@ -131,14 +131,17 @@ async function titleLookup(page, button, call) {
   assert.equal((await read()).position, middle);
   await noteButton("Close").click();
   // Scrolling into the text while the meaning loads does save the new place.
+  let scrolled;
+  const afterScroll = new Promise((done) => (scrolled = done));
   await page.route("**/api/word", async (route) => {
-    await new Promise((done) => setTimeout(done, 400));
+    await afterScroll;
     await route.continue();
   });
   await words.first().click();
   await page.locator(".line").nth(4).evaluate((line) =>
     window.scrollBy(0, line.getBoundingClientRect().top - 60),
   );
+  scrolled();
   await note.locator("strong").waitFor();
   await page.waitForTimeout(1000);
   const { position } = await read();
