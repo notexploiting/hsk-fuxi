@@ -586,6 +586,10 @@ ${JSON.stringify(
 }
 
 export async function explainTitles(readings, names, { ask, config }) {
+  // Otherwise the steps below would also add meanings to the text.
+  for (const { title, paragraphs } of readings)
+    if (paragraphs.flat().some((s) => !s.words?.every((word) => word[2])))
+      throw Error("Add meanings to the text with --explain first: " + title);
   const titleNames = new Set(names);
   for (const reading of readings)
     for (const sentence of reading.paragraphs.flat())

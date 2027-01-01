@@ -173,6 +173,16 @@ test("titles are prepared together", async () => {
   assert.deepEqual(calls, []);
   assert.deepEqual(used, ["local", "codex", "claude"]);
 });
+test("a title is not prepared before its text has meanings", async () => {
+  const reading = readingWithTitleWords();
+  for (const s of reading.paragraphs.flat())
+    s.words = s.words.map(([w, py]) => [w, py]);
+  const before = structuredClone(reading);
+  const { ask, titleCalls } = fakeAgent({}, () => reading.title);
+  await assert.rejects(explainTitles([reading], [], { ask, config }), /--explain/);
+  assert.deepEqual(reading, before);
+  assert.deepEqual(titleCalls, []);
+});
 test("title words take one line in a file", () => {
   const reading = readingWithTitleWords();
   reading.titlePhrases = [["还钱", "to pay back"]];
