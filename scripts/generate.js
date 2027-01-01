@@ -12,8 +12,8 @@ import {
   writeFileSync,
 } from "node:fs";
 import { createAsk } from "./agents.js";
-import { format, levels } from "./check.js";
-import { lengths, produce, Rejected, styles } from "./pipeline.js";
+import { checkReading, format, levels } from "./check.js";
+import { explainTitles, lengths, produce, Rejected, styles } from "./pipeline.js";
 import { choosePlots } from "./plots.js";
 
 if (existsSync(".env")) process.loadEnvFile(".env");
@@ -29,6 +29,7 @@ const { values: options } = parseArgs({
     jobs: { type: "string", default: "1" },
     audit: { type: "string", multiple: true },
     explain: { type: "string", multiple: true },
+    titles: { type: "string" },
     resume: { type: "boolean", default: false },
   },
 });
@@ -131,10 +132,42 @@ function explainState(id, turn) {
   }
   return { turn, reading, agents, done: ["write", "edit", "judge", "annotate", "audit"] };
 }
+
+async function prepareTitles(id) {
+  if (!/^[a-z0-9-]+$/.test(id)) throw Error("--titles needs a reading ID or all");
+  const readings = id === "all"
+    ? readLibrary().filter((r) => r.titleWords === undefined)
+        .sort((a, b) => a.id.localeCompare(b.id))
+    : [readJson(libraryDir + id + ".json")];
+  const ask = createAsk(config.agents, (message) => console.log("titles: " + message));
+  const batchSize = 10;
+  for (let i = 0; i < readings.length; i += batchSize) {
+    const batch = readings.slice(i, i + batchSize);
+    const names = batch.flatMap((r) => r.paragraphs.flat().map((s) => s.speaker))
+      .filter(Boolean);
+    const agents = await explainTitles(batch, names, { ask, config });
+    for (const reading of batch) {
+      reading.agents ??= {};
+      reading.agents.title = agents;
+      checkReading(reading);
+    }
+    for (const reading of batch) {
+      const path = libraryDir + reading.id + ".json";
+      writeFileSync(path + ".tmp", format(reading));
+      renameSync(path + ".tmp", path);
+      console.log(reading.title + " (" + reading.id + ")");
+      for (const [word, pinyin, meaning] of reading.titleWords)
+        console.log("  " + word + " " + pinyin + " " + meaning);
+    }
+  }
+}
+
 // Start at a random writer, so that separate runs of one reading use them all.
 const firstTurn = Math.floor(Math.random() * config.writers.length);
 const queue = [];
-if (options.resume)
+const updatingTitles = options.titles !== undefined;
+if (updatingTitles) await prepareTitles(options.titles);
+else if (options.resume)
   for (const name of readdirSync(workDir).filter((n) => n.endsWith(".json")))
     queue.push(() => readJson(workDir + name));
 else if (options.audit) {
@@ -203,11 +236,13 @@ async function worker() {
     }
   }
 }
-await Promise.all(Array.from({ length: Math.min(jobs, total) }, worker));
-console.log(
-  `${results.saved} saved, ${results.rejected} rejected, ${results.stopped} stopped`,
-);
-if (results.stopped) process.exitCode = 1;
-// A new process, because this one read the library before the new readings.
-if (results.saved && process.env.RECORD_HOST)
-  spawnSync(process.execPath, ["scripts/record.js"], { stdio: "inherit" });
+if (!updatingTitles) {
+  await Promise.all(Array.from({ length: Math.min(jobs, total) }, worker));
+  console.log(
+    `${results.saved} saved, ${results.rejected} rejected, ${results.stopped} stopped`,
+  );
+  if (results.stopped) process.exitCode = 1;
+  // A new process, because this one read the library before the new readings.
+  if (results.saved && process.env.RECORD_HOST)
+    spawnSync(process.execPath, ["scripts/record.js"], { stdio: "inherit" });
+}

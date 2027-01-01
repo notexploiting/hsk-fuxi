@@ -1,10 +1,11 @@
 // Produces one reading. Each step saves the state, so a stopped run continues
 // from the last finished step.
 //
-//   write -> edit -> judge -> translate + pinyin -> audit -> explain -> checkReading
+//   write -> edit -> judge -> translate + pinyin -> audit -> explain -> title -> checkReading
 //
 // The editor and auditor come from a different model family than the writer.
 // The plot comes from plots.js.
+import { dictionary } from "../language.js";
 import {
   checkChinese,
   checkReading,
@@ -584,6 +585,35 @@ ${JSON.stringify(
   throw new Rejected(`The auditor still found errors after ${rounds} rounds`);
 }
 
+export async function explainTitles(readings, names, { ask, config }) {
+  const titleNames = new Set(names);
+  for (const reading of readings)
+    for (const sentence of reading.paragraphs.flat())
+      for (const [word] of sentence.words)
+        if ([...word].length >= 2 && !dictionary[word]) titleNames.add(word);
+
+  // The title is the first sentence of each paragraph, and the text follows it.
+  const titles = readings.map((r) => ({ speaker: "标题", zh: r.title, en: r.english }));
+  const state = {
+    reading: {
+      title: readings.map((r) => r.title).join("；"),
+      english: readings.map((r) => r.english).join("; "),
+      paragraphs: readings.map((r, i) => [titles[i], ...r.paragraphs.flat()]),
+    },
+    names: [...titleNames], agents: {}, log: [],
+  };
+  const tools = { ask, config, save() {} };
+  await annotate(state, tools);
+  await explain(state, tools);
+  readings.forEach((reading, i) => {
+    const { words, phrases } = titles[i];
+    reading.titleWords = words;
+    if (phrases?.length) reading.titlePhrases = phrases;
+    else delete reading.titlePhrases;
+  });
+  return [...new Set(Object.values(state.agents).flat())];
+}
+
 const steps = {
   write,
   edit,
@@ -593,6 +623,9 @@ const steps = {
   },
   audit,
   explain,
+  title: async (state, tools) => {
+    state.agents.title = await explainTitles([state.reading], state.names, tools);
+  },
 };
 function checkLevel(state) {
   const issues = levelIssues(state.reading, state.request.level, state.names);

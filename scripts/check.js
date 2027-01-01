@@ -194,6 +194,11 @@ export function checkReading(reading) {
   if (!/^[a-z0-9-]+$/.test(reading.id)) throw Error("Invalid reading ID");
   if (!(reading.level >= 1 && reading.level <= 6)) throw Error("Invalid level");
   if (!reading.english?.trim()) throw Error("The title has no translation");
+  const { title, titleWords, titlePhrases } = reading;
+  if (titleWords !== undefined) {
+    checkWords(title, titleWords);
+    checkMeanings({ zh: title, words: titleWords, phrases: titlePhrases });
+  }
   const sentences = reading.paragraphs.flat();
   // Meanings are added to a whole reading at once.
   const explained = sentences.some((s) => s.words.some((word) => word[2]));
@@ -211,11 +216,13 @@ export function checkReading(reading) {
 }
 // One sentence per line keeps corrections readable in Git.
 export function format(reading) {
-  const { paragraphs, notes, ...rest } = reading;
+  const { titleWords, titlePhrases, paragraphs, notes, ...rest } = reading;
   const block = (rows) =>
     rows.map((row) => "      " + JSON.stringify(row)).join(",\n");
   return (
     JSON.stringify(rest, null, 2).slice(0, -2) +
+    (titleWords === undefined ? "" : ',\n  "titleWords": ' + JSON.stringify(titleWords)) +
+    (titlePhrases === undefined ? "" : ',\n  "titlePhrases": ' + JSON.stringify(titlePhrases)) +
     ',\n  "paragraphs": [\n' +
     paragraphs.map((p) => "    [\n" + block(p) + "\n    ]").join(",\n") +
     '\n  ],\n  "notes": [\n' +
